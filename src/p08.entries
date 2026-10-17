@@ -1,0 +1,39 @@
+# Puntos de entrada del banco 8 (se ejecuta en 0x8000).
+#
+# Cada uno lleva la instruccion que lo justifica. Los que ponen "pNN:XXXX"
+# vienen de OTRO banco: el trazador de una sola pagina no puede seguirlos,
+# porque en esa direccion -segun lo que haya en el registro del mapper- puede
+# estar cualquiera de seis bancos. Los que ponen "tabla" salen de una tabla
+# del despachador (cartucho.DESPACHADOR), que va pegada detras de su `call` y esta declarada
+# como datos en el .nocode: el trazador tampoco puede seguirla.
+#
+# Los saltos y llamadas DENTRO del propio banco no se ponen aqui: los
+# encuentra tools/z80trace.py solo, siguiendo el flujo.
+#
+# Este fichero lo regenera `make semillas` (tools/bancos.py escribe).
+0x8042   # p07:7E8D call
+0x8051   # p07:7EAE call
+0x815E   # p07:7ED0 call
+0x816B   # p07:7ED5 call
+0x81E7   # p07:65BF jp
+0x8610   # p00:53F8 call
+0x9A5B   # p07:60EA call
+0x9AEE   # p07:60F0 call
+0x9B01   # p08:9AF4 entrada 0 de la tabla de 0x9AF7 (call 0x408F en 0x9AF4)
+0x9B1C   # p08:9AF4 entrada 1 de la tabla de 0x9AF7 (call 0x408F en 0x9AF4)
+0x9B22   # p08:9AF4 entrada 2 de la tabla de 0x9AF7 (call 0x408F en 0x9AF4)
+0x9B2B   # p08:9AF4 entrada 3 de la tabla de 0x9AF7 (call 0x408F en 0x9AF4)
+0x9B3D   # p08:9AF4 entrada 4 de la tabla de 0x9AF7 (call 0x408F en 0x9AF4)
+0x9BD3   # p07:6015 jp
+0x9BE8   # p07:6018 jp
+0x9C4E   # p08:9C3F entrada 0 de la tabla de 0x9C42 (call 0x408F en 0x9C3F)
+0x9C52   # p08:9C3F entrada 1 de la tabla de 0x9C42 (call 0x408F en 0x9C3F)
+0x9C56   # p08:9C3F entrada 2 de la tabla de 0x9C42 (call 0x408F en 0x9C3F)
+0x9C5A   # p08:9C3F entrada 3 de la tabla de 0x9C42 (call 0x408F en 0x9C3F)
+0x9C60   # p08:9C3F entrada 5 de la tabla de 0x9C42 (call 0x408F en 0x9C3F)
+0x9D08   # p07:601B jp
+0x9D19   # p08:9D0E entrada 0 de la tabla de 0x9D11 (call 0x408F en 0x9D0E)
+0x9D23   # p08:9D0E entrada 1 de la tabla de 0x9D11 (call 0x408F en 0x9D0E)
+0x9D4E   # p08:9D0E entrada 2 de la tabla de 0x9D11 (call 0x408F en 0x9D0E)
+0x9D58   # p08:9D0E entrada 3 de la tabla de 0x9D11 (call 0x408F en 0x9D0E)
+0x9D77   # p07:601E jp

@@ -1,0 +1,137 @@
+# Puntos de entrada del banco 2 (se ejecuta en 0x8000).
+#
+# Cada uno lleva la instruccion que lo justifica. Los que ponen "pNN:XXXX"
+# vienen de OTRO banco: el trazador de una sola pagina no puede seguirlos,
+# porque en esa direccion -segun lo que haya en el registro del mapper- puede
+# estar cualquiera de seis bancos. Los que ponen "tabla" salen de una tabla
+# del despachador (cartucho.DESPACHADOR), que va pegada detras de su `call` y esta declarada
+# como datos en el .nocode: el trazador tampoco puede seguirla.
+#
+# Los saltos y llamadas DENTRO del propio banco no se ponen aqui: los
+# encuentra tools/z80trace.py solo, siguiendo el flujo.
+#
+# Este fichero lo regenera `make semillas` (tools/bancos.py escribe).
+0x8000   # p00:55F0 call
+0x8002   # p01:7FFF sigue de largo (el codigo cruza la frontera de banco)
+0x8049   # p01:67A5 call
+0x8077   # p02:8064 entrada 0 de la tabla de 0x8067 (call 0x408F en 0x8064)
+0x807D   # p02:8064 entrada 3 de la tabla de 0x8067 (call 0x408F en 0x8064)
+0x808B   # p02:80C9 entrada 1 de la tabla de 0x80CC (call 0x408F en 0x80C9)
+0x808C   # p02:8064 entrada 4 de la tabla de 0x8067 (call 0x408F en 0x8064)
+0x80AE   # p01:67B7 call
+0x80DC   # p02:80C9 entrada 0 de la tabla de 0x80CC (call 0x408F en 0x80C9)
+0x80E7   # p02:80C9 entrada 3 de la tabla de 0x80CC (call 0x408F en 0x80C9)
+0x80FA   # p02:80C9 entrada 4 de la tabla de 0x80CC (call 0x408F en 0x80C9)
+0x8113   # p01:67E0 call
+0x813E   # p02:812B entrada 0 de la tabla de 0x812E (call 0x408F en 0x812B)
+0x8149   # p02:812B entrada 3 de la tabla de 0x812E (call 0x408F en 0x812B)
+0x815D   # p02:812B entrada 4 de la tabla de 0x812E (call 0x408F en 0x812B)
+0x8174   # p01:676F call
+0x8190   # p01:679F call
+0x81BF   # p02:81AC entrada 0 de la tabla de 0x81AF (call 0x408F en 0x81AC)
+0x81EC   # p02:81AC entrada 2 de la tabla de 0x81AF (call 0x408F en 0x81AC)
+0x8207   # p02:81AC entrada 7 de la tabla de 0x81AF (call 0x408F en 0x81AC)
+0x8208   # p02:81AC entrada 3 de la tabla de 0x81AF (call 0x408F en 0x81AC)
+0x8242   # p02:81AC entrada 5 de la tabla de 0x81AF (call 0x408F en 0x81AC)
+0x8267   # p02:81AC entrada 4 de la tabla de 0x81AF (call 0x408F en 0x81AC)
+0x82EB   # p01:6799 call
+0x8340   # p01:6748 call
+0x837E   # p01:674B call
+0x83BF   # p01:6787 call
+0x8401   # p01:67B4 call
+0x8431   # p01:67E6 call
+0x84A1   # p00:574A call
+0x84B7   # p01:6A08 call
+0x84EA   # p01:673C call
+0x8610   # p00:53F8 call
+0x870A   # p01:7B10 entrada 9 de la tabla de 0x7B13 (call 0x408F en 0x7B10)
+0x8768   # p01:6720 call
+0x8781   # p02:876C entrada 0 de la tabla de 0x876F (call 0x408F en 0x876C)
+0x8787   # p01:7B10 entrada 10 de la tabla de 0x7B13 (call 0x408F en 0x7B10)
+0x87E8   # p02:876C entrada 1 de la tabla de 0x876F (call 0x408F en 0x876C)
+0x8835   # p02:876C entrada 2 de la tabla de 0x876F (call 0x408F en 0x876C)
+0x8879   # p02:876C entrada 3 de la tabla de 0x876F (call 0x408F en 0x876C)
+0x88B4   # p02:876C entrada 4 de la tabla de 0x876F (call 0x408F en 0x876C)
+0x88C7   # p02:876C entrada 5 de la tabla de 0x876F (call 0x408F en 0x876C)
+0x88F3   # p02:876C entrada 6 de la tabla de 0x876F (call 0x408F en 0x876C)
+0x890C   # p02:876C entrada 7 de la tabla de 0x876F (call 0x408F en 0x876C)
+0x891B   # p02:876C entrada 8 de la tabla de 0x876F (call 0x408F en 0x876C)
+0x894D   # p01:6751 call
+0x897B   # p02:8991 entrada 8 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x8B12   # p02:8BE8 entrada 8 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x8B28   # p01:6267 call
+0x8C82   # p03:A388 jp
+0x8C8F   # p03:A15F call
+0x8CB3   # p03:A3FA jp
+0x8CC1   # p03:A075 call
+0x8CCF   # p03:A122 call
+0x8CD4   # p03:A1DA call
+0x8CD9   # p03:A611 call
+0x8CDE   # p03:A1A8 jp
+0x8CF4   # p03:A64F jp
+0x8D04   # p03:A128 jp
+0x8D0B   # p03:A0DA call
+0x8DC2   # p01:67AB call
+0x8E06   # p01:67BD call
+0x8E4A   # p01:674E call
+0x8E77   # p01:679C call
+0x8EDC   # p03:A789 jp
+0x8EE0   # p01:782D call
+0x8F4B   # p03:A19E call
+0x8F53   # p03:A3BE call
+0x9169   # p01:6766 call
+0x91CC   # p02:8BE8 entrada 14 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x91ED   # p02:8991 entrada 14 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x9248   # p02:8991 entrada 20 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x9272   # p02:8BE8 entrada 31 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x927D   # p02:8BE8 entrada 37 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x9286   # p02:8BE8 entrada 32 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x928A   # p02:8BE8 entrada 36 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x928E   # p02:8BE8 entrada 33 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x9296   # p02:8BE8 entrada 35 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x929A   # p02:8BE8 entrada 34 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x92C2   # p02:8991 entrada 38 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x92F4   # p02:8BE8 entrada 38 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x92F5   # p02:8BE8 entrada 0 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x932A   # p02:8991 entrada 0 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x93CA   # p02:8BE8 entrada 2 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x940D   # p02:8991 entrada 2 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x941B   # p02:9410 entrada 0 de la tabla de 0x9413 (call 0x408F en 0x9410)
+0x9467   # p02:9410 entrada 1 de la tabla de 0x9413 (call 0x408F en 0x9410)
+0x9474   # p02:9410 entrada 3 de la tabla de 0x9413 (call 0x408F en 0x9410)
+0x94A3   # p02:9410 entrada 2 de la tabla de 0x9413 (call 0x408F en 0x9410)
+0x95FD   # p02:8BE8 entrada 3 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x961C   # p02:8991 entrada 3 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x9668   # p02:8BE8 entrada 4 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x9679   # p02:8991 entrada 4 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x96DC   # p02:8BE8 entrada 5 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x96FD   # p02:8991 entrada 5 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x97A3   # p02:8BE8 entrada 6 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x97E0   # p02:8991 entrada 6 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x983C   # p02:8BE8 entrada 7 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x988E   # p02:8991 entrada 7 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x98F9   # p02:8BE8 entrada 9 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x9918   # p02:8991 entrada 9 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x9A33   # p02:8BE8 entrada 10 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x9A4F   # p02:8991 entrada 10 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x9B86   # p02:8BE8 entrada 16 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x9BDC   # p02:8991 entrada 16 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x9BEB   # p02:8BE8 entrada 17 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x9C27   # p02:8991 entrada 17 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x9C3C   # p02:9C2D entrada 0 de la tabla de 0x9C30 (call 0x408F en 0x9C2D)
+0x9C67   # p02:9C2D entrada 1 de la tabla de 0x9C30 (call 0x408F en 0x9C2D)
+0x9CB5   # p02:9C2D entrada 2 de la tabla de 0x9C30 (call 0x408F en 0x9C2D)
+0x9CE8   # p02:9C2D entrada 3 de la tabla de 0x9C30 (call 0x408F en 0x9C2D)
+0x9D04   # p02:9C2D entrada 4 de la tabla de 0x9C30 (call 0x408F en 0x9C2D)
+0x9D14   # p02:9C2D entrada 5 de la tabla de 0x9C30 (call 0x408F en 0x9C2D)
+0x9D20   # p02:8991 entrada 15 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x9DB5   # p02:8BE8 entrada 18 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x9DC0   # p02:8BE8 entrada 19 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x9E1A   # p02:8991 entrada 19 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x9E33   # p03:A37F jp
+0x9E49   # p02:8BE8 entrada 21 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x9E7E   # p02:8991 entrada 21 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x9ED3   # p02:8BE8 entrada 22 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x9EEB   # p02:8991 entrada 22 de la tabla de 0x8994 (call 0x408F en 0x8991)
+0x9F39   # p02:8BE8 entrada 23 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x9F64   # p02:8991 entrada 23 de la tabla de 0x8994 (call 0x408F en 0x8991)

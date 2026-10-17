@@ -1,0 +1,160 @@
+# Puntos de entrada del banco 0 (se ejecuta en 0x4000).
+#
+# Cada uno lleva la instruccion que lo justifica. Los que ponen "pNN:XXXX"
+# vienen de OTRO banco: el trazador de una sola pagina no puede seguirlos,
+# porque en esa direccion -segun lo que haya en el registro del mapper- puede
+# estar cualquiera de seis bancos. Los que ponen "tabla" salen de una tabla
+# del despachador (cartucho.DESPACHADOR), que va pegada detras de su `call` y esta declarada
+# como datos en el .nocode: el trazador tampoco puede seguirla.
+#
+# Los saltos y llamadas DENTRO del propio banco no se ponen aqui: los
+# encuentra tools/z80trace.py solo, siguiendo el flujo.
+#
+# Este fichero lo regenera `make semillas` (tools/bancos.py escribe).
+0x402E   # gancho de interrupcion H.KEYI: INIT escribe 0xC3 en 0xFD9A y esta direccion en 0xFD9B (p00:409C-p00:40A4)
+0x4085   # p02:8FED call
+0x408A   # p02:8B9F call
+0x4099   # cabecera AB: INIT
+0x4136   # p01:65AB call
+0x414D   # p01:640C call
+0x416D   # p01:672A call
+0x4229   # p01:7D94 entrada 4 de la tabla de 0x7D97 (call 0x408F en 0x7D94)
+0x422E   # p01:7DDB jp
+0x4233   # p01:7E2C jp
+0x4238   # p01:7D04 jp
+0x423D   # p03:AC9A call cc
+0x4242   # p01:7C9C jp
+0x4247   # p03:AB1D call
+0x424C   # p02:85BE call
+0x4251   # p02:8765 jp
+0x4256   # p03:AE12 jp
+0x425B   # p03:A768 jp
+0x4260   # p03:B3A4 call
+0x4265   # p03:B250 jp
+0x426A   # p03:B651 call
+0x426F   # p01:72CF jp
+0x4274   # p03:B8F7 jp
+0x4279   # p03:BBE0 call
+0x427E   # p03:B4AE call
+0x4283   # p01:73B8 jp cc
+0x4288   # p02:9EAE jp
+0x428D   # p03:BACA call
+0x4292   # p01:71DF call
+0x4297   # p03:A79B jp cc
+0x429C   # p03:A7A0 jp cc
+0x42A1   # p03:A7A8 jp
+0x42A6   # p09:BD29 call
+0x42AB   # p09:BEE8 call
+0x42B0   # p02:9F36 jp
+0x42B5   # p03:A002 call
+0x42BA   # p03:BCA3 call
+0x42BF   # p03:BED7 call
+0x42C9   # p03:AAD8 call
+0x42DD   # p01:69EB call cc
+0x42E2   # p02:8204 jp cc
+0x42E7   # p01:6502 jp
+0x42EC   # p03:A7A5 jp cc
+0x42F1   # p03:ABE0 call
+0x42FB   # p02:833B call
+0x4300   # p03:B7B8 call
+0x4305   # p03:AE0F jp cc
+0x4314   # p07:602A call
+0x4319   # p07:7C3A call
+0x4328   # p02:8762 call
+0x4337   # p01:681E call
+0x433C   # p01:682C call
+0x4341   # p01:7D94 entrada 0 de la tabla de 0x7D97 (call 0x408F en 0x7D94)
+0x4346   # p01:7D94 entrada 1 de la tabla de 0x7D97 (call 0x408F en 0x7D94)
+0x434B   # p01:7D94 entrada 2 de la tabla de 0x7D97 (call 0x408F en 0x7D94)
+0x4350   # p01:7D94 entrada 3 de la tabla de 0x7D97 (call 0x408F en 0x7D94)
+0x4355   # p01:65FD call
+0x4364   # p03:B3F7 jp
+0x4369   # p03:B215 call
+0x436E   # p03:BE09 jp
+0x4373   # p01:78F5 call
+0x4378   # p01:79E9 jp
+0x437D   # p01:7A4E call
+0x4387   # p03:AB11 jp
+0x438C   # p01:64DF call
+0x4391   # p08:9D39 call
+0x439B   # p03:A60A jp
+0x43E7   # p01:6763 call
+0x43F0   # p01:6793 call
+0x43F9   # p01:67C3 call
+0x4402   # p01:632F entrada 4 de la tabla de 0x6332 (call 0x408F en 0x632F)
+0x440B   # p01:6F99 entrada 4 de la tabla de 0x6F9C (call 0x408F en 0x6F99)
+0x4414   # p01:6706 jp cc
+0x441D   # p08:9D08 call
+0x4426   # p01:6772 call
+0x442F   # p01:6829 call
+0x4456   # p03:B53A call
+0x446B   # p03:B0A9 call
+0x44EC   # p01:65B6 call
+0x44F3   # p03:A29F call
+0x4511   # p01:6A05 call
+0x4537   # p02:83CA call
+0x4540   # p03:A16D call
+0x4544   # p02:8F5A call
+0x4553   # p03:AE70 call
+0x45C3   # p03:AC84 jp cc
+0x45F5   # p07:6143 call
+0x4676   # p03:AA32 call
+0x4A72   # p01:6733 call
+0x4AFE   # p00:4AE9 entrada 0 de la tabla de 0x4AEC (call 0x408F en 0x4AE9)
+0x4B28   # p00:4AE9 entrada 1 de la tabla de 0x4AEC (call 0x408F en 0x4AE9)
+0x4B35   # p00:4AE9 entrada 2 de la tabla de 0x4AEC (call 0x408F en 0x4AE9)
+0x4B41   # p00:4B36 entrada 0 de la tabla de 0x4B39 (call 0x408F en 0x4B36)
+0x4B50   # p00:4B36 entrada 1 de la tabla de 0x4B39 (call 0x408F en 0x4B36)
+0x4B61   # p00:4B36 entrada 2 de la tabla de 0x4B39 (call 0x408F en 0x4B36)
+0x4B6D   # p00:4B36 entrada 3 de la tabla de 0x4B39 (call 0x408F en 0x4B36)
+0x4B8B   # p00:4AE9 entrada 3 de la tabla de 0x4AEC (call 0x408F en 0x4AE9)
+0x4B9D   # p00:4B8C entrada 0 de la tabla de 0x4B8F (call 0x408F en 0x4B8C)
+0x4BC3   # p00:4B8C entrada 1 de la tabla de 0x4B8F (call 0x408F en 0x4B8C)
+0x4BE5   # p00:4B8C entrada 2 de la tabla de 0x4B8F (call 0x408F en 0x4B8C)
+0x4C02   # p00:4B8C entrada 3 de la tabla de 0x4B8F (call 0x408F en 0x4B8C)
+0x4C2E   # p00:4B8C entrada 4 de la tabla de 0x4B8F (call 0x408F en 0x4B8C)
+0x4C37   # p00:4B8C entrada 5 de la tabla de 0x4B8F (call 0x408F en 0x4B8C)
+0x4C49   # p00:4B8C entrada 6 de la tabla de 0x4B8F (call 0x408F en 0x4B8C)
+0x4C5E   # p00:4AE9 entrada 4 de la tabla de 0x4AEC (call 0x408F en 0x4AE9)
+0x4CA9   # p00:4AE9 entrada 5 de la tabla de 0x4AEC (call 0x408F en 0x4AE9)
+0x4CC9   # p00:4AE9 entrada 6 de la tabla de 0x4AEC (call 0x408F en 0x4AE9)
+0x4D1F   # p00:4AE9 entrada 7 de la tabla de 0x4AEC (call 0x408F en 0x4AE9)
+0x4D92   # p00:4AE9 entrada 8 de la tabla de 0x4AEC (call 0x408F en 0x4AE9)
+0x4F1A   # p01:65AE call
+0x4F3D   # p07:61C1 jp
+0x4F3F   # p07:7E61 call
+0x5053   # p03:A715 call
+0x5168   # p02:92B3 call
+0x517C   # p03:A3F7 call cc
+0x5184   # p02:9F55 call cc
+0x51D9   # p01:672D call
+0x52D3   # p01:67E9 jp
+0x52FE   # p01:67CD call cc
+0x5361   # p01:6739 call
+0x53AF   # p00:539E entrada 0 de la tabla de 0x53A1 (call 0x408F en 0x539E)
+0x53BC   # p00:539E entrada 1 de la tabla de 0x53A1 (call 0x408F en 0x539E)
+0x53CC   # p00:539E entrada 2 de la tabla de 0x53A1 (call 0x408F en 0x539E)
+0x53DE   # p00:539E entrada 3 de la tabla de 0x53A1 (call 0x408F en 0x539E)
+0x53F8   # p00:539E entrada 4 de la tabla de 0x53A1 (call 0x408F en 0x539E)
+0x540B   # p00:539E entrada 6 de la tabla de 0x53A1 (call 0x408F en 0x539E)
+0x542F   # p00:539E entrada 5 de la tabla de 0x53A1 (call 0x408F en 0x539E)
+0x544F   # p08:9C3F entrada 4 de la tabla de 0x9C42 (call 0x408F en 0x9C3F)
+0x5478   # p07:6105 call
+0x54C4   # p07:612A call
+0x550C   # p01:671D jp cc
+0x5677   # p01:6378 call
+0x56A4   # p01:6818 call
+0x56F9   # p07:7DC0 call
+0x5705   # p07:7C75 call
+0x5A49   # p01:67D0 call
+0x5AE0   # p01:67C0 call
+0x5B63   # p01:6796 call
+0x5D2B   # p01:632F entrada 12 de la tabla de 0x6332 (call 0x408F en 0x632F)
+0x5D3A   # p01:6F99 entrada 12 de la tabla de 0x6F9C (call 0x408F en 0x6F99)
+0x5DE5   # p01:632F entrada 13 de la tabla de 0x6332 (call 0x408F en 0x632F)
+0x5DFD   # p01:6F99 entrada 13 de la tabla de 0x6F9C (call 0x408F en 0x6F99)
+0x5E63   # p01:67DA call
+0x5E9E   # p01:67D7 call
+0x5F4B   # p01:6AF5 call
+0x5F8E   # p02:8BE8 entrada 1 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x5FEB   # p02:8991 entrada 1 de la tabla de 0x8994 (call 0x408F en 0x8991)

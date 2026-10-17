@@ -1,0 +1,22 @@
+# Zonas que el trazador NO puede entrar a desensamblar como codigo.
+#
+# La tabla de destinos del despachador de Konami (cartucho.DESPACHADOR) va pegada JUSTO
+# DETRAS de su `call`: sin declararla, el trazador sigue de largo y se la come
+# como instrucciones, y ademas sigue desde ahi. Es la contaminacion mas facil
+# de este cartucho.
+#
+# Este fichero lo regenera `make semillas` (tools/bancos.py escribe).
+0x6053 0x605F   tabla de 6 palabras del despachador (call 0x408F en 0x6050)
+0x608E 0x6096   tabla de 4 palabras del despachador (call 0x408F en 0x608B)
+0x60E0 0x60E6   tabla de 3 palabras del despachador (call 0x408F en 0x60DD)
+0x60FE 0x6102   tabla de 2 palabras del despachador (call 0x408F en 0x60FB)
+0x6153 0x615B   tabla de 4 palabras del despachador (call 0x408F en 0x6150)
+0x62BF 0x62C5   tabla de 3 palabras del despachador (call 0x408F en 0x62BC)
+0x7C5E 0x7C6A   tabla de 6 palabras del despachador (call 0x408F en 0x7C5B)
+0x7C6E 0x7C72   tabla de 2 palabras del despachador (call 0x408F en 0x7C6B)
+0x7CB9 0x7CBF   tabla de 3 palabras del despachador (call 0x408F en 0x7CB6)
+0x7CF7 0x7CFF   tabla de 4 palabras del despachador (call 0x408F en 0x7CF4)
+0x7D63 0x7D67   tabla de 2 palabras del despachador (call 0x408F en 0x7D60)
+0x7D8C 0x7D90   tabla de 2 palabras del despachador (call 0x408F en 0x7D89)
+0x7DB5 0x7DBD   tabla de 4 palabras del despachador (call 0x408F en 0x7DB2)
+0x7E76 0x7E80   tabla de 5 palabras del despachador (call 0x408F en 0x7E73)
