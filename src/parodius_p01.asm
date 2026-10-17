@@ -198,10 +198,10 @@ L_6116:
 	ret z			;6119
 	call L_61C8		;611a
 	ret z			;611d
-	ld a,(0e340h)		;611e
+	ld a,(0e340h)		;611e   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 004h		;6121
 	call z,L_61B2		;6123   ; con 0xE340 = 4 p01:61B2; con 3 p01:6198
-	ld a,(0e340h)		;6126
+	ld a,(0e340h)		;6126   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 003h		;6129
 	call z,L_6198		;612b
 	ld c,000h		;612e   ; y borra las piezas (C = 0) y p00:52FE
@@ -325,7 +325,7 @@ L_61DC:
 L_61DE:
 	call L_61CE		;61de   ; con piezas y 0xE340 = 3, p01:6176
 	ret z			;61e1
-	ld a,(0e340h)		;61e2
+	ld a,(0e340h)		;61e2   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 003h		;61e5
 	call z,L_6176		;61e7
 	ret			;61ea
@@ -1308,7 +1308,7 @@ L_689E:
 	ld (0e243h),hl		;68a4   ; guarda la posicion del scroll (16 bits)
 	ld a,l			;68a7
 	ld (0e3b9h),a		;68a8
-	ld (0e340h),a		;68ab
+	ld (0e340h),a		;68ab   ; guarda lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	jp 05828h		;68ae
 L_68B1:
 	ld hl,0eb28h		;68b1   ; los sprites 10 a 31 fuera (0xE0) y 0x2C0 bytes de la tabla de nombres a 0
@@ -2650,7 +2650,7 @@ L_7185:
 	ld h,d			;7189
 	ld l,e			;718a
 	call 05168h		;718b
-	ld a,(0e330h)		;718e
+	ld a,(0e330h)		;718e   ; lee el primer caracter del escenario que choca (el byte 0x58DF + fase)
 	cp (hl)			;7191
 	ret c			;7192
 	ld a,002h		;7193   ; una ficha del tipo 2 en 0xE900; 0xE8E9 + 1
@@ -2897,7 +2897,7 @@ L_7327:
 	ld h,(ix+006h)		;732a   ; lee la x de la ficha
 L_732D:
 	call 05168h		;732d   ; con uno por encima de 0xE330 - 1, la ficha se libera (acarreo)
-	ld a,(0e330h)		;7330
+	ld a,(0e330h)		;7330   ; lee el primer caracter del escenario que choca (el byte 0x58DF + fase)
 	dec a			;7333
 	cp (hl)			;7334
 	ret nc			;7335
@@ -3626,7 +3626,7 @@ L_787C:
 	inc a			;787f
 	jr z,L_78A7		;7880
 	call L_793F		;7882   ; las piezas cuentan (p01:793F); sin 0xE327 no hace mas
-	ld a,(0e327h)		;7885
+	ld a,(0e327h)		;7885   ; lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	and a			;7888
 	ret z			;7889
 	ld (ix+00dh),003h		;788a   ; IX+0D = 3, los disparos (p01:795F) y el movimiento (p01:7916)
@@ -3922,7 +3922,7 @@ L_7A91:
 	add a,008h		;7a94
 	ld h,a			;7a96
 	call 05168h		;7a97
-	ld a,(0e330h)		;7a9a
+	ld a,(0e330h)		;7a9a   ; lee el primer caracter del escenario que choca (el byte 0x58DF + fase)
 	cp (hl)			;7a9d
 	ret			;7a9e
 
@@ -4125,7 +4125,7 @@ L_7C1E:
 	ld b,00ch		;7c22
 L_7C24:
 	push bc			;7c24   ; cada ficha de 0xE500
-	ld a,(ix+000h)		;7c25
+	ld a,(ix+000h)		;7c25   ; lee el tipo de la ficha (0: libre)
 	and a			;7c28
 	jr z,L_7C42		;7c29
 	cp 026h		;7c2b   ; salvo las vacias y las del tipo 0x26

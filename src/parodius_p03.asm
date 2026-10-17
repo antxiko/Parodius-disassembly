@@ -47,7 +47,7 @@ L_A02F:
 	ld a,(ix+00fh)		;a02f
 	ld hl,0a03ch		;a032
 	call 044fch		;a035   ; byte_de_hl: A = el byte HL + A
-	ld (ix+01ch),a		;a038
+	ld (ix+01ch),a		;a038   ; guarda el dibujo del sprite
 L_A03B:
 	ret			;a03b
 
@@ -65,17 +65,17 @@ DATA_resto_A03C:
 
 
 L_A042:
-	res 1,(ix+010h)		;a042
-	res 0,(ix+010h)		;a046
+	res 1,(ix+010h)		;a042   ; pone a cero el bit 1 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
+	res 0,(ix+010h)		;a046   ; pone a cero el bit 0 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 	call 08ccfh		;a04a
-	ld (ix+017h),002h		;a04d
+	ld (ix+017h),002h		;a04d   ; bit 0: acelera en y; bit 1: acelera en x = 0x02
 	ld a,(ix+00fh)		;a051
 	ld de,00080h		;a054
 	bit 0,a		;a057
 	call nz,0517ch		;a059   ; menos_de: DE = -DE
 	jp 08d0bh		;a05c
 L_A05F:
-	ld a,(0e340h)		;a05f
+	ld a,(0e340h)		;a05f   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	and a			;a062
 	jp z,08ab2h		;a063
 	call L_A08B		;a066
@@ -89,8 +89,8 @@ L_A075:
 	call nz,0517ch		;a07a   ; menos_de: DE = -DE
 	rst 20h			;a07d
 	ret nz			;a07e
-	ld d,(ix+01bh)		;a07f
-	ld e,(ix+01ah)		;a082
+	ld d,(ix+01bh)		;a07f   ; lee la aceleracion en x
+	ld e,(ix+01ah)		;a082   ; lee la aceleracion en x (fina)
 	call 0517ch		;a085   ; menos_de: DE = -DE
 	jp 08d0bh		;a088
 L_A08B:
@@ -99,28 +99,28 @@ L_A08B:
 	jr z,L_A094		;a091
 	inc a			;a093
 L_A094:
-	ld (ix+01dh),a		;a094
-	res 3,(ix+01ch)		;a097
-	bit 7,(ix+00ah)		;a09b
+	ld (ix+01dh),a		;a094   ; guarda el color del sprite
+	res 3,(ix+01ch)		;a097   ; pone a cero el bit 3 de el dibujo del sprite
+	bit 7,(ix+00ah)		;a09b   ; mira el bit 7 de la velocidad en x
 	jr z,L_A0AD		;a09f
-	set 3,(ix+01ch)		;a0a1
-	ld a,(ix+01dh)		;a0a5
+	set 3,(ix+01ch)		;a0a1   ; pone a uno el bit 3 de el dibujo del sprite
+	ld a,(ix+01dh)		;a0a5   ; lee el color del sprite
 	xor 001h		;a0a8
-	ld (ix+01dh),a		;a0aa
+	ld (ix+01dh),a		;a0aa   ; guarda el color del sprite
 L_A0AD:
 	dec (ix+002h)		;a0ad
 	ld a,(ix+002h)		;a0b0
 	and 003h		;a0b3
 	ret nz			;a0b5
-	ld a,(ix+01ch)		;a0b6
+	ld a,(ix+01ch)		;a0b6   ; lee el dibujo del sprite
 	xor 004h		;a0b9
-	ld (ix+01ch),a		;a0bb
+	ld (ix+01ch),a		;a0bb   ; guarda el dibujo del sprite
 	ret			;a0be
 L_A0BF:
-	set 4,(ix+010h)		;a0bf
-	ld (ix+01eh),000h		;a0c3
-	ld (ix+006h),0f0h		;a0c7
-	ld (ix+017h),002h		;a0cb
+	set 4,(ix+010h)		;a0bf   ; pone a uno el bit 4 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
+	ld (ix+01eh),000h		;a0c3   ; la cuenta de la animacion = 0x00
+	ld (ix+006h),0f0h		;a0c7   ; la x = 0xF0
+	ld (ix+017h),002h		;a0cb   ; bit 0: acelera en y; bit 1: acelera en x = 0x02
 	ld a,(ix+00fh)		;a0cf
 	rra			;a0d2
 	ld hl,00020h		;a0d3
@@ -129,7 +129,7 @@ L_A0BF:
 L_A0D9:
 	ex de,hl			;a0d9
 	call 08d0bh		;a0da
-	ld a,(ix+004h)		;a0dd
+	ld a,(ix+004h)		;a0dd   ; lee la y
 	rrca			;a0e0
 	rrca			;a0e1
 	rrca			;a0e2
@@ -161,18 +161,18 @@ DATA_resto_A0F8:
 
 
 L_A108:
-	ld a,(ix+01eh)		;a108
-	inc (ix+01eh)		;a10b
+	ld a,(ix+01eh)		;a108   ; lee la cuenta de la animacion
+	inc (ix+01eh)		;a10b   ; sube la cuenta de la animacion
 	and 008h		;a10e
 	ld a,0f8h		;a110
 	jr z,L_A116		;a112
 	ld a,0fch		;a114
 L_A116:
-	ld (ix+01ch),a		;a116
+	ld (ix+01ch),a		;a116   ; guarda el dibujo del sprite
 	ret			;a119
 L_A11A:
-	res 1,(ix+010h)		;a11a
-	ld (ix+017h),000h		;a11e
+	res 1,(ix+010h)		;a11a   ; pone a cero el bit 1 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
+	ld (ix+017h),000h		;a11e   ; bit 0: acelera en y; bit 1: acelera en x = 0x00
 	call 08ccfh		;a122
 	ld de,00080h		;a125
 	jp 08d04h		;a128
@@ -184,13 +184,13 @@ L_A12B:
 	ld a,(ix+002h)		;a133
 	and 007h		;a136
 	ret nz			;a138
-	ld a,(ix+01ch)		;a139
+	ld a,(ix+01ch)		;a139   ; lee el dibujo del sprite
 	add a,004h		;a13c
-	ld (ix+01ch),a		;a13e
+	ld (ix+01ch),a		;a13e   ; guarda el dibujo del sprite
 	cp 0f4h		;a141
 	ret nz			;a143
 	inc (ix+001h)		;a144
-	ld (ix+017h),001h		;a147
+	ld (ix+017h),001h		;a147   ; bit 0: acelera en y; bit 1: acelera en x = 0x01
 	ret			;a14b
 L_A14C:
 	ld a,(0e404h)		;a14c
@@ -241,14 +241,14 @@ L_A192:
 	ld (ix+028h),030h		;a192
 	ld a,030h		;a196
 L_A198:
-	ld e,(ix+004h)		;a198
-	ld d,(ix+006h)		;a19b
+	ld e,(ix+004h)		;a198   ; lee la y
+	ld d,(ix+006h)		;a19b   ; lee la x
 	call 08f4bh		;a19e
 	ld de,(0e8d6h)		;a1a1
 	ld hl,(0e8d4h)		;a1a5
 	jp 08cdeh		;a1a8
 L_A1AB:
-	ld a,(ix+006h)		;a1ab
+	ld a,(ix+006h)		;a1ab   ; lee la x
 	cp 078h		;a1ae
 	jr nc,L_A1B7		;a1b0
 	ld a,002h		;a1b2
@@ -284,7 +284,7 @@ L_A1DD:
 	ret nz			;a1f4
 	ld (ix+029h),008h		;a1f5
 	inc (ix+001h)		;a1f9
-	ld a,(ix+004h)		;a1fc
+	ld a,(ix+004h)		;a1fc   ; lee la y
 	cp 058h		;a1ff
 	ld a,001h		;a201
 	jr c,L_A207		;a203
@@ -357,9 +357,9 @@ L_A28D:
 	ld a,(0e203h)		;a28d   ; lee la cuenta de cuadros del juego
 	and b			;a290
 	ret nz			;a291
-	ld a,(ix+01ch)		;a292
+	ld a,(ix+01ch)		;a292   ; lee el dibujo del sprite
 	xor 004h		;a295
-	ld (ix+01ch),a		;a297
+	ld (ix+01ch),a		;a297   ; guarda el dibujo del sprite
 	ret			;a29a
 L_A29B:
 	push af			;a29b
@@ -399,14 +399,14 @@ DATA_resto_A2BA:
 
 L_A2E2:
 	xor a			;a2e2
-	ld (ix+01eh),a		;a2e3
-	ld (ix+01fh),a		;a2e6
+	ld (ix+01eh),a		;a2e3   ; guarda la cuenta de la animacion
+	ld (ix+01fh),a		;a2e6   ; guarda el paso de la animacion
 	ld a,(ix+00fh)		;a2e9
 	dec a			;a2ec
 	jp z,L_A36F		;a2ed
-	ld (ix+017h),003h		;a2f0
+	ld (ix+017h),003h		;a2f0   ; bit 0: acelera en y; bit 1: acelera en x = 0x03
 	ld de,00080h		;a2f4
-	ld a,(ix+004h)		;a2f7
+	ld a,(ix+004h)		;a2f7   ; lee la y
 	cp 040h		;a2fa
 	call nc,0517ch		;a2fc   ; menos_de: DE = -DE
 	call 08d04h		;a2ff
@@ -433,16 +433,16 @@ L_A32C:
 	ld a,(ix+001h)		;a32f
 	dec a			;a332
 	ret z			;a333
-	bit 7,(ix+00ah)		;a334
+	bit 7,(ix+00ah)		;a334   ; mira el bit 7 de la velocidad en x
 	jr z,L_A350		;a338
 	call 04540h		;a33a
 	and 003h		;a33d
 	add a,001h		;a33f
 	ld b,a			;a341
-	ld a,(ix+006h)		;a342
+	ld a,(ix+006h)		;a342   ; lee la x
 	sub b			;a345
 	jp c,08ab2h		;a346
-	ld (ix+006h),a		;a349
+	ld (ix+006h),a		;a349   ; guarda la x
 	cp 00ch		;a34c
 	jr c,L_A36F		;a34e
 L_A350:
@@ -454,12 +454,12 @@ L_A350:
 	call nz,0517ch		;a35e   ; menos_de: DE = -DE
 	rst 20h			;a361
 	ret nc			;a362
-	ld e,(ix+01ah)		;a363
-	ld d,(ix+01bh)		;a366
+	ld e,(ix+01ah)		;a363   ; lee la aceleracion en x (fina)
+	ld d,(ix+01bh)		;a366   ; lee la aceleracion en x
 	call 0517ch		;a369   ; menos_de: DE = -DE
 	jp 08d0bh		;a36c
 L_A36F:
-	ld (ix+017h),000h		;a36f
+	ld (ix+017h),000h		;a36f   ; bit 0: acelera en y; bit 1: acelera en x = 0x00
 	inc (ix+001h)		;a373
 	jp L_A382		;a376
 L_A379:
@@ -508,7 +508,7 @@ L_A3B7:
 	ld de,(0e8d4h)		;a3c8
 	jp 08cb3h		;a3cc
 L_A3CF:
-	res 2,(ix+010h)		;a3cf
+	res 2,(ix+010h)		;a3cf   ; pone a cero el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 	call 08cd9h		;a3d3
 	ld de,00200h		;a3d6
 	call L_A3F4		;a3d9
@@ -554,9 +554,9 @@ L_A412:
 	ld a,(0e203h)		;a412   ; lee la cuenta de cuadros del juego
 	rra			;a415
 	ret nc			;a416
-	ld a,(ix+004h)		;a417
+	ld a,(ix+004h)		;a417   ; lee la y
 	add a,008h		;a41a
-	ld (ix+004h),a		;a41c
+	ld (ix+004h),a		;a41c   ; guarda la y
 	cp 050h		;a41f
 	ret c			;a421
 	inc (ix+001h)		;a422
@@ -565,13 +565,13 @@ L_A426:
 	ld a,(0e203h)		;a426   ; lee la cuenta de cuadros del juego
 	rra			;a429
 	ret nc			;a42a
-	ld a,(ix+006h)		;a42b
+	ld a,(ix+006h)		;a42b   ; lee la x
 	add a,008h		;a42e
-	ld (ix+006h),a		;a430
+	ld (ix+006h),a		;a430   ; guarda la x
 	cp 0f0h		;a433
 	ret c			;a435
 	inc (ix+001h)		;a436
-	set 2,(ix+010h)		;a439
+	set 2,(ix+010h)		;a439   ; pone a uno el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 	ret			;a43d
 L_A43E:
 	dec (ix+002h)		;a43e
@@ -583,19 +583,19 @@ L_A44A:
 	ld bc,0201fh		;a44a
 	call L_A3EC		;a44d
 L_A450:
-	res 2,(ix+010h)		;a450
+	res 2,(ix+010h)		;a450   ; pone a cero el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 	inc (ix+001h)		;a454
 	ret			;a457
 L_A458:
 	dec (ix+002h)		;a458
 	ret nz			;a45b
-	set 2,(ix+010h)		;a45c
+	set 2,(ix+010h)		;a45c   ; pone a uno el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 	dec (ix+001h)		;a460
 	ld bc,0201fh		;a463
 	jp L_A3EC		;a466
 L_A469:
-	ld a,(ix+004h)		;a469
-	bit 7,(ix+008h)		;a46c
+	ld a,(ix+004h)		;a469   ; lee la y
+	bit 7,(ix+008h)		;a46c   ; mira el bit 7 de la velocidad en y
 	jr z,L_A476		;a470
 	cp 021h		;a472
 	ccf			;a474
@@ -611,7 +611,7 @@ L_A479:
 	ret nz			;a482
 	call L_A3E2		;a483
 	ld d,0d0h		;a486
-	ld a,(ix+004h)		;a488
+	ld a,(ix+004h)		;a488   ; lee la y
 	sub 010h		;a48b
 	and 0f8h		;a48d
 	ld e,a			;a48f
@@ -635,7 +635,7 @@ DATA_resto_A498:
 
 L_A4AC:
 	ld (ix+002h),00ah		;a4ac
-	ld (ix+010h),001h		;a4b0
+	ld (ix+010h),001h		;a4b0   ; las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll) = 0x01
 	ret			;a4b4
 L_A4B5:
 	call L_A54B		;a4b5
@@ -643,20 +643,20 @@ L_A4B5:
 	dec a			;a4bb
 	jr z,L_A4F5		;a4bc
 	ld a,(0e387h)		;a4be
-	ld (ix+004h),a		;a4c1
-	ld a,(ix+01ch)		;a4c4
+	ld (ix+004h),a		;a4c1   ; guarda la y
+	ld a,(ix+01ch)		;a4c4   ; lee el dibujo del sprite
 	add a,004h		;a4c7
 	cp 094h		;a4c9
 	jr c,L_A4CF		;a4cb
 	ld a,080h		;a4cd
 L_A4CF:
-	ld (ix+01ch),a		;a4cf
+	ld (ix+01ch),a		;a4cf   ; guarda el dibujo del sprite
 	dec (ix+002h)		;a4d2
 	ret nz			;a4d5
 	inc (ix+001h)		;a4d6
 	ld (ix+002h),0ffh		;a4d9
 	ld a,(0e404h)		;a4dd
-	sub (ix+004h)		;a4e0
+	sub (ix+004h)		;a4e0   ; le resta la y
 	ld b,000h		;a4e3
 	jr nc,L_A4EB		;a4e5
 	ld b,002h		;a4e7
@@ -669,9 +669,9 @@ L_A4F1:
 	ld (ix+00fh),b		;a4f1
 	ret			;a4f4
 L_A4F5:
-	ld a,(ix+006h)		;a4f5
+	ld a,(ix+006h)		;a4f5   ; lee la x
 	sub 010h		;a4f8
-	ld (ix+006h),a		;a4fa
+	ld (ix+006h),a		;a4fa   ; guarda la x
 	jp c,08ab2h		;a4fd
 	ld a,(ix+00fh)		;a500
 	add a,a			;a503
@@ -689,12 +689,12 @@ L_A4F5:
 L_A517:
 	ld (ix+002h),a		;a517
 	call 044ech		;a51a   ; palabra_de_de: DE = la palabra DE + 2 x A
-	ld a,(ix+004h)		;a51d
+	ld a,(ix+004h)		;a51d   ; lee la y
 	add a,e			;a520
-	ld (ix+004h),a		;a521
+	ld (ix+004h),a		;a521   ; guarda la y
 	cp 0b0h		;a524
 	jp nc,08ab2h		;a526
-	ld (ix+01ch),d		;a529
+	ld (ix+01ch),d		;a529   ; guarda el dibujo del sprite
 	ret			;a52c
 
 ; ----------------------------------------------------------------------
@@ -713,7 +713,7 @@ DATA_resto_A52D:
 
 L_A54B:
 	call L_A552		;a54b
-	ld (ix+01dh),a		;a54e
+	ld (ix+01dh),a		;a54e   ; guarda el color del sprite
 	ret			;a551
 L_A552:
 	ld a,(0e203h)		;a552   ; lee la cuenta de cuadros del juego
@@ -735,7 +735,7 @@ DATA_resto_A55D:
 
 
 L_A56D:
-	res 2,(ix+010h)		;a56d
+	res 2,(ix+010h)		;a56d   ; pone a cero el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 	call 08cd9h		;a571
 	ld de,00400h		;a574
 	call L_A3F4		;a577
@@ -784,20 +784,20 @@ L_A5BD:
 	call 08cbah		;a5bd
 	call 08cd4h		;a5c0
 	inc (ix+001h)		;a5c3
-	set 2,(ix+010h)		;a5c6
+	set 2,(ix+010h)		;a5c6   ; pone a uno el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 	ret			;a5ca
 L_A5CB:
-	ld a,(ix+006h)		;a5cb
+	ld a,(ix+006h)		;a5cb   ; lee la x
 	cp 010h		;a5ce
 	ret nc			;a5d0
 	ld de,01000h		;a5d1
 	jr L_A5BD		;a5d4
 L_A5D6:
-	ld a,(ix+006h)		;a5d6
+	ld a,(ix+006h)		;a5d6   ; lee la x
 	cp 0f0h		;a5d9
 	ret c			;a5db
 	ld (ix+001h),002h		;a5dc
-	set 2,(ix+010h)		;a5e0
+	set 2,(ix+010h)		;a5e0   ; pone a uno el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 	call 08cd9h		;a5e4
 	ld de,00400h		;a5e7
 	call L_A3F4		;a5ea
@@ -807,16 +807,16 @@ L_A5F3:
 	dec (ix+00eh)		;a5f3
 	ret nz			;a5f6
 	call L_A580		;a5f7
-	ld a,(ix+006h)		;a5fa
+	ld a,(ix+006h)		;a5fa   ; lee la x
 	sub 008h		;a5fd
 	ld d,a			;a5ff
-	ld e,(ix+004h)		;a600
+	ld e,(ix+004h)		;a600   ; lee la y
 	ld c,000h		;a603
 	ld a,01ch		;a605
 	call 08b20h		;a607
 	jp 0439bh		;a60a   ; sonido_52: pide el sonido 0x52
 L_A60D:
-	res 2,(ix+010h)		;a60d
+	res 2,(ix+010h)		;a60d   ; pone a cero el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 	call 08cd9h		;a611
 	ld de,00400h		;a614
 	call L_A3F4		;a617
@@ -860,7 +860,7 @@ L_A652:
 	dec (ix+002h)		;a652
 	ret nz			;a655
 	dec (ix+001h)		;a656
-	set 2,(ix+010h)		;a659
+	set 2,(ix+010h)		;a659   ; pone a uno el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 	ret			;a65d
 L_A65E:
 	ld a,(ix+001h)		;a65e
@@ -873,7 +873,7 @@ L_A65E:
 L_A66D:
 	push bc			;a66d
 	ld d,0e0h		;a66e
-	ld e,(ix+004h)		;a670
+	ld e,(ix+004h)		;a670   ; lee la y
 	ld a,00eh		;a673
 	call 062dah		;a675
 	pop bc			;a678
@@ -887,7 +887,7 @@ L_A682:
 	ld bc,00c10h		;a686
 L_A689:
 	push bc			;a689
-	bit 1,(ix+010h)		;a68a
+	bit 1,(ix+010h)		;a68a   ; mira el bit 1 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 	jr z,L_A6A6		;a68e
 	ld iy,0e470h		;a690   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
 	ld de,00010h		;a694
@@ -1050,7 +1050,7 @@ L_A7AB:
 	inc c			;a7c5
 	ret			;a7c6
 L_A7C7:
-	ld a,(0e340h)		;a7c7
+	ld a,(0e340h)		;a7c7   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	or a			;a7ca
 	jr z,L_A7D0		;a7cb
 	cp 002h		;a7cd
@@ -1449,7 +1449,7 @@ L_AA66:
 	ld de,00040h		;aa6e
 	exx			;aa71
 L_AA72:
-	bit 0,(ix+010h)		;aa72
+	bit 0,(ix+010h)		;aa72   ; mira el bit 0 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 	jr z,L_AA9A		;aa76
 	ld a,(ix+004h)		;aa78   ; lee la y
 	sub e			;aa7b
@@ -1853,7 +1853,7 @@ L_AD34:
 	ld h,(ix+014h)		;ad4c
 	call L_AD6A		;ad4f
 L_AD52:
-	ld a,(0e340h)		;ad52
+	ld a,(0e340h)		;ad52   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 005h		;ad55
 	jr z,L_AD85		;ad57
 	cp 004h		;ad59
@@ -1946,12 +1946,12 @@ L_ADEF:
 	ld a,(iy+005h)		;ae05
 	jr L_ADE4		;ae08
 L_AE0A:
-	ld a,(0e340h)		;ae0a
+	ld a,(0e340h)		;ae0a   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 004h		;ae0d
 	jp z,04305h		;ae0f   ; sonido_2E: pide el sonido 0x2E
 	jp 04256h		;ae12   ; sonido_0B: pide el sonido 0x0B
 L_AE15:
-	ld a,(0e340h)		;ae15
+	ld a,(0e340h)		;ae15   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 005h		;ae18
 	jr nz,L_AE21		;ae1a
 	ld (ix+01eh),001h		;ae1c
@@ -1963,7 +1963,7 @@ L_AE21:
 	ld de,00100h		;ae29
 	jp 05053h		;ae2c
 L_AE2F:
-	ld a,(0e340h)		;ae2f
+	ld a,(0e340h)		;ae2f   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 001h		;ae32
 	jr z,L_AE4B		;ae34
 	cp 002h		;ae36
@@ -2074,7 +2074,7 @@ L_AED9:
 	jp L_AF7D		;aeeb
 L_AEEE:
 	ld (ix+001h),000h		;aeee
-	ld a,(0e340h)		;aef2
+	ld a,(0e340h)		;aef2   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 005h		;aef5
 	jr nz,L_AF01		;aef7
 	ld a,(0e980h)		;aef9
@@ -2085,7 +2085,7 @@ L_AF01:
 	call 04224h		;af01   ; sonido_01: pide el sonido 0x01
 L_AF04:
 	xor a			;af04
-	ld (0e340h),a		;af05
+	ld (0e340h),a		;af05   ; guarda lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	ld (0e980h),a		;af08
 	ld (0e34fh),a		;af0b
 	inc a			;af0e
@@ -2106,7 +2106,7 @@ DATA_tabla_AF13:
 
 L_AF19:
 	call L_AF37		;af19
-	ld a,(0e340h)		;af1c
+	ld a,(0e340h)		;af1c   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 004h		;af1f
 	ret nz			;af21
 	ld hl,(0e993h)		;af22
@@ -2139,7 +2139,7 @@ L_AF52:
 	ld b,(ix+000h)		;af59
 	xor a			;af5c
 	ld (ix+000h),a		;af5d
-	ld a,(0e340h)		;af60
+	ld a,(0e340h)		;af60   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 005h		;af63
 	jr nz,L_AF7A		;af65
 	bit 7,b		;af67
@@ -2181,7 +2181,7 @@ L_AFA0:
 	ld a,(bc)			;afa8
 	inc bc			;afa9
 	ld e,a			;afaa
-	ld a,(0e340h)		;afab
+	ld a,(0e340h)		;afab   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 002h		;afae
 	call z,0517ch		;afb0   ; menos_de: DE = -DE
 	add hl,de			;afb3
@@ -2193,7 +2193,7 @@ L_AFA0:
 	inc bc			;afc1
 	ld d,000h		;afc2
 	ld e,a			;afc4
-	ld a,(0e340h)		;afc5
+	ld a,(0e340h)		;afc5   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 002h		;afc8
 	call z,0517ch		;afca   ; menos_de: DE = -DE
 	add hl,de			;afcd
@@ -2283,7 +2283,7 @@ L_B0B6:
 	ld (ix+012h),a		;b0bb
 	ld c,0e0h		;b0be
 	ld (ix+013h),c		;b0c0
-	ld a,(0e340h)		;b0c3
+	ld a,(0e340h)		;b0c3   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 004h		;b0c6
 	ret nz			;b0c8
 	ld (ix+015h),c		;b0c9
@@ -3365,7 +3365,7 @@ L_B829:
 	dec (ix+002h)		;b830
 	ret nz			;b833
 	ld (ix+002h),a		;b834
-	ld a,(0e340h)		;b837
+	ld a,(0e340h)		;b837   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 007h		;b83a
 	jr nz,L_B845		;b83c
 	ld a,(ix+019h)		;b83e
@@ -3419,7 +3419,7 @@ L_B883:
 	jr L_B89C		;b88a
 L_B88C:
 	ld de,0fff8h		;b88c
-	ld a,(0e340h)		;b88f
+	ld a,(0e340h)		;b88f   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 007h		;b892
 	ld bc,00040h		;b894
 	jr z,L_B89C		;b897

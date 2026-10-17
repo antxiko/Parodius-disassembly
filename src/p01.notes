@@ -667,8 +667,11 @@ C 0x6032 hl_mas_a: HL = HL + A
 C 0x6092 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x60D5 hl_mas_a: HL = HL + A
 C 0x610A palabra_de_de: DE = la palabra DE + 2 x A
+C 0x611E lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+C 0x6126 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0x618C palabra_de_hl: DE = la palabra HL + 2 x A
 C 0x61AC hl_mas_a: HL = HL + A
+C 0x61E2 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0x6214 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x628C bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 C 0x632F despacha: salta a la entrada A de la tabla que va detras del call
@@ -726,6 +729,7 @@ C 0x6858 guarda la posicion del scroll (16 bits)
 C 0x6888 guarda la fase (de 1 a 9)
 C 0x6897 apunta a la fase (de 1 a 9)
 C 0x68A4 guarda la posicion del scroll (16 bits)
+C 0x68AB guarda lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0x69EB sonido_26: pide el sonido 0x26
 C 0x69F3 apunta a el reloj (BCD), que baja cada 0x3C cuadros
 C 0x6B2D bancos_14_15: pone los bancos 14-15 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
@@ -770,6 +774,7 @@ C 0x7132 lee la cuenta de cuadros del juego
 C 0x7145 lee la posicion del scroll (16 bits)
 C 0x7152 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x7177 hl_mas_a: HL = HL + A
+C 0x718E lee el primer caracter del escenario que choca (el byte 0x58DF + fase)
 C 0x71AE el ancho de la ficha en caracteres = 0x04
 C 0x71B2 el alto de la ficha en caracteres = 0x03
 C 0x71B6 una cuenta de cuadros de la ficha = 0x30
@@ -816,6 +821,7 @@ C 0x7308 guarda el ancho de la ficha en caracteres
 C 0x7319 lee la variante de la ficha (0xF011 al crearla)
 C 0x731C despacha: salta a la entrada A de la tabla que va detras del call
 C 0x732A lee la x de la ficha
+C 0x7330 lee el primer caracter del escenario que choca (el byte 0x58DF + fase)
 C 0x733E lee la x de la ficha
 C 0x7341 lee el alto de la ficha en caracteres
 C 0x7350 lee la x de la ficha
@@ -950,6 +956,7 @@ C 0x7839 guarda la variante de la ficha (0xF011 al crearla)
 C 0x7840 el dibujo de la ficha (p00:5BB0) = 0x19
 C 0x784C el alto de la ficha en caracteres = 0x0D
 C 0x7850 el paso de la ficha = 0x80
+C 0x7885 lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
 C 0x78A3 sube el paso de la ficha
 C 0x78AC guarda el tipo de la ficha (0: libre)
 C 0x78BA guarda la variante de la ficha (0xF011 al crearla)
@@ -995,12 +1002,14 @@ C 0x7A68 guarda otra cuenta de la ficha
 C 0x7A70 lee una cuenta de cuadros de la ficha
 C 0x7A76 lee la y de la ficha
 C 0x7A8C el paso de la ficha = 0x00
+C 0x7A9A lee el primer caracter del escenario que choca (el byte 0x58DF + fase)
 C 0x7B10 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x7B3A guarda los cuadros con el boton 1 pulsado (a 0x0F dispara otra vez)
 C 0x7B4A lee los mandos (el joystick 1 y las filas 4 y 8 del teclado)
 C 0x7B51 apunta a los cuadros con el boton 1 pulsado (a 0x0F dispara otra vez)
 C 0x7B5C apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0x7BAF apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+C 0x7C25 lee el tipo de la ficha (0: libre)
 C 0x7D04 sonido_05: pide el sonido 0x05
 C 0x7D4A apunta a los disparos del jugador (9 fichas de 0x10, IY)
 C 0x7D5B apunta a los disparos del jugador (9 fichas de 0x10, IY)

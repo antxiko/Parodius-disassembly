@@ -724,7 +724,7 @@ L_446B:
 	call 06006h		;447a
 L_447D:
 	call bancos_11_12_13		;447d   ; el trio de 0x62C4 + 6 x 0xE340
-	ld a,(0e340h)		;4480
+	ld a,(0e340h)		;4480   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	ld hl,062c4h		;4483
 	add a,a			;4486
 	ld b,a			;4487
@@ -2704,7 +2704,7 @@ L_51D9:
 L_51E2:
 	xor a			;51e2   ; 0xE320 y 0xE327 a 0
 	ld (0e320h),a		;51e3
-	ld (0e327h),a		;51e6
+	ld (0e327h),a		;51e6   ; guarda 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	ld a,(0e436h)		;51e9   ; con 0xE436 = 3 nada
 	cp 003h		;51ec
 	ret z			;51ee
@@ -2713,7 +2713,7 @@ L_51E2:
 	rst 20h			;51f6
 	jr c,L_51FF		;51f7
 	ld a,001h		;51f9
-	ld (0e327h),a		;51fb
+	ld (0e327h),a		;51fb   ; guarda 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	ret			;51fe
 L_51FF:
 	ld de,0e242h		;51ff   ; 0xE242 da una vuelta a la izquierda; solo con su bit que sale a 1 avanza
@@ -3478,7 +3478,7 @@ L_5756:
 	ld b,007h		;5761
 	call L_5776		;5763
 	ld (0e401h),a		;5766   ; y 0xE401, 0xE402, 0xE40B, 0xE410 y 0xE420 a 0
-	ld (0e402h),a		;5769
+	ld (0e402h),a		;5769   ; guarda la velocidad del jugador (0 a 6; la sube p00:53AF)
 	ld (0e40bh),a		;576c
 	ld (0e410h),a		;576f   ; guarda la segunda ficha que dispara como el jugador
 	ld (0e420h),a		;5772   ; guarda la tercera ficha que dispara como el jugador
@@ -3537,11 +3537,11 @@ L_57D3:
 	cp 005h		;57d9
 	call z,L_4501		;57db
 	call L_4621		;57de
-	ld a,(0e340h)		;57e1
+	ld a,(0e340h)		;57e1   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	and a			;57e4
 	call nz,L_446B		;57e5
 	call L_5811		;57e8
-	ld a,(0e340h)		;57eb
+	ld a,(0e340h)		;57eb   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 003h		;57ee
 	jr z,L_57F8		;57f0
 	ld a,(0e241h)		;57f2   ; lee la fase (de 1 a 9)
@@ -3565,7 +3565,7 @@ L_5811:
 	ld a,(0e241h)		;5811   ; en la fase 6, el de 0xB94D si ya paso de 0x1D6
 	cp 006h		;5814
 	ret nz			;5816
-	ld a,(0e340h)		;5817
+	ld a,(0e340h)		;5817   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 007h		;581a
 	ret z			;581c
 	ld hl,(0e243h)		;581d   ; lee la posicion del scroll (16 bits)
@@ -3589,11 +3589,11 @@ L_5839:
 	call L_577C		;5841
 	xor a			;5844
 	ld (0e381h),a		;5845
-	ld (0e245h),a		;5848
+	ld (0e245h),a		;5848   ; guarda el paso del final de la fase
 	ld a,(0e241h)		;584b   ; 0xE330 = el byte 0x58DF + fase
 	ld hl,l58dfh		;584e
 	call byte_de_hl		;5851   ; byte_de_hl: A = el byte HL + A
-	ld (0e330h),a		;5854
+	ld (0e330h),a		;5854   ; guarda el primer caracter del escenario que choca (el byte 0x58DF + fase)
 	call L_4621		;5857   ; graficos de la fase, 0xE470-0xF01F a 0, el recorrido y el mapa entero
 	call L_5863		;585a
 	call recorrido_fase		;585d   ; recorrido_fase: copia el recorrido de la fase (p09:BB86 + 6 x fase) a 0xE321
@@ -3608,7 +3608,7 @@ L_5863:
 recorrido_fase:		; copia el recorrido de la fase (p09:BB86 + 6 x fase) a 0xE321
 	call banco_9_en_a000		;5871   ; con el 9 en 0xA000, 0xE327 = 0
 	xor a			;5874
-	ld (0e327h),a		;5875
+	ld (0e327h),a		;5875   ; guarda 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	ld a,(0e241h)		;5878   ; los 6 bytes de 0xBB86 + 6 x fase en 0xE321
 	add a,a			;587b
 	ld c,a			;587c

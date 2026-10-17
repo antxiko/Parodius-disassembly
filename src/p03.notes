@@ -105,36 +105,113 @@ C 0xA002 sonido_1E: pide el sonido 0x1E
 C 0xA019 menos_de: DE = -DE
 C 0xA029 menos_de: DE = -DE
 C 0xA035 byte_de_hl: A = el byte HL + A
+C 0xA038 guarda el dibujo del sprite
+C 0xA042 pone a cero el bit 1 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
+C 0xA046 pone a cero el bit 0 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
+C 0xA04D bit 0: acelera en y; bit 1: acelera en x = 0x02
 C 0xA059 menos_de: DE = -DE
+C 0xA05F lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xA07A menos_de: DE = -DE
+C 0xA07F lee la aceleracion en x
+C 0xA082 lee la aceleracion en x (fina)
 C 0xA085 menos_de: DE = -DE
+C 0xA094 guarda el color del sprite
+C 0xA097 pone a cero el bit 3 de el dibujo del sprite
+C 0xA09B mira el bit 7 de la velocidad en x
+C 0xA0A1 pone a uno el bit 3 de el dibujo del sprite
+C 0xA0A5 lee el color del sprite
+C 0xA0AA guarda el color del sprite
+C 0xA0B6 lee el dibujo del sprite
+C 0xA0BB guarda el dibujo del sprite
+C 0xA0BF pone a uno el bit 4 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
+C 0xA0C3 la cuenta de la animacion = 0x00
+C 0xA0C7 la x = 0xF0
+C 0xA0CB bit 0: acelera en y; bit 1: acelera en x = 0x02
+C 0xA0DD lee la y
 C 0xA0EC hl_mas_a: HL = HL + A
+C 0xA108 lee la cuenta de la animacion
+C 0xA10B sube la cuenta de la animacion
+C 0xA116 guarda el dibujo del sprite
+C 0xA11A pone a cero el bit 1 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
+C 0xA11E bit 0: acelera en y; bit 1: acelera en x = 0x00
+C 0xA139 lee el dibujo del sprite
+C 0xA13E guarda el dibujo del sprite
+C 0xA147 bit 0: acelera en y; bit 1: acelera en x = 0x01
 C 0xA157 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
+C 0xA198 lee la y
+C 0xA19B lee la x
+C 0xA1AB lee la x
 C 0xA1BF lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0xA1D1 menos_de: DE = -DE
+C 0xA1FC lee la y
 C 0xA28D lee la cuenta de cuadros del juego
+C 0xA292 lee el dibujo del sprite
+C 0xA297 guarda el dibujo del sprite
 C 0xA29F palabra_de_hl: DE = la palabra HL + 2 x A
 C 0xA2AF palabra_de_hl: DE = la palabra HL + 2 x A
+C 0xA2E3 guarda la cuenta de la animacion
+C 0xA2E6 guarda el paso de la animacion
+C 0xA2F0 bit 0: acelera en y; bit 1: acelera en x = 0x03
+C 0xA2F7 lee la y
 C 0xA2FC menos_de: DE = -DE
 C 0xA323 menos_de: DE = -DE
+C 0xA334 mira el bit 7 de la velocidad en x
+C 0xA342 lee la x
+C 0xA349 guarda la x
 C 0xA35E menos_de: DE = -DE
+C 0xA363 lee la aceleracion en x (fina)
+C 0xA366 lee la aceleracion en x
 C 0xA369 menos_de: DE = -DE
+C 0xA36F bit 0: acelera en y; bit 1: acelera en x = 0x00
 C 0xA382 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0xA392 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
+C 0xA3CF pone a cero el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 C 0xA3F7 menos_de: DE = -DE
 C 0xA407 despacha: salta a la entrada A de la tabla que va detras del call
 C 0xA412 lee la cuenta de cuadros del juego
+C 0xA417 lee la y
+C 0xA41C guarda la y
 C 0xA426 lee la cuenta de cuadros del juego
+C 0xA42B lee la x
+C 0xA430 guarda la x
+C 0xA439 pone a uno el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
+C 0xA450 pone a cero el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
+C 0xA45C pone a uno el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
+C 0xA469 lee la y
+C 0xA46C mira el bit 7 de la velocidad en y
+C 0xA488 lee la y
 C 0xA495 sonido_10: pide el sonido 0x10
+C 0xA4B0 las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll) = 0x01
+C 0xA4C1 guarda la y
+C 0xA4C4 lee el dibujo del sprite
+C 0xA4CF guarda el dibujo del sprite
+C 0xA4E0 le resta la y
+C 0xA4F5 lee la x
+C 0xA4FA guarda la x
 C 0xA50B de_mas_a: DE = DE + A
 C 0xA51A palabra_de_de: DE = la palabra DE + 2 x A
+C 0xA51D lee la y
+C 0xA521 guarda la y
+C 0xA529 guarda el dibujo del sprite
+C 0xA54E guarda el color del sprite
 C 0xA552 lee la cuenta de cuadros del juego
 C 0xA55A byte_de_hl: A = el byte HL + A
+C 0xA56D pone a cero el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 C 0xA591 despacha: salta a la entrada A de la tabla que va detras del call
+C 0xA5C6 pone a uno el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
+C 0xA5CB lee la x
+C 0xA5D6 lee la x
+C 0xA5E0 pone a uno el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
+C 0xA5FA lee la x
+C 0xA600 lee la y
 C 0xA60A sonido_52: pide el sonido 0x52
+C 0xA60D pone a cero el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 C 0xA634 despacha: salta a la entrada A de la tabla que va detras del call
+C 0xA659 pone a uno el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
+C 0xA670 lee la y
 C 0xA67F sonido_10: pide el sonido 0x10
 C 0xA682 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+C 0xA68A mira el bit 1 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 C 0xA690 apunta a los disparos del jugador (9 fichas de 0x10, IY)
 C 0xA703 sonido_0B: pide el sonido 0x0B
 C 0xA768 sonido_0C: pide el sonido 0x0C
@@ -145,6 +222,7 @@ C 0xA79B sonido_18: pide el sonido 0x18
 C 0xA7A0 sonido_19: pide el sonido 0x19
 C 0xA7A5 sonido_29: pide el sonido 0x29
 C 0xA7A8 sonido_1A: pide el sonido 0x1A
+C 0xA7C7 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xA7D2 apunta a las 8 fichas de 0x10 bytes que se pintan en el escenario
 C 0xA7D7 lee el tipo de la ficha (0: libre)
 C 0xA7DD apunta a los disparos del jugador (9 fichas de 0x10, IY)
@@ -164,6 +242,7 @@ C 0xAA2C guarda la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0xAA38 lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0xAA5D lee las marcas de la partida: bit 7 el segundo jugador, bit 5 partida de dos
 C 0xAA66 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+C 0xAA72 mira el bit 0 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 C 0xAA78 lee la y
 C 0xAAA7 despacha: salta a la entrada A de la tabla que va detras del call
 C 0xAAD8 sonido_22: pide el sonido 0x22
@@ -181,18 +260,29 @@ C 0xAC9A sonido_06: pide el sonido 0x06
 C 0xACA1 despacha: salta a la entrada A de la tabla que va detras del call
 C 0xACC4 guarda la cuenta de 0x3C cuadros del reloj y el byte siguiente (16 bits)
 C 0xACE3 lee la fase (de 1 a 9)
+C 0xAD52 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xAD6A apunta a los disparos del jugador (9 fichas de 0x10, IY)
 C 0xADF7 sonido_0B: pide el sonido 0x0B
+C 0xAE0A lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xAE0F sonido_2E: pide el sonido 0x2E
 C 0xAE12 sonido_0B: pide el sonido 0x0B
+C 0xAE15 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+C 0xAE2F lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xAEE8 palabra_de_hl: DE = la palabra HL + 2 x A
+C 0xAEF2 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xAF01 sonido_01: pide el sonido 0x01
+C 0xAF05 guarda lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+C 0xAF1C lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+C 0xAF60 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xAF75 sonido_29: pide el sonido 0x29
 C 0xAF7A sonido_0C: pide el sonido 0x0C
 C 0xAF91 hl_mas_a: HL = HL + A
+C 0xAFAB lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xAFB0 menos_de: DE = -DE
+C 0xAFC5 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xAFCA menos_de: DE = -DE
 C 0xB07E despacha: salta a la entrada A de la tabla que va detras del call
+C 0xB0C3 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xB215 sonido_46: pide el sonido 0x46
 C 0xB250 sonido_0E: pide el sonido 0x0E
 C 0xB26C lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
@@ -217,7 +307,9 @@ C 0xB651 sonido_0F: pide el sonido 0x0F
 C 0xB6CF lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0xB753 despacha: salta a la entrada A de la tabla que va detras del call
 C 0xB7B8 sonido_2D: pide el sonido 0x2D
+C 0xB837 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xB84D despacha: salta a la entrada A de la tabla que va detras del call
+C 0xB88F lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xB8C6 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0xB8F7 sonido_11: pide el sonido 0x11
 C 0xB935 despacha: salta a la entrada A de la tabla que va detras del call

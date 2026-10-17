@@ -211,6 +211,10 @@ RAM = {
     0xE23B: ("los puntos (4 bytes BCD, hasta 0xE23E)", "p00:505E"),
     0xE240: ("las vidas (BCD)", "p00:4C8D, p00:50DB"),
     0xE247: ("los puntos de la siguiente vida (BCD, hasta 0xE249)", "p00:4FFB, p00:508F"),
+    0xE245: ("el paso del final de la fase", "p02:8781, p02:8874"),
+    0xE327: ("1 cuando el scroll llega a 0xE325 (el final de la fase)", "p00:51F9"),
+    0xE340: ("lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)", "p02:87A6, p00:4483"),
+    0xE330: ("el primer caracter del escenario que choca (el byte 0x58DF + fase)", "p00:584B, p02:82D0"),
     0xE331: ("el azar (p00:4547 le suma 3 x A)", "p00:454F"),
     0xE205: ("1 mientras corre el cuadro del juego (la interrupcion no lo repite)", "p00:406D"),
     0xE214: ("1 mientras suena el sonido en la interrupcion", "p00:403C"),
@@ -232,12 +236,17 @@ RAM = {
     0xE3F0: ("el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)", "p08:804D, p08:8167"),
     0xE3F4: ("la ficha de 6 bytes de la escena (p08:8042)", "p08:8042"),
     0xE400: ("la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)", "p01:7B5C, p00:4537"),
+    0xE402: ("la velocidad del jugador (0 a 6; la sube p00:53AF)", "p02:8502, p00:53AF"),
+    0xE403: ("la y del jugador con su parte fina (16 bits)", "p02:852C, p02:8591"),
+    0xE405: ("la x del jugador con su parte fina (16 bits)", "p02:8595, p02:85C4"),
+    0xE40E: ("el paso del recorrido que siguen las otras dos fichas", "p02:85CE"),
     0xE410: ("la segunda ficha que dispara como el jugador", "p01:7B5C, p02:85D2"),
     0xE420: ("la tercera ficha que dispara como el jugador", "p01:7B5C, p02:85E7"),
     0xE434: ("los cuadros con el boton 1 pulsado (a 0x0F dispara otra vez)", "p01:7B51"),
     0xE470: ("los disparos del jugador (9 fichas de 0x10, IY)", "p01:7AEF, p01:7CD6"),
     0xE500: ("las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario", "p00:5EB5, p00:45C3"),
     0xE800: ("las 9 fichas de 0x10 bytes que van a sprites (0xEB58)", "p00:5E6C"),
+    0xE8C7: ("cuantas fichas de 0xE500 hay en uso", "p02:8B63, p02:8AB9"),
     0xE900: ("las 8 fichas de 0x10 bytes que se pintan en el escenario", "p00:5AE9"),
     0xEB00: ("los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)", "p00:572D, p00:5EA7"),
     0xED00: ("el escenario en la RAM: 0x16 filas de 0x20 caracteres", "p00:5211, p00:5168"),
@@ -301,14 +310,35 @@ IX_E900_POR_DEFECTO = {1: ((0x6F02, 0x6FB8), (0x70D8, 0x7AEF))}
 
 # Las de 0xE500 (12 x 0x40) y 0xE800 (9 x 0x10), con lo que lee p00:5EA7 y
 # p00:5E63 para sus sprites; de momento solo donde se carga IX con ellas.
-CAMPOS_E500 = {0x04: "la y", 0x06: "la x", 0x0B: "las marcas (bit 7: se ve; bit 0: va al escenario)",
-               0x1C: "el dibujo del sprite", 0x1D: "el color del sprite"}
+CAMPOS_E500 = {0x00: "el tipo de la ficha (0: libre)",
+               0x03: "la y fina", 0x04: "la y", 0x05: "la x fina", 0x06: "la x",
+               0x07: "la velocidad en y (fina)", 0x08: "la velocidad en y",
+               0x09: "la velocidad en x (fina)", 0x0A: "la velocidad en x",
+               0x0B: "las marcas (bit 7: se ve; bit 0: va al escenario)",
+               0x10: "las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)",
+               0x15: "bit 0: cuenta en un grupo de 0xE390", 0x16: "el grupo de 0xE390",
+               0x17: "bit 0: acelera en y; bit 1: acelera en x",
+               0x18: "la aceleracion en y (fina)", 0x19: "la aceleracion en y",
+               0x1A: "la aceleracion en x (fina)", 0x1B: "la aceleracion en x",
+               0x1C: "el dibujo del sprite", 0x1D: "el color del sprite",
+               0x1E: "la cuenta de la animacion", 0x1F: "el paso de la animacion"}
+# Las crea p02:8B28, las mueve p02:897C-8B1F y cada tipo tiene su rutina
+# (tabla de p02:8994) en p02:91ED-9FFF y p03:A000-A67F, con IX en la ficha.
+IX_E500_POR_DEFECTO = {2: ((0x897C, 0x8C4A), (0x91ED, 0xA000)), 3: ((0xA000, 0xA680),)}
 CAMPOS_E800 = {0x04: "la y", 0x06: "la x", 0x0B: "el dibujo del sprite", 0x0C: "el color del sprite"}
+
+# Los disparos del jugador (0xE470, 9 x 0x10): los crea p01:7BCC-7EFD y los
+# pinta en el escenario p02:8049-816F; donde se cargan en IX.
+CAMPOS_E470 = {0x00: "el tipo del disparo (0: libre)", 0x01: "el paso del disparo",
+               0x03: "la y del disparo", 0x05: "la x del disparo",
+               0x06: "el caracter del disparo", 0x0A: "el largo del disparo",
+               0x0E: "su sitio en el escenario (bajo)", 0x0F: "su sitio en el escenario (alto)"}
 
 FICHAS = ((CARGAS_CANAL, IX_CANAL_POR_DEFECTO, CAMPOS_CANAL),
           ((0xE900,), IX_E900_POR_DEFECTO, CAMPOS_E900),
-          ((0xE500,), {}, CAMPOS_E500),
-          ((0xE800,), {}, CAMPOS_E800))
+          ((0xE500,), IX_E500_POR_DEFECTO, CAMPOS_E500),
+          ((0xE800,), {}, CAMPOS_E800),
+          ((0xE470,), {}, CAMPOS_E470))
 
 # Los registros del SCC que escribe el motor de sonido (banco 4).
 SCC_BANCOS = (4,)
