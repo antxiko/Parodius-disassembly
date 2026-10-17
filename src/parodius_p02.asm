@@ -34,28 +34,28 @@ L_8000:
 L_8002:
 	ld hl,0e470h		;8002   ; los atributos de sprite de los 9 disparos: los de tipo 2, 3 y 8 (4 bytes cada uno)
 	exx			;8005
-	ld bc,00906h		;8006
+	ld bc,00906h		;8006   ; B' = 9 disparos, C' = 6 huecos
 L_8009:
 	exx			;8009   ; cada disparo, C' cuenta los huecos que quedan de 6
 	push hl			;800a
-	call L_8029		;800b
+	call L_8029		;800b   ; el suyo (p02:8029)
 	pop hl			;800e
-	ld bc,00010h		;800f
+	ld bc,00010h		;800f   ; el siguiente (0x10 bytes)
 	add hl,bc			;8012
 	exx			;8013
 	djnz L_8009		;8014
 	ld a,c			;8016   ; los que sobran, fuera de la pantalla (0xE0)
 	exx			;8017
-	or a			;8018
+	or a			;8018   ; sin huecos de sobra, nada
 	ret z			;8019
 	ld b,a			;801a
 L_801B:
-	call L_8021		;801b
+	call L_8021		;801b   ; cada hueco que sobra
 	djnz L_801B		;801e
 	ret			;8020
 L_8021:
 	ld a,0e0h		;8021   ; un sprite fuera: 0xE0 y 4 bytes mas alla
-	ld (de),a			;8023
+	ld (de),a			;8023   ; la y = 0xE0
 	inc e			;8024
 	inc e			;8025
 	inc e			;8026
@@ -64,8 +64,8 @@ L_8021:
 L_8029:
 	ld a,(hl)			;8029   ; tipos 2, 3 y 8: [y][x][dibujo][color] desde IX+03
 	cp 008h		;802a
-	jr z,L_8033		;802c
-	sub 002h		;802e
+	jr z,L_8033		;802c   ; el 8, si
+	sub 002h		;802e   ; los 2 y 3, si; los demas, no
 	cp 002h		;8030
 	ret nc			;8032
 L_8033:
@@ -89,11 +89,11 @@ L_8043:
 	ret			;8048
 L_8049:
 	ld ix,0e470h		;8049   ; guarda el fondo de los disparos que van en el escenario en 0xEC00
-	ld de,0ec00h		;804d
-	ld b,006h		;8050
+	ld de,0ec00h		;804d   ; DE = 0xEC00
+	ld b,006h		;8050   ; B = 6
 L_8052:
 	push bc			;8052   ; cada disparo
-	call L_805F		;8053
+	call L_805F		;8053   ; su fondo (p02:805F)
 	ld bc,00010h		;8056   ; el siguiente
 	add ix,bc		;8059
 	pop bc			;805b
@@ -102,7 +102,7 @@ L_8052:
 L_805F:
 	ld a,(ix+000h)		;805f   ; la rutina de su tipo (tabla de detras)
 	dec a			;8062
-	ret m			;8063
+	ret m			;8063   ; libre, nada
 	call 0408fh		;8064   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -120,22 +120,22 @@ DATA_tabla_8067:
 
 L_8077:
 	call L_809E		;8077   ; un caracter
-	ldi		;807a
+	ldi		;807a   ; el caracter a 0xEC00
 	ret			;807c
 L_807D:
 	call L_809E		;807d   ; una fila de IX+0A caracteres
-	ld a,(ix+00ah)		;8080
+	ld a,(ix+00ah)		;8080   ; IX+0A: el largo; sin largo, nada
 	or a			;8083
 	ret z			;8084
 	ld c,a			;8085
 	ld b,000h		;8086
-	ldir		;8088
+	ldir		;8088   ; la fila a 0xEC00
 	ret			;808a
 L_808B:
 	ret			;808b
 L_808C:
 	call L_809E		;808c   ; una columna de IX+0A caracteres (una fila cada 0x20)
-	ld a,(ix+00ah)		;808f
+	ld a,(ix+00ah)		;808f   ; IX+0A: el largo; sin largo, nada
 	or a			;8092
 	ret z			;8093
 L_8094:
@@ -147,18 +147,18 @@ L_8094:
 	ret			;809d
 L_809E:
 	ld l,(ix+003h)		;809e   ; IX+0E/0F = su sitio en el escenario (la y y la x)
-	ld h,(ix+005h)		;80a1
-	call 05168h		;80a4
-	ld (ix+00eh),l		;80a7
+	ld h,(ix+005h)		;80a1   ; L = la y, H = la x
+	call 05168h		;80a4   ; su sitio (p00:5168)
+	ld (ix+00eh),l		;80a7   ; en IX+0E/0F
 	ld (ix+00fh),h		;80aa
 	ret			;80ad
 L_80AE:
 	ld ix,0e470h		;80ae   ; devuelve el fondo guardado en 0xEC00
-	ld de,0ec00h		;80b2
-	ld b,006h		;80b5
+	ld de,0ec00h		;80b2   ; DE = 0xEC00
+	ld b,006h		;80b5   ; B = 6
 L_80B7:
 	push bc			;80b7   ; cada disparo
-	call L_80C4		;80b8
+	call L_80C4		;80b8   ; p02:80C4
 	ld bc,00010h		;80bb   ; el siguiente
 	add ix,bc		;80be
 	pop bc			;80c0
@@ -167,7 +167,7 @@ L_80B7:
 L_80C4:
 	ld a,(ix+000h)		;80c4
 	dec a			;80c7
-	ret m			;80c8
+	ret m			;80c8   ; libre, nada
 	call 0408fh		;80c9   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -185,10 +185,10 @@ DATA_tabla_80CC:
 
 L_80DC:
 	ex de,hl			;80dc   ; un caracter
-	ld e,(ix+00eh)		;80dd
+	ld e,(ix+00eh)		;80dd   ; DE = su sitio
 	ld d,(ix+00fh)		;80e0
 	ldi		;80e3
-	ex de,hl			;80e5
+	ex de,hl			;80e5   ; HL = lo siguiente de 0xEC00
 	ret			;80e6
 L_80E7:
 	ld a,(ix+00ah)		;80e7   ; una fila
@@ -197,7 +197,7 @@ L_80E7:
 	ld c,a			;80ec   ; BC = el largo
 	ld b,000h		;80ed
 	ex de,hl			;80ef
-	ld e,(ix+00eh)		;80f0
+	ld e,(ix+00eh)		;80f0   ; DE = su sitio
 	ld d,(ix+00fh)		;80f3
 	ldir		;80f6   ; la fila guardada al escenario
 	ex de,hl			;80f8
@@ -206,25 +206,25 @@ L_80FA:
 	ld a,(ix+00ah)		;80fa   ; una columna
 	or a			;80fd
 	ret z			;80fe
-	ex de,hl			;80ff
+	ex de,hl			;80ff   ; DE = su sitio
 	ld e,(ix+00eh)		;8100
 	ld d,(ix+00fh)		;8103
 L_8106:
 	ldi		;8106   ; un caracter y la fila siguiente del escenario
 	ex de,hl			;8108
 	ld bc,0001fh		;8109   ; 0x20 - 1
-	add hl,bc			;810c
+	add hl,bc			;810c   ; + 0x1F
 	ex de,hl			;810d
-	dec a			;810e
+	dec a			;810e   ; hasta el largo
 	jr nz,L_8106		;810f
 	ex de,hl			;8111
 	ret			;8112
 L_8113:
 	ld ix,0e470h		;8113   ; los pinta en el escenario
-	ld b,009h		;8117
+	ld b,009h		;8117   ; B = 9
 L_8119:
 	push bc			;8119   ; cada disparo
-	call L_8126		;811a
+	call L_8126		;811a   ; p02:8126
 	ld bc,00010h		;811d   ; el siguiente
 	add ix,bc		;8120
 	pop bc			;8122
@@ -233,7 +233,7 @@ L_8119:
 L_8126:
 	ld a,(ix+000h)		;8126
 	dec a			;8129
-	ret m			;812a
+	ret m			;812a   ; libre, nada
 	call 0408fh		;812b   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -251,7 +251,7 @@ DATA_tabla_812E:
 
 L_813E:
 	ld l,(ix+00eh)		;813e   ; un caracter: IX+06
-	ld h,(ix+00fh)		;8141
+	ld h,(ix+00fh)		;8141   ; HL = su sitio
 	ld a,(ix+006h)		;8144
 	ld (hl),a			;8147
 	ret			;8148
@@ -264,7 +264,7 @@ L_8149:
 	ld h,(ix+00fh)		;8152
 	ld a,(ix+006h)		;8155
 L_8158:
-	ld (hl),a			;8158
+	ld (hl),a			;8158   ; IX+0A veces
 	inc l			;8159
 	djnz L_8158		;815a
 	ret			;815c
@@ -276,7 +276,7 @@ L_815D:
 	ld l,(ix+00eh)		;8163
 	ld h,(ix+00fh)		;8166
 	ld a,(ix+006h)		;8169
-	ld de,00020h		;816c
+	ld de,00020h		;816c   ; + 0x20: la fila siguiente
 L_816F:
 	ld (hl),a			;816f
 	add hl,de			;8170
@@ -284,13 +284,13 @@ L_816F:
 	ret			;8173
 L_8174:
 	ld a,(0e330h)		;8174   ; C = el primer caracter que choca; los disparos del tipo 4 (p02:8208)
-	ld c,a			;8177
+	ld c,a			;8177   ; C = 0xE330
 	ld iy,0e470h		;8178   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
-	ld b,009h		;817c
+	ld b,009h		;817c   ; B = 9
 L_817E:
 	push bc			;817e   ; cada disparo del tipo 4
 	ld a,(iy+000h)		;817f
-	cp 004h		;8182
+	cp 004h		;8182   ; los de tipo 4: p02:8208
 	call z,L_8208		;8184
 	ld bc,00010h		;8187   ; el siguiente
 	add iy,bc		;818a
@@ -301,10 +301,10 @@ L_8190:
 	ld a,(0e330h)		;8190   ; cada disparo con la rutina de choque de su tipo
 	ld c,a			;8193
 	ld iy,0e470h		;8194   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
-	ld b,009h		;8198
+	ld b,009h		;8198   ; B = 9
 L_819A:
 	push bc			;819a   ; cada disparo con su rutina de choque
-	call L_81A7		;819b
+	call L_81A7		;819b   ; p02:81A7
 	ld bc,00010h		;819e   ; el siguiente
 	add iy,bc		;81a1
 	pop bc			;81a3
@@ -313,7 +313,7 @@ L_819A:
 L_81A7:
 	ld a,(iy+000h)		;81a7
 	dec a			;81aa
-	ret m			;81ab
+	ret m			;81ab   ; libre, nada
 	call 0408fh		;81ac   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -331,80 +331,80 @@ DATA_tabla_81AF:
 
 L_81BF:
 	ld a,(iy+005h)		;81bf   ; el de la izquierda (x - 8) y luego el suyo
-	sub 008h		;81c2
+	sub 008h		;81c2   ; x - 8
 	ld h,a			;81c4
 	call L_81D0		;81c5
-	ld a,(iy+000h)		;81c8
+	ld a,(iy+000h)		;81c8   ; si se acabo, nada mas
 	or a			;81cb
 	ret z			;81cc
-	ld h,(iy+005h)		;81cd
+	ld h,(iy+005h)		;81cd   ; y la suya
 L_81D0:
 	ld l,(iy+003h)		;81d0   ; si choca con el escenario, se acaba: con 0xE340 a 0 o 2, p02:8326; si no, el sonido 0x27
-	call L_82C3		;81d3
+	call L_82C3		;81d3   ; choca? (p02:82C3)
 	ret nc			;81d6
-	ld (iy+000h),000h		;81d7
+	ld (iy+000h),000h		;81d7   ; se acaba
 	call L_81E4		;81db
-	jp z,L_8326		;81de
+	jp z,L_8326		;81de   ; con 0xE340 a 0 o 2, p02:8326
 	jp 042e2h		;81e1   ; sonido_27: pide el sonido 0x27
 L_81E4:
 	ld a,(0e340h)		;81e4   ; Z con 0xE340 = 0 o 2
 	or a			;81e7
 	ret z			;81e8
-	cp 002h		;81e9
+	cp 002h		;81e9   ; con 2, Z
 	ret			;81eb
 L_81EC:
 	ld a,(iy+009h)		;81ec   ; con IY+09, p02:81BF; si no, el suyo
 	and a			;81ef
 	jp nz,L_81BF		;81f0
-	ld h,(iy+005h)		;81f3
+	ld h,(iy+005h)		;81f3   ; H = la x, L = la y
 	ld l,(iy+003h)		;81f6
-	call L_82C3		;81f9
+	call L_82C3		;81f9   ; choca? (p02:82C3)
 	ret nc			;81fc
-	ld (iy+000h),000h		;81fd
-	call L_81E4		;8201
+	ld (iy+000h),000h		;81fd   ; se acaba
+	call L_81E4		;8201   ; con 0xE340 distinto de 0 y 2 (p02:81E4), el sonido 0x27
 	jp nz,042e2h		;8204   ; sonido_27: pide el sonido 0x27
 L_8207:
 	ret			;8207
 L_8208:
 	ld h,(iy+005h)		;8208   ; a lo largo del disparo (IY+0A caracteres hacia la derecha)
-	ld l,(iy+003h)		;820b
-	call 05168h		;820e
+	ld l,(iy+003h)		;820b   ; HL = (y, x) del disparo
+	call 05168h		;820e   ; su sitio en el escenario (p00:5168)
 	ex de,hl			;8211
-	ld a,(iy+00ah)		;8212
+	ld a,(iy+00ah)		;8212   ; IY+0A = cuantos caracteres; sin largo, nada
 	or a			;8215
 	ret z			;8216
 	ld b,a			;8217
 L_8218:
 	call L_823E		;8218   ; si choca: con 0xE340 a 0 o 2, p02:8326; si no, se corta ahi
-	jr nc,L_8227		;821b
-	call L_81E4		;821d
+	jr nc,L_8227		;821b   ; no choca: el siguiente
+	call L_81E4		;821d   ; con 0xE340 distinto de 0 y 2 (p02:81E4), se corta
 	jr nz,L_822B		;8220
-	call L_8326		;8222
+	call L_8326		;8222   ; se rompe (p02:8326): sigue
 	jr nc,L_822B		;8225
 L_8227:
-	inc de			;8227
+	inc de			;8227   ; el caracter siguiente
 	djnz L_8218		;8228
 	ret			;822a
 L_822B:
 	ld a,(iy+00ah)		;822b   ; el largo hasta donde choca; IY+01 = 2
-	inc b			;822e
+	inc b			;822e   ; IY+0A = los que hay hasta el que choca; ninguno: se acaba (p01:7E2F)
 	sub b			;822f
 	jp c,07e2fh		;8230
 	jp z,07e2fh		;8233
-	ld (iy+00ah),a		;8236
+	ld (iy+00ah),a		;8236   ; IY+01 = 2
 	ld (iy+001h),002h		;8239
 	ret			;823d
 L_823E:
 	ld a,(de)			;823e   ; acarreo si el caracter de DE choca (>= C)
-	cp c			;823f
+	cp c			;823f   ; C = el primero que choca
 	ccf			;8240
 	ret			;8241
 L_8242:
 	ld h,(iy+005h)		;8242   ; lo mismo, pero si choca se acaba entero
-	ld l,(iy+003h)		;8245
+	ld l,(iy+003h)		;8245   ; HL = (y, x) del disparo
 	call 05168h		;8248
 	ex de,hl			;824b
-	ld a,(iy+00ah)		;824c
+	ld a,(iy+00ah)		;824c   ; su largo IY+0A; sin largo, nada
 	or a			;824f
 	ret z			;8250
 	ld b,a			;8251
@@ -413,19 +413,19 @@ L_8252:
 	jr nc,L_8263		;8255
 	call L_81E4		;8257
 	jp nz,07e2fh		;825a   ; choca: se acaba
-	call L_8326		;825d
+	call L_8326		;825d   ; si no se rompe, se acaba (p01:7E2F)
 	jp nc,07e2fh		;8260
 L_8263:
-	inc de			;8263
+	inc de			;8263   ; el siguiente
 	djnz L_8252		;8264
 	ret			;8266
 L_8267:
 	ld h,(iy+005h)		;8267   ; hacia abajo (una fila cada 0x20) y, con el scroll, otra vez una columna a la izquierda
 	ld l,(iy+003h)		;826a
 	call 05168h		;826d
-	ld (0f000h),hl		;8270
+	ld (0f000h),hl		;8270   ; 0xF000 = su sitio
 	ex de,hl			;8273
-	ld a,(iy+00ah)		;8274
+	ld a,(iy+00ah)		;8274   ; su largo IY+0A; sin largo, a p02:82B9
 	or a			;8277
 	jr z,L_82B9		;8278
 	ld b,a			;827a
@@ -434,16 +434,16 @@ L_827B:
 	jr nc,L_828C		;827e
 	call L_81E4		;8280
 	jp nz,07e2fh		;8283   ; choca: se acaba
-	call L_8326		;8286
+	call L_8326		;8286   ; si no se rompe, se acaba
 	jp nc,07e2fh		;8289
 L_828C:
-	ld a,020h		;828c
+	ld a,020h		;828c   ; la fila siguiente (+ 0x20)
 	call 0408ah		;828e   ; de_mas_a: DE = DE + A
 	djnz L_827B		;8291
 	ld a,(0e320h)		;8293   ; lee 1 si el scroll avanzo este cuadro
 	or a			;8296
 	jr z,L_82B9		;8297
-	ld de,(0f000h)		;8299
+	ld de,(0f000h)		;8299   ; con el scroll, desde la columna de la izquierda (0xF000 - 1)
 	dec de			;829d
 	ld b,(iy+00ah)		;829e
 L_82A1:
@@ -451,7 +451,7 @@ L_82A1:
 	jr nc,L_82B2		;82a4
 	call L_81E4		;82a6
 	jp nz,07e2fh		;82a9   ; choca: se acaba
-	call L_8326		;82ac
+	call L_8326		;82ac   ; si no se rompe, se acaba
 	jp nc,07e2fh		;82af
 L_82B2:
 	ld a,020h		;82b2
@@ -459,23 +459,23 @@ L_82B2:
 	djnz L_82A1		;82b7
 L_82B9:
 	ld a,(iy+00ah)		;82b9   ; IY+0D = 8 x largo
-	add a,a			;82bc
+	add a,a			;82bc   ; x 8
 	add a,a			;82bd
 	add a,a			;82be
 	ld (iy+00dh),a		;82bf
 	ret			;82c2
 L_82C3:
 	call 05168h		;82c3   ; acarreo si choca el caracter de HL o el de su derecha (sin pasar de la columna 0x1F)
-	ex de,hl			;82c6
+	ex de,hl			;82c6   ; DE = el sitio
 	call L_82D0		;82c7
 	ret c			;82ca
-	inc de			;82cb
+	inc de			;82cb   ; el de la derecha, salvo en la columna 0x1F
 	ld a,e			;82cc
 	and 01fh		;82cd
 	ret z			;82cf
 L_82D0:
 	ld a,(de)			;82d0
-	cp c			;82d1
+	cp c			;82d1   ; acarreo con el caracter C en adelante
 	ccf			;82d2
 	ret			;82d3
 L_82D4:
@@ -484,65 +484,65 @@ L_82D4:
 L_82DA:
 	ld a,(0e330h)		;82da   ; acarreo si choca ese caracter o el de su derecha
 	ld c,a			;82dd
-	call L_82E7		;82de
+	call L_82E7		;82de   ; ese caracter
 	ret c			;82e1
-	inc hl			;82e2
+	inc hl			;82e2   ; el de la derecha, salvo en la columna 0x1F
 	ld a,l			;82e3
 	and 01fh		;82e4
 	ret z			;82e6
 L_82E7:
 	ld a,(hl)			;82e7
-	cp c			;82e8
+	cp c			;82e8   ; acarreo con el caracter C en adelante
 	ccf			;82e9
 	ret			;82ea
 L_82EB:
 	ld a,(0e400h)		;82eb   ; el jugador contra el escenario: si choca, p02:872D
-	dec a			;82ee
+	dec a			;82ee   ; sin jugador, nada
 	ret m			;82ef
 	ld a,(0e330h)		;82f0   ; lee el primer caracter del escenario que choca (el byte 0x58DF + fase)
 	ld c,a			;82f3
-	call L_82FB		;82f4
+	call L_82FB		;82f4   ; debajo del jugador
 	ret nc			;82f7
-	jp L_872D		;82f8
+	jp L_872D		;82f8   ; choca: el jugador tocado (p02:872D)
 L_82FB:
 	ld a,(0e404h)		;82fb   ; el caracter debajo del jugador: (y + 8, x)
-	add a,008h		;82fe
+	add a,008h		;82fe   ; L = la y + 8, H = la x
 	ld l,a			;8300
 	ld a,(0e406h)		;8301   ; lee la x del jugador
 	ld h,a			;8304
-	and 007h		;8305   ; con la x a mitad de caracter (bit 2), tambien el de al lado
+	and 007h		;8305   ; con x & 7 menor de 4, ese caracter y el de su derecha; si no, solo el de la derecha
 	cp 004h		;8307
 	push af			;8309
-	call 05168h		;830a
+	call 05168h		;830a   ; su sitio en el escenario
 	ex de,hl			;830d
 	pop af			;830e
 	jr nc,L_8315		;830f
-	call L_8316		;8311
+	call L_8316		;8311   ; con x & 7 menor de 4, este
 	ret c			;8314
 L_8315:
-	inc de			;8315
+	inc de			;8315   ; y el de la derecha
 L_8316:
 	ld a,(de)			;8316   ; acarreo si choca; con 0xE436 = 5 solo si p02:8326 no lo rompe
-	cp c			;8317
+	cp c			;8317   ; C: el primero que choca
 	ccf			;8318
 	ret nc			;8319
 	ld a,(0e436h)		;831a   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
-	cp 005h		;831d
+	cp 005h		;831d   ; sin el efecto 5, choca
 	scf			;831f
 	ret nz			;8320
-	call L_8326		;8321
+	call L_8326		;8321   ; con el 5, choca si no lo rompe (p02:8326)
 	ccf			;8324
 	ret			;8325
 L_8326:
-	ld a,(0e241h)		;8326   ; en las fases 6 en adelante no se rompe nada
+	ld a,(0e241h)		;8326   ; en las fases 1 a 5 no se rompe nada (sin acarreo)
 	cp 006h		;8329
 	ccf			;832b
 	ret nc			;832c
-	ld hl,04d03h		;832d   ; en la 6 rompe los caracteres 0x4D-0x4F; en las demas 0x66
+	ld hl,04d03h		;832d   ; en la 6 se rompen los caracteres 0x4D-0x4F; de la 7 en adelante, el 0x66
 	jr z,L_8335		;8330
 	ld hl,06601h		;8332
 L_8335:
-	ld a,(de)			;8335
+	ld a,(de)			;8335   ; el caracter menos H, por debajo de L: se rompe
 	sub h			;8336
 	cp l			;8337
 	ret nc			;8338
@@ -553,21 +553,21 @@ L_8335:
 	ret			;833f
 L_8340:
 	ld a,(0e241h)		;8340   ; en la fase 2, sin scroll y en 0x1D1: copia los 0x18 bytes de 0x8366 a 0xE3A0
-	cp 002h		;8343
+	cp 002h		;8343   ; solo en la fase 2
 	ret nz			;8345
 	ld a,(0e320h)		;8346   ; lee 1 si el scroll avanzo este cuadro
-	and a			;8349
+	and a			;8349   ; sin scroll este cuadro
 	ret nz			;834a
 	ld hl,(0e243h)		;834b   ; lee la posicion del scroll (16 bits)
-	ld de,001d1h		;834e
+	ld de,001d1h		;834e   ; y con el scroll en 0x1D1
 	rst 20h			;8351
 	ret nz			;8352
-	ld hl,08366h		;8353
+	ld hl,08366h		;8353   ; las 3 piezas (0x18 bytes de 0x8366) a 0xE3A0
 	ld de,0e3a0h		;8356
 	ld bc,00018h		;8359
 	ldir		;835c
 	xor a			;835e   ; 0xE3B8 y 0xE9E0 a 0
-	ld (0e3b8h),a		;835f
+	ld (0e3b8h),a		;835f   ; sin pieza en la mano (0xE3B8 = 0)
 	ld (0e9e0h),a		;8362   ; guarda el objeto que cambia al dispararle: su valor (1 a 8; 0 no hay)
 	ret			;8365
 
@@ -586,26 +586,26 @@ DATA_resto_8366:
 
 
 L_837E:
-	call L_848B		;837e   ; en la fase 2 (antes de 0x1D0): las 3 piezas de 0xE3A0 (8 bytes)
-	ret nz			;8381
-	ld hl,0e3a0h		;8382
+	call L_848B		;837e   ; en la fase 2 (desde el scroll 0x1D0): las 3 piezas de 0xE3A0 (8 bytes)
+	ret nz			;8381   ; fuera de la fase 2 o antes de 0x1D0, nada
+	ld hl,0e3a0h		;8382   ; las 3 piezas de 0xE3A0 (8 bytes cada una)
 	ld b,003h		;8385
 L_8387:
-	ld a,(hl)			;8387
+	ld a,(hl)			;8387   ; su tipo (0 no hay; bit 7, la lleva el jugador)
 	and a			;8388
 	jp m,L_83A5		;8389   ; con el bit 7, siguen al jugador (p02:83A5)
-	inc l			;838c
+	inc l			;838c   ; la x (byte 2)
 	inc l			;838d
 	and a			;838e
-	jr z,L_83B8		;838f
+	jr z,L_83B8		;838f   ; sin pieza, la siguiente
 	ld a,(0e320h)		;8391   ; con el scroll se van a la izquierda; al salirse, a 0
 	and a			;8394
 	jr z,L_83B8		;8395
-	ld a,(hl)			;8397
+	ld a,(hl)			;8397   ; la x 8 menos
 	sub 008h		;8398
 	ld (hl),a			;839a
 	jr nc,L_83B8		;839b
-	dec l			;839d
+	dec l			;839d   ; al salirse, la pieza a 0
 	dec l			;839e
 	ld (hl),000h		;839f
 	inc l			;83a1
@@ -614,49 +614,49 @@ L_8387:
 L_83A5:
 	call 04537h		;83a5   ; la posicion del jugador (y, x + 0x10); sin jugador, y = 0xE0
 	ld a,(0e400h)		;83a8   ; lee el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
-	dec a			;83ab
+	dec a			;83ab   ; sin jugador (o tocado), y = 0xE0
 	jp p,L_83B1		;83ac
 	ld e,0e0h		;83af
 L_83B1:
 	inc l			;83b1   ; la y
-	ld (hl),e			;83b2
+	ld (hl),e			;83b2   ; su y = la del jugador
 	inc l			;83b3
 	ld a,010h		;83b4   ; y la x + 0x10
 	add a,d			;83b6
-	ld (hl),a			;83b7
+	ld (hl),a			;83b7   ; su x = la del jugador + 0x10
 L_83B8:
-	ld de,00006h		;83b8
+	ld de,00006h		;83b8   ; la siguiente (8 bytes)
 	add hl,de			;83bb
 	djnz L_8387		;83bc
 	ret			;83be
 L_83BF:
 	call L_848B		;83bf   ; si el jugador toca una (a menos de 0x10 en y y en x):
-	ret nz			;83c2
-	ld a,(0e3b8h)		;83c3
+	ret nz			;83c2   ; fuera de la fase 2 o antes de 0x1D0, nada
+	ld a,(0e3b8h)		;83c3   ; con una pieza ya en la mano, nada
 	and a			;83c6
 	ret nz			;83c7
 	ld b,003h		;83c8
-	call 04537h		;83ca
+	call 04537h		;83ca   ; la posicion del jugador (p00:4537): E = y, D = x
 	ld hl,0e3a0h		;83cd
 L_83D0:
 	ld a,(hl)			;83d0   ; cada pieza que haya
 	and a			;83d1
-	jr z,L_83E6		;83d2
+	jr z,L_83E6		;83d2   ; sin pieza, la siguiente
 	inc l			;83d4
-	ld a,(hl)			;83d5
+	ld a,(hl)			;83d5   ; su y menos la del jugador, a menos de 0x10
 	inc l			;83d6
 	sub e			;83d7   ; a menos de 0x10 en y
 	add a,010h		;83d8
 	cp 020h		;83da
 	jr nc,L_83E6		;83dc
-	ld a,(hl)			;83de
+	ld a,(hl)			;83de   ; su x menos la del jugador, a menos de 0x10
 	sub d			;83df   ; y en x
 	add a,010h		;83e0
 	cp 020h		;83e2
 	jr c,L_83EF		;83e4
 L_83E6:
 	ld a,l			;83e6   ; la siguiente (8 bytes)
-	and 0f8h		;83e7
+	and 0f8h		;83e7   ; el principio de la pieza siguiente
 	add a,008h		;83e9
 	ld l,a			;83eb
 	djnz L_83D0		;83ec
@@ -665,79 +665,79 @@ L_83EF:
 	ld a,l			;83ef   ; se queda con el (bit 7), 0xE3B8 = su tipo, 0xE880 = 0x81 y el sonido 0x06
 	and 0f8h		;83f0
 	ld l,a			;83f2
-	ld a,(hl)			;83f3
+	ld a,(hl)			;83f3   ; su tipo y el bit 7: la lleva
 	set 7,(hl)		;83f4
 	ld (0e3b8h),a		;83f6
 	ld a,081h		;83f9
-	ld (0e880h),a		;83fb
+	ld (0e880h),a		;83fb   ; 0xE880 = 0x81
 	jp 0423dh		;83fe   ; sonido_06: pide el sonido 0x06
 L_8401:
 	call L_848B		;8401   ; borra del escenario las que no lleva (2 x 2)
-	ret nz			;8404
-	ld ix,0e3a0h		;8405
+	ret nz			;8404   ; fuera de la fase 2 o antes de 0x1D0, nada
+	ld ix,0e3a0h		;8405   ; las 3 piezas
 	ld b,003h		;8409
 L_840B:
 	ld a,(ix+000h)		;840b   ; cada pieza que no lleve el jugador
-	bit 7,a		;840e
+	bit 7,a		;840e   ; la que lleva, no
 	jr nz,L_8429		;8410
 	and a			;8412
-	jr z,L_8429		;8413
+	jr z,L_8429		;8413   ; sin pieza, no
 	ld l,(ix+001h)		;8415   ; su sitio en el escenario
-	ld h,(ix+002h)		;8418
-	call 05168h		;841b
+	ld h,(ix+002h)		;8418   ; L = la y, H = la x
+	call 05168h		;841b   ; su sitio en el escenario (p00:5168)
 	xor a			;841e   ; 2 x 2 caracteres a 0
 	ld (hl),a			;841f
 	inc hl			;8420
 	ld (hl),a			;8421
-	ld de,0001fh		;8422
+	ld de,0001fh		;8422   ; la fila de abajo (+ 0x20 - 1)
 	add hl,de			;8425
 	ld (hl),a			;8426
 	inc hl			;8427
 	ld (hl),a			;8428
 L_8429:
-	ld de,00008h		;8429
+	ld de,00008h		;8429   ; la siguiente (8 bytes)
 	add ix,de		;842c
 	djnz L_840B		;842e
 	ret			;8430
 L_8431:
 	call L_848B		;8431   ; pinta en el escenario las que no lleva: 2 x 2 de 0x847B + 4 x tipo
-	ret nz			;8434
-	ld ix,0e3a0h		;8435
+	ret nz			;8434   ; fuera de la fase 2 o antes de 0x1D0, nada
+	ld ix,0e3a0h		;8435   ; las 3 piezas
 	ld b,003h		;8439
 L_843B:
 	push bc			;843b   ; cada pieza
 	ld a,(ix+000h)		;843c
-	bit 7,a		;843f
+	bit 7,a		;843f   ; la que lleva: al sprite
 	jr nz,L_8471		;8441
 	and a			;8443
-	jr z,L_8468		;8444
+	jr z,L_8468		;8444   ; sin pieza, nada
 	ld l,(ix+001h)		;8446   ; su sitio en el escenario
-	ld h,(ix+002h)		;8449
-	call 05168h		;844c
+	ld h,(ix+002h)		;8449   ; L = la y, H = la x
+	call 05168h		;844c   ; su sitio en el escenario
 	ld a,(ix+000h)		;844f   ; los 4 caracteres de 0x847B + 4 x tipo
-	add a,a			;8452
+	add a,a			;8452   ; x 4
 	add a,a			;8453
 	ld de,l847bh		;8454
 	call 0408ah		;8457   ; de_mas_a: DE = DE + A
 	ex de,hl			;845a
-	ldi		;845b
+	ldi		;845b   ; los 2 de arriba
 	ldi		;845d
 	ld a,01eh		;845f   ; la fila de abajo
 	call 0408ah		;8461   ; de_mas_a: DE = DE + A
-	ldi		;8464
+	ldi		;8464   ; los 2 de abajo
 	ldi		;8466
 L_8468:
 	pop bc			;8468
-	ld de,00008h		;8469
+	ld de,00008h		;8469   ; la siguiente (8 bytes)
 	add ix,de		;846c
 	djnz L_843B		;846e
 	ret			;8470
 L_8471:
 	push ix		;8471   ; la que lleva va en el sprite de 0xEB78
-	pop hl			;8473
+	pop hl			;8473   ; HL = la ficha + 1: y, x, dibujo y color
 	inc l			;8474
 	ld de,0eb78h		;8475
-	ld bc,00004h		;8478
+	ld bc,00004h		;8478   ; 4 bytes
 L_847B:
 	ldir		;847b
 	jr L_8468		;847d
@@ -757,33 +757,33 @@ DATA_sin_lector_847F:
 
 L_848B:
 	ld a,(0e241h)		;848b   ; Z en la fase 2 desde el scroll 0x1D0; NZ si no
-	cp 002h		;848e
+	cp 002h		;848e   ; solo en la fase 2
 	ret nz			;8490
 	ld hl,(0e243h)		;8491   ; lee la posicion del scroll (16 bits)
-	and a			;8494
+	and a			;8494   ; el scroll - 0x1D0
 	ld de,001d0h		;8495
 	sbc hl,de		;8498
 	jr c,L_849E		;849a
-	xor a			;849c
+	xor a			;849c   ; desde 0x1D0: Z
 	ret			;849d
 L_849E:
-	or 0ffh		;849e
+	or 0ffh		;849e   ; antes: NZ
 	ret			;84a0
 L_84A1:
 	ld hl,084d4h		;84a1   ; la ficha del jugador al empezar: 0x10 bytes de 0x84D4 en 0xE400 y 6 de 0x84E4 en 0xE430
 	ld de,0e400h		;84a4   ; apunta a el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
-	ld bc,00010h		;84a7
+	ld bc,00010h		;84a7   ; 0x10 bytes
 	ldir		;84aa
-	ld hl,084e4h		;84ac
+	ld hl,084e4h		;84ac   ; y 6 de 0x84E4 en 0xE430
 	ld de,0e430h		;84af
 	ld bc,00006h		;84b2
 	ldir		;84b5
 L_84B7:
 	ld hl,084cah		;84b7   ; su dibujo y color segun el personaje (0x84CA + 2 x 0xE24E) en 0xE408 y 0xE40A
 	ld a,(0e24eh)		;84ba   ; lee el personaje (de 0 a 4; se elige en p01:64C7)
-	add a,a			;84bd
+	add a,a			;84bd   ; x 2
 	call 04085h		;84be   ; hl_mas_a: HL = HL + A
-	ld de,0e408h		;84c1
+	ld de,0e408h		;84c1   ; 0xE408 = el dibujo, 0xE40A = el color
 	ldi		;84c4
 	inc de			;84c6
 	ldi		;84c7
@@ -805,193 +805,193 @@ DATA_resto_84CA:
 
 L_84EA:
 	call L_84F6		;84ea   ; cada cuadro: moverse, las otras dos fichas y lo de detras
-	call L_85C8		;84ed
-	call L_864A		;84f0
-	jp L_86C0		;84f3
+	call L_85C8		;84ed   ; las otras dos fichas (p02:85C8)
+	call L_864A		;84f0   ; p02:864A
+	jp L_86C0		;84f3   ; y p02:86C0
 L_84F6:
 	ld a,(0e400h)		;84f6   ; con jugador y algun bit de direccion en los mandos
-	dec a			;84f9
+	dec a			;84f9   ; sin jugador, nada
 	ret m			;84fa
 	ld a,(0e209h)		;84fb   ; lee los mandos (el joystick 1 y las filas 4 y 8 del teclado)
-	and 00fh		;84fe
+	and 00fh		;84fe   ; sin direccion, nada
 	ret z			;8500
-	ld c,a			;8501
+	ld c,a			;8501   ; C = las direcciones
 	ld a,(0e402h)		;8502   ; DE = 0x200 + la velocidad (0xE402) x 0x80
-	and 007h		;8505
+	and 007h		;8505   ; la velocidad (0 a 7)
 	ld d,a			;8507
 	ld e,000h		;8508
-	srl d		;850a
+	srl d		;850a   ; x 0x80
 	rr e		;850c
-	ld hl,00200h		;850e
+	ld hl,00200h		;850e   ; + 0x200
 	add hl,de			;8511
 	ex de,hl			;8512
 	ld a,(0e436h)		;8513   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
-	ld b,a			;8516
+	ld b,a			;8516   ; B = el efecto
 	rr c		;8517   ; bit 0 arriba, bit 1 abajo, bit 2 izquierda, bit 3 derecha
-	call c,L_852C		;8519
+	call c,L_852C		;8519   ; arriba (p02:852C)
 	rr c		;851c
-	call c,L_8565		;851e
+	call c,L_8565		;851e   ; abajo (p02:8565)
 	rr c		;8521
-	call c,L_8595		;8523
+	call c,L_8595		;8523   ; izquierda (p02:8595)
 	rr c		;8526
-	call c,L_85AC		;8528
+	call c,L_85AC		;8528   ; derecha (p02:85AC)
 	ret			;852b
 L_852C:
 	ld hl,(0e403h)		;852c   ; arriba: la y baja DE, sin pasar del borde de arriba
-	and a			;852f
+	and a			;852f   ; la y - DE
 	sbc hl,de		;8530
-	ld a,h			;8532
+	ld a,h			;8532   ; lejos de arriba (H + 0x10 de 0x13 en adelante), se guarda
 	add a,010h		;8533
 	cp 013h		;8535
 	jr nc,L_8591		;8537
 	ld a,b			;8539   ; con 0xE436 = 6 (o en la fase 4 con el scroll de 0x70 a 0x15F) sale por arriba y entra por abajo
-	cp 006h		;853a
+	cp 006h		;853a   ; con el efecto 6, p02:8556
 	jr z,L_8556		;853c
 	ld a,(0e241h)		;853e   ; lee la fase (de 1 a 9)
-	cp 004h		;8541
+	cp 004h		;8541   ; en la fase 4
 	ret nz			;8543
 	push de			;8544
 	push hl			;8545
 	ld hl,(0e243h)		;8546   ; lee la posicion del scroll (16 bits)
-	ld de,00070h		;8549
+	ld de,00070h		;8549   ; el scroll - 0x70, por debajo de 0xF0
 	and a			;854c
 	sbc hl,de		;854d
 	ld de,000f0h		;854f
 	rst 20h			;8552
 	pop hl			;8553
 	pop de			;8554
-	ret nc			;8555
+	ret nc			;8555   ; si no, se queda donde estaba
 L_8556:
-	ld a,h			;8556
+	ld a,h			;8556   ; hasta 8 por encima, se guarda
 	add a,008h		;8557
 	cp 018h		;8559
 	jr c,L_8591		;855b
 	call 0424ch		;855d   ; el sonido 0x09 y la y en 0xA5
-	ld hl,0a500h		;8560
+	ld hl,0a500h		;8560   ; mas: y = 0xA5
 	jr L_8591		;8563
 L_8565:
 	ld hl,(0e403h)		;8565   ; abajo: la y sube DE, sin pasar de 0xA5
-	add hl,de			;8568
+	add hl,de			;8568   ; la y + DE
 	ld a,h			;8569
 	add a,010h		;856a
-	cp 0b5h		;856c
+	cp 0b5h		;856c   ; por debajo de 0xA5, se guarda
 	jr c,L_8591		;856e
 	ld a,b			;8570
-	cp 006h		;8571
+	cp 006h		;8571   ; con el efecto 6, p02:858B
 	jr z,L_858B		;8573
 	ld a,(0e241h)		;8575   ; lee la fase (de 1 a 9)
-	cp 004h		;8578
+	cp 004h		;8578   ; en la fase 4
 	ret nz			;857a
 	push de			;857b
 	ld hl,(0e243h)		;857c   ; lee la posicion del scroll (16 bits)
-	ld de,00070h		;857f
+	ld de,00070h		;857f   ; el scroll - 0x70, por debajo de 0xF0
 	and a			;8582
 	sbc hl,de		;8583
 	ld de,000f0h		;8585
 	rst 20h			;8588
 	pop de			;8589
-	ret nc			;858a
+	ret nc			;858a   ; si no, se queda donde estaba
 L_858B:
 	call 0424ch		;858b   ; por abajo, con el sonido 0x09, entra por arriba
-	ld hl,00000h		;858e
+	ld hl,00000h		;858e   ; y = 0
 L_8591:
 	ld (0e403h),hl		;8591   ; guarda la y del jugador con su parte fina (16 bits)
 	ret			;8594
 L_8595:
 	ld hl,(0e405h)		;8595   ; izquierda: la x baja DE, sin pasar de 0x08
 	and a			;8598
-	sbc hl,de		;8599
+	sbc hl,de		;8599   ; la x - DE
 	ld a,h			;859b
-	cp 008h		;859c
+	cp 008h		;859c   ; de 8 en adelante, se guarda
 	jr nc,L_85C4		;859e
 	ld a,b			;85a0   ; con 0xE436 = 7 sale por la izquierda y entra por la derecha (sonido 0x09)
 	cp 007h		;85a1
-	ret nz			;85a3
+	ret nz			;85a3   ; sin el efecto 7, se queda
 	call 0424ch		;85a4   ; sonido_09: pide el sonido 0x09
-	ld hl,0f000h		;85a7
+	ld hl,0f000h		;85a7   ; x = 0xF0
 	jr L_85C4		;85aa
 L_85AC:
 	ld hl,(0e405h)		;85ac   ; derecha: la x sube DE, sin pasar de 0xD8
-	add hl,de			;85af
+	add hl,de			;85af   ; la x + DE
 	ld a,h			;85b0
 	cp 0d8h		;85b1
-	jr c,L_85C4		;85b3
+	jr c,L_85C4		;85b3   ; por debajo de 0xD8, se guarda
 	ld a,b			;85b5   ; con 0xE436 = 7 sale por la derecha y entra por la izquierda
 	cp 007h		;85b6
-	ret nz			;85b8
+	ret nz			;85b8   ; sin el efecto 7, se queda
 	ld a,h			;85b9
-	cp 0f0h		;85ba
+	cp 0f0h		;85ba   ; hasta 0xF0, se guarda
 	jr c,L_85C4		;85bc
 	call 0424ch		;85be   ; sonido_09: pide el sonido 0x09
-	ld hl,00000h		;85c1
+	ld hl,00000h		;85c1   ; mas: x = 0
 L_85C4:
 	ld (0e405h),hl		;85c4   ; guarda la x del jugador con su parte fina (16 bits)
 	ret			;85c7
 L_85C8:
 	ld a,(0e209h)		;85c8   ; las otras dos fichas, cuando el jugador se mueve: 0xE40E + 1
 	and 00fh		;85cb
-	ret z			;85cd
+	ret z			;85cd   ; sin moverse, nada
 	ld hl,0e40eh		;85ce   ; apunta a el paso del recorrido que siguen las otras dos fichas
-	inc (hl)			;85d1
+	inc (hl)			;85d1   ; + 1
 	ld a,(0e410h)		;85d2   ; la segunda sigue el recorrido guardado en 0xE440
 	and a			;85d5
-	ret z			;85d6
-	ld hl,0e440h		;85d7
+	ret z			;85d6   ; sin la segunda, nada
+	ld hl,0e440h		;85d7   ; HL = su recorrido (0xE440)
 	ld de,0e404h		;85da   ; apunta a la y del jugador
-	call L_85FD		;85dd
+	call L_85FD		;85dd   ; lo guardado y lo de ahora (p02:85FD)
 	ld hl,0e414h		;85e0
-	ld (hl),c			;85e3
+	ld (hl),c			;85e3   ; 0xE414 = C (su y), 0xE416 = B (su x)
 	inc hl			;85e4
 	inc hl			;85e5
 	ld (hl),b			;85e6
 	ld a,(0e420h)		;85e7   ; y la tercera el de 0xE450
 	and a			;85ea
-	ret z			;85eb
+	ret z			;85eb   ; sin la tercera, nada
 	ld hl,0e450h		;85ec
-	ld de,0e414h		;85ef
+	ld de,0e414h		;85ef   ; lo de la segunda
 	call L_85FD		;85f2
 	ld hl,0e424h		;85f5
-	ld (hl),c			;85f8
+	ld (hl),c			;85f8   ; 0xE424 = C, 0xE426 = B
 	inc hl			;85f9
 	inc hl			;85fa
 	ld (hl),b			;85fb
 	ret			;85fc
 L_85FD:
 	ld a,(0e40eh)		;85fd   ; el paso k (0xE40E & 7) del recorrido: C, B = lo guardado y se guarda lo de ahora
-	and 007h		;8600
+	and 007h		;8600   ; x 2
 	add a,a			;8602
 	call 04085h		;8603   ; hl_mas_a: HL = HL + A
-	ld c,(hl)			;8606
+	ld c,(hl)			;8606   ; C = la y guardada; se guarda la de ahora
 	ld a,(de)			;8607
 	ld (hl),a			;8608
 	inc hl			;8609
 	inc de			;860a
 	inc de			;860b
-	ld b,(hl)			;860c
+	ld b,(hl)			;860c   ; B = la x guardada; la de ahora
 	ld a,(de)			;860d
 	ld (hl),a			;860e
 	ret			;860f
 L_8610:
 	call 04537h		;8610   ; una ficha mas que dispara: en 0xE410 si esta libre, si no en 0xE420
 	ld hl,0e410h		;8613   ; apunta a la segunda ficha que dispara como el jugador
-	ld a,(hl)			;8616
+	ld a,(hl)			;8616   ; la segunda libre: p02:862F
 	and a			;8617
 	jr z,L_862F		;8618
 	ld hl,0e420h		;861a   ; la tercera solo si la segunda ya esta
 	ld a,(hl)			;861d
 	and a			;861e
-	ret nz			;861f
-	ld (hl),001h		;8620
+	ret nz			;861f   ; con las dos, nada
+	ld (hl),001h		;8620   ; la tercera, en uso
 	ld a,(0e414h)		;8622   ; la tercera sale donde esta la segunda
-	ld e,a			;8625
+	ld e,a			;8625   ; E = la y de la segunda, D = su x
 	ld a,(0e416h)		;8626
 	ld d,a			;8629
-	ld bc,0e450h		;862a
+	ld bc,0e450h		;862a   ; BC = su recorrido (0xE450)
 	jr L_8637		;862d
 L_862F:
 	ld (hl),001h		;862f   ; la segunda sale donde esta el jugador
 	call 04537h		;8631
-	ld bc,0e440h		;8634
+	ld bc,0e440h		;8634   ; BC = el recorrido de la segunda (0xE440)
 L_8637:
 	inc l			;8637   ; su y y su x
 	inc l			;8638
@@ -1017,28 +1017,28 @@ L_864A:
 L_864F:
 	ld c,000h		;864f   ; con el jugador vivo, el dibujo y el color cambian cada 8 cuadros
 	ld a,(0e400h)		;8651   ; lee el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
-	and a			;8654
+	and a			;8654   ; sin jugador, nada
 	ret z			;8655
 	jp m,L_8667		;8656
 	ld a,(0e203h)		;8659   ; lee la cuenta de cuadros del juego
-	and 008h		;865c
+	and 008h		;865c   ; el dibujo 0 u 8 (0xE407)
 	ld (0e407h),a		;865e
-	add a,004h		;8661
+	add a,004h		;8661   ; y el color 4 o 0x0C (0xE409)
 	ld (0e409h),a		;8663
 	ret			;8666
 L_8667:
 	ld hl,0e300h		;8667   ; con el bit 7 (tocado): 0xE300 cuenta; al acabar, p02:868F
-	dec (hl)			;866a
+	dec (hl)			;866a   ; 0xE300 - 1
 	jr z,L_868F		;866b
 L_866D:
 	ld a,(0e24eh)		;866d   ; el dibujo de la tabla 0x8694 (0x8698 con el personaje 1) segun la cuenta
 	ld hl,08694h		;8670
-	dec a			;8673
+	dec a			;8673   ; personaje 1
 	jr nz,L_8679		;8674
 	ld hl,08698h		;8676
 L_8679:
 	ld a,(0e300h)		;8679   ; lee la cuenta de cuadros del jugador tocado
-	rra			;867c
+	rra			;867c   ; / 8
 	rra			;867d
 	rra			;867e
 	and 007h		;867f
@@ -1050,7 +1050,7 @@ L_8679:
 	ret			;868e
 L_868F:
 	xor a			;868f   ; 0xE213 = 0
-	ld (0e213h),a		;8690
+	ld (0e213h),a		;8690   ; 0xE213 = 0
 	ret			;8693
 
 ; ----------------------------------------------------------------------
@@ -1076,32 +1076,32 @@ L_86AC:
 	ld a,(ix+000h)		;86ac   ; si la ficha esta, su dibujo
 	and a			;86af
 	ret z			;86b0
-	ld a,(0e40dh)		;86b1
+	ld a,(0e40dh)		;86b1   ; 0xE40D & 8
 	and 008h		;86b4
 	ld c,010h		;86b6   ; 0x10 o 0x14 cada 8 cuadros
 	jr z,L_86BC		;86b8
 	ld c,014h		;86ba
 L_86BC:
-	ld (ix+007h),c		;86bc
+	ld (ix+007h),c		;86bc   ; IX+07 = C
 	ret			;86bf
 L_86C0:
 	call L_86C5		;86c0   ; los sprites del jugador y de las otras dos
 	jr L_86FB		;86c3
 L_86C5:
 	call 04537h		;86c5   ; el del jugador en 0xEB00: y, x, dibujo y color de 0xE407
-	ld c,e			;86c8
+	ld c,e			;86c8   ; C = la y, B = la x
 	ld b,d			;86c9
 	ld hl,0eb00h		;86ca   ; apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 	ld de,0e407h		;86cd
-	call L_86EE		;86d0
+	call L_86EE		;86d0   ; el del jugador
 	ld a,(0e436h)		;86d3   ; con 0xE400 = 2 (y 0xE436 distinto de 5), otro mas abajo: x + 8 (+4 con el personaje 4)
-	cp 005h		;86d6
+	cp 005h		;86d6   ; con el efecto 5, sin el otro
 	jr z,L_86EE		;86d8
 	ld a,(0e400h)		;86da   ; lee el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
-	cp 002h		;86dd
+	cp 002h		;86dd   ; sin barrera, sin el otro
 	jr nz,L_86EE		;86df
 	ld a,(0e24eh)		;86e1   ; lee el personaje (de 0 a 4; se elige en p01:64C7)
-	cp 004h		;86e4
+	cp 004h		;86e4   ; personaje 4: 4; los demas 8
 	ld a,008h		;86e6
 	jr nz,L_86EC		;86e8
 	ld a,004h		;86ea
@@ -1159,24 +1159,24 @@ L_8726:
 	ret			;872c
 L_872D:
 	ld a,(0e229h)		;872d   ; el jugador tocado (salvo con 0xE229): 0xE400 = 0xFF
-	and a			;8730
+	and a			;8730   ; con 0xE229, nada
 	ret nz			;8731
 	ld hl,0e400h		;8732   ; apunta a el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
 	ld a,(hl)			;8735
 	and a			;8736
-	ret m			;8737
+	ret m			;8737   ; ya tocado, nada
 	ld (hl),0ffh		;8738
 	xor a			;873a   ; se pierden las otras dos fichas, 0xE40B, 0xE40A y 0xE274
 	ld (0e407h),a		;873b
 	ld (0e410h),a		;873e   ; guarda la segunda ficha que dispara como el jugador
 	ld (0e420h),a		;8741   ; guarda la tercera ficha que dispara como el jugador
-	ld (0e40bh),a		;8744
-	ld (0e40ah),a		;8747
-	ld (0e274h),a		;874a
+	ld (0e40bh),a		;8744   ; 0xE40B = 0
+	ld (0e40ah),a		;8747   ; 0xE40A = 0
+	ld (0e274h),a		;874a   ; 0xE274 = 0
 	ld a,008h		;874d   ; el color 8 y la cuenta 0xE300 (0x1F, 0x27 con el personaje 1)
-	ld (0e408h),a		;874f
+	ld (0e408h),a		;874f   ; 0xE408 = 8
 	ld a,(0e24eh)		;8752   ; lee el personaje (de 0 a 4; se elige en p01:64C7)
-	dec a			;8755
+	dec a			;8755   ; personaje 1: 0x27; los demas 0x1F
 	ld a,01fh		;8756
 	jr nz,L_875C		;8758
 	ld a,027h		;875a
@@ -1187,7 +1187,7 @@ L_875C:
 	jp 04251h		;8765   ; sonido_0A: pide el sonido 0x0A
 L_8768:
 	ld a,(0e241h)		;8768   ; el final de la fase: la rutina de cada fase (tabla de detras)
-	dec a			;876b
+	dec a			;876b   ; la fase - 1
 	call 0408fh		;876c   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -1207,33 +1207,33 @@ DATA_tabla_876F:
 L_8781:
 	ld a,(0e245h)		;8781   ; fase 1, segun 0xE245: 0 espera a que el scroll llegue al final (0xE327)
 	dec a			;8784
-	jr z,L_87C6		;8785
+	jr z,L_87C6		;8785   ; paso 1: p02:87C6
 L_8787:
 	dec a			;8787
-	jr z,L_87DB		;8788
+	jr z,L_87DB		;8788   ; paso 2: p02:87DB
 	dec a			;878a
-	jp z,L_8932		;878b
+	jp z,L_8932		;878b   ; paso 3: p02:8932
 	ld a,(0e327h)		;878e   ; lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	or a			;8791
 	ret z			;8792
 	call L_8874		;8793   ; llega: el paso siguiente, 0xE333 = 0x258 y lo que sale (0xE340) = 2
 	ld hl,00258h		;8796
 	ld (0e333h),hl		;8799
-	ld l,002h		;879c
+	ld l,002h		;879c   ; L = 2
 L_879E:
 	xor a			;879e   ; 0xE345 y 0xE342 a 0, 0xE340 = L, 0xE34D = 1 y 0xE343 = 8
 	ld (0e345h),a		;879f   ; guarda 1 cuando el jefe ha caido
-	ld (0e342h),a		;87a2
-	ld h,a			;87a5
+	ld (0e342h),a		;87a2   ; 0xE342 = 0
+	ld h,a			;87a5   ; 0xE340 = L y 0xE341 (su paso) = 0
 	ld (0e340h),hl		;87a6   ; guarda el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n) y el byte siguiente (16 bits)
-	ld a,001h		;87a9
+	ld a,001h		;87a9   ; 0xE34D = 1
 	ld (0e34dh),a		;87ab
-	ld a,008h		;87ae
+	ld a,008h		;87ae   ; 0xE343 = 8
 	ld (0e343h),a		;87b0
 	ld a,(0e340h)		;87b3   ; salvo con 0xE340 = 2 o de 8 en adelante, el caracter que choca = el byte 0x8945 + 0xE340
 	cp 008h		;87b6
 	ret nc			;87b8
-	cp 002h		;87b9
+	cp 002h		;87b9   ; con el 2, nada
 	ret z			;87bb
 	ld hl,l8945h		;87bc
 	call 044fch		;87bf   ; byte_de_hl: A = el byte HL + A
@@ -1246,65 +1246,65 @@ L_87C6:
 	xor a			;87cb
 	ld (0e327h),a		;87cc   ; guarda 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	ld (0e345h),a		;87cf   ; guarda 1 cuando el jefe ha caido
-	ld hl,0017fh		;87d2
+	ld hl,0017fh		;87d2   ; 0xE325 = 0x17F
 	ld (0e325h),hl		;87d5
 	jp L_8874		;87d8
 L_87DB:
 	ld a,(0e327h)		;87db   ; paso 2: al volver a llegar, lo que sale = 1
 	or a			;87de
 	ret z			;87df
-	ld l,001h		;87e0
+	ld l,001h		;87e0   ; L = 1
 	call L_879E		;87e2
 	jp L_8874		;87e5
 L_87E8:
-	ld a,(0e245h)		;87e8   ; fase 2: espera a que 0xE244 sea 0x60 o mas; antes, p01:7107
-	dec a			;87eb
+	ld a,(0e245h)		;87e8   ; fase 2, segun 0xE245: 0 espera a que el scroll tenga 0xE244 distinto de 0 y 0xE243 de 0x60 en adelante
+	dec a			;87eb   ; paso 1: p02:8816
 	jr z,L_8816		;87ec
-	dec a			;87ee
+	dec a			;87ee   ; paso 2: p02:8829
 	jr z,L_8829		;87ef
-	dec a			;87f1
+	dec a			;87f1   ; paso 3: p02:8932
 	jp z,L_8932		;87f2
-	ld hl,0e244h		;87f5
+	ld hl,0e244h		;87f5   ; el byte alto del scroll, distinto de 0
 	ld a,(hl)			;87f8
 	or a			;87f9
 	ret z			;87fa
 	dec hl			;87fb
 	ld a,(hl)			;87fc
-	cp 060h		;87fd
+	cp 060h		;87fd   ; y el bajo, de 0x60 en adelante
 	ret c			;87ff
-	call 07107h		;8800
+	call 07107h		;8800   ; entonces p01:7107 cada cuadro
 	ld a,(0e327h)		;8803   ; lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	or a			;8806
 	ret z			;8807
 	call L_8874		;8808   ; al llegar, 0xE3E6 = 8 y 0xE3E7 = 0xA0
 	ld a,008h		;880b
 	ld (0e3e6h),a		;880d
-	ld a,0a0h		;8810
+	ld a,0a0h		;8810   ; 0xE3E7 = 0xA0
 	ld (0e3e7h),a		;8812
 	ret			;8815
 L_8816:
 	ld a,(0e3e6h)		;8816   ; paso 1: al acabar 0xE3E6, el final 0x40 mas alla (p02:892A)
 	or a			;8819
-	jp nz,07107h		;881a
+	jp nz,07107h		;881a   ; mientras, p01:7107
 	ld (0e327h),a		;881d   ; guarda 1 cuando el scroll llega a 0xE325 (el final de la fase)
-	ld de,00040h		;8820
+	ld de,00040h		;8820   ; DE = 0x40
 	call L_892A		;8823
 	jp L_8874		;8826
 L_8829:
 	ld a,(0e327h)		;8829   ; paso 2: lo que sale = 3
 	or a			;882c
 	ret z			;882d
-	ld l,003h		;882e
+	ld l,003h		;882e   ; L = 3
 	call L_879E		;8830
 	jr L_8874		;8833
 L_8835:
 	ld a,(0e245h)		;8835   ; fase 3: al llegar, 0xE3E0 = 1, 0xE3E1 = 0 y 0xE3E2 = 0x20
 	dec a			;8838
-	jr z,L_8858		;8839
+	jr z,L_8858		;8839   ; paso 1: p02:8858
 	dec a			;883b
-	jr z,L_886A		;883c
+	jr z,L_886A		;883c   ; paso 2: p02:886A
 	dec a			;883e
-	jp z,L_8932		;883f
+	jp z,L_8932		;883f   ; paso 3: p02:8932
 	ld a,(0e327h)		;8842   ; lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	or a			;8845
 	ret z			;8846
@@ -1322,14 +1322,14 @@ L_8858:
 	ret nz			;885c
 	xor a			;885d
 	ld (0e327h),a		;885e   ; guarda 1 cuando el scroll llega a 0xE325 (el final de la fase)
-	ld de,00020h		;8861
+	ld de,00020h		;8861   ; DE = 0x20
 	call L_892A		;8864
 	jp L_8874		;8867
 L_886A:
 	ld a,(0e327h)		;886a   ; paso 2: lo que sale = 4
 	or a			;886d
 	ret z			;886e
-	ld l,004h		;886f
+	ld l,004h		;886f   ; L = 4
 	call L_879E		;8871
 L_8874:
 	ld hl,0e245h		;8874   ; 0xE245 + 1
@@ -1338,18 +1338,18 @@ L_8874:
 L_8879:
 	ld a,(0e245h)		;8879   ; fase 4: al llegar, 0xE3E8 = 1 y p01:70D8
 	dec a			;887c
-	jr z,L_8896		;887d
+	jr z,L_8896		;887d   ; paso 1: p02:8896
 	dec a			;887f
-	jr z,L_88A8		;8880
+	jr z,L_88A8		;8880   ; paso 2: p02:88A8
 	dec a			;8882
-	jp z,L_8932		;8883
+	jp z,L_8932		;8883   ; paso 3: p02:8932
 	ld a,(0e327h)		;8886   ; lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	or a			;8889
 	ret z			;888a
 	call L_8874		;888b
 	ld a,001h		;888e
-	ld (0e3e8h),a		;8890
-	jp 070d8h		;8893
+	ld (0e3e8h),a		;8890   ; 0xE3E8 = 1
+	jp 070d8h		;8893   ; y p01:70D8
 L_8896:
 	ld a,(0e3e8h)		;8896   ; paso 1: al acabar 0xE3E8, el final 0x20 mas alla
 	or a			;8899
@@ -1357,65 +1357,65 @@ L_8896:
 L_889B:
 	xor a			;889b
 	ld (0e327h),a		;889c   ; guarda 1 cuando el scroll llega a 0xE325 (el final de la fase)
-	ld de,00020h		;889f
+	ld de,00020h		;889f   ; DE = 0x20
 	call L_892A		;88a2
 	jp L_8874		;88a5
 L_88A8:
 	ld a,(0e327h)		;88a8   ; paso 2: lo que sale = 5
 	or a			;88ab
 	ret z			;88ac
-	ld l,005h		;88ad
+	ld l,005h		;88ad   ; L = 5
 	call L_879E		;88af
 	jr L_8874		;88b2
 L_88B4:
 	ld a,(0e245h)		;88b4   ; fase 5: lo que sale = 6
 	dec a			;88b7
-	jp z,L_8932		;88b8
+	jp z,L_8932		;88b8   ; paso 1: p02:8932
 	ld a,(0e327h)		;88bb   ; lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	or a			;88be
 	ret z			;88bf
-	ld l,006h		;88c0
+	ld l,006h		;88c0   ; L = 6
 	call L_879E		;88c2
 	jr L_8874		;88c5
 L_88C7:
 	ld a,(0e245h)		;88c7   ; fase 6: al llegar, 0xE3EA = 1
 	dec a			;88ca
-	jr z,L_88E0		;88cb
+	jr z,L_88E0		;88cb   ; paso 1: p02:88E0
 	dec a			;88cd
-	jr z,L_88E7		;88ce
+	jr z,L_88E7		;88ce   ; paso 2: p02:88E7
 	dec a			;88d0
-	jp z,L_8932		;88d1
+	jp z,L_8932		;88d1   ; paso 3: p02:8932
 	ld a,(0e327h)		;88d4   ; lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	or a			;88d7
 	ret z			;88d8
 	ld a,001h		;88d9
-	ld (0e3eah),a		;88db
+	ld (0e3eah),a		;88db   ; 0xE3EA = 1
 	jr L_8874		;88de
 L_88E0:
 	ld a,(0e3eah)		;88e0   ; paso 1: al acabar 0xE3EA, el final 0x20 mas alla
 	and a			;88e3
 	ret nz			;88e4
-	jr L_889B		;88e5
+	jr L_889B		;88e5   ; el final 0x20 mas alla (p02:889B)
 L_88E7:
 	ld a,(0e327h)		;88e7   ; paso 2: lo que sale = 7
 	or a			;88ea
 	ret z			;88eb
-	ld l,007h		;88ec
+	ld l,007h		;88ec   ; L = 7
 	call L_879E		;88ee
 	jr L_8874		;88f1
 L_88F3:
 	ld a,(0e245h)		;88f3   ; fase 7: lo que sale = 1
 	dec a			;88f6
-	jr z,L_8932		;88f7
+	jr z,L_8932		;88f7   ; paso 1: p02:8932
 	ld a,(0e327h)		;88f9   ; lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	or a			;88fc
 	ret z			;88fd
-	ld l,001h		;88fe
+	ld l,001h		;88fe   ; L = 1
 L_8900:
 	ld h,000h		;8900   ; 0xE346 = L, 0xE342 = 0 y el paso siguiente
-	ld (0e346h),hl		;8902
+	ld (0e346h),hl		;8902   ; 0xE346 = L, 0xE347 = 0
 	xor a			;8905
-	ld (0e342h),a		;8906
+	ld (0e342h),a		;8906   ; 0xE342 = 0
 	jp L_8874		;8909
 L_890C:
 	ld a,(0e245h)		;890c   ; fase 8: al llegar, 0xE346 = 2
@@ -1424,7 +1424,7 @@ L_890C:
 	ld a,(0e327h)		;8912   ; lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	or a			;8915
 	ret z			;8916
-	ld l,002h		;8917
+	ld l,002h		;8917   ; L = 2
 	jr L_8900		;8919
 L_891B:
 	ld a,(0e245h)		;891b   ; fase 9: al llegar, 0xE346 = 3
@@ -1433,20 +1433,20 @@ L_891B:
 	ld a,(0e327h)		;8921   ; lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	or a			;8924
 	ret z			;8925
-	ld l,003h		;8926
+	ld l,003h		;8926   ; L = 3
 	jr L_8900		;8928
 L_892A:
 	ld hl,(0e325h)		;892a   ; el final de la fase (0xE325) DE mas alla
-	add hl,de			;892d
+	add hl,de			;892d   ; + DE
 	ld (0e325h),hl		;892e
 	ret			;8931
 L_8932:
 	ld a,(0e342h)		;8932   ; el ultimo paso: cuando 0xE342 vuelve a 1 y el jugador sigue vivo
 	and a			;8935
-	ret z			;8936
+	ret z			;8936   ; sin 0xE342, nada
 	ld a,(0e400h)		;8937   ; lee el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
 	and a			;893a
-	ret m			;893b
+	ret m			;893b   ; con el jugador tocado (bit 7), nada
 	xor a			;893c   ; 0xE342 = 0 y 0xE21B = 1: la fase acabada
 	ld (0e342h),a		;893d
 	ld a,001h		;8940
@@ -1469,24 +1469,24 @@ DATA_por_A_8946:
 
 L_894D:
 	ld ix,0e500h		;894d   ; las 12 fichas de 0xE500, una tras otra
-	ld b,00ch		;8951
+	ld b,00ch		;8951   ; B = 12
 L_8953:
 	push bc			;8953
 	ld a,(ix+000h)		;8954   ; lee el tipo de la ficha (0: libre)
 	and a			;8957
-	jr z,L_8973		;8958
+	jr z,L_8973		;8958   ; libre: la siguiente
 	call L_897C		;895a   ; con 0xE436 = 3 solo se mueven las del tipo 0x0F
-	jr c,L_8973		;895d
+	jr c,L_8973		;895d   ; con 0xE436 = 3: la siguiente
 	call L_898D		;895f   ; la rutina de su tipo
 	ld a,(ix+000h)		;8962   ; lee el tipo de la ficha (0: libre)
 	or a			;8965
-	jr z,L_8973		;8966
+	jr z,L_8973		;8966   ; liberada: la siguiente
 	call L_8A02		;8968   ; con el scroll (p02:8A02), con su velocidad (p02:8A80, p02:8A1E)
-	jr c,L_8973		;896b
+	jr c,L_8973		;896b   ; con acarreo, no se mueve con su velocidad
 	call L_8A80		;896d
 	call L_8A1E		;8970
 L_8973:
-	ld bc,00040h		;8973
+	ld bc,00040h		;8973   ; la siguiente (0x40 bytes)
 	add ix,bc		;8976
 	pop bc			;8978
 	djnz L_8953		;8979
@@ -1670,7 +1670,7 @@ L_8AF8:
 	and b			;8afe
 	ret nz			;8aff
 	ld a,(ix+01fh)		;8b00   ; lee el paso de la animacion
-	inc a			;8b03
+	inc a			;8b03   ; el paso siguiente; al llegar a C, el 0
 	cp c			;8b04
 	jr c,L_8B08		;8b05
 	xor a			;8b07
@@ -1694,11 +1694,11 @@ L_8B20:
 	ret			;8b27
 L_8B28:
 	ld hl,0e8c0h		;8b28   ; crea una ficha en 0xE500: E = la y, D = la x, A = el tipo, C y B
-	ld (hl),e			;8b2b
+	ld (hl),e			;8b2b   ; 0xE8C0 = E (y), 0xE8C1 = D (x)
 	inc l			;8b2c
 	ld (hl),d			;8b2d
 	inc l			;8b2e
-	ld (hl),a			;8b2f
+	ld (hl),a			;8b2f   ; 0xE8C2 = A (el tipo), 0xE8C3 = C, 0xE8C4 = B
 	inc l			;8b30
 	ld (hl),c			;8b31
 	inc l			;8b32
@@ -1706,11 +1706,11 @@ L_8B28:
 	xor a			;8b34   ; 0xE8C5 = 0 y busca una libre
 	ld (0e8c5h),a		;8b35
 	ld hl,0e500h		;8b38   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
-	ld b,00ch		;8b3b
+	ld b,00ch		;8b3b   ; las 12 fichas (0x40 bytes)
 	ld de,00040h		;8b3d
 	xor a			;8b40
 L_8B41:
-	cp (hl)			;8b41
+	cp (hl)			;8b41   ; la primera libre (tipo 0)
 	jr z,L_8B49		;8b42
 	add hl,de			;8b44
 	djnz L_8B41		;8b45
@@ -1718,70 +1718,70 @@ L_8B41:
 	ret			;8b48
 L_8B49:
 	push hl			;8b49   ; DE = su plantilla: 0x8D0E + 4 x tipo
-	ld a,(0e8c2h)		;8b4a
+	ld a,(0e8c2h)		;8b4a   ; HL = el tipo
 	ld l,a			;8b4d
 	ld h,000h		;8b4e
 	ld e,l			;8b50
 	ld d,h			;8b51
-	add hl,hl			;8b52
+	add hl,hl			;8b52   ; x 4
 	add hl,hl			;8b53
 	ld de,08d0eh		;8b54
 	add hl,de			;8b57
 	ex de,hl			;8b58
 	pop hl			;8b59
 	push de			;8b5a
-	ld de,(0e8c0h)		;8b5b
+	ld de,(0e8c0h)		;8b5b   ; DE = (y, x)
 	exx			;8b5f
 	ld hl,0e8c7h		;8b60   ; 0xE8C7 + 1
-	inc (hl)			;8b63
+	inc (hl)			;8b63   ; una mas en uso
 	exx			;8b64
 	push hl			;8b65   ; IX = la ficha; 0xE8C5 = el tipo
 	pop ix		;8b66
-	ld a,(0e8c2h)		;8b68
+	ld a,(0e8c2h)		;8b68   ; 0xE8C5 = el tipo
 	ld (0e8c5h),a		;8b6b
 	ld (hl),a			;8b6e   ; tipo, y y x; lo demas a 0
 	inc l			;8b6f
-	xor a			;8b70
+	xor a			;8b70   ; IX+01 a IX+03 = 0
 	ld (hl),a			;8b71
 	inc l			;8b72
 	ld (hl),a			;8b73
 	inc l			;8b74
 	ld (hl),a			;8b75
 	inc l			;8b76
-	ld (hl),e			;8b77
+	ld (hl),e			;8b77   ; IX+04 = y, IX+05 = 0, IX+06 = x
 	inc l			;8b78
 	ld (hl),a			;8b79
 	inc l			;8b7a
 	ld (hl),d			;8b7b
-	ld de,00005h		;8b7c   ; de la plantilla: IX+0C, IX+0D = C, IX+0E
+	ld de,00005h		;8b7c   ; de la plantilla: IX+0B (las marcas) = su byte 0, IX+0C = C, IX+0D (los golpes) = su byte 1
 	add hl,de			;8b7f
 	ex de,hl			;8b80
 	pop hl			;8b81
-	ldi		;8b82
-	ld a,(0e8c3h)		;8b84
+	ldi		;8b82   ; IX+0B = el byte 0 de la plantilla
+	ld a,(0e8c3h)		;8b84   ; IX+0C = C
 	ld (de),a			;8b87
 	inc e			;8b88
-	ldi		;8b89
+	ldi		;8b89   ; IX+0D = el byte 1
 	inc hl			;8b8b
-	xor a			;8b8c   ; con el bit 6 de la plantilla, IX+0F = p02:8C4A
+	xor a			;8b8c   ; con el bit 6 de su byte 3, IX+0E = la espera de p02:8C4A (0 sin el)
 	bit 6,(hl)		;8b8d
 	dec hl			;8b8f
 	call nz,L_8C4A		;8b90
-	ld (de),a			;8b93
+	ld (de),a			;8b93   ; IX+0E
 	inc e			;8b94
-	ld a,(0e8c4h)		;8b95   ; IX+10 = B e IX+11 = 7
+	ld a,(0e8c4h)		;8b95   ; IX+0F = B e IX+10 = 7
 	ld (de),a			;8b98
 	inc e			;8b99
-	ld a,007h		;8b9a
+	ld a,007h		;8b9a   ; IX+10 = 7
 	ld (de),a			;8b9c
 	ld a,005h		;8b9d
 	call 0408ah		;8b9f   ; de_mas_a: DE = DE + A
 	ld a,(0e8c2h)		;8ba2   ; los tipos 1, 4 y 7 cuentan en un grupo (IX+15 = 1, IX+16 = 0xE8CE)
-	cp 00fh		;8ba5
+	cp 00fh		;8ba5   ; los tipos 0x0F y 0x15, sin grupo
 	jr z,L_8BC7		;8ba7
 	cp 015h		;8ba9
 	jr z,L_8BC7		;8bab
-	xor a			;8bad
+	xor a			;8bad   ; IX+15 = 0
 	ld (de),a			;8bae
 	ld a,(0e8c2h)		;8baf
 	cp 001h		;8bb2
@@ -1794,7 +1794,7 @@ L_8BBE:
 	ld a,001h		;8bbe   ; IX+15 = 1: cuenta en el grupo 0xE8CE
 	ld (de),a			;8bc0
 	inc e			;8bc1
-	ld a,(0e8ceh)		;8bc2
+	ld a,(0e8ceh)		;8bc2   ; IX+16 = 0xE8CE
 	ld (de),a			;8bc5
 	dec e			;8bc6
 L_8BC7:
@@ -1802,20 +1802,20 @@ L_8BC7:
 	inc e			;8bc8
 	xor a			;8bc9
 	ld (de),a			;8bca
-	ld a,005h		;8bcb
+	ld a,005h		;8bcb   ; DE = IX+1C
 	call 0408ah		;8bcd   ; de_mas_a: DE = DE + A
-	ldi		;8bd0   ; IX+1D = la cifra baja del ultimo byte de la plantilla
-	ld a,(hl)			;8bd2
+	ldi		;8bd0   ; IX+1C (el dibujo) = el byte 2 de la plantilla
+	ld a,(hl)			;8bd2   ; IX+1D = la cifra baja del byte 3
 	and 00fh		;8bd3
 	ld (de),a			;8bd5
 	inc e			;8bd6
 	inc e			;8bd7
-	xor a			;8bd8
+	xor a			;8bd8   ; IX+1F = 0
 	ld (de),a			;8bd9
 	ld a,(0e8c3h)		;8bda   ; con C distinto de 0, IX+1D = 8
 	and a			;8bdd
 	jr z,L_8BE4		;8bde
-	ld (ix+01dh),008h		;8be0
+	ld (ix+01dh),008h		;8be0   ; IX+1D = 8
 L_8BE4:
 	ld a,(0e8c2h)		;8be4   ; y la rutina de crear de su tipo (tabla de detras)
 	dec a			;8be7
@@ -2062,39 +2062,39 @@ L_8DF6:
 	ret			;8e05
 L_8E06:
 	ld ix,0e500h		;8e06   ; y los devuelve al escenario
-	ld b,00ch		;8e0a
+	ld b,00ch		;8e0a   ; las 12 fichas
 L_8E0C:
 	push bc			;8e0c
 	bit 0,(ix+00bh)		;8e0d   ; mira el bit 0 de las marcas (bit 7: se ve; bit 0: va al escenario)
-	jr z,L_8E41		;8e11
+	jr z,L_8E41		;8e11   ; sin esa marca, o libre, la siguiente
 	ld a,(ix+000h)		;8e13   ; lee el tipo de la ficha (0: libre)
 	and a			;8e16
 	jr z,L_8E41		;8e17
 	ld a,(ix+006h)		;8e19   ; lee la x
 	ld h,a			;8e1c
-	cp 0f8h		;8e1d
+	cp 0f8h		;8e1d   ; con la x de 0xF8 en adelante, no
 	jr nc,L_8E41		;8e1f
 	ld l,(ix+004h)		;8e21   ; lee la y
-	call 05168h		;8e24
-	ex de,hl			;8e27
-	ld bc,00202h		;8e28
-	push ix		;8e2b
+	call 05168h		;8e24   ; su sitio en el escenario (p00:5168)
+	ex de,hl			;8e27   ; DE = ese sitio
+	ld bc,00202h		;8e28   ; 2 x 2 caracteres
+	push ix		;8e2b   ; HL = la ficha + 0x30 (los 4 que guarda)
 	pop hl			;8e2d
 	ld a,l			;8e2e
 	add a,030h		;8e2f
 	ld l,a			;8e31
 L_8E32:
-	push bc			;8e32
+	push bc			;8e32   ; cada fila, 2 bytes
 	push de			;8e33
 	ld b,000h		;8e34
 	ldir		;8e36
 	pop de			;8e38
-	ld a,020h		;8e39
+	ld a,020h		;8e39   ; la fila siguiente (+ 0x20)
 	call 0408ah		;8e3b   ; de_mas_a: DE = DE + A
 	pop bc			;8e3e
 	djnz L_8E32		;8e3f
 L_8E41:
-	ld bc,00040h		;8e41
+	ld bc,00040h		;8e41   ; la ficha siguiente (0x40 bytes)
 	add ix,bc		;8e44
 	pop bc			;8e46
 	djnz L_8E0C		;8e47
@@ -2102,32 +2102,32 @@ L_8E41:
 L_8E4A:
 	ld a,(0e436h)		;8e4a   ; los 9 disparos de los enemigos: se mueven con su velocidad
 	cp 003h		;8e4d
-	ret z			;8e4f
+	ret z			;8e4f   ; con el efecto 3, quietos
 	ld ix,0e800h		;8e50   ; apunta a los disparos de los enemigos: 9 fichas de 0x10 bytes, hacia el jugador (p02:8EDC)
-	ld b,009h		;8e54
+	ld b,009h		;8e54   ; B = 9
 L_8E56:
-	ld a,(ix+000h)		;8e56
+	ld a,(ix+000h)		;8e56   ; cada uno en uso y sin el bit 7
 	and a			;8e59
 	jr z,L_8E6F		;8e5a
 	jp m,L_8E6F		;8e5c
 	call L_8A42		;8e5f   ; al salirse (o con la x de 0xF0 en adelante), se liberan
 	jr nc,L_8E6B		;8e62
-	ld a,(ix+006h)		;8e64
+	ld a,(ix+006h)		;8e64   ; dentro, con la x por debajo de 0xF0, sigue
 	cp 0f0h		;8e67
 	jr c,L_8E6F		;8e69
 L_8E6B:
-	ld (ix+000h),000h		;8e6b
+	ld (ix+000h),000h		;8e6b   ; se libera
 L_8E6F:
-	ld de,00010h		;8e6f
+	ld de,00010h		;8e6f   ; el siguiente (0x10 bytes)
 	add ix,de		;8e72
 	djnz L_8E56		;8e74
 	ret			;8e76
 L_8E77:
 	ld a,(0e340h)		;8e77   ; sin 0xE340, los que chocan con el escenario se liberan
 	and a			;8e7a
-	ret nz			;8e7b
+	ret nz			;8e7b   ; con jefe, no
 	ld ix,0e800h		;8e7c   ; apunta a los disparos de los enemigos: 9 fichas de 0x10 bytes, hacia el jugador (p02:8EDC)
-	ld b,009h		;8e80
+	ld b,009h		;8e80   ; B = 9
 L_8E82:
 	ld a,(ix+000h)		;8e82   ; cada disparo de los enemigos
 	and a			;8e85
@@ -2135,44 +2135,44 @@ L_8E82:
 	jp m,L_8E94		;8e88
 	call L_8E9C		;8e8b   ; si choca con el escenario, se libera
 	jr nc,L_8E94		;8e8e
-	ld (ix+000h),000h		;8e90
+	ld (ix+000h),000h		;8e90   ; se libera
 L_8E94:
-	ld de,00010h		;8e94
+	ld de,00010h		;8e94   ; el siguiente (0x10 bytes)
 	add ix,de		;8e97
 	djnz L_8E82		;8e99
 	ret			;8e9b
 L_8E9C:
 	ld l,(ix+004h)		;8e9c   ; acarreo si el caracter en su sitio choca
-	ld h,(ix+006h)		;8e9f
+	ld h,(ix+006h)		;8e9f   ; su sitio (y, x) en el escenario
 	call 05168h		;8ea2
 	ld a,(0e330h)		;8ea5   ; lee el primer caracter del escenario que choca (el byte 0x58DF + fase)
-	dec a			;8ea8
+	dec a			;8ea8   ; acarreo con el caracter de 0xE330 en adelante
 	cp (hl)			;8ea9
 	ret			;8eaa
 L_8EAB:
 	dec (ix+00eh)		;8eab   ; cada IX+0E cuadros, un disparo hacia el jugador
-	ret nz			;8eae
+	ret nz			;8eae   ; al acabar
 L_8EAF:
 	ld hl,0e380h		;8eaf   ; con 0xE380 ya puesto este cuadro, otra vez en el siguiente
-	ld a,(hl)			;8eb2
+	ld a,(hl)			;8eb2   ; ya hubo uno este cuadro (0xE380)
 	and a			;8eb3
 	jr z,L_8EBB		;8eb4
-	ld (ix+00eh),001h		;8eb6
+	ld (ix+00eh),001h		;8eb6   ; IX+0E = 1: lo intenta en el siguiente
 	ret			;8eba
 L_8EBB:
 	call L_8EC1		;8ebb   ; desde la ficha y la espera siguiente
-	jp L_8C43		;8ebe
+	jp L_8C43		;8ebe   ; y la espera siguiente (p02:8C43)
 L_8EC1:
-	ld e,(ix+004h)		;8ec1
+	ld e,(ix+004h)		;8ec1   ; E = su y, D = su x
 	ld d,(ix+006h)		;8ec4
 	jp L_8EDC		;8ec7
 L_8ECA:
 	ld (0e8d4h),bc		;8eca   ; un disparo con la velocidad BC/HL ya hecha, desde (y + 8, x)
 	ld (0e8d6h),hl		;8ece   ; guarda la velocidad en x calculada (16 bits)
-	ld a,e			;8ed1
+	ld a,e			;8ed1   ; E = y + 8
 	add a,008h		;8ed2
 	ld e,a			;8ed4
-	ld a,(0e8d0h)		;8ed5
+	ld a,(0e8d0h)		;8ed5   ; demasiado cerca (0xE8D0), no
 	and a			;8ed8
 	ret nz			;8ed9
 	jr L_8EFE		;8eda
@@ -2190,12 +2190,12 @@ L_8EE0:
 L_8EEC:
 	ld (0e8d1h),a		;8eec   ; guarda la rapidez del disparo que se calcula
 	push de			;8eef
-	call L_8F4E		;8ef0
+	call L_8F4E		;8ef0   ; la velocidad hacia el jugador (p02:8F4E)
 	pop de			;8ef3
 	ld a,(0e8d0h)		;8ef4   ; demasiado cerca (0xE8D0) o con 0xE8C6, no dispara
 	and a			;8ef7
 	ret nz			;8ef8
-	ld a,(0e8c6h)		;8ef9
+	ld a,(0e8c6h)		;8ef9   ; con 0xE8C6, no
 	and a			;8efc
 	ret nz			;8efd
 L_8EFE:
@@ -2203,42 +2203,42 @@ L_8EFE:
 	ld b,009h		;8f01
 L_8F03:
 	ld a,(hl)			;8f03   ; cada ficha de 0xE800: libre?
-	and a			;8f04
+	and a			;8f04   ; libre
 	jr z,L_8F0E		;8f05
 	ld a,010h		;8f07   ; la siguiente
 	add a,l			;8f09
 	ld l,a			;8f0a
-	djnz L_8F03		;8f0b
+	djnz L_8F03		;8f0b   ; los 9
 	ret			;8f0d
 L_8F0E:
 	ld a,001h		;8f0e   ; 0xE380 = 1; el disparo: tipo 1, y, x y la velocidad de 0xE8D4/0xE8D6
 	ld (0e380h),a		;8f10
-	ld (hl),a			;8f13
+	ld (hl),a			;8f13   ; IX+00 = 1
 	inc l			;8f14
 	inc l			;8f15
 	inc l			;8f16
-	xor a			;8f17
+	xor a			;8f17   ; IX+03 = 0, IX+04 = y
 	ld (hl),a			;8f18
 	inc l			;8f19
 	ld (hl),e			;8f1a
 	inc l			;8f1b
-	ld (hl),a			;8f1c
+	ld (hl),a			;8f1c   ; IX+05 = 0, IX+06 = x
 	inc l			;8f1d
 	ld (hl),d			;8f1e
 	inc l			;8f1f
 	ld de,(0e8d4h)		;8f20   ; lee la velocidad en y calculada (16 bits)
-	ld (hl),e			;8f24
+	ld (hl),e			;8f24   ; IX+07/08 = la velocidad en y
 	inc l			;8f25
 	ld (hl),d			;8f26
 	ld de,(0e8d6h)		;8f27   ; lee la velocidad en x calculada (16 bits)
 	inc l			;8f2b
-	ld (hl),e			;8f2c
+	ld (hl),e			;8f2c   ; IX+09/0A = la velocidad en x
 	inc l			;8f2d
 	ld (hl),d			;8f2e
 	inc l			;8f2f
 	ld (hl),02ch		;8f30   ; dibujo 0x2C, color 9 (0x0F con 0xE385)
 	inc l			;8f32
-	ld a,(0e385h)		;8f33
+	ld a,(0e385h)		;8f33   ; con 0xE385, el color 0x0F
 	or a			;8f36
 	ld a,009h		;8f37
 	jr z,L_8F3D		;8f39
@@ -2247,9 +2247,9 @@ L_8F3D:
 	ld (hl),a			;8f3d
 	ret			;8f3e
 L_8F3F:
-	ld (0e8d1h),a		;8f3f   ; la velocidad hacia el jugador con la direccion un poco al azar
-	call L_8FAB		;8f42
-	ld d,001h		;8f45
+	ld (0e8d1h),a		;8f3f   ; la velocidad hacia el jugador con rapidez A y la direccion tal cual
+	call L_8FAB		;8f42   ; dy y dx hasta el jugador (p02:8FAB)
+	ld d,001h		;8f45   ; D = 1: la direccion tal cual
 	jr $+12		;8f47
 
 ; ----------------------------------------------------------------------
@@ -2266,19 +2266,19 @@ DATA_ld_a_80_8F49:
 
 
 L_8F4B:
-	ld (0e8d1h),a		;8f4b   ; la velocidad hacia el jugador con rapidez A
+	ld (0e8d1h),a		;8f4b   ; la velocidad hacia el jugador con rapidez A y la direccion un poco al azar
 L_8F4E:
-	call L_8FAB		;8f4e
-	ld d,000h		;8f51
+	call L_8FAB		;8f4e   ; dy y dx hasta el jugador (p02:8FAB)
+	ld d,000h		;8f51   ; D = 0: con azar
 L_8F53:
 	ld a,(0e8d9h)		;8f53   ; E = la direccion (0xE8D9, de 0 a 0x3F); con D = 1, la de antes
 	ld e,a			;8f56
-	dec d			;8f57
+	dec d			;8f57   ; con D = 1, sin azar
 	jr z,L_8F75		;8f58
 	call 04544h		;8f5a   ; un azar de 0 a 15 que se suma (o se resta con el bit 6), entre 0 y 0x3F
-	ld b,a			;8f5d
+	ld b,a			;8f5d   ; B = el azar
 	and 00fh		;8f5e
-	bit 6,b		;8f60
+	bit 6,b		;8f60   ; con el bit 6, se resta (sin bajar de 0)
 	jr z,L_8F6D		;8f62
 	ld b,a			;8f64
 	ld a,c			;8f65
@@ -2289,7 +2289,7 @@ L_8F6A:
 	ld e,a			;8f6a
 	jr L_8F75		;8f6b
 L_8F6D:
-	add a,e			;8f6d
+	add a,e			;8f6d   ; sin el, se suma (hasta 0x3F)
 	cp 03fh		;8f6e
 	jr c,L_8F74		;8f70
 	ld a,03fh		;8f72
@@ -2298,39 +2298,39 @@ L_8F74:
 L_8F75:
 	ld d,000h		;8f75   ; las dos componentes de la tabla de 0x9129: [direccion] y [0x3F - direccion]
 	ld a,e			;8f77
-	sub 03fh		;8f78
+	sub 03fh		;8f78   ; A = 0x3F - direccion
 	neg		;8f7a
-	ld hl,09129h		;8f7c
+	ld hl,09129h		;8f7c   ; la tabla 0x9129
 	push hl			;8f7f
 	add hl,de			;8f80
-	ld c,(hl)			;8f81
+	ld c,(hl)			;8f81   ; C = [direccion]
 	pop hl			;8f82
 	ld e,a			;8f83
 	add hl,de			;8f84
-	ld a,(hl)			;8f85
+	ld a,(hl)			;8f85   ; [0x3F - direccion] a 0xE8D8
 	ld (0e8d8h),a		;8f86
 	ld e,c			;8f89
 	call L_900B		;8f8a   ; x rapidez (p02:900B); con 0xE8D2, en negativo: la velocidad en y
-	ld a,(0e8d2h)		;8f8d
+	ld a,(0e8d2h)		;8f8d   ; con 0xE8D2
 	and a			;8f90
 	call nz,0517ch		;8f91   ; menos_de: DE = -DE
 	ld (0e8d4h),de		;8f94   ; guarda la velocidad en y calculada (16 bits)
 	ld a,(0e8d8h)		;8f98   ; y la otra, con 0xE8D3: la velocidad en x
 	ld e,a			;8f9b
 	call L_900B		;8f9c
-	ld a,(0e8d3h)		;8f9f
+	ld a,(0e8d3h)		;8f9f   ; con 0xE8D3
 	and a			;8fa2
 	call nz,0517ch		;8fa3   ; menos_de: DE = -DE
 	ld (0e8d6h),de		;8fa6   ; guarda la velocidad en x calculada (16 bits)
 	ret			;8faa
 L_8FAB:
 	ld a,(0e404h)		;8fab   ; el punto: el jugador (0xE404, 0xE406)
-	ld (0f000h),a		;8fae
+	ld (0f000h),a		;8fae   ; 0xF000 = la y del jugador
 	ld a,(0e406h)		;8fb1   ; lee la x del jugador
-	ld (0f001h),a		;8fb4
+	ld (0f001h),a		;8fb4   ; 0xF001 = la x
 L_8FB7:
 	ld hl,0e8d2h		;8fb7   ; dy = |punto - y| (0xE8D2 = 1 si es negativo), solo la cifra alta
-	ld (hl),000h		;8fba
+	ld (hl),000h		;8fba   ; 0xE8D2 = 0
 	ld a,(0f000h)		;8fbc
 	sub e			;8fbf
 	jr nc,L_8FC5		;8fc0
@@ -2339,7 +2339,7 @@ L_8FB7:
 L_8FC5:
 	inc hl			;8fc5   ; dx = |punto - x| (0xE8D3 = 1 si es negativo)
 	ld (hl),000h		;8fc6
-	and 0f0h		;8fc8
+	and 0f0h		;8fc8   ; la cifra alta de dy
 	ld e,a			;8fca
 	ld a,(0f001h)		;8fcb
 	sub d			;8fce
@@ -2349,15 +2349,15 @@ L_8FC5:
 L_8FD4:
 	ld d,a			;8fd4   ; 0xE8D0 = 1 si estan a menos de 0x30
 	ld hl,0e8d0h		;8fd5
-	ld (hl),000h		;8fd8
-	add a,e			;8fda
+	ld (hl),000h		;8fd8   ; 0xE8D0 = 0
+	add a,e			;8fda   ; dx + dy por debajo de 0x30: 0xE8D0 = 1
 	jr c,L_8FE2		;8fdb
 	cp 030h		;8fdd
 	jr nc,L_8FE2		;8fdf
 	inc (hl)			;8fe1
 L_8FE2:
 	ld a,d			;8fe2   ; la direccion de la tabla de 0x9029 (dx / 16 + dy) en 0xE8D9
-	rra			;8fe3
+	rra			;8fe3   ; dx / 16
 	rra			;8fe4
 	rra			;8fe5
 	rra			;8fe6
@@ -3471,35 +3471,35 @@ L_98EF:
 L_98F9:
 	call L_8C43		;98f9   ; al crearlo: IX+02 = 0x0C, IX+28 = 0xF0, hacia la derecha (o la izquierda si sale por la derecha)
 	ld (ix+01eh),000h		;98fc   ; la cuenta de la animacion = 0x00
-	ld (ix+002h),00ch		;9900
-	ld (ix+028h),0f0h		;9904
+	ld (ix+002h),00ch		;9900   ; IX+02 = 0x0C
+	ld (ix+028h),0f0h		;9904   ; IX+28 = 0xF0
 	ld a,(ix+006h)		;9908   ; lee la x
 	rla			;990b
-	ld de,00200h		;990c
+	ld de,00200h		;990c   ; 0x200 hacia el centro (al reves en la mitad derecha)
 	call c,0517ch		;990f   ; menos_de: DE = -DE
-	call L_8CBA		;9912
+	call L_8CBA		;9912   ; la velocidad en x (p02:8CBA), sin velocidad en y
 	jp L_8CD4		;9915
 L_9918:
 	ld a,(ix+002h)		;9918   ; IX+02 cuenta; dispara con la dificultad de 8 en adelante
 	and a			;991b
 	jr z,L_9921		;991c
-	dec (ix+002h)		;991e
+	dec (ix+002h)		;991e   ; hasta 0
 L_9921:
-	call L_99EF		;9921
+	call L_99EF		;9921   ; IX+28 baja (p02:99EF)
 	ld a,(0e268h)		;9924   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	cp 008h		;9927
 	call nc,L_8EAB		;9929
-	ld a,(ix+001h)		;992c
+	ld a,(ix+001h)		;992c   ; su paso (IX+01)
 	dec a			;992f
 	jr z,L_9969		;9930
 	call L_99F8		;9932   ; paso 0: anima; si el jugador queda delante y la cuenta acabo, se para en x
-	call L_99D0		;9935
+	call L_99D0		;9935   ; el jugador delante (p02:99D0)?
 	jr c,L_9940		;9938
 	call L_99AE		;993a   ; o si choca con el escenario
 	ret nc			;993d
 	jr L_9945		;993e
 L_9940:
-	ld a,(ix+002h)		;9940
+	ld a,(ix+002h)		;9940   ; con la cuenta acabada
 	and a			;9943
 	ret nz			;9944
 L_9945:
@@ -3507,49 +3507,49 @@ L_9945:
 	set 3,(ix+010h)		;9948   ; pone a uno el bit 3 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 	ld a,(0e404h)		;994c   ; lee la y del jugador
 	cp (ix+004h)		;994f   ; compara con la y
-	ld de,00200h		;9952
+	ld de,00200h		;9952   ; 0x200 (al reves con el jugador mas arriba)
 	call c,0517ch		;9955   ; menos_de: DE = -DE
-	call L_8CB3		;9958
-	ld (ix+002h),00ch		;995b
-	inc (ix+001h)		;995f
+	call L_8CB3		;9958   ; la velocidad en y (p02:8CB3)
+	ld (ix+002h),00ch		;995b   ; IX+02 = 0x0C
+	inc (ix+001h)		;995f   ; el paso 1
 	call L_9B0B		;9962   ; si choca en vertical, la velocidad en y cambia de signo
 	jp c,L_8CF4		;9965
 	ret			;9968
 L_9969:
 	call L_9A0F		;9969   ; paso 1: si el jugador queda en su y (o choca), vuelve al paso 0
-	call L_99E3		;996c
+	call L_99E3		;996c   ; el jugador en su y (p02:99E3)?
 	jr c,L_9977		;996f
-	call L_9B0B		;9971
+	call L_9B0B		;9971   ; o choca en vertical (p02:9B0B)
 	ret nc			;9974
 	jr L_997C		;9975
 L_9977:
-	ld a,(ix+002h)		;9977
+	ld a,(ix+002h)		;9977   ; con la cuenta acabada
 	and a			;997a
 	ret nz			;997b
 L_997C:
 	call L_8CD4		;997c   ; hacia la x del jugador (si queda tiempo), si no a la izquierda
-	ld a,(ix+028h)		;997f
+	ld a,(ix+028h)		;997f   ; sin IX+28, a la izquierda
 	and a			;9982
 	jr z,L_9995		;9983
-	call L_95EE		;9985
+	call L_95EE		;9985   ; pasado el scroll 0x10 antes del final (p02:95EE), a la izquierda
 	jr c,L_9995		;9988
 	ld a,(0e406h)		;998a   ; lee la x del jugador
 	cp (ix+006h)		;998d   ; compara con la x
-	ld de,00200h		;9990
+	ld de,00200h		;9990   ; 0x200 hacia la derecha si el jugador esta a la derecha
 	jr nc,L_9998		;9993
 L_9995:
-	ld de,0fe00h		;9995
+	ld de,0fe00h		;9995   ; -0x200: a la izquierda
 L_9998:
-	call L_8CBA		;9998
+	call L_8CBA		;9998   ; la velocidad en x (p02:8CBA)
 	res 3,(ix+010h)		;999b   ; pone a cero el bit 3 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
-	ld (ix+002h),00ch		;999f
+	ld (ix+002h),00ch		;999f   ; IX+02 = 0x0C e IX+01 = 0
 	ld (ix+001h),000h		;99a3
 	call L_99AE		;99a7   ; si choca de frente, la velocidad en x cambia de signo
 	jp c,L_8CE4		;99aa
 	ret			;99ad
 L_99AE:
 	ld a,(ix+00ah)		;99ae   ; el escenario delante: (y + 4, x o x + 0x10) y una fila mas abajo
-	rla			;99b1
+	rla			;99b1   ; con velocidad negativa, x + 0; positiva, x + 0x10
 	ld b,000h		;99b2
 	jr c,L_99B8		;99b4
 	ld b,010h		;99b6
@@ -3558,29 +3558,29 @@ L_99B8:
 	add a,b			;99bb
 	ld h,a			;99bc
 	ld a,(ix+004h)		;99bd   ; lee la y
-	add a,004h		;99c0
+	add a,004h		;99c0   ; L = la y + 4
 	ld l,a			;99c2
 	push hl			;99c3
-	call L_82D4		;99c4
+	call L_82D4		;99c4   ; acarreo si choca (p02:82D4)
 	pop hl			;99c7
 	ret c			;99c8
-	ld a,l			;99c9
+	ld a,l			;99c9   ; y la fila de abajo
 	add a,008h		;99ca
 	ld l,a			;99cc
 	jp L_82D4		;99cd
 L_99D0:
 	ld a,(0e406h)		;99d0   ; acarreo si el jugador queda delante en x segun hacia donde va
-	ld b,a			;99d3
+	ld b,a			;99d3   ; B = la del jugador, C = la suya
 	ld c,(ix+006h)		;99d4   ; lee la x
 	ld a,(ix+00ah)		;99d7   ; lee la velocidad en x
 L_99DA:
-	rla			;99da
+	rla			;99da   ; hacia la izquierda (bit 7): al reves
 	jr nc,L_99E0		;99db
 	ld a,b			;99dd
 	ld b,c			;99de
 	ld c,a			;99df
 L_99E0:
-	ld a,b			;99e0
+	ld a,b			;99e0   ; acarreo si B < C
 	cp c			;99e1
 	ret			;99e2
 L_99E3:
@@ -3593,31 +3593,31 @@ L_99EF:
 	ld a,(ix+028h)		;99ef   ; IX+28 cuenta hasta 0
 	and a			;99f2
 	ret z			;99f3
-	dec (ix+028h)		;99f4
+	dec (ix+028h)		;99f4   ; IX+28 - 1
 	ret			;99f7
 L_99F8:
 	ld a,(ix+00ah)		;99f8   ; los dibujos 0xDC/0xD8 o 0xD4/0xD0 segun hacia donde va, cada 8 cuadros
-	rla			;99fb
+	rla			;99fb   ; con velocidad negativa, 0xDC/0xD8; si no, 0xD4/0xD0
 	ld bc,0d8dch		;99fc
 	jr c,L_9A04		;99ff
 	ld bc,0d0d4h		;9a01
 L_9A04:
 	ld a,(ix+01eh)		;9a04   ; lee la cuenta de la animacion
-	and 008h		;9a07
+	and 008h		;9a07   ; cada 8 cuadros
 	jr z,L_9A0C		;9a09
 	ld b,c			;9a0b
 L_9A0C:
 	ld (ix+01ch),b		;9a0c   ; guarda el dibujo del sprite
 L_9A0F:
 	inc (ix+01eh)		;9a0f   ; el color de 0x9A2B (0x9A2F con IX+0C) segun la cuenta
-	ld a,(ix+00ch)		;9a12
+	ld a,(ix+00ch)		;9a12   ; con IX+0C, la tabla 0x9A2F
 	and a			;9a15
 	ld hl,09a2bh		;9a16
 	jr z,L_9A1E		;9a19
 	ld hl,09a2fh		;9a1b
 L_9A1E:
 	ld a,(ix+01eh)		;9a1e   ; lee la cuenta de la animacion
-	rra			;9a21
+	rra			;9a21   ; cada 2 cuadros, de 4 colores
 	and 003h		;9a22
 	call 044fch		;9a24   ; byte_de_hl: A = el byte HL + A
 	ld (ix+01dh),a		;9a27   ; guarda el color del sprite
@@ -3638,102 +3638,102 @@ DATA_resto_9A2B:
 
 L_9A33:
 	push de			;9a33   ; al crearlo: con el scroll, la velocidad en x de p02:9B21 y sin velocidad en y
-	call L_8C43		;9a34
+	call L_8C43		;9a34   ; su espera de disparo (p02:8C43)
 	pop de			;9a37
 	xor a			;9a38
 	ld (ix+01eh),a		;9a39   ; guarda la cuenta de la animacion
-	ld (ix+029h),a		;9a3c
+	ld (ix+029h),a		;9a3c   ; IX+29 e IX+02 a 0
 	ld (ix+002h),a		;9a3f
 	set 3,(ix+010h)		;9a42   ; pone a uno el bit 3 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
-	call L_9B21		;9a46
-	call L_8CBA		;9a49
+	call L_9B21		;9a46   ; la velocidad en x (p02:9B21)
+	call L_8CBA		;9a49   ; a IX+09/0A, sin velocidad en y
 	jp L_8CD4		;9a4c
 L_9A4F:
 	call L_9B47		;9a4f   ; anima y dispara (dificultad de 4 en adelante); segun su paso:
 	ld a,(0e268h)		;9a52   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	cp 004h		;9a55
 	call nc,L_8EAB		;9a57
-	ld a,(ix+001h)		;9a5a
+	ld a,(ix+001h)		;9a5a   ; su paso (IX+01)
 	dec a			;9a5d
-	jr z,L_9AC0		;9a5e
+	jr z,L_9AC0		;9a5e   ; paso 1: p02:9AC0
 	dec a			;9a60
-	jp z,L_9AF7		;9a61
+	jp z,L_9AF7		;9a61   ; paso 2: p02:9AF7
 	call L_9B02		;9a64   ; paso 0: cada 16 cuadros, o si no tiene suelo, salta
 	jr nz,L_9A73		;9a67
-	call L_9B0B		;9a69
+	call L_9B0B		;9a69   ; sin suelo (p02:9B0B)
 	jr c,L_9A73		;9a6c
-	inc (ix+001h)		;9a6e
+	inc (ix+001h)		;9a6e   ; el paso 1
 	jr L_9A83		;9a71
 L_9A73:
 	ld a,(ix+006h)		;9a73   ; si toca el escenario por delante tambien
-	sub 004h		;9a76
+	sub 004h		;9a76   ; H = la x - 4
 	ld h,a			;9a78
 	ld a,(ix+004h)		;9a79   ; lee la y
-	add a,008h		;9a7c
+	add a,008h		;9a7c   ; L = la y + 8
 	ld l,a			;9a7e
-	call L_82D4		;9a7f
+	call L_82D4		;9a7f   ; acarreo si choca (p02:82D4)
 	ret nc			;9a82
 L_9A83:
 	call L_8CD9		;9a83   ; el salto: los tipos 0x0B y 0x0C mas o menos alto por turno (0x39 entre 2^k)
 	ld a,(ix+000h)		;9a86   ; lee el tipo de la ficha (0: libre)
-	cp 00dh		;9a89
+	cp 00dh		;9a89   ; el tipo 0x0D: p02:9AA3
 	jr z,L_9AA3		;9a8b
 	ld a,(ix+029h)		;9a8d
-	inc (ix+029h)		;9a90
-	and 007h		;9a93
+	inc (ix+029h)		;9a90   ; IX+29 + 1
+	and 007h		;9a93   ; B = (IX+29 & 7)
 	ld b,a			;9a95
-	ld a,039h		;9a96
+	ld a,039h		;9a96   ; 0x39 rotado B veces: el acarreo decide, por turno
 L_9A98:
 	rra			;9a98
 	djnz L_9A98		;9a99
-	call L_9B3A		;9a9b
+	call L_9B3A		;9a9b   ; DE = la del salto (p02:9B3A); sin acarreo, hacia arriba
 	call nc,0517ch		;9a9e   ; menos_de: DE = -DE
 	jr L_9AAF		;9aa1
 L_9AA3:
 	ld a,(0e404h)		;9aa3   ; el tipo 0x0D salta hacia la y del jugador
 	cp (ix+004h)		;9aa6   ; compara con la y
-	ld de,00180h		;9aa9
+	ld de,00180h		;9aa9   ; 0x180, hacia arriba si el jugador esta mas arriba
 	call c,0517ch		;9aac   ; menos_de: DE = -DE
 L_9AAF:
 	ld a,(ix+006h)		;9aaf   ; alineado a 4 en x y el paso siguiente
-	add a,004h		;9ab2
+	add a,004h		;9ab2   ; la x + 4, de 8 en 8
 	and 0f8h		;9ab4
 	ld (ix+006h),a		;9ab6   ; guarda la x
-	call L_8CB3		;9ab9
-	inc (ix+001h)		;9abc
+	call L_8CB3		;9ab9   ; la velocidad en y (p02:8CB3)
+	inc (ix+001h)		;9abc   ; el paso siguiente
 	ret			;9abf
 L_9AC0:
 	call L_9B0B		;9ac0   ; paso 1: si toca el techo, la velocidad en y cambia de signo
-	jr nc,L_9AC8		;9ac3
+	jr nc,L_9AC8		;9ac3   ; si choca, la velocidad en y al reves (p02:8CF4)
 	jp L_8CF4		;9ac5
 L_9AC8:
 	ld a,(ix+006h)		;9ac8   ; si toca el suelo, aterriza (p02:9ADF)
-	sub 00ch		;9acb
+	sub 00ch		;9acb   ; H = la x - 0x0C
 	ld h,a			;9acd
 	ld a,(ix+008h)		;9ace   ; lee la velocidad en y
-	rla			;9ad1
+	rla			;9ad1   ; subiendo, + 0; bajando, + 0x10
 	ld a,010h		;9ad2
 	jr c,L_9AD7		;9ad4
 	xor a			;9ad6
 L_9AD7:
 	add a,(ix+004h)		;9ad7   ; le suma la y
 	ld l,a			;9ada
-	call L_82D4		;9adb
+	call L_82D4		;9adb   ; acarreo si choca (p02:82D4)
 	ret c			;9ade
 L_9ADF:
 	ld a,(ix+004h)		;9adf   ; en el suelo: alineado, sin velocidad en y, otra vez en x y paso 0
-	add a,004h		;9ae2
+	add a,004h		;9ae2   ; la y + 4, de 8 en 8
 	and 0f8h		;9ae4
 	ld (ix+004h),a		;9ae6   ; guarda la y
-	call L_8CD4		;9ae9
-	call L_9B21		;9aec
+	call L_8CD4		;9ae9   ; sin velocidad en y
+	call L_9B21		;9aec   ; la velocidad en x (p02:9B21) a IX+09/0A
 	call L_8CBA		;9aef
-	ld (ix+001h),000h		;9af2
+	ld (ix+001h),000h		;9af2   ; IX+01 = 0
 	ret			;9af6
 L_9AF7:
 	call L_9B0B		;9af7   ; paso 2: aterriza al tocar o cada 16 cuadros
-	jr c,L_9ADF		;9afa
-	call L_9B02		;9afc
+	jr c,L_9ADF		;9afa   ; si choca, aterriza (p02:9ADF)
+	call L_9B02		;9afc   ; cada 16 cuadros (p02:9B02)
 	ret nz			;9aff
 	jr L_9ADF		;9b00
 L_9B02:
@@ -3743,26 +3743,26 @@ L_9B02:
 	ret			;9b0a
 L_9B0B:
 	ld a,(ix+006h)		;9b0b   ; el escenario debajo (o encima si sube): (y + 0x10 o y, x + 4)
-	add a,004h		;9b0e
+	add a,004h		;9b0e   ; H = la x + 4
 	ld h,a			;9b10
 	ld a,(ix+008h)		;9b11   ; lee la velocidad en y
-	rla			;9b14
+	rla			;9b14   ; subiendo (bit 7), + 0; bajando, + 0x10
 	ld a,010h		;9b15
 	jr nc,L_9B1A		;9b17
 	xor a			;9b19
 L_9B1A:
 	add a,(ix+004h)		;9b1a   ; le suma la y
 	ld l,a			;9b1d
-	jp L_82D4		;9b1e
+	jp L_82D4		;9b1e   ; acarreo si choca (p02:82D4)
 L_9B21:
 	ld a,(ix+000h)		;9b21   ; DE = la velocidad en x: -0x280 el tipo 0x0C, -0x180 los demas (mas con dificultad 8)
-	sub 00ch		;9b24
+	sub 00ch		;9b24   ; el tipo 0x0C
 	ld de,0fd80h		;9b26
 	jr z,L_9B2E		;9b29
 	ld de,0fe80h		;9b2b
 L_9B2E:
 	ld a,(0e268h)		;9b2e   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
-	cp 008h		;9b31
+	cp 008h		;9b31   ; con dificultad 8 o mas, -0x180 mas
 	ret c			;9b33
 	ld hl,0fe80h		;9b34
 	add hl,de			;9b37
@@ -3770,38 +3770,38 @@ L_9B2E:
 	ret			;9b39
 L_9B3A:
 	ld a,(ix+000h)		;9b3a   ; DE = la del salto: 0x280 el tipo 0x0C, 0x180 los demas
-	cp 00ch		;9b3d
+	cp 00ch		;9b3d   ; el tipo 0x0C: 0x280
 	ld de,00280h		;9b3f
 	ret z			;9b42
 	ld de,00180h		;9b43
 	ret			;9b46
 L_9B47:
 	ld a,(ix+000h)		;9b47   ; los dibujos y colores de los tipos 0x0B, 0x0C y los demas
-	sub 00bh		;9b4a
+	sub 00bh		;9b4a   ; el tipo 0x0B: los dibujos 0xE8/0xEC y los colores 7/2
 	ld de,0e8ech		;9b4c
 	ld bc,00702h		;9b4f
 	jr z,L_9B63		;9b52
-	dec a			;9b54
+	dec a			;9b54   ; el tipo 0x0C
 	ld de,0f0f4h		;9b55   ; los dibujos 0xF0 y 0xF4 (no es la RAM 0xF0F4) con los colores 0x0D/0x05
 	ld bc,00d05h		;9b58
 	jr z,L_9B63		;9b5b
-	ld de,0a8ach		;9b5d
+	ld de,0a8ach		;9b5d   ; los demas: 0xA8/0xAC y los colores 7/0x0A
 	ld bc,0070ah		;9b60
 L_9B63:
 	inc (ix+01eh)		;9b63   ; sube la cuenta de la animacion
 	ld a,(ix+01eh)		;9b66   ; lee la cuenta de la animacion
-	and 008h		;9b69
+	and 008h		;9b69   ; cada 8 cuadros, el otro dibujo
 	jr z,L_9B6E		;9b6b
 	ld d,e			;9b6d
 L_9B6E:
 	ld (ix+01ch),d		;9b6e   ; guarda el dibujo del sprite
-	ld a,(ix+00ch)		;9b71
+	ld a,(ix+00ch)		;9b71   ; con IX+0C, los colores 8/9
 	and a			;9b74
 	jr z,L_9B7A		;9b75
 	ld bc,00809h		;9b77
 L_9B7A:
 	ld a,(ix+01eh)		;9b7a   ; lee la cuenta de la animacion
-	and 002h		;9b7d
+	and 002h		;9b7d   ; cada 2 cuadros, el otro color
 	jr z,L_9B82		;9b7f
 	ld b,c			;9b81
 L_9B82:
@@ -3813,53 +3813,53 @@ L_9B86:
 	add a,004h		;9b8b
 	ld d,a			;9b8d
 	ld e,000h		;9b8e
-	srl d		;9b90
+	srl d		;9b90   ; x 0x80
 	rr e		;9b92
 	ld a,(ix+000h)		;9b94   ; lee el tipo de la ficha (0: libre)
 	cp 013h		;9b97
 	jr nz,L_9B9F		;9b99
-	srl d		;9b9b
+	srl d		;9b9b   ; el tipo 0x13, la mitad
 	rr e		;9b9d
 L_9B9F:
-	ld a,(ix+00fh)		;9b9f
+	ld a,(ix+00fh)		;9b9f   ; con IX+0F = 0, al reves
 	and a			;9ba2
 	call z,0517ch		;9ba3   ; menos_de: DE = -DE
-	call L_8CBA		;9ba6
+	call L_8CBA		;9ba6   ; la velocidad en x (p02:8CBA)
 	call 04540h		;9ba9   ; y la aceleracion en y al azar: 0x24 a 0x40
 	and 007h		;9bac
-	inc a			;9bae
+	inc a			;9bae   ; B = 1 a 8
 	ld b,a			;9baf
-	add a,a			;9bb0
+	add a,a			;9bb0   ; x 4 + 0x20
 	add a,a			;9bb1
 	add a,020h		;9bb2
 	ld e,a			;9bb4
 	ld d,000h		;9bb5
-	call L_8D04		;9bb7
+	call L_8D04		;9bb7   ; la aceleracion en y (p02:8D04)
 	ld (ix+017h),001h		;9bba   ; bit 0: acelera en y; bit 1: acelera en x = 0x01
 	ld hl,00000h		;9bbe   ; y la velocidad en y: 0x60 x azar + 0x200 (0x300 el tipo 0x13), hacia arriba
-	ld de,00060h		;9bc1
+	ld de,00060h		;9bc1   ; 0x60 x B
 L_9BC4:
 	add hl,de			;9bc4
 	djnz L_9BC4		;9bc5
 	ld a,(ix+000h)		;9bc7   ; lee el tipo de la ficha (0: libre)
 	cp 013h		;9bca
-	ld de,00300h		;9bcc
+	ld de,00300h		;9bcc   ; + 0x300 el tipo 0x13, + 0x200 los demas
 	jr z,L_9BD4		;9bcf
 	ld de,00200h		;9bd1
 L_9BD4:
 	add hl,de			;9bd4
 	ex de,hl			;9bd5
 	call 0517ch		;9bd6   ; menos_de: DE = -DE
-	jp L_8CB3		;9bd9
+	jp L_8CB3		;9bd9   ; la velocidad en y (p02:8CB3)
 L_9BDC:
 	ld hl,00600h		;9bdc   ; la velocidad en y, como mucho 0x600
-	call L_8CC8		;9bdf
-	bit 7,d		;9be2
+	call L_8CC8		;9bdf   ; DE = la velocidad en y
+	bit 7,d		;9be2   ; subiendo, nada
 	ret nz			;9be4
-	rst 20h			;9be5
+	rst 20h			;9be5   ; por debajo de 0x600, nada
 	ret nc			;9be6
 	ex de,hl			;9be7
-	jp L_8CB3		;9be8
+	jp L_8CB3		;9be8   ; como mucho 0x600
 L_9BEB:
 	ld a,(0e345h)		;9beb   ; con 0xE345 se libera; si no, sin sprite y con el bit 4 de IX+10
 	and a			;9bee
@@ -3871,20 +3871,20 @@ L_9BEB:
 	ld (ix+01fh),a		;9bfe   ; guarda el paso de la animacion
 	ld (ix+017h),a		;9c01   ; guarda bit 0: acelera en y; bit 1: acelera en x
 	call L_9D8E		;9c04   ; una espera al azar y IX+29 = 0x40
-	ld (ix+029h),040h		;9c07
+	ld (ix+029h),040h		;9c07   ; IX+29 = 0x40
 	call L_9D74		;9c0b   ; el centro de 0xE995/0xE996
 	ld a,(ix+00fh)		;9c0e   ; IX+02 = IX+0F
 	ld (ix+002h),a		;9c11
 	ld a,(0e983h)		;9c14   ; en 0xE983 + 0x1C, 0xE985 + 0x1C y sin moverse solo
 	add a,01ch		;9c17
 	ld (ix+003h),a		;9c19   ; guarda la y fina
-	ld a,(0e985h)		;9c1c
+	ld a,(0e985h)		;9c1c   ; su x: la del jefe (0xE985) + 0x1C
 	add a,01ch		;9c1f
 	ld (ix+005h),a		;9c21   ; guarda la x fina
-	jp L_8B16		;9c24
+	jp L_8B16		;9c24   ; sin moverse solo (p02:8B16)
 L_9C27:
 	call L_9D20		;9c27   ; anima y su paso (tabla de detras)
-	ld a,(ix+001h)		;9c2a
+	ld a,(ix+001h)		;9c2a   ; su paso (IX+01)
 	call 0408fh		;9c2d   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -3912,13 +3912,13 @@ L_9C3C:
 	ld a,(ix+002h)		;9c4f   ; IX+02 - 0xE99B: al pasar de 0, se ve y va al paso siguiente
 	sub (hl)			;9c52
 	ld (ix+002h),a		;9c53
-	jr z,L_9C59		;9c56
+	jr z,L_9C59		;9c56   ; a 0 o por debajo
 	ret nc			;9c58
 L_9C59:
-	neg		;9c59
+	neg		;9c59   ; IX+2D = lo que paso
 	ld (ix+02dh),a		;9c5b
 	set 7,(ix+00bh)		;9c5e   ; pone a uno el bit 7 de las marcas (bit 7: se ve; bit 0: va al escenario)
-	call L_9C8E		;9c62
+	call L_9C8E		;9c62   ; su sitio (p02:9C8E)
 	jr L_9C8A		;9c65
 L_9C67:
 	ld hl,0e99bh		;9c67   ; gira; IX+2D crece con 0xE99B hasta 0x20
@@ -3926,24 +3926,24 @@ L_9C67:
 	neg		;9c6b
 	add a,(ix+02ah)		;9c6d
 	ld (ix+02ah),a		;9c70
-	ld a,(ix+02dh)		;9c73
+	ld a,(ix+02dh)		;9c73   ; IX+2D + 0xE99B
 	add a,(hl)			;9c76
 	ld (ix+02dh),a		;9c77
-	sub 020h		;9c7a
+	sub 020h		;9c7a   ; hasta 0x20
 	jr c,L_9C8E		;9c7c
 	push af			;9c7e
 	call L_9D74		;9c7f   ; en 0x20: a la vuelta (IX+2A = 0x80)
 	ld (ix+02ah),080h		;9c82
 	pop af			;9c86
-	call L_9D38		;9c87
+	call L_9D38		;9c87   ; p02:9D38
 L_9C8A:
 	inc (ix+001h)		;9c8a   ; el paso siguiente
 	ret			;9c8d
 L_9C8E:
 	ld e,(ix+02dh)		;9c8e   ; la posicion a distancia IX+2D del centro 0xE983 (x 0x40)
-	ld h,040h		;9c91
+	ld h,040h		;9c91   ; H = 0x40 (p02:901D)
 	call L_901D		;9c93
-	ld a,(0e983h)		;9c96
+	ld a,(0e983h)		;9c96   ; D = la y del jefe + 0x1C
 	add a,01ch		;9c99
 	ld d,a			;9c9b
 	ld e,000h		;9c9c
@@ -3951,7 +3951,7 @@ L_9C8E:
 	ld (ix+003h),l		;9c9f   ; guarda la y fina
 	ld (ix+004h),h		;9ca2   ; guarda la y
 	ld d,(ix+02dh)		;9ca5   ; la x: 0x84 - IX+2D
-	ld hl,08400h		;9ca8
+	ld hl,08400h		;9ca8   ; 0x8400 - IX+2D x 0x100
 	or a			;9cab
 	sbc hl,de		;9cac
 	ld (ix+005h),l		;9cae   ; guarda la x fina
@@ -3959,38 +3959,38 @@ L_9C8E:
 	ret			;9cb4
 L_9CB5:
 	call L_9D32		;9cb5   ; gira alrededor del centro y dispara de vez en cuando
-	call L_9D81		;9cb8
+	call L_9D81		;9cb8   ; p02:9D81
 	ld a,(0e345h)		;9cbb   ; con 0xE345, el paso siguiente
 	and a			;9cbe
 	jr nz,L_9C8A		;9cbf
 	ld a,(0e980h)		;9cc1   ; con el bit 7 de 0xE980 y el angulo entre 0x90 y 0xB0:
-	bit 7,a		;9cc4
+	bit 7,a		;9cc4   ; sin el bit 7, nada
 	ret z			;9cc6
-	ld a,(ix+02ah)		;9cc7
+	ld a,(ix+02ah)		;9cc7   ; el angulo IX+2A
 	sub 090h		;9cca
 	cp 021h		;9ccc
 	ret nc			;9cce
 	ld (ix+001h),005h		;9ccf   ; se suelta (paso 5) hacia el jugador con rapidez 0xB0 + 2 x dificultad
 	res 4,(ix+010h)		;9cd3   ; pone a cero el bit 4 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 	ld hl,0e980h		;9cd7   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
-	res 7,(hl)		;9cda
+	res 7,(hl)		;9cda   ; el bit 7 de 0xE980 a 0
 	ld a,(0e268h)		;9cdc   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	add a,a			;9cdf
 	add a,0b0h		;9ce0
-	call L_8C82		;9ce2
-	jp L_8B1B		;9ce5
+	call L_8C82		;9ce2   ; la velocidad hacia el jugador (p02:8C82)
+	jp L_8B1B		;9ce5   ; con su velocidad (p02:8B1B)
 L_9CE8:
 	call L_9D32		;9ce8   ; gira hasta el angulo 0x80 y luego se aleja
 	ld a,(ix+02ah)		;9ceb   ; el angulo - 1 - 0x80
 	dec a			;9cee
 	sub 080h		;9cef
 	ret nc			;9cf1
-	ld hl,0e99bh		;9cf2
+	ld hl,0e99bh		;9cf2   ; 0xE99B
 	inc a			;9cf5
 	neg		;9cf6
 	sub (hl)			;9cf8
 	ret nc			;9cf9
-	add a,01fh		;9cfa
+	add a,01fh		;9cfa   ; + 0x1F: IX+2D
 	ld (ix+02dh),a		;9cfc
 	call L_9C8E		;9cff
 	jr L_9C8A		;9d02
