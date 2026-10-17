@@ -27,45 +27,108 @@ C 0x60F3 y vuelve a 1-2-3
 C 0x60FD con el bit 7 nada; la ficha A de 0xB362, p03:66C3 si cabe
 C 0x6106 DE = la ficha A de 0xB362: C, B = sus dos primeros bytes
 C 0x6116 con 0xE340 y 0xE980, y 0xE340 distinto de 2
+C 0x6119 sin piezas, nada
+C 0x611A con 0xE340 = 2, nada
 C 0x6123 con 0xE340 = 4 p01:61B2; con 3 p01:6198
 C 0x612E y borra las piezas (C = 0) y p00:52FE
+C 0x6130 p01:60B1 con C = 0
+C 0x6133 y p00:52FE
 C 0x6136 con el bit 7 nada; la ficha A de 0xB362, p03:66A8 si cabe
+C 0x6137 con el bit 7, nada
+C 0x613B no cabe, nada
+C 0x613C la borra (p01:66A8)
 C 0x613F (HL) distinto de 0: acarreo, no cabe
 C 0x6143 el byte de dos mas atras: 0 va a p01:616F; negativo, no cabe
+C 0x6147 0: entera (p01:616F)
+C 0x614B positivo: no cabe
 C 0x614C ese byte / 8 con 0xE0 (un negativo): lo que se le resta al ancho C
+C 0x6150 negativo
 C 0x6155 C = el ancho que queda; si no queda nada, acarreo
+C 0x6157 sin ancho, acarreo
+C 0x615A A = cuantas columnas se quitan
 C 0x615D DE avanza B por cada unidad que se resto
+C 0x6164 una mas
 C 0x6168 HL = la direccion de la pieza en la VRAM (alto en (HL+2))
+C 0x616A H = (HL + 2), L = 0
 C 0x616F HL = la direccion entera
+C 0x6174 sin acarreo
 C 0x6176 con 0xE998: el dibujo 0xAFF7 (12 x 4) en 0x1810
+C 0x617C 12 x 4
+C 0x6182 el recuadro de 0xAFF7
 C 0x6189 y el de la tabla 0x61E9 + 2 x A (10 x 1) en 0x2018
+C 0x618F 10 x 1
 C 0x6198 con 0xE998, borra los 12 x 4 de 0x1810
+C 0x619D 12 x 4
+C 0x61A3 a 0 (p01:66A8)
 C 0x61A6 C = el byte 0x6201 + IX+1F
 C 0x61B2 C = 0
 C 0x61B4 una columna de 0xE998 caracteres C en el escenario (desde 0xA000)
+C 0x61B7 la columna de arriba en el escenario (p00:5168)
+C 0x61BA B = 0xE998 caracteres; sin nada, nada
+C 0x61C0 C hacia abajo, de fila en fila
 C 0x61C8 Z si 0xE340 = 2
 C 0x61CE Z si no hay piezas (0xE340 = 0 o 0xE980 = 0); con 0xE340 = 5, NZ
+C 0x61D3 con el jefe 5, NZ
+C 0x61DA si no, Z sin el jefe en 0xE980
 C 0x61DE con piezas y 0xE340 = 3, p01:6176
+C 0x61E7 p01:6176
 C 0x620B de la fase 7 en adelante, DE = la palabra 0x6219 + 2 x (fase - 7); antes, acarreo
+C 0x620E antes de la fase 7, acarreo
+C 0x6217 sin acarreo
 C 0x621F todas las fichas de esa lista que ya tocan por el scroll
-C 0x622D 0xE337 + 1: la siguiente
+C 0x6222 sin lista, nada
+C 0x6223 0xF010 = la lista
+C 0x6227 la que toca (p01:624B); creada, la siguiente
+C 0x622C aun no llega: para
+C 0x622D pasada: la salta (0xE337 + 1)
 C 0x6233 con 0xE320, lo mismo con 0xF004 = 0xF8
+C 0x6236 sin lista, nada
+C 0x6237 0xF010 = la lista
+C 0x6240 0xF004 = 0xF8 (la x)
+C 0x6245 cada una que ya toca
 C 0x624B la ficha 0xE337: si ya toca, la crea
+C 0x624E si no toca justo ahora, nada (acarreo si aun no llega)
+C 0x624F 0xE337 + 1
 C 0x6253 E = la y (los bits 3-7 de B), D = 0xF004
 C 0x625B con el bit 3 de C: el tipo 0x20 + (C & 7); sin el, el 0x26
+C 0x6260 C & 7
+C 0x6265 C = 0
 C 0x6267 p02:8B28 crea la ficha
+C 0x626A Z
+C 0x626C el tipo 0x26
 C 0x6271 con el 9 en 0xA000, la ficha 0xE337 (3 bytes) de la lista de 0xF010
+C 0x6274 la ficha 0xE337
+C 0x627A x 3
+C 0x627E + la lista (0xF010)
 C 0x6283 C, y DE = su posicion (los 3 bits bajos de B son la parte alta)
+C 0x6288 D = los 3 bits bajos de B
 C 0x628F y la compara con el scroll
+C 0x6292 el scroll menos su posicion
 C 0x6296 todas las fichas de la lista de p01:634E (0xE350) que ya tocan
+C 0x6299 creada: la siguiente
+C 0x629B aun no llega: para
+C 0x629C pasada: la salta (0xE350 + 1)
 C 0x62A2 con 0xE320, lo mismo con 0xF004 = 0xF8
+C 0x62A6 sin scroll, nada
+C 0x62A7 0xF004 = 0xF8 (la x)
+C 0x62AC cada una que ya toca
 C 0x62B2 la ficha 0xE350: si ya toca, 0xE350 + 1 y p01:62BF
+C 0x62B5 si no toca justo ahora, nada
+C 0x62BA la crea (p01:62BF)
+C 0x62BD Z
 C 0x62BF con el bit 7 de C, solo si 0xE24A
+C 0x62C7 sin 0xE24A, nada
 C 0x62C8 E = la y (bits 3-7 de B), D = 0xF004, B = los bits 6-7 de C y A = sus 5 bits bajos
+C 0x62CC D = 0xF004
 C 0x62D0 B = los dos bits altos de C
 C 0x62D7 A = sus 5 bits bajos: el tipo
+C 0x62DA p01:62E2 guardando IX
 C 0x62E2 0xF010 = A, 0xF011 = B, 0xF012 = la posicion
+C 0x62E9 0xF012 = E (y), 0xF013 = D (x)
 C 0x62ED busca una ficha vacia en 0xE900 (8 x 0x10)
+C 0x62F4 B = 8
+C 0x62F6 tipo 0: libre
+C 0x62F9 la siguiente (0x10 bytes)
 C 0x62FC no hay: Z
 C 0x62FE la ficha vacia: IX = HL; su tipo = 0xF010
 C 0x6306 IX+01 = 0
@@ -117,43 +180,136 @@ C 0x65EA el caracter y el siguiente
 C 0x65F3 la casilla siguiente
 C 0x65F8 con 0xE274, el sonido 0x42
 C 0x6600 la casilla encendida pasa a la siguiente (de la 7 a la 1)
+C 0x6604 + 1
 C 0x660C y se repinta la barra
 C 0x660F los atributos de sprite de la RAM (0xEB00) a la VRAM (0x3B00)
 C 0x6616 con 0xE400 = 0xFF, los 0x80 bytes tal cual
+C 0x661A con 0xFF, p01:663F
 C 0x661C si no, cada cuadro empieza por otro: 0xE21A + 0x1C (de 4 en 4)
+C 0x6620 + 0x1C
+C 0x6625 E = el primero; D = 32 sprites
 C 0x6628 los 32 sprites, saltando 0x0C bytes (3 sprites) cada vez
+C 0x662E B = 4
 C 0x6630 4 bytes de cada sprite
 C 0x6635 el siguiente: 3 sprites mas alla (0x0C)
-C 0x664A en la fase 4, con el scroll entre 0x70 y 0x12F
+C 0x663C los 32
+C 0x6642 0x80 bytes
+C 0x664A en la fase 4, con el scroll de 0x130 a 0x16F
+C 0x6654 DE = 0x130
+C 0x665A y por debajo de 0x170 (E = 0x70)
 C 0x665F y cada 32 cuadros (bit 5 de la cuenta):
 C 0x6666 el escenario a la VRAM con los caracteres 0x53-0x95 a 0
+C 0x6670 B = 0: 0x100 bytes
+C 0x6672 la primera parte
+C 0x6675 la segunda
+C 0x6678 y 0xC0 mas
 C 0x667A cada byte: de 0x53 a 0x95 sale como 0
+C 0x667C de 0x53
+C 0x6680 a 0x95
 C 0x668A si no, el escenario de 0xED00 a 0x3800 tal cual: 0x2C0 bytes
+C 0x6694 0x100 + 0x100 + 0xC0
 C 0x66A8 borra un rectangulo de B x C del escenario en la posicion HL
+C 0x66AB E = el ancho que cabe
 C 0x66AC fuera de la pantalla (fila 0xF0 o mas) para
+C 0x66B0 B = el ancho
 C 0x66B3 una fila de B ceros y la siguiente
+C 0x66B7 la fila siguiente (+ 0x20)
+C 0x66BF C filas
 C 0x66C3 copia el dibujo DE (B x C) al escenario en HL, recortado por la derecha
 C 0x66C7 C' = lo que se salta del dibujo por fila; D' = 0x20 - ancho
+C 0x66CC 0x20 - el ancho
 C 0x66D2 B = filas, C = ancho
 C 0x66D6 cada fila: los caracteres que caben y el resto del dibujo se salta
 C 0x66DD el ancho del dibujo
 C 0x66E0 el dibujo salta lo que no cabe
 C 0x66E8 y el escenario pasa a la fila siguiente
 C 0x66F3 HL = el sitio en el escenario; B = lo que cabe hasta la columna 0x20
+C 0x66F6 la columna + el ancho
+C 0x66FA - 0x20: cabe entero (acarreo), nada
+C 0x66FD si no, B = lo que cabe
 C 0x6702 el cuadro de la partida: con 0xE332, la entrada p07:601B y nada mas
 C 0x6709 con 0xE3B9 = 1, p01:689E
 C 0x6710 0xE380 y 0xE385 a 0 y los sprites a la VRAM
+C 0x6717 los sprites a la VRAM (p01:660F)
 C 0x671A con la pausa (p01:67EC) se queda en p00:550C
+C 0x671D en pausa, p00:550C (las palabras)
 C 0x6720 p02:8768; con 0xE21B, el final de la fase (p01:683A)
+C 0x6727 la fase acabada (p01:683A)
 C 0x672A todo lo de cada cuadro, una rutina tras otra
+C 0x672D p00:51D9
+C 0x6730 el reloj del efecto en pantalla (p01:69D9)
+C 0x6733 p00:4A72
+C 0x6736 con 0xE274, el sonido 0x42 (p01:65F8)
+C 0x6739 p00:5361
+C 0x673C el jugador se mueve (p02:84EA)
+C 0x673F p01:7B3E
+C 0x6742 los 9 disparos del jugador (p01:7AEF)
+C 0x6745 el objeto de 0xE9E0 se mueve (p01:6A54)
+C 0x6748 las piezas de la fase 2 aparecen (p02:8340)
+C 0x674B y se mueven (p02:837E)
+C 0x674E los disparos de los enemigos se mueven (p02:8E4A)
+C 0x6751 los 12 enemigos (p02:894D)
+C 0x6754 lo que aparece con el scroll (p01:6AEF)
+C 0x6757 las listas de las fases 7 a 9 (p01:6233)
+C 0x675A las 8 fichas de 0xE900 (p01:6EDC)
+C 0x675D la lista de 0xE350 (p01:62A2)
+C 0x6760 los 4 objetos de 0xEB80 (p01:6FB8)
+C 0x6766 lo de 0xE346 (p02:9169)
+C 0x6769 el jefe (p01:608D)
+C 0x676C sus piezas (p01:60A3)
+C 0x676F los disparos del tipo 4 contra el escenario (p02:8174)
+C 0x6775 los choques: los disparos contra los enemigos (p03:A682)
+C 0x6778 contra las fichas de 0xE900 (p03:A7C7)
+C 0x677B contra el jefe (p03:AD34)
+C 0x677E contra el objeto (p03:AB77)
+C 0x6781 la barrera contra los disparos enemigos (p03:A9A9)
+C 0x6784 la barrera contra los enemigos (p03:A9F2)
+C 0x6787 el jugador coge una pieza (p02:83BF)
+C 0x678A el jugador coge el objeto (p03:AC32)
+C 0x678D los disparos enemigos contra el jugador (p03:A95A)
+C 0x6790 el jugador contra los enemigos (p03:AA38)
+C 0x6796 p00:5B63
+C 0x6799 el jugador contra el escenario (p02:82EB)
+C 0x679C los disparos enemigos contra el escenario (p02:8E77)
+C 0x679F los del jugador contra el escenario (p02:8190)
+C 0x67A2 el letrero del jefe 3 (p01:61DE)
+C 0x67A5 guarda el fondo: los disparos (p02:8049)
+C 0x67A8 los objetos (p01:6FF1)
+C 0x67AB los enemigos (p02:8DC2)
+C 0x67AE los sprites (p01:67D4)
+C 0x67B1 el escenario a la VRAM (p01:664A)
+C 0x67B4 borra las piezas (p02:8401)
+C 0x67B7 devuelve el fondo: los disparos (p02:80AE)
+C 0x67BA los objetos (p01:7031)
+C 0x67BD los enemigos (p02:8E06)
+C 0x67C0 p00:5AE0
+C 0x67C6 borra las piezas del jefe (p01:6116)
 C 0x67C9 con 0xE346, p00:52FE
+C 0x67D0 la animacion de caracteres (p00:5A49)
 C 0x67D4 lo que va al final: sprites de 0xE500 y 0xE800, y el resto
+C 0x67D7 p00:5E9E
+C 0x67DA los disparos enemigos a los sprites (p00:5E63)
+C 0x67DD p01:7FFF
+C 0x67E0 los disparos en el escenario (p02:8113)
+C 0x67E3 el sprite del objeto (p01:6AC1)
+C 0x67E6 las piezas en el escenario (p02:8431)
+C 0x67E9 p00:52D3
 C 0x67EC con el bit 6 de 0xE202 (partida en marcha):
+C 0x67EF fuera de partida, nada
 C 0x67F2 las filas 6 y 7 recien pulsadas con valor 1 (0xE227 y 0xE228)
+C 0x67F6 si no, p01:6832
 C 0x67FE 0xE22A cambia entre 0 y 1: la pausa
+C 0x6801 0xE22A + 1, & 1
+C 0x6806 1: la pone (p01:6823)
 C 0x6808 al quitarla, borra el letrero (0x3AE0) y repinta
+C 0x680C sin 0xE305, nada mas
+C 0x6811 0x20 bytes a 0
+C 0x6818 p00:56A4
+C 0x681B el marcador (p00:50EA)
 C 0x681E la orden 0x87 al motor (devuelve el sonido); Z
+C 0x6821 Z
 C 0x6823 al ponerla: 0xE305/0xE306 = 0x3C00, la entrada p07:6015 y la orden 0x88
+C 0x6826 0xE305 = 0x3C00
 C 0x682F NZ: en pausa
 C 0x6832 NZ mientras 0xE22A siga a 1
 C 0x683A la fase acabada: 0xE267 sube 0x100 (0x80 con 0xE22C), hasta 0x0F00
@@ -174,128 +330,333 @@ C 0x6A18 si 0xE9E0 esta libre, los 15 bytes de 0x6A3D en 0xE9E0
 C 0x6A2A y su posicion: 0xE9E2 = E, 0xE9E4 = D
 C 0x6A32 con 0xE26E distinto de 0, 0xE9E0 = 0xE26E y p03:AC27
 C 0x6A54 cada cuadro, si 0xE9E0 esta en marcha: p01:6A8C
+C 0x6A57 sin el objeto, nada
 C 0x6A5C 0xE9E1/E9E2 + 0xE9E6; con la parte alta en 0xA5 o mas se acaba
+C 0x6A63 + su velocidad en y
 C 0x6A6C 0xE9E3-0xE9E5 (24 bits) + 0xE9E8 con su signo; al pasar a negativo, se acaba
+C 0x6A76 C = el signo de la velocidad en x
 C 0x6A7D 24 bits con signo
+C 0x6A7F 0xE9E5 = el byte alto
 C 0x6A85 sale si sigue positivo
 C 0x6A87 0xE9E0 = 0: libre
 C 0x6A8C 0xE9E6 se acerca a 0 de 8 en 8
+C 0x6A8F a 0, nada
+C 0x6A96 negativa: + 8; positiva: - 8
+C 0x6A9F al cambiar de signo, 0
 C 0x6AA9 0xE9E8 baja 0x20 cada cuadro, sin bajar de -0x300
+C 0x6AAC - 0x20
+C 0x6AB4 como poco -0x300
 C 0x6AC1 su sprite (el de 0xEB7C): 0xE9E2, 0xE9E4 y 0xE9EA
-C 0x6ADE el color de 0xE9EB, o 0 un cuadro de cada 4: parpadea
+C 0x6AC4 sin el objeto, fuera
+C 0x6ACA con 0xE9E5, fuera
+C 0x6AD3 su y (0xE9E2)
+C 0x6AD6 su x (0xE9E4)
+C 0x6ADB 5 mas alla: 0xE9EA, el dibujo
+C 0x6ADE el color de 0xE9EB, o 0 con el bit 2 de la cuenta (4 cuadros de cada 8): parpadea
 C 0x6AE9 sin 0xE9E0 (o con 0xE9E5): el sprite fuera
 C 0x6AEF cada cuadro, salvo con 0xE436 = 3: apariciones por scroll y lo de detras
+C 0x6AF5 p00:5F4B
+C 0x6AF8 los de la fase 5 (p01:6DF9)
+C 0x6AFB la lista de la fase (p01:6CD6)
 C 0x6AFE mientras 0xE8C6 cuente, nada mas
+C 0x6B02 p01:6B8C
 C 0x6B05 sin 0xE8C8, y con 0xE8C5 si p01:6B66 lo deja: p01:6B28
+C 0x6B09 con una tanda en marcha, nada
+C 0x6B0E sin 0xE8C5, p01:6B28
+C 0x6B13 no deja, nada
 C 0x6B16 0xE8C6 cuenta hacia atras: NZ mientras no llegue a 0
+C 0x6B1D 0xE8C6 - 1
 C 0x6B21 llegado a 0: Z si 0xE340 es 0
+C 0x6B26 Z
 C 0x6B28 sin 0xE3E0: el byte del tramo de scroll de la tabla de 0xBB86 (con 14-15)
+C 0x6B2C con 0xE3E0, nada
+C 0x6B30 la tabla 0xBB86
 C 0x6B39 la cifra alta: la entrada de la tabla de detras (p01:6B52)
+C 0x6B3A / 16
 C 0x6B44 y la baja, solo sin 0xE22C y con 0xE268 de 0x0C en adelante
+C 0x6B4E con dificultad por debajo de 0x0C, nada
+C 0x6B4F la cifra baja
 C 0x6B52 0: nada; 1 en adelante, la entrada A - 1 de la tabla de detras
 C 0x6B66 acarreo si 0x0B - 0xE8C7 es menor que 0xE8CA
+C 0x6B69 0x0B - 0xE8C7 (las que hay en uso)
+C 0x6B6F menos de 0xE8CA: acarreo
 C 0x6B72 A = el byte de la tabla de la fase (palabra HL + 2 x fase) que toca al scroll: (scroll / 32) & 31
+C 0x6B7B el scroll / 32 (16 bits)
+C 0x6B85 & 31
+C 0x6B8A A = el byte
 C 0x6B8C 0xE8C8: 0 p01:6BE0; 1 p01:6BD8; otro, cuenta 0xE8C9
+C 0x6B93 1: p01:6BD8
+C 0x6B96 0xE8C9 baja
 C 0x6B99 0xE8C9 = 8 cuadros entre una y otra (4 con el tipo 1 sin 0xE22C)
+C 0x6B9F el tipo 1
+C 0x6BAD 0xE8C9 = C
 C 0x6BAE 0xE8CA cuenta cuantas quedan; al acabar, 0xE8C8 = 0
+C 0x6BAF 0xE8CA - 1; a 0, 0xE8C8 = 0
 C 0x6BB6 crea una del tipo 0xE8CB en la y de 0xE8CD (x 0xF8, o 0xF0 con el tipo 1)
+C 0x6BB9 E = la y
+C 0x6BBF D = 0xF8 (0xF0 el tipo 1)
 C 0x6BC5 p02:8B28 la crea
+C 0x6BC7 la crea (p02:8B28)
 C 0x6BCA sin 0xE8C5, 0xE8CA + 1 y 0xE8C8 = 1
+C 0x6BCE con 0xE8C5, nada mas
 C 0x6BCF 0xE8CA + 1 y 0xE8C8 = 1
+C 0x6BD2 0xE8CA + 1
+C 0x6BD5 0xE8C8 = 1
 C 0x6BD8 0xE8C7 + 1, hasta 7
+C 0x6BDB hasta 7
+C 0x6BDE 0xE8C8 + 1
 C 0x6BE0 con 0xE3E6, una vez cada 64 cuadros; si no, solo con 0xE320
+C 0x6BE4 con 0xE3E6, p01:6BED
+C 0x6BEB con el scroll, p01:6BF5
+C 0x6BF1 0xE8FA + 1
+C 0x6BF2 cada 64
 C 0x6BF5 con 14-15, el byte de 0xBD18 del tramo de scroll (0: nada)
+C 0x6BF8 la tabla 0xBD18
+C 0x6BFE 0: nada
 C 0x6C02 cada cuantos pasos de scroll: 0x0F con el tipo 4; 7 antes de 0x80
+C 0x6C04 B = 0x0F con el tipo 4
+C 0x6C0C antes de 0x80, B = 7
 C 0x6C15 si no, segun la dificultad: 0x0F de 0x0A en adelante, 0x1F por debajo de 4
+C 0x6C1A de 0x0A en adelante, 0x0F
+C 0x6C1C por debajo de 4, 0x1F; si no, 0x0F
 C 0x6C24 solo cuando el scroll + 1 cae justo en ese paso
+C 0x6C27 scroll + 1 & B
 C 0x6C2C 0xE8C8/0xE8C9 = 1 y 0xE8CE + 1 (sin pasar por 0)
+C 0x6C2F 0xE8C8 = 1, 0xE8C9 = 1
+C 0x6C35 0xE8CE + 1
+C 0x6C39 sin pasar por 0
 C 0x6C3B 0xE8CB = el tipo del byte
+C 0x6C3C 0xE8CB = el tipo
 C 0x6C42 la y (p01:6C74) en 0xE8CD
+C 0x6C45 0xE8CD = la y
 C 0x6C48 cuantas: 6 del tipo 1, 3 del tipo 4, 2 de los demas
+C 0x6C4B el tipo 1: 6
+C 0x6C53 el tipo 4: 3
+C 0x6C57 los demas: 2
+C 0x6C5A 0xE8CA = cuantas
 C 0x6C5D un hueco en 0xE390 (fichas de 3); si no lo hay, nada
+C 0x6C63 sin hueco: 0xE8C8 = 0
 C 0x6C68 [0xE8CE][cuantas][cuantas] en el hueco
+C 0x6C6B [0xE8CE]
+C 0x6C70 [cuantas][cuantas]
 C 0x6C74 la y segun el tipo: 0x98 el 4; 0x30/0x70 el 7; 0x18/0x88 los demas (alternando)
+C 0x6C77 0xE8DB + 1
+C 0x6C7B el tipo 4: p01:6C8C
+C 0x6C7F el 7: p01:6C8F
 C 0x6C83 alterna con el bit 0 de 0xE8DB
+C 0x6C86 0x18 con el par
 C 0x6C89 0x88 una de cada dos
+C 0x6C8C 0x98
 C 0x6C8F el tipo 7: 0x30 o 0x70
+C 0x6C92 0x30 con el par, 0x70 con el impar
 C 0x6C98 C = el byte 0x6CAC + (0xE8CF & 0x0F), y 0xE8CF + 1
+C 0x6CA8 C = ese byte
 C 0x6CBC busca A en las 4 fichas de 3 bytes de 0xE390; acarreo si no esta
 C 0x6CC1 A en el byte de la ficha: Z si esta
 C 0x6CC3 la siguiente, 3 bytes mas alla
 C 0x6CC8 no esta: acarreo
 C 0x6CCA todas las fichas de la lista de p01:6CE6 (0xE8E5) que ya tocan
+C 0x6CCD creada: la siguiente
+C 0x6CCF aun no llega: para
+C 0x6CD0 pasada: la salta (0xE8E5 + 1)
 C 0x6CD6 con 0xE320, lo mismo con 0xF004 = 0xF8
+C 0x6CD9 sin scroll, nada
+C 0x6CDB 0xF004 = 0xF8 (la x)
+C 0x6CE0 cada una que ya toca
 C 0x6CE6 con 14-15, la ficha 0xE8E5 de 0xBC00 + 2 x (fase - 1)
+C 0x6CE9 la ficha 0xE8E5 de la lista
+C 0x6CEC 0xBC00 (con 14-15)
 C 0x6CF6 llega: 0xE8E5 + 1 y, si p01:6B66 lo deja, la crea
 C 0x6D00 la y = B, D = 0xF004, C = los bits 6-7 del tipo y A = sus 6 bits bajos
+C 0x6D06 D = 0xF004 (la x)
+C 0x6D14 la crea (p02:8B28)
+C 0x6D17 sin acarreo
 C 0x6D19 la ficha A (4 bytes) de la lista; 0xFF 0xFF acaba (acarreo)
+C 0x6D22 A x 4
+C 0x6D27 HL = la ficha A
+C 0x6D2B 0xFF 0xFF: acarreo
 C 0x6D35 DE = la posicion (dos bits altos en el segundo byte), C y B los otros dos
 C 0x6D3D y la compara con el scroll
+C 0x6D41 el scroll menos su posicion
 C 0x6D44 cada 0x68 - 4 x dificultad cuadros, una del tipo 8 (0xE8F8)
+C 0x6D46 B = 0x68
+C 0x6D48 su cuenta en 0xE8F8
 C 0x6D4D cada 0x70 - 4 x dificultad, una del tipo 3 (0xE8E2)
+C 0x6D4F B = 0x70
+C 0x6D51 su cuenta en 0xE8E2
+C 0x6D54 0xF000 = el tipo
 C 0x6D57 sin cuenta, la pone en marcha: 8 veces, empezando enseguida
+C 0x6D5C la espera (el byte siguiente) baja
 C 0x6D5E la espera: 4 x dificultad - B, en negativo
+C 0x6D66 la espera
 C 0x6D68 y la y del byte 0x6D85 + (vez & 7)
+C 0x6D6C B = la vez & 7
+C 0x6D74 D = 0
+C 0x6D76 C (p01:6C98)
+C 0x6D79 A = el tipo
+C 0x6D7C la crea (p02:8B28)
 C 0x6D7F 8 veces y 1 cuadro de espera
+C 0x6D82 1 cuadro
 C 0x6D8D cada 0x70 - 4 x dificultad cuadros, una del tipo 0x0A
+C 0x6D94 la espera; al acabar, otra
+C 0x6D9F la espera
+C 0x6DA1 la vez + 1
 C 0x6DA2 la y de 0x6DC4 + (vez & 7); con el bit 4 y dificultad de 8 en adelante, x = 0
+C 0x6DAB E = la y
+C 0x6DAD con el bit 4
+C 0x6DAF D = 0xF8 (la x)
+C 0x6DBA D = 0
+C 0x6DBC C (p01:6C98)
+C 0x6DBF el tipo 0x0A (p02:8B28)
 C 0x6DCC cada 0x4C - 4 x dificultad cuadros, una del tipo 0x18 (y de 0x6DF5)
+C 0x6DD3 la espera; al acabar, otra
+C 0x6DDE la espera
+C 0x6DE1 la vez + 1
+C 0x6DE2 de 4 en 4
+C 0x6DEA E = la y
+C 0x6DEB D = 0xF8 (la x)
+C 0x6DED C (p01:6C98)
+C 0x6DF0 el tipo 0x18 (p02:8B28)
 C 0x6DF9 solo en la fase 5 y con 0xE244 distinto de 0; C = 0xE243
+C 0x6DFC solo en la fase 5
+C 0x6E02 con el scroll alto a 0, nada
+C 0x6E06 C = el scroll bajo (0xE243)
 C 0x6E07 0xE8F0 cuenta la espera
+C 0x6E0E mientras, nada
 C 0x6E10 0xE8F4-0xE8F7 a 0 y mira los 10 bytes de 0x6EAA
 C 0x6E1B HL = los 10 bytes de 0x6EAA
 C 0x6E20 D = cuantos se apuntan
 C 0x6E22 los que quedan cerca (a menos de 0x1C) se apuntan en 0xE8F4 (D cuantos)
+C 0x6E23 su columna (par) menos el scroll + 2, en negativo
+C 0x6E2A a menos de 0x1C: se apunta (p01:6EA0)
+C 0x6E33 el siguiente
 C 0x6E36 sin ninguno, nada
 C 0x6E39 la espera: 0x2E - 2 x dificultad (el doble si solo hay uno)
+C 0x6E40 0x2E - 2 x dificultad
+C 0x6E45 con 2 o mas, igual; con uno, el doble
+C 0x6E4C la espera en 0xE8F0
+C 0x6E4E 0xE8F1 + 1
 C 0x6E4F 0xE8E6 elige uno de ellos por turno
+C 0x6E52 + 1, de 0 a D - 1
 C 0x6E58 0xE8E6 = el elegido
+C 0x6E59 el apuntado 0xE8F4 + elegido
 C 0x6E5E su posicion respecto al scroll, x 8: la x (D)
 C 0x6E64 respecto a 0x20 columnas
+C 0x6E68 x 8
 C 0x6E6C el bit 0 elige la y (E = 0x28 arriba u 0x88 abajo) y B
+C 0x6E6E E = 0x28 y B = 2 con el bit 0; E = 0x88 y B = 0 sin el
 C 0x6E78 por debajo de 0xE406, B + 1
+C 0x6E7B con el jugador en D o a su derecha, B + 1
+C 0x6E7F C (p01:6C98)
 C 0x6E82 dos del tipo 0x19
+C 0x6E86 el primero del tipo 0x19 (p02:8B28)
 C 0x6E8B la segunda, con B = 4 o 5
+C 0x6E8D B = 4 (5 con el bit 1 de B)
+C 0x6E92 C = 0 con 0xE8F1 impar, 1 si no
+C 0x6E9B el segundo del tipo 0x19
 C 0x6EA0 apunta E en 0xE8F4 + D
+C 0x6EA1 en 0xE8F4 + D
+C 0x6EA8 D + 1
 C 0x6EB4 cada 0x28 - 2 x dificultad cuadros, una del tipo 0x1B (y de 0x6DC4)
+C 0x6EB8 la espera; al acabar, otra
+C 0x6EC5 la espera
+C 0x6EC7 la vez y + 1
+C 0x6ECA & 7: la y de 0x6DC4
+C 0x6ED3 D = 0xF8 (la x), C = 0
+C 0x6ED7 el tipo 0x1B (p02:8B28)
 C 0x6EDC en la fase 6, antes p01:6F6C
 C 0x6EE4 las 8 fichas de 0xE900 con algo dentro
+C 0x6EE8 B = 8
+C 0x6EEE libre: la siguiente
 C 0x6EF0 p01:6F02; sin acarreo, p01:6F0D
+C 0x6EF3 con acarreo (el efecto 3), quieta
+C 0x6EF6 su rutina de cada cuadro (p01:6F0D)
+C 0x6EFA la siguiente (0x10 bytes)
 C 0x6F02 acarreo con 0xE436 = 3
+C 0x6F07 sin acarreo si no
 C 0x6F0D la rutina de su tipo y la de p01:6F4C
+C 0x6F10 p01:6F4C
 C 0x6F13 los tipos 2, 6 y de 0x0D en adelante no se mueven con el scroll
 C 0x6F1F los demas, cuando avanza el scroll (0xE320):
+C 0x6F23 sin scroll, nada
 C 0x6F24 la x 8 menos
+C 0x6F27 x - 8; al salirse, p01:6F2F
 C 0x6F2F salen por la izquierda: la ficha se libera (el tipo 4 resta 1 a 0xE3E8)
+C 0x6F36 el tipo 4
+C 0x6F3D 0xE3E8 - 1
 C 0x6F43 el tipo 0x0A: IX+01 = 0xFF e IX+02 = 0x1E
+C 0x6F47 IX+02 = 0x1E
 C 0x6F4C tipos 1, 3 y 0x0A: IX+0D = 0xFF con la x de 0xE0 en adelante, 0 si no
+C 0x6F51 de 0x0D en adelante, nada
+C 0x6F61 de 0xE0 en adelante, 0xFF
+C 0x6F67 0
+C 0x6F68 IX+0D = A
 C 0x6F6C en la fase 6, cada 4 cuadros: las rachas de 0x7A9F (o 0x7AA1 cada 8) en 0x2220 y 0x0220
+C 0x6F75 con el bit 2 de la cuenta, la segunda
+C 0x6F84 la primera a 0x2220 (los colores, p00:4F4E)
+C 0x6F8B la segunda a 0x0220 (los dibujos)
 C 0x6F95 la rutina del tipo IX+00 (tabla de detras)
 C 0x6FB8 los 4 objetos de 0xEB80 (8 bytes cada uno) con algo dentro
+C 0x6FBC 8 bytes cada uno
 C 0x6FC1 cada objeto con algo dentro
+C 0x6FC5 con algo dentro, p01:6FCD
 C 0x6FC8 el siguiente (8 bytes)
 C 0x6FCD p01:6FE0 y, al avanzar el scroll, IX+03 8 menos; al salirse, se libera
+C 0x6FD5 IX+03 - 8
+C 0x6FDC la x
 C 0x6FE0 cada 4 cuadros (IX+01), IX+06 - 1; al bajar de 0, se libera
+C 0x6FE4 IX+01 = 4
+C 0x6FE8 IX+06 - 1; positivo, nada
+C 0x6FEC se libera
 C 0x6FF1 guarda lo que hay debajo de cada objeto (4 x 4 del escenario) en 0xECC0 + 0x10 x k
+C 0x6FF5 IY = 0xECC0
+C 0x6FF9 B = 4
 C 0x6FFB cada objeto, con su copia de 0x10 bytes en IY
+C 0x6FFC p01:700C
 C 0x6FFF el siguiente: 8 bytes en IX y 0x10 en IY
+C 0x7004 0x10 bytes de copia
 C 0x700C sin nada dentro, nada
 C 0x7011 IX+04/05 = su sitio en el escenario
+C 0x7014 L = IX+02 (y), H = IX+03 (x)
+C 0x7017 su sitio (p00:5168)
 C 0x7020 DE = la copia (IY): 4 filas de 4
+C 0x7023 4 filas
 C 0x7025 4 filas de 4 caracteres
+C 0x7028 4 bytes
+C 0x702A 0x1C: la fila siguiente
 C 0x7031 lo devuelve al escenario
+C 0x7035 IY = 0xECC0
+C 0x7039 B = 4
 C 0x703B cada objeto y su copia
+C 0x703C p01:704C
 C 0x703F el siguiente
+C 0x7044 0x10 bytes de copia
 C 0x704C sin nada dentro, nada
 C 0x7051 DE = su sitio en el escenario, HL = la copia
+C 0x7057 HL = la copia
+C 0x705A 4 filas
 C 0x705C 4 caracteres de la copia al escenario
 C 0x7061 y la fila siguiente (0x20 - 4)
+C 0x7066 las 4
 C 0x706A los pinta: el dibujo de 4 x 4 de 0x70A2 + 2 x IX+06 en su sitio
+C 0x706E B = 4
 C 0x7070 cada uno de los 4 objetos
+C 0x7071 p01:707D
+C 0x7074 el siguiente (8 bytes)
+C 0x707D sin nada dentro, nada
+C 0x7082 el dibujo IX+06
+C 0x708C DE = su sitio en el escenario
+C 0x7092 4 filas
 C 0x7094 4 caracteres del dibujo al escenario
 C 0x7099 y la fila siguiente
+C 0x709E las 4
 C 0x70D8 0xE3E8 = 8 y 8 fichas del tipo 4 con las posiciones de 0x70F5
+C 0x70DB 0xE3E8 = 8
+C 0x70DD 8 fichas
+C 0x70E0 la posicion B de 0x70F5
 C 0x70E7 B = 1 si la posicion no lleva el bit 3 de D
+C 0x70EE el tipo 4 en 0xE900 (p01:62E2)
+C 0x70F4 las 8
 C 0x7107 salvo con 0xE436 = 3
 C 0x710B con 0xE3E6, cada dos cuadros 0xE3E7 cuenta; al acabar, 0xE3E6 = 0
 C 0x7121 con menos de 8 en 0xE8E9:
@@ -463,110 +824,238 @@ C 0x7A6C sube: cada IX+0E cuadros 8 menos mientras no toque nada 8 por encima
 C 0x7A85 la espera y vuelta al paso 0
 C 0x7A91 el caracter del escenario en x + 8 y la y de L; acarreo si pasa de 0xE330
 C 0x7AEF los 9 disparos de 0xE470 (IY), cada uno con la rutina de su tipo
+C 0x7AF3 B = 9
 C 0x7AF5 cada disparo, con su rutina
 C 0x7AF9 el siguiente (0x10)
 C 0x7B02 IY+00 = el tipo (0 libre); del 4 en adelante vuelven por p01:7B23
+C 0x7B06 libre, nada
+C 0x7B07 del tipo 4 en adelante
+C 0x7B0F el tipo - 1
 C 0x7B29 IY+0C = A (IY+0D en el tipo 5)
+C 0x7B2A el tipo 5
+C 0x7B31 IY+0C = B
+C 0x7B35 IY+0D = B
 C 0x7B39 0xE434 = 0
 C 0x7B3E sin jugador (0xE400 a 0 o con el bit 7), nada
 C 0x7B43 el boton 1 recien pulsado dispara; mantenido, cada 15 cuadros (0xE434)
+C 0x7B46 recien pulsado (0xE208): dispara
+C 0x7B4D sin pulsar: 0xE434 = 0
+C 0x7B54 + 1
+C 0x7B56 hasta 0x0F, nada
 C 0x7B59 las tres fichas que disparan: 0xE400, 0xE410 y 0xE420
 C 0x7B61 E' = 0, 0x20, 0x40: su sitio en la tabla de disparos
 C 0x7B64 cada ficha que dispara, con algo dentro
+C 0x7B65 con algo dentro
+C 0x7B69 p01:7B7A
 C 0x7B6C la siguiente: 0x10 mas alla y su hueco de disparos 0x20 mas alla
+C 0x7B72 E' + 0x20
+C 0x7B76 las 3
 C 0x7B7A segun 0xE436: 1 p01:7CD6; 4 p01:7C74; los demas, lo normal
+C 0x7B7E el efecto 1: p01:7B92
+C 0x7B80 el 4: p01:7B86
+C 0x7B84 los demas: p01:7B97
+C 0x7B86 el del efecto 4 (p01:7C74)
+C 0x7B89 con 0xE430, p01:7D47
+C 0x7B92 el del efecto 1 (p01:7CD6)
 C 0x7B97 con 0xE430, p01:7D47; con 0xE431, p01:7DB7
+C 0x7B9E con 0xE431
 C 0x7BA5 con 0xE432, p01:7DF5
 C 0x7BAC el jugador (0xE400) con 0xE436 = 2: p01:7BCC
+C 0x7BB2 solo el jugador
 C 0x7BBC con 0xE436 = 8, o con 0xE433, p01:7EB2
+C 0x7BBF el efecto 8: p01:7EB2
+C 0x7BC4 con 0xE433, p01:7EB2
 C 0x7BCC dentro de la pantalla (y < 0xA5, x < 0xE8) y con su hueco de 0xE4D0 libre:
 C 0x7BD8 su hueco de 0xE4D0 (E' / 2)
 C 0x7BE5 tipo 8, en y + 0x0C, dibujo 0x28, color 6, 0x10 y 0x0C x 0x0C
 C 0x7BE7 IY+01 = 0
+C 0x7BEA DE = 0x0C00: y + 0x0C
 C 0x7BF0 el dibujo 0x28, el color 6 y 0x10
 C 0x7BF9 0x0C x 0x0C
 C 0x7C03 sin 0xE436, se acaba
 C 0x7C0A con IY+01 distinto de 1: si no toca el escenario 0x10 mas abajo, p01:7C4C
+C 0x7C0E IY+01 = 1: p01:7C1E
+C 0x7C10 H = la x, L = la y + 0x10
+C 0x7C19 choca? (p01:7FB0)
 C 0x7C1E mira las 12 fichas de 0xE500 (menos las del tipo 0x26 y sin el bit 1 de IX+10)
+C 0x7C22 B = 12
 C 0x7C24 cada ficha de 0xE500
 C 0x7C2B salvo las vacias y las del tipo 0x26
 C 0x7C2F y solo con el bit 1 de IX+10
 C 0x7C35 a menos de 0x10 en y: p03:A706
+C 0x7C38 su y menos la del disparo
+C 0x7C3F muere (p03:A706)
 C 0x7C42 la siguiente (0x40)
+C 0x7C43 0x40 bytes
+C 0x7C4A y con el scroll
 C 0x7C4C IY+08 cuenta; al acabar, IY+01 = 1
+C 0x7C51 IY+01 = 1
 C 0x7C56 baja 2 hasta y = 0xA8 (si no, se acaba)
+C 0x7C59 + 2
 C 0x7C63 con el scroll, la x 8 menos; al salirse, se acaba
+C 0x7C68 la x - 8
 C 0x7C74 con 0xE436 = 4: un disparo del tipo 6 en el hueco de 0xE480
+C 0x7C77 su hueco libre (p01:7FD0)
+C 0x7C7B IY+00 = 6
+C 0x7C7F IY+01 = 4
 C 0x7C81 en (y + 8, x) alineado a 8, la cifra de la y + 0x20 y 0x10 x 8
+C 0x7C87 la x, de 8 en 8
+C 0x7C8C el byte de detras (p01:7FF5)
 C 0x7C9C y el sonido 0x07
 C 0x7C9F la y 6 menos (al pasar de 0, se acaba)
+C 0x7CA2 HL = IY+03 (la y)
 C 0x7CA5 la y 6 menos
+C 0x7CA8 al pasar de 0, se acaba
 C 0x7CAE la cifra alta de la y: el dibujo
+C 0x7CB0 en el byte de detras (p01:7FF8)
 C 0x7CB3 cada 4 cuadros la x 8 menos y el largo IY+0A + 1 (o + 2)
 C 0x7CB6 cada 4 cuadros:
+C 0x7CBA IY+01 = 4
+C 0x7CC2 B = 1 con la x en 0
 C 0x7CC6 la x 8 menos (si no esta en 0) y el largo + 2
+C 0x7CCC el largo + B
+C 0x7CD3 sin pasar del borde (p01:7E6D)
 C 0x7CD6 con 0xE436 = 1: un disparo del tipo 5 en 0xE470 desde (y, x + 0x10)
+C 0x7CD9 su hueco libre (p01:7FD0)
+C 0x7CDD IY+00 = 5, IY+01 = 4
+C 0x7CE7 la y de la ficha, de 8 en 8
+C 0x7CF1 la x + 0x10, de 8 en 8
 C 0x7CF5 dibujo 0x1F, 0x10 x 0x10 y el sonido 0x05
 C 0x7D07 la x 8 mas (al salirse, se acaba); cada 4 cuadros crece IY+0A
+C 0x7D0C al salirse, se acaba
 C 0x7D12 cada 4 cuadros:
+C 0x7D16 IY+01 = 4
+C 0x7D1E B = 1 con la y en 0
 C 0x7D22 la y 8 menos (si no esta en 0) y el largo + 2
 C 0x7D28 el largo IY+0A + B
 C 0x7D2F sin pasar del borde: (y / 8 + largo) no llega a 0x17
+C 0x7D32 y / 8
+C 0x7D3A + el largo - 0x17: si no llega, nada
 C 0x7D3D lo que se pase, fuera del largo
 C 0x7D47 con 0xE430 = 1 en 0xE470; con mas, en 0xE470 o 0xE480
+C 0x7D48 0xE430 = 1: p01:7D5B
+C 0x7D50 libre, ahi
+C 0x7D58 libre, ahi
+C 0x7D61 ocupado: 0xE435 = 1 (p01:7DAD)
 C 0x7D63 con 0xE436 = 4, o si el de 0xE480 esta libre
+C 0x7D68 con el efecto 4, ahi
+C 0x7D6B el de 0xE480 (0x10 mas alla)
+C 0x7D72 ocupado: 0xE435 = 1 (p01:7DAD)
+C 0x7D74 libre: 0xE435 = 0 (p01:7DB1)
 C 0x7D77 un disparo del tipo 1 en (y + 8, x + 8) y el de su personaje (tabla de detras)
+C 0x7D7D (y + 8, x + 8)
+C 0x7D80 la x, de 8 en 8
+C 0x7D85 el byte de detras (p01:7FF5)
 C 0x7DA1 la x 0x0C mas (al salirse, se acaba)
+C 0x7DA6 al salirse, se acaba
 C 0x7DAD 0xE435 = 1
 C 0x7DB1 0xE435 = 0
 C 0x7DB7 sin 0xE435 y con el hueco de 0xE480: un disparo del tipo 2
+C 0x7DBB con 0xE435, nada
+C 0x7DBF su hueco libre (p01:7FD0)
+C 0x7DC3 IY+00 = 2
+C 0x7DC9 (y + 8, x + 8)
 C 0x7DCC dibujo 0x18, color 5, 8 x 2 y el sonido 0x03
 C 0x7DDE en diagonal: la y 6 menos y la x 6 mas
+C 0x7DE3 al pasar de 0, se acaba
+C 0x7DEE al salirse, se acaba
 C 0x7DF5 con 0xE432: un disparo del tipo 4 en 0xE470 que se queda con IX (su ficha)
 C 0x7DFC IY+00 = 4 e IY+01 = 0
 C 0x7E01 en (y + 8, x + 0x10) alineado a 8
+C 0x7E07 la x, de 8 en 8
+C 0x7E0C el byte siguiente (p01:7FF5)
 C 0x7E11 IY+08/09 = la ficha que lo dispara (IX)
 C 0x7E1B dibujo 0x0F (0x1C si 0xE432 no es 1) y el sonido 0x04
+C 0x7E1F 0xE432 = 1: el 0x0F
+C 0x7E27 IY+0C = 0
+C 0x7E2A IY+0D = 2
 C 0x7E2F el disparo se acaba
 C 0x7E34 segun IY+01: 0 sigue a su ficha (IY+08/09), 1 p01:7E89, mas p01:7E98
+C 0x7E37 HL = IY + 1
 C 0x7E3F IX = la ficha que lo disparo (IY+08/09)
 C 0x7E48 su posicion: (y + 8, x + 0x10); si la x pasa de 0xF8, se acaba
-C 0x7E5A HL = IY+06
-C 0x7E5E las 4 cuentas de IY+06: cada una sube y la de detras baja; al acabar, el paso siguiente
-C 0x7E60 la cuenta sube y la de al lado baja
+C 0x7E4E su x, de 8 en 8
+C 0x7E55 el byte de detras (p01:7FF5)
+C 0x7E5A HL = IY+0A (el largo)
+C 0x7E5E 4 veces: el largo + 1 e IY+0B - 1; al llegar IY+0B a 0, el paso siguiente
+C 0x7E60 el largo + 1 e IY+0B - 1
+C 0x7E63 a 0, el paso siguiente
 C 0x7E65 hasta 4 veces
+C 0x7E66 las 4
 C 0x7E6D el largo IY+0A no pasa del borde derecho
+C 0x7E70 x 8
 C 0x7E73 HL = 0 - 8 x largo - x
+C 0x7E78 sin pasarse, nada
 C 0x7E79 lo que se pasa, en columnas
 C 0x7E80 fuera del largo
+C 0x7E83 IY+0A = el largo que cabe
 C 0x7E89 la x 0x20 mas; con el largo a 0 se acaba
+C 0x7E8C fuera de la pantalla, se acaba
+C 0x7E8E lo que cabe
+C 0x7E91 sin largo, se acaba
 C 0x7E98 la x 0x20 mas y el largo 5 menos
+C 0x7E9B fuera, se acaba
+C 0x7E9D el largo - 5; sin largo, se acaba
+C 0x7EA4 + 1
 C 0x7EA9 la x 0x20 mas
+C 0x7EAC la x + 0x20; acarreo al salirse
 C 0x7EB2 con 0xE436 = 8, BC = 0x5005; si no 0x1C0A
+C 0x7EB7 BC = 0x1C0A: dibujo 0x1C, color 0x0A
+C 0x7EBC con el efecto 8, dibujo 0x50, color 5
 C 0x7EBF E = 0 con 0xE433 = 1, 1 si no
 C 0x7EC8 dentro de la pantalla y con su hueco de 0xE4D0 libre: un disparo del tipo 3
+C 0x7ECB por debajo de 0xA5 en y
+C 0x7ED1 y por debajo de 0xE8 en x
 C 0x7ED4 su hueco de 0xE4D0 (E' / 2)
+C 0x7EDE su hueco libre
 C 0x7EE1 IY+00 = 3 e IY+01 = E
 C 0x7EE5 en (y + 8, x + 8)
-C 0x7EEB dibujo B, color C; IY+08 = 1 con 0xE436 = 8
-C 0x7EFD IY+08 = A
-C 0x7F01 8 x 2
+C 0x7EEB dibujo B, color C; IY+09 = 1 con 0xE436 = 8 (en diagonal, p01:7F07)
+C 0x7EEC IY+06 = B (el dibujo)
+C 0x7EEE IY+07 = C (el color)
+C 0x7EF0 IY+08 = 0
+C 0x7EFD IY+09 = A
+C 0x7F01 IY+0C = 8 (el ancho)
+C 0x7F04 IY+0D = 2
 C 0x7F07 con IY+09 distinto de 0, p01:7FB7
 C 0x7F0E mira el escenario debajo, a la derecha y en diagonal (p01:7FB0)
+C 0x7F11 H = la x, L = la y + 8: debajo
+C 0x7F1A choca? (p01:7FB0)
+C 0x7F1F en diagonal: (y + 8, x + 8)
+C 0x7F30 a la derecha: (y, x + 8)
+C 0x7F3C choca de frente: se acaba
 C 0x7F3F alineado a 8 y p01:7F85
+C 0x7F4A en la diagonal: baja (p01:7F62)
 C 0x7F50 dibujo 0x1C; DE = 0x100 (0x80 con el bit 0 de IY+01)
+C 0x7F54 con el bit 0 de IY+01, la mitad
+C 0x7F5F avanza (p01:7F9E)
 C 0x7F62 baja: la y + 4 (6 con el bit 0)
+C 0x7F66 con el bit 0 de IY+01, 6
+C 0x7F71 la y (16 bits) + DE
 C 0x7F7C hasta y = 0xA8
 C 0x7F85 el dibujo 0x1C o 0x20 cada 2 cuadros
+C 0x7F88 cada 2 cuadros
+C 0x7F93 con el bit 0 de IY+01, 6
 C 0x7F9E avanza: la x + 4 (6 con el bit 0); al salirse, se acaba
+C 0x7FA1 la x (16 bits) + DE
 C 0x7FB0 C = 0xE330 y p02:82C3
 C 0x7FB7 en diagonal: la y y la x 6 mas
+C 0x7FBA la y + 6, hasta 0xA8
+C 0x7FC4 la x + 6; al salirse, se acaba
 C 0x7FD0 Z si la ficha esta dentro (y < 0xA6, x < 0xD9) y su hueco (HL + E') esta libre
+C 0x7FD3 de 0xA6 en adelante, NZ
+C 0x7FDA de 0xD9 en adelante, NZ
 C 0x7FDE HL + E': el hueco de esta ficha
+C 0x7FE4 Z si esta libre
 C 0x7FE6 IY+03 = la y + D y IY+05 = la x + E
+C 0x7FE9 + D
+C 0x7FEA en IY+03
 C 0x7FED IY+05 = la x de IX + E
+C 0x7FF0 + E
+C 0x7FF1 en IY+05
 C 0x7FF5 el byte de detras: los bits 1-2 de la y + D
 C 0x7FF8 los bits 1-2 de la y + D, en el byte siguiente
+C 0x7FFB + D
 # --- fin de lo escrito a mano ---
 # --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
 D 0x6095 0x60A3 tabla_6095  7 destinos del despachador p00:408F (call en p01:6092, el indice en A): B077, B274, B3FE, B74C, B932, BBE7, BE16; lo leen p01:6092 (14 bytes)
