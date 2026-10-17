@@ -86,8 +86,11 @@ DATA_letras_A068:
 	defb 09fh,09fh,0f8h,000h,000h,000h,000h,000h	; a1e0  ........
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xa1e8..0xa488  (672 bytes)
-DATA_A1E8:
+; DATOS rachas_A1E8: rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde
+;   el 147, ficha 0 de la lista de caracteres 0x5494 (p00:4925); lo leen
+;   p00:5485 (450 bytes)
+;   0xa1e8..0xa3aa  (450 bytes)
+DATA_rachas_A1E8:
 	defb 088h,000h,01ch,022h,049h,051h,049h,022h,01ch,00ah,0ffh,086h,07fh,0bfh,0dfh,0e7h	; a1e8  ..."IQI"........
 	defb 0f8h,03fh,008h,0ffh,091h,0c0h,0e0h,0f0h,0f8h,0fch,0feh,0ffh,00fh,000h,001h,003h	; a1f8  .?..............
 	defb 007h,00fh,01fh,03fh,070h,082h,003h,0eeh,004h,0ffh,088h,0efh,04fh,0aeh,0edh,0fbh	; a208  ...?p.......O...
@@ -116,20 +119,28 @@ DATA_A1E8:
 	defb 007h,003h,001h,000h,000h,00fh,003h,006h,000h,088h,0dfh,09fh,06fh,06fh,077h,03bh	; a378  ............oow.
 	defb 01ch,00fh,00fh,0ffh,083h,00fh,007h,001h,006h,000h,088h,0efh,0d7h,037h,037h,03bh	; a388  .............77.
 	defb 01ch,00fh,007h,005h,0ffh,08bh,080h,000h,0bfh,05fh,0efh,073h,03ch,01fh,00fh,003h	; a398  ........._.s<...
-	defb 000h,000h,008h,0f0h,003h,040h,09ch,000h,040h,0c0h,040h,0c0h,040h,0c0h,040h,0c0h	; a3a8  .....@..@.@.@.@.
-	defb 050h,0c0h,050h,0c0h,040h,0c0h,040h,0c0h,050h,0c0h,050h,000h,040h,0c0h,040h,0c0h	; a3b8  P.P.@.@.P.P.@.@.
-	defb 050h,0c0h,050h,003h,0c0h,0beh,040h,0c0h,050h,0c0h,050h,0c0h,040h,0c0h,040h,0c0h	; a3c8  P.P...@.P.P.@.@.
-	defb 050h,0c0h,050h,000h,040h,0c0h,040h,0c0h,050h,0c0h,050h,0c0h,050h,0c0h,070h,0c0h	; a3d8  P.P.@.@.P.P.P.p.
-	defb 070h,020h,070h,020h,050h,0c0h,070h,0c0h,070h,020h,070h,020h,070h,020h,070h,030h	; a3e8  p p P.p.p p p p0
-	defb 070h,030h,070h,030h,070h,020h,070h,030h,070h,030h,070h,030h,070h,0b0h,0f0h,000h	; a3f8  p0p0p p0p0p0p...
-	defb 050h,040h,040h,000h,048h,0a0h,007h,060h,081h,0c0h,07fh,060h,07fh,060h,022h,060h	; a408  P@@.H..`...`.`"`
-	defb 021h,040h,081h,0c0h,007h,040h,087h,0c0h,040h,0c0h,040h,0c0h,040h,0c0h,003h,040h	; a418  !@...@..@.@.@..@
-	defb 085h,0c0h,040h,0c0h,040h,0c0h,003h,040h,085h,0c0h,040h,0c0h,040h,0c0h,005h,040h	; a428  ..@.@..@..@.@..@
-	defb 083h,0c0h,040h,0c0h,005h,040h,083h,0c0h,040h,0c0h,005h,040h,088h,0c0h,040h,0c0h	; a438  ..@..@..@..@..@.
-	defb 040h,0c0h,040h,0c0h,050h,003h,0c0h,081h,050h,007h,0c0h,099h,050h,0c0h,070h,0c0h	; a448  @.@.P...P...P.p.
-	defb 070h,020h,070h,020h,050h,0c0h,070h,0c0h,070h,020h,070h,000h,050h,0c0h,070h,0c0h	; a458  p p P.p.p p.P.p.
-	defb 070h,020h,070h,020h,070h,007h,020h,095h,070h,020h,070h,030h,070h,030h,070h,030h	; a468  p p p. .p p0p0p0
-	defb 070h,020h,070h,030h,070h,0a3h,030h,030h,070h,0b0h,0f0h,050h,050h,003h,040h,000h	; a478  p p0p.00p..PP.@.
+	defb 000h,000h	; a3a8
+
+; ----------------------------------------------------------------------
+; DATOS rachas_A3AA: rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde
+;   el 147, ficha 0 de la lista de caracteres 0x5494 (p00:4925); lo leen
+;   p00:5485 (222 bytes)
+;   0xa3aa..0xa488  (222 bytes)
+DATA_rachas_A3AA:
+	defb 008h,0f0h,003h,040h,09ch,000h,040h,0c0h,040h,0c0h,040h,0c0h,040h,0c0h,050h,0c0h	; a3aa  ...@..@.@.@.@.P.
+	defb 050h,0c0h,040h,0c0h,040h,0c0h,050h,0c0h,050h,000h,040h,0c0h,040h,0c0h,050h,0c0h	; a3ba  P.@.@.P.P.@.@.P.
+	defb 050h,003h,0c0h,0beh,040h,0c0h,050h,0c0h,050h,0c0h,040h,0c0h,040h,0c0h,050h,0c0h	; a3ca  P...@.P.P.@.@.P.
+	defb 050h,000h,040h,0c0h,040h,0c0h,050h,0c0h,050h,0c0h,050h,0c0h,070h,0c0h,070h,020h	; a3da  P.@.@.P.P.P.p.p
+	defb 070h,020h,050h,0c0h,070h,0c0h,070h,020h,070h,020h,070h,020h,070h,030h,070h,030h	; a3ea  p P.p.p p p p0p0
+	defb 070h,030h,070h,020h,070h,030h,070h,030h,070h,030h,070h,0b0h,0f0h,000h,050h,040h	; a3fa  p0p p0p0p0p...P@
+	defb 040h,000h,048h,0a0h,007h,060h,081h,0c0h,07fh,060h,07fh,060h,022h,060h,021h,040h	; a40a  @.H..`...`.`"`!@
+	defb 081h,0c0h,007h,040h,087h,0c0h,040h,0c0h,040h,0c0h,040h,0c0h,003h,040h,085h,0c0h	; a41a  ...@..@.@.@..@..
+	defb 040h,0c0h,040h,0c0h,003h,040h,085h,0c0h,040h,0c0h,040h,0c0h,005h,040h,083h,0c0h	; a42a  @.@..@..@.@..@..
+	defb 040h,0c0h,005h,040h,083h,0c0h,040h,0c0h,005h,040h,088h,0c0h,040h,0c0h,040h,0c0h	; a43a  @..@..@..@..@.@.
+	defb 040h,0c0h,050h,003h,0c0h,081h,050h,007h,0c0h,099h,050h,0c0h,070h,0c0h,070h,020h	; a44a  @.P...P...P.p.p
+	defb 070h,020h,050h,0c0h,070h,0c0h,070h,020h,070h,000h,050h,0c0h,070h,0c0h,070h,020h	; a45a  p P.p.p p.P.p.p
+	defb 070h,020h,070h,007h,020h,095h,070h,020h,070h,030h,070h,030h,070h,030h,070h,020h	; a46a  p p. .p p0p0p0p
+	defb 070h,030h,070h,0a3h,030h,030h,070h,0b0h,0f0h,050h,050h,003h,040h,000h	; a47a  p0p.00p..PP.@.
 
 ; ----------------------------------------------------------------------
 ; DATOS escena9_A488: 2 punteros de la escena 0 (0xE24E): rachas a los tres

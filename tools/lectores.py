@@ -532,6 +532,19 @@ def graficos():
                 fin = lista_filas(v, q)
             B.declara(v, q, fin, "%s_%04X" % (que, q), "%s de la %s %d" % (txt, ix.split()[0], k),
                       sitio)
+    # p00:4A72: con el scroll (0xE243) en 0x100 de la fase 1 el trio de 0xB947, y
+    # en 0x1D6 de la fase 6 el de 0xB94D; p00:4AA5/4AAA los ponen sin esperar.
+    for f, cuando in ((0xB947, "la fase 1, al llegar el scroll a 0x100"),
+                      (0xB94D, "la fase 6, al llegar el scroll a 0x1D6")):
+        B.declara(v, f, f + 6, "trio_%04X" % f, "tres punteros de %s (p00:4A72; p00:4AA5/4AAA "
+                  "lo ponen directamente): lista de caracteres y dos de copias (p00:4AAF)" % cuando,
+                  "p00:4AAF", F="w6")
+        a, b, c = v.w(f), v.w(f + 2), v.w(f + 4)
+        B.declara(v, a, lista_caracteres(v, a, "p00:4AB6"), "caracteres_%04X" % a,
+                  "lista de caracteres (p00:4AB6 -> 48FE) del trio 0x%04X" % f, "p00:4AB6")
+        for q in (b, c):
+            B.declara(v, q, lista_copias(v, q), "copias_%04X" % q, "lista de copias (p00:4AC6 -> "
+                      "48B7) del trio 0x%04X" % f, "p00:4AC6")
     B.declara(v, 0x86B6, lista_filas(v, 0x86B6), "filas_86B6", "lista de copias de filas "
               "(p00:4755) que p00:46F4 pone detras de la de la fase", "p00:46F4")
     v0 = B.Ventana((1, 2, 3))
@@ -630,6 +643,10 @@ def banco9():
     B.declara(v, 0xA068, 0xA068 + 8 * (n + 1), "letras_A068", "%d caracteres de 8 bytes (p00:56D7: "
               "0xA068 + 8 x n, n de las listas de p00:56E7 y 56EB, que llegan al %d)" % (n + 1, n),
               "p00:56D7", F=8)
+    B.declara(v0, 0x5494, lista_caracteres(v, 0x5494, "p00:5485"), "caracteres_5494",
+              "lista de caracteres (p00:5481 -> 48FE, con el 9 en 0xA000)", "p00:5481")
+    B.declara(v0, 0x549B, lista_copias(v0, 0x549B), "copias_549B", "lista de copias (p00:548C -> "
+              "48B7)", "p00:548C", F=4)
     B.declara(v, 0xA070, 0xA148, "dibujos_A070", "0xD8 bytes que p00:571B copia a la VRAM (0x50 "
               "detras de donde copia los de 0xA000)", "p00:571B", F=8)
     B.declara(v, 0xA140, 0xA140 + 6 * 28, "ventana_A140", "6 filas de 28 caracteres que p00:44D5 "

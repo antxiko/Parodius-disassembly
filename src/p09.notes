@@ -4,6 +4,8 @@ D 0xA000 0xA068 dibujos_A000  0x68 bytes que p00:5708 copia a la VRAM (0x2008, 0
 F 0xA000 8
 D 0xA068 0xA1E8 letras_A068  23 caracteres de 8 bytes (p00:56D7: 0xA068 + 8 x n, n de las listas de p00:56E7 y 56EB, que llegan al 22); se solapan 3 bloques: (dibujos_A070 A070-A148) (ventana_A140 A140-A1E8); lo leen p00:56D7, p00:571B, p00:54A6, p00:54C7 (384 bytes)
 F 0xA068 8
+D 0xA1E8 0xA3AA rachas_A1E8  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 147, ficha 0 de la lista de caracteres 0x5494 (p00:4925); lo leen p00:5485 (450 bytes)
+D 0xA3AA 0xA488 rachas_A3AA  rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde el 147, ficha 0 de la lista de caracteres 0x5494 (p00:4925); lo leen p00:5485 (222 bytes)
 D 0xA488 0xA48C escena9_A488  2 punteros de la escena 0 (0xE24E): rachas a los tres tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x escena); lo leen p00:464C (4 bytes)
 F 0xA488 w2
 D 0xA48C 0xA490 escena9_A48C  2 punteros de la escena 1 (0xE24E): rachas a los tres tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x escena); lo leen p00:464C (4 bytes)

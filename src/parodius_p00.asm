@@ -3075,12 +3075,19 @@ L_5481:
 	ret			;5493
 
 ; ----------------------------------------------------------------------
-; DATOS resto_5494: lo apuntan con el banco puesto p00:5481 (0x5494), p00:548C
-;   (0x549B); el tamano es lo que hay hasta lo siguiente, no sale de
-;   recorrerlo; lo leen p00:5481, p00:548C (12 bytes)
-;   0x5494..0x54a0  (12 bytes)
-DATA_resto_5494:
-	defb 006h,0e8h,0a1h,093h,0aah,0a3h,000h,0cbh,0e2h,036h,017h,000h	; 5494  .........6..
+; DATOS caracteres_5494: lista de caracteres (p00:5481 -> 48FE, con el 9 en
+;   0xA000); lo leen p00:5481 (7 bytes)
+;   0x5494..0x549b  (7 bytes)
+DATA_caracteres_5494:
+	defb 006h,0e8h,0a1h,093h,0aah,0a3h,000h	; 5494
+
+; ----------------------------------------------------------------------
+; DATOS copias_549B: lista de copias (p00:548C -> 48B7); lo leen p00:548C (5
+;   bytes)
+;   0x549b..0x54a0  (5 bytes)
+DATA_copias_549B:
+	defb 0cbh,0e2h,036h,017h	; 549b
+	defb 000h	; 549f
 
 ; ======================================================================
 ; CODIGO 0x54a0..0x5568  (200 bytes)

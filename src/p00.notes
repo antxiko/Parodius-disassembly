@@ -9,6 +9,9 @@ D 0x4B8F 0x4B9D tabla_4B8F  7 destinos del despachador p00:408F (call en p00:4B8
 F 0x4B8F w7
 D 0x53A1 0x53AF tabla_53A1  7 destinos del despachador p00:408F (call en p00:539E, el indice en A): 53AF, 53BC, 53CC, 53DE, 53F8, 542F, 540B; lo leen p00:539E (14 bytes)
 F 0x53A1 w7
+D 0x5494 0x549B caracteres_5494  lista de caracteres (p00:5481 -> 48FE, con el 9 en 0xA000); lo leen p00:5481 (7 bytes)
+D 0x549B 0x54A0 copias_549B  lista de copias (p00:548C -> 48B7); lo leen p00:548C (5 bytes)
+F 0x549B 4
 D 0x56E7 0x56EB letras_56E7  lista de caracteres de 0xA068 (8 bytes cada uno) que p00:56CA escribe seguidos en la VRAM, hasta uno con el bit 7 (p00:56D3); lo leen p00:56C4 (4 bytes)
 F 0x56E7 16
 D 0x56EB 0x56F9 letras_56EB  lista de caracteres de 0xA068 (8 bytes cada uno) que p00:56CA escribe seguidos en la VRAM, hasta uno con el bit 7 (p00:56D3); lo leen p00:5698 (14 bytes)
@@ -29,8 +32,6 @@ D 0x5024 0x5026 resto_5024  lo apuntan con el banco puesto p00:4FF0 (0x5024); el
 F 0x5024 16
 D 0x5339 0x5361 resto_5339  lo apuntan con el banco puesto p00:52D8 (0x5339), p00:52B4 (0x5341), p00:52FE (0x5341), p00:532E (0x5341); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:52D8, p00:52B4, p00:52FE, p00:532E (40 bytes)
 F 0x5339 16
-D 0x5494 0x54A0 resto_5494  lo apuntan con el banco puesto p00:5481 (0x5494), p00:548C (0x549B); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:5481, p00:548C (12 bytes)
-F 0x5494 16
 D 0x5568 0x55AC resto_5568  lo apuntan con el banco puesto p00:554A (0x5568); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:554A (68 bytes)
 F 0x5568 16
 D 0x560F 0x5620 resto_560F  lo apuntan con el banco puesto p00:5603 (0x560F); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:5603 (17 bytes)
