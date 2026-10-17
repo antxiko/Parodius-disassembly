@@ -3,12 +3,14 @@
 
 Uso: usos.py <0xDIR | ix+N> [maximo] [contexto]
 """
+import glob
 import os
 import re
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BANCOS = ("00", "01", "02", "03", "04", "06", "09", "12", "15")
+# Los listados que haya en src/ (el pNN de cada uno), sin nombrar el juego.
+LISTADOS = sorted(glob.glob(os.path.join(RAIZ, "src", "*_p[0-9][0-9].asm")))
 
 
 def main(argv):
@@ -21,9 +23,10 @@ def main(argv):
         v = int(que, 16)
         pat = re.compile(r"\b0?%04xh\b" % v)
     n = 0
-    for b in BANCOS:
-        filas = [l.rstrip("\n") for l in open(os.path.join(RAIZ, "src", "usas_p%s.asm" % b),
-                                               encoding="utf-8") if l.startswith("\t") and not l.startswith("\tdefb")]
+    for ruta in LISTADOS:
+        b = ruta[-6:-4]
+        filas = [l.rstrip("\n") for l in open(ruta, encoding="utf-8")
+                 if l.startswith("\t") and not l.startswith("\tdefb")]
         for k, l in enumerate(filas):
             if pat.search(l.split(";")[0]):
                 trozo = [re.sub(r"\t+;", " ;", f).strip() for f in filas[max(0, k - ctx):k + ctx + 1]]
