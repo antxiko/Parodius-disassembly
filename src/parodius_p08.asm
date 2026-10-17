@@ -26,12 +26,12 @@ DATA_rachas_7FF6_cola:
 ; ======================================================================
 
 
-L_8042:
-	ld de,0e3f4h		;8042
+copia_escena:		; copia a 0xE3F4 la ficha de 6 bytes de HL y pone 0xE3F0 = 1
+	ld de,0e3f4h		;8042   ; apunta a la ficha de 6 bytes de la escena (p08:8042)
 	ld bc,00006h		;8045
 	ldir		;8048
 	ld hl,00001h		;804a
-	ld (0e3f0h),hl		;804d
+	ld (0e3f0h),hl		;804d   ; guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2) y el byte siguiente (16 bits)
 	ret			;8050
 L_8051:
 	ld a,(0e3f1h)		;8051
@@ -42,12 +42,12 @@ L_8051:
 	xor a			;805a
 	ld (0e3f2h),a		;805b
 	ld c,000h		;805e
-	call L_80AC		;8060
+	call caracteres_e3f4		;8060   ; caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
 	ld a,001h		;8063
 	ld (0e3f2h),a		;8065
 	ld c,0f0h		;8068
-	call L_80AC		;806a
-	call L_810A		;806d
+	call caracteres_e3f4		;806a   ; caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
+	call copias_e3f6		;806d   ; copias_e3f6: las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
 	ld a,001h		;8070
 	ld (0e3f3h),a		;8072
 L_8075:
@@ -59,8 +59,8 @@ L_807A:
 	ld (0e3f2h),a		;807b
 	ld a,(0e3f3h)		;807e
 	ld c,a			;8081
-	call L_80AC		;8082
-	call L_810A		;8085
+	call caracteres_e3f4		;8082   ; caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
+	call copias_e3f6		;8085   ; copias_e3f6: las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
 	ld hl,0e3f3h		;8088
 	ld a,(hl)			;808b
 	cp 0ffh		;808c
@@ -75,14 +75,14 @@ L_8097:
 	ld a,001h		;8097
 	ld (0e3f2h),a		;8099
 	ld c,0ffh		;809c
-	call L_80AC		;809e
-	call L_810A		;80a1
+	call caracteres_e3f4		;809e   ; caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
+	call copias_e3f6		;80a1   ; copias_e3f6: las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
 	call 05863h		;80a4
 	xor a			;80a7
-	ld (0e3f0h),a		;80a8
+	ld (0e3f0h),a		;80a8   ; guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 	ret			;80ab
-L_80AC:
-	ld ix,(0e3f4h)		;80ac
+caracteres_e3f4:		; la lista de caracteres de 0xE3F4 con las rachas de p08:8120
+	ld ix,(0e3f4h)		;80ac   ; lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
 L_80B0:
 	ld a,(ix+000h)		;80b0
 	and a			;80b3
@@ -114,7 +114,7 @@ L_80D7:
 	ld e,(ix+001h)		;80ea
 	ld d,(ix+002h)		;80ed
 	push ix		;80f0
-	call L_8120		;80f2
+	call rachas_8120		;80f2   ; rachas_8120: rachas de DE a la VRAM sin el 0x80 de otro destino
 	pop ix		;80f5
 	ret			;80f7
 L_80F8:
@@ -123,20 +123,20 @@ L_80F8:
 	ld e,(ix+004h)		;80fc
 	ld d,(ix+005h)		;80ff
 	push ix		;8102
-	call L_8120		;8104
+	call rachas_8120		;8104   ; rachas_8120: rachas de DE a la VRAM sin el 0x80 de otro destino
 	pop ix		;8107
 	ret			;8109
-L_810A:
+copias_e3f6:		; las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
 	xor a			;810a
 	ld (0f000h),a		;810b
 	ld ix,(0e3f6h)		;810e
-	call 048b7h		;8112
+	call 048b7h		;8112   ; copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
 	ld hl,0f000h		;8115
 	inc (hl)			;8118
 	ld ix,(0e3f8h)		;8119
-	jp 048b7h		;811d
-L_8120:
-	call 04f1ah		;8120
+	jp 048b7h		;811d   ; copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
+rachas_8120:		; rachas de DE a la VRAM sin el 0x80 de otro destino
+	call 04f1ah		;8120   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 L_8123:
 	ld a,(de)			;8123
 	and a			;8124
@@ -182,21 +182,21 @@ L_8159:
 	ex af,af'			;8159
 	djnz L_8147		;815a
 	jr L_8123		;815c
-L_815E:
-	ld (0e3f4h),hl		;815e
+empieza_lista3:		; 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
+	ld (0e3f4h),hl		;815e   ; guarda la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
 	xor a			;8161
 	ld (0e3f1h),a		;8162
 	ld a,002h		;8165
-	ld (0e3f0h),a		;8167
+	ld (0e3f0h),a		;8167   ; guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 	ret			;816a
 L_816B:
-	ld a,(0e3f0h)		;816b
+	ld a,(0e3f0h)		;816b   ; lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 	cp 002h		;816e
 	ret nz			;8170
 	ld a,(0e3f1h)		;8171
 	dec a			;8174
 	jr z,L_81B4		;8175
-	ld ix,(0e3f4h)		;8177
+	ld ix,(0e3f4h)		;8177   ; lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
 	ld a,0f0h		;817b
 	ld (0e3f3h),a		;817d
 L_8180:
@@ -221,7 +221,7 @@ L_81AC:
 	ld (0e3f3h),a		;81ae
 	jp L_8075		;81b1
 L_81B4:
-	ld ix,(0e3f4h)		;81b4
+	ld ix,(0e3f4h)		;81b4   ; lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
 L_81B8:
 	ld a,(ix+000h)		;81b8
 	and a			;81bb
@@ -250,7 +250,7 @@ L_81E4:
 L_81EF:
 	call 05863h		;81ef
 	xor a			;81f2
-	ld (0e3f0h),a		;81f3
+	ld (0e3f0h),a		;81f3   ; guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 	ret			;81f6
 L_81F7:
 	ld l,(ix+001h)		;81f7
@@ -927,7 +927,7 @@ L_9A5B:
 	ld (0e320h),a		;9a5c
 	ld (0e322h),a		;9a5f
 	inc a			;9a62
-	ld (0e321h),a		;9a63
+	ld (0e321h),a		;9a63   ; guarda el principio del recorrido del mapa (16 bits)
 	ld hl,0e310h		;9a66
 	ld b,005h		;9a69
 L_9A6B:
@@ -971,11 +971,11 @@ DATA_resto_9A8D:
 L_9AE5:
 	ld de,073ffh		;9ae5
 	ld hl,01800h		;9ae8
-	jp 04f7fh		;9aeb
+	jp 04f7fh		;9aeb   ; rachas: descomprime las rachas de DE en la VRAM HL
 L_9AEE:
 	call L_9B8F		;9aee
 	ld a,(0e320h)		;9af1
-	call 0408fh		;9af4
+	call 0408fh		;9af4   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_9AF7: 5 destinos del despachador p00:408F (call en p08:9AF4, el
@@ -1027,7 +1027,7 @@ L_9B2B:
 	ret			;9b3c
 L_9B3D:
 	xor a			;9b3d
-	ld (0e321h),a		;9b3e
+	ld (0e321h),a		;9b3e   ; guarda el principio del recorrido del mapa (16 bits)
 	ret			;9b41
 L_9B42:
 	ld hl,03a00h		;9b42
@@ -1037,14 +1037,14 @@ L_9B42:
 	ld a,(0e322h)		;9b4c
 	dec a			;9b4f
 	ld de,09df4h		;9b50
-	call 044ech		;9b53
+	call 044ech		;9b53   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,03a00h		;9b56
-	jp 04f7fh		;9b59
+	jp 04f7fh		;9b59   ; rachas: descomprime las rachas de DE en la VRAM HL
 L_9B5C:
 	ld a,(0e322h)		;9b5c
 	ld de,09b6ah		;9b5f
-	call 044ech		;9b62
-	ld hl,(0e216h)		;9b65
+	call 044ech		;9b62   ; palabra_de_de: DE = la palabra DE + 2 x A
+	ld hl,(0e216h)		;9b65   ; lee la cuenta de interrupciones (16 bits)
 	rst 20h			;9b68
 	ret			;9b69
 
@@ -1066,7 +1066,7 @@ L_9B76:
 	sub 004h		;9b79
 	neg		;9b7b
 	ld hl,0e310h		;9b7d
-	call 04085h		;9b80
+	call 04085h		;9b80   ; hl_mas_a: HL = HL + A
 	ld a,(0e203h)		;9b83
 	and 007h		;9b86
 	scf			;9b88
@@ -1159,7 +1159,7 @@ L_9BE8:
 	ret nc			;9c08
 	inc (hl)			;9c09
 	ld hl,0e3c2h		;9c0a
-	call 04085h		;9c0d
+	call 04085h		;9c0d   ; hl_mas_a: HL = HL + A
 	ld (hl),c			;9c10
 	ret			;9c11
 L_9C12:
@@ -1177,7 +1177,7 @@ L_9C19:
 L_9C24:
 	ld de,09c64h		;9c24
 	ld a,c			;9c27
-	call 044ech		;9c28
+	call 044ech		;9c28   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,0e3c2h		;9c2b
 L_9C2E:
 	ld a,(de)			;9c2e
@@ -1193,7 +1193,7 @@ L_9C39:
 	ld a,001h		;9c39
 	ld (0e26dh),a		;9c3b
 	ld a,c			;9c3e
-	call 0408fh		;9c3f
+	call 0408fh		;9c3f   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_9C42: 6 destinos del despachador p00:408F (call en p08:9C3F, el
@@ -1263,7 +1263,7 @@ L_9CAC:
 	add a,a			;9caf
 	add a,a			;9cb0
 	ld hl,09cc0h		;9cb1
-	call 04085h		;9cb4
+	call 04085h		;9cb4   ; hl_mas_a: HL = HL + A
 	ld a,b			;9cb7
 L_9CB8:
 	rra			;9cb8
@@ -1294,7 +1294,7 @@ DATA_resto_9CC0:
 L_9D08:
 	call 0441dh		;9d08
 	ld a,(0e303h)		;9d0b
-	call 0408fh		;9d0e
+	call 0408fh		;9d0e   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_9D11: 4 destinos del despachador p00:408F (call en p08:9D0E, el
@@ -1326,7 +1326,7 @@ L_9D2E:
 	inc hl			;9d30
 	djnz L_9D2E		;9d31
 	ld hl,09d3eh		;9d33
-	call L_815E		;9d36
+	call empieza_lista3		;9d36   ; empieza_lista3: 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
 	call 04391h		;9d39
 	jr L_9D1E		;9d3c
 
@@ -1345,7 +1345,7 @@ DATA_resto_9D3E:
 
 L_9D4E:
 	call L_816B		;9d4e
-	ld a,(0e3f0h)		;9d51
+	ld a,(0e3f0h)		;9d51   ; lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 	and a			;9d54
 	ret nz			;9d55
 	jr $-56		;9d56
@@ -1357,42 +1357,42 @@ L_9D58:
 	ld hl,0e332h		;9d62
 	ld a,(hl)			;9d65
 	ld (hl),000h		;9d66
-	ld (0e241h),a		;9d68
+	ld (0e241h),a		;9d68   ; guarda la fase (de 1 a 9)
 	xor a			;9d6b
 	ld (0e21bh),a		;9d6c
 	ld h,a			;9d6f
 	ld l,a			;9d70
-	ld (0e243h),hl		;9d71
+	ld (0e243h),hl		;9d71   ; guarda la posicion del scroll (16 bits)
 	jp 05828h		;9d74
 L_9D77:
 	ld a,(0e400h)		;9d77
 	dec a			;9d7a
 	ret m			;9d7b
-	ld a,(0e241h)		;9d7c
+	ld a,(0e241h)		;9d7c   ; lee la fase (de 1 a 9)
 	cp 007h		;9d7f
 	ret nc			;9d81
 	dec a			;9d82
 	ld hl,09de5h		;9d83
-	call 04085h		;9d86
+	call 04085h		;9d86   ; hl_mas_a: HL = HL + A
 	ld a,(hl)			;9d89
 	dec a			;9d8a
 	ret m			;9d8b
 	ld c,a			;9d8c
 	ld hl,0e270h		;9d8d
-	call 044fch		;9d90
+	call 044fch		;9d90   ; byte_de_hl: A = el byte HL + A
 	and a			;9d93
 	ret nz			;9d94
 	ld hl,09debh		;9d95
 	ld a,c			;9d98
 	add a,a			;9d99
 	add a,c			;9d9a
-	call 04085h		;9d9b
+	call 04085h		;9d9b   ; hl_mas_a: HL = HL + A
 	ld e,(hl)			;9d9e
 	inc hl			;9d9f
 	ld d,(hl)			;9da0
 	inc hl			;9da1
 	ld c,(hl)			;9da2
-	ld hl,(0e243h)		;9da3
+	ld hl,(0e243h)		;9da3   ; lee la posicion del scroll (16 bits)
 	ex de,hl			;9da6
 	and a			;9da7
 	sbc hl,de		;9da8
@@ -1416,17 +1416,17 @@ L_9D77:
 	ret nc			;9dc5
 	xor a			;9dc6
 	ld (0e303h),a		;9dc7
-	ld a,(0e241h)		;9dca
+	ld a,(0e241h)		;9dca   ; lee la fase (de 1 a 9)
 	dec a			;9dcd
 	ld hl,09de5h		;9dce
-	call 04085h		;9dd1
+	call 04085h		;9dd1   ; hl_mas_a: HL = HL + A
 	ld a,(hl)			;9dd4
 	ld c,a			;9dd5
 	add a,006h		;9dd6
 	ld (0e332h),a		;9dd8
 	ld a,c			;9ddb
 	ld hl,0e26fh		;9ddc
-	call 04085h		;9ddf
+	call 04085h		;9ddf   ; hl_mas_a: HL = HL + A
 	ld (hl),001h		;9de2
 	ret			;9de4
 

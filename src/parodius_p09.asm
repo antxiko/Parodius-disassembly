@@ -1884,7 +1884,7 @@ L_BC12:
 	dec a			;bc1e
 	srl a		;bc1f
 	ld hl,0bc6dh		;bc21
-	call 04085h		;bc24
+	call 04085h		;bc24   ; hl_mas_a: HL = HL + A
 	ld a,b			;bc27
 	rra			;bc28
 	ld a,(hl)			;bc29
@@ -2058,7 +2058,7 @@ L_BD85:
 	rla			;bd94
 	and 0f8h		;bd95
 	ld hl,0ea00h		;bd97
-	call 04085h		;bd9a
+	call 04085h		;bd9a   ; hl_mas_a: HL = HL + A
 	ld b,020h		;bd9d
 L_BD9F:
 	ld a,(hl)			;bd9f
@@ -2138,8 +2138,8 @@ L_BE34:
 	push bc			;be34
 	ld a,b			;be35
 	ld hl,L_BE48+3		;be36
-	call 044f3h		;be39
-	ld hl,(0e243h)		;be3c
+	call 044f3h		;be39   ; palabra_de_hl: DE = la palabra HL + 2 x A
+	ld hl,(0e243h)		;be3c   ; lee la posicion del scroll (16 bits)
 	call 00020h		;be3f   ; BIOS DCOMPR - Compares HL with DE
 	pop bc			;be42
 	jr z,L_BE48		;be43

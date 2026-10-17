@@ -37,7 +37,7 @@ L_601D:
 	call 08ec1h		;601d
 L_6020:
 	ld hl,06079h		;6020
-	ld a,(0e241h)		;6023
+	ld a,(0e241h)		;6023   ; lee la fase (de 1 a 9)
 	dec a			;6026
 	ld a,(0e268h)		;6027
 	jr nz,L_6032		;602a
@@ -45,7 +45,7 @@ L_6020:
 	jr c,L_6032		;602e
 	ld a,002h		;6030
 L_6032:
-	call 04085h		;6032
+	call 04085h		;6032   ; hl_mas_a: HL = HL + A
 	ld c,(hl)			;6035
 	inc (ix+028h)		;6036
 	ld a,(ix+028h)		;6039
@@ -60,7 +60,7 @@ L_6042:
 	sub 004h		;604a
 L_604C:
 	ld c,a			;604c
-	ld a,(0e241h)		;604d
+	ld a,(0e241h)		;604d   ; lee la fase (de 1 a 9)
 	srl a		;6050
 	srl a		;6052
 	ld b,a			;6054
@@ -74,7 +74,7 @@ L_605A:
 	ld a,00ch		;605e
 L_6060:
 	ld c,a			;6060
-	ld a,(0e241h)		;6061
+	ld a,(0e241h)		;6061   ; lee la fase (de 1 a 9)
 	and a			;6064
 	jr z,L_606B		;6065
 	cp 007h		;6067
@@ -109,7 +109,7 @@ L_608D:
 	ld a,(0e340h)		;608d
 	dec a			;6090
 	ret m			;6091
-	call 0408fh		;6092
+	call 0408fh		;6092   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_6095: 7 destinos del despachador p00:408F (call en p01:6092, el
@@ -149,7 +149,7 @@ L_60CF:
 	push hl			;60cf
 	and 00fh		;60d0
 	ld hl,06203h		;60d2
-	call 04085h		;60d5
+	call 04085h		;60d5   ; hl_mas_a: HL = HL + A
 	ld b,(hl)			;60d8
 	pop hl			;60d9
 L_60DA:
@@ -162,13 +162,13 @@ L_60DA:
 	push hl			;60e1
 	ld hl,0e980h		;60e2
 	add hl,de			;60e5
-	call 04136h		;60e6
+	call 04136h		;60e6   ; banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
 	bit 0,c		;60e9
 	push af			;60eb
 	call nz,L_60FD		;60ec
 	pop af			;60ef
 	call z,L_6136		;60f0
-	call 04110h		;60f3
+	call 04110h		;60f3   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 	pop hl			;60f6
 	pop de			;60f7
 	inc de			;60f8
@@ -184,7 +184,7 @@ L_60FD:
 L_6106:
 	push hl			;6106
 	ld de,0b362h		;6107
-	call 044ech		;610a
+	call 044ech		;610a   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ex de,hl			;610d
 	ld c,(hl)			;610e
 	inc hl			;610f
@@ -274,7 +274,7 @@ L_6176:
 	call L_66C3		;6185
 	pop af			;6188
 	ld hl,061e9h		;6189
-	call 044f3h		;618c
+	call 044f3h		;618c   ; palabra_de_hl: DE = la palabra HL + 2 x A
 	ld bc,00a01h		;618f
 	ld hl,02018h		;6192
 	jp L_66C3		;6195
@@ -288,7 +288,7 @@ L_6198:
 L_61A6:
 	ld a,(ix+01fh)		;61a6
 	ld hl,06201h		;61a9
-	call 04085h		;61ac
+	call 04085h		;61ac   ; hl_mas_a: HL = HL + A
 	ld c,(hl)			;61af
 	jr L_61B4		;61b0
 L_61B2:
@@ -346,11 +346,11 @@ DATA_resto_61EB:
 
 
 L_620B:
-	ld a,(0e241h)		;620b
+	ld a,(0e241h)		;620b   ; lee la fase (de 1 a 9)
 	sub 007h		;620e
 	ret c			;6210
 	ld de,06219h		;6211
-	call 044ech		;6214
+	call 044ech		;6214   ; palabra_de_de: DE = la palabra DE + 2 x A
 	or a			;6217
 	ret			;6218
 
@@ -414,7 +414,7 @@ L_626C:
 	ld a,026h		;626c
 	jp L_6267		;626e
 L_6271:
-	call 04136h		;6271
+	call 04136h		;6271   ; banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
 	ld a,(0e337h)		;6274
 	ld l,a			;6277
 	ld h,000h		;6278
@@ -432,8 +432,8 @@ L_6271:
 	ld a,b			;6288
 	and 007h		;6289
 	ld d,a			;628b
-	call 04110h		;628c
-	ld hl,(0e243h)		;628f
+	call 04110h		;628c   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
+	ld hl,(0e243h)		;628f   ; lee la posicion del scroll (16 bits)
 	or a			;6292
 	sbc hl,de		;6293
 	ret			;6295
@@ -540,7 +540,7 @@ L_6316:
 	ret			;632d
 L_632E:
 	dec a			;632e
-	call 0408fh		;632f
+	call 0408fh		;632f   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_6332: 14 destinos del despachador p00:408F (call en p01:632F, el
@@ -557,15 +557,15 @@ DATA_tabla_6332:
 
 
 L_634E:
-	call 0412ch		;634e
-	ld a,(0e241h)		;6351
+	call 0412ch		;634e   ; bancos_14_15: pone los bancos 14-15 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
+	ld a,(0e241h)		;6351   ; lee la fase (de 1 a 9)
 	ld de,0ba4dh		;6354
-	call 044ech		;6357
+	call 044ech		;6357   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld a,(0e350h)		;635a
 	ld b,a			;635d
 	add a,a			;635e
 	add a,b			;635f
-	call 0408ah		;6360
+	call 0408ah		;6360   ; de_mas_a: DE = DE + A
 	ex de,hl			;6363
 	ld e,(hl)			;6364
 	inc hl			;6365
@@ -575,19 +575,19 @@ L_634E:
 	ld d,a			;636a
 	inc hl			;636b
 	ld c,(hl)			;636c
-	call 04110h		;636d
-	ld hl,(0e243h)		;6370
+	call 04110h		;636d   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
+	ld hl,(0e243h)		;6370   ; lee la posicion del scroll (16 bits)
 	rst 20h			;6373
 	ret			;6374
 L_6375:
-	call 04f0dh		;6375
+	call 04f0dh		;6375   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 	call 05677h		;6378
 	xor a			;637b
 	ld (0e21ch),a		;637c
 	ld (0e21eh),a		;637f
 	call L_63FA		;6382
 	ld de,06476h		;6385
-	call 04f5eh		;6388
+	call 04f5eh		;6388   ; lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
 	ld hl,03894h		;638b
 	ld de,0639fh		;638e
 	ld a,(0e21dh)		;6391
@@ -596,7 +596,7 @@ L_6375:
 	ld de,063a3h		;6397
 L_639A:
 	ld c,0ffh		;639a
-	jp 04f66h		;639c
+	jp 04f66h		;639c   ; lista_a_vram_aqui: la lista de DE en la VRAM HL (sin destino delante)
 
 ; ----------------------------------------------------------------------
 ; DATOS resto_639F: lo apuntan con el banco puesto p01:638E (0x639F); el
@@ -620,7 +620,7 @@ DATA_lista_s_63A3:
 
 L_63A7:
 	ld hl,03b00h		;63a7
-	call 04f1ah		;63aa
+	call 04f1ah		;63aa   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 	ld hl,063d2h		;63ad
 	ld b,00ah		;63b0
 L_63B2:
@@ -667,11 +667,11 @@ DATA_resto_63D2:
 L_63FA:
 	ld de,0642bh		;63fa
 	ld hl,02300h		;63fd
-	call 04f4eh		;6400
+	call 04f4eh		;6400   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 	ld de,06451h		;6403
 	ld hl,00300h		;6406
-	call 04f4eh		;6409
-	call 0414dh		;640c
+	call 04f4eh		;6409   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
+	call 0414dh		;640c   ; bancos_12_13: pone los bancos 12-13 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
 	ld b,005h		;640f
 	ld hl,06462h		;6411
 L_6414:
@@ -687,11 +687,11 @@ L_6414:
 	push hl			;641d
 	ld l,c			;641e
 	ld h,b			;641f
-	call 04f7fh		;6420
+	call 04f7fh		;6420   ; rachas: descomprime las rachas de DE en la VRAM HL
 	pop hl			;6423
 	pop bc			;6424
 	djnz L_6414		;6425
-	call 04110h		;6427
+	call 04110h		;6427   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 	ret			;642a
 
 ; ----------------------------------------------------------------------
@@ -815,7 +815,7 @@ L_6523:
 L_652D:
 	ld a,(0e21eh)		;652d
 	ld de,06538h		;6530
-	call 044ech		;6533
+	call 044ech		;6533   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ex de,hl			;6536
 	ret			;6537
 
@@ -850,7 +850,7 @@ L_655C:
 	ld a,0a4h		;6562
 	call 00056h		;6564   ; BIOS FILVRM - Fills VRAM with value
 	ld hl,03ad4h		;6567
-	call 04f1ah		;656a
+	call 04f1ah		;656a   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 	ld b,008h		;656d
 	ld a,03ch		;656f
 L_6571:
@@ -861,7 +861,7 @@ L_6571:
 	djnz L_6571		;6576
 L_6578:
 	ld hl,03ac1h		;6578
-	call 04f1ah		;657b
+	call 04f1ah		;657b   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 	call L_65C9		;657e
 	ld a,(0e436h)		;6581
 	or a			;6584
@@ -892,12 +892,12 @@ L_65A6:
 L_65A7:
 	ld hl,031e0h		;65a7
 	push af			;65aa
-	call 04136h		;65ab
-	call 04f1ah		;65ae
+	call 04136h		;65ab   ; banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
+	call 04f1ah		;65ae   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 	exx			;65b1
 	pop af			;65b2
 	ld de,0af42h		;65b3
-	call 044ech		;65b6
+	call 044ech		;65b6   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ex de,hl			;65b9
 	ld d,008h		;65ba
 L_65BC:
@@ -907,7 +907,7 @@ L_65BE:
 	jp nz,L_65BE		;65c0
 	dec d			;65c3
 	jr nz,L_65BC		;65c4
-	jp 04110h		;65c6
+	jp 04110h		;65c6   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 L_65C9:
 	ld hl,0e250h		;65c9
 	ld bc,00701h		;65cc
@@ -956,7 +956,7 @@ L_660B:
 	jp L_6578		;660c
 L_660F:
 	ld hl,03b00h		;660f
-	call 04f1ah		;6612
+	call 04f1ah		;6612   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 	exx			;6615
 	ld a,(0e400h)		;6616
 	inc a			;6619
@@ -992,10 +992,10 @@ L_6644:
 	jp nz,L_6644		;6646
 	ret			;6649
 L_664A:
-	ld a,(0e241h)		;664a
+	ld a,(0e241h)		;664a   ; lee la fase (de 1 a 9)
 	cp 004h		;664d
 	jr nz,L_668A		;664f
-	ld hl,(0e243h)		;6651
+	ld hl,(0e243h)		;6651   ; lee la posicion del scroll (16 bits)
 	ld de,00130h		;6654
 	rst 20h			;6657
 	jr c,L_668A		;6658
@@ -1006,7 +1006,7 @@ L_664A:
 	bit 5,a		;6662
 	jr z,L_668A		;6664
 	ld hl,03800h		;6666
-	call 04f1ah		;6669
+	call 04f1ah		;6669   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 	exx			;666c
 	ld hl,0ed00h		;666d
 	ld b,000h		;6670
@@ -1027,7 +1027,7 @@ L_6685:
 	ret			;6689
 L_668A:
 	ld hl,03800h		;668a
-	call 04f1ah		;668d
+	call 04f1ah		;668d   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 	exx			;6690
 	ld hl,0ed00h		;6691
 	ld b,000h		;6694
@@ -1262,10 +1262,10 @@ L_6846:
 L_6852:
 	ld (0e267h),hl		;6852
 	ld hl,00000h		;6855
-	ld (0e243h),hl		;6858
+	ld (0e243h),hl		;6858   ; guarda la posicion del scroll (16 bits)
 	xor a			;685b
 	ld (0e21bh),a		;685c
-	ld a,(0e241h)		;685f
+	ld a,(0e241h)		;685f   ; lee la fase (de 1 a 9)
 	cp 006h		;6862
 	jr c,L_6894		;6864
 	jr nz,L_687B		;6866
@@ -1291,7 +1291,7 @@ L_687B:
 	inc b			;6886
 L_6887:
 	ld a,b			;6887
-	ld (0e241h),a		;6888
+	ld (0e241h),a		;6888   ; guarda la fase (de 1 a 9)
 	ld hl,0e436h		;688b
 	ld a,(hl)			;688e
 	sub 008h		;688f
@@ -1299,13 +1299,13 @@ L_6887:
 	ld (hl),a			;6893
 L_6894:
 	call L_68B1		;6894
-	ld hl,0e241h		;6897
+	ld hl,0e241h		;6897   ; apunta a la fase (de 1 a 9)
 	inc (hl)			;689a
 	jp 05828h		;689b
 L_689E:
 	call L_68B1		;689e
 	ld hl,00000h		;68a1
-	ld (0e243h),hl		;68a4
+	ld (0e243h),hl		;68a4   ; guarda la posicion del scroll (16 bits)
 	ld a,l			;68a7
 	ld (0e3b9h),a		;68a8
 	ld (0e340h),a		;68ab
@@ -1616,10 +1616,10 @@ L_6B28:
 	ld a,(0e3e0h)		;6b28
 	and a			;6b2b
 	ret nz			;6b2c
-	call 0412ch		;6b2d
+	call 0412ch		;6b2d   ; bancos_14_15: pone los bancos 14-15 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
 	ld hl,0bb86h		;6b30
 	call L_6B72		;6b33
-	call 04110h		;6b36
+	call 04110h		;6b36   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 	push af			;6b39
 	rra			;6b3a
 	rra			;6b3b
@@ -1639,7 +1639,7 @@ L_6B28:
 L_6B52:
 	dec a			;6b52
 	ret m			;6b53
-	call 0408fh		;6b54
+	call 0408fh		;6b54   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_6B57: 7 destinos del despachador p00:408F (call en p01:6B54, el
@@ -1665,9 +1665,9 @@ L_6B66:
 	ccf			;6b70
 	ret			;6b71
 L_6B72:
-	ld a,(0e241h)		;6b72
-	call 044f3h		;6b75
-	ld hl,(0e243h)		;6b78
+	ld a,(0e241h)		;6b72   ; lee la fase (de 1 a 9)
+	call 044f3h		;6b75   ; palabra_de_hl: DE = la palabra HL + 2 x A
+	ld hl,(0e243h)		;6b78   ; lee la posicion del scroll (16 bits)
 	ld a,l			;6b7b
 	rr h		;6b7c
 	rra			;6b7e
@@ -1677,7 +1677,7 @@ L_6B72:
 	rra			;6b83
 	rra			;6b84
 	and 01fh		;6b85
-	call 0408ah		;6b87
+	call 0408ah		;6b87   ; de_mas_a: DE = DE + A
 	ld a,(de)			;6b8a
 	ret			;6b8b
 L_6B8C:
@@ -1748,16 +1748,16 @@ L_6BED:
 	and 03fh		;6bf2
 	ret nz			;6bf4
 L_6BF5:
-	call 0412ch		;6bf5
+	call 0412ch		;6bf5   ; bancos_14_15: pone los bancos 14-15 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
 	ld hl,0bd18h		;6bf8
 	call L_6B72		;6bfb
 	and a			;6bfe
-	jp z,04110h		;6bff
+	jp z,04110h		;6bff   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 	cp 004h		;6c02
 	ld b,00fh		;6c04
 	jr z,L_6C24		;6c06
 	exx			;6c08
-	ld hl,(0e243h)		;6c09
+	ld hl,(0e243h)		;6c09   ; lee la posicion del scroll (16 bits)
 	ld de,00080h		;6c0c
 	rst 20h			;6c0f
 	exx			;6c10
@@ -1771,10 +1771,10 @@ L_6BF5:
 	jr c,L_6C24		;6c20
 	ld b,00fh		;6c22
 L_6C24:
-	ld a,(0e243h)		;6c24
+	ld a,(0e243h)		;6c24   ; lee la posicion del scroll (16 bits)
 	inc a			;6c27
 	and b			;6c28
-	jp nz,04110h		;6c29
+	jp nz,04110h		;6c29   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 	ld hl,00101h		;6c2c
 	ld (0e8c8h),hl		;6c2f
 	ld hl,0e8ceh		;6c32
@@ -1786,7 +1786,7 @@ L_6C3A:
 	ld (hl),a			;6c3a
 	ld a,(de)			;6c3b
 	ld (0e8cbh),a		;6c3c
-	call 04110h		;6c3f
+	call 04110h		;6c3f   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 	call L_6C74		;6c42
 	ld (0e8cdh),a		;6c45
 	ld a,(0e8cbh)		;6c48
@@ -1848,7 +1848,7 @@ L_6C98:
 	and 00fh		;6ca1
 	inc (hl)			;6ca3
 	exx			;6ca4
-	call 04085h		;6ca5
+	call 04085h		;6ca5   ; hl_mas_a: HL = HL + A
 	ld a,(hl)			;6ca8
 	exx			;6ca9
 	ld c,a			;6caa
@@ -1897,11 +1897,11 @@ L_6CE0:
 	jr z,L_6CE0		;6ce3
 	ret			;6ce5
 L_6CE6:
-	call 0412ch		;6ce6
+	call 0412ch		;6ce6   ; bancos_14_15: pone los bancos 14-15 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
 	ld a,(0e8e5h)		;6ce9
 	ld de,0bc00h		;6cec
 	call L_6D19		;6cef
-	call 04110h		;6cf2
+	call 04110h		;6cf2   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 	ret nz			;6cf5
 	ld hl,0e8e5h		;6cf6
 	inc (hl)			;6cf9
@@ -1928,13 +1928,13 @@ L_6CE6:
 	ret			;6d18
 L_6D19:
 	push af			;6d19
-	ld a,(0e241h)		;6d1a
+	ld a,(0e241h)		;6d1a   ; lee la fase (de 1 a 9)
 	dec a			;6d1d
-	call 044ech		;6d1e
+	call 044ech		;6d1e   ; palabra_de_de: DE = la palabra DE + 2 x A
 	pop af			;6d21
 	add a,a			;6d22
 	add a,a			;6d23
-	call 0408ah		;6d24
+	call 0408ah		;6d24   ; de_mas_a: DE = DE + A
 	ex de,hl			;6d27
 	ld e,(hl)			;6d28
 	inc hl			;6d29
@@ -1954,7 +1954,7 @@ L_6D35:
 	ld c,(hl)			;6d3a
 	inc hl			;6d3b
 	ld b,(hl)			;6d3c
-	ld hl,(0e243h)		;6d3d
+	ld hl,(0e243h)		;6d3d   ; lee la posicion del scroll (16 bits)
 	and a			;6d40
 	sbc hl,de		;6d41
 	ret			;6d43
@@ -1987,7 +1987,7 @@ L_6D54:
 	and 007h		;6d6a
 	ld b,a			;6d6c
 	ld hl,06d85h		;6d6d
-	call 04085h		;6d70
+	call 04085h		;6d70   ; hl_mas_a: HL = HL + A
 	ld e,(hl)			;6d73
 	ld d,000h		;6d74
 	call L_6C98		;6d76
@@ -2031,7 +2031,7 @@ L_6D96:
 	ld a,(hl)			;6da2
 	and 007h		;6da3
 	ld hl,06dc4h		;6da5
-	call 04085h		;6da8
+	call 04085h		;6da8   ; hl_mas_a: HL = HL + A
 	ld e,(hl)			;6dab
 	ld a,e			;6dac
 	and 010h		;6dad
@@ -2078,7 +2078,7 @@ L_6DD5:
 	inc (hl)			;6de1
 	and 003h		;6de2
 	ld hl,06df5h		;6de4
-	call 044fch		;6de7
+	call 044fch		;6de7   ; byte_de_hl: A = el byte HL + A
 	ld e,a			;6dea
 	ld d,0f8h		;6deb
 	call L_6C98		;6ded
@@ -2099,7 +2099,7 @@ DATA_resto_6DF5:
 
 
 L_6DF9:
-	ld a,(0e241h)		;6df9
+	ld a,(0e241h)		;6df9   ; lee la fase (de 1 a 9)
 	cp 005h		;6dfc
 	ret nz			;6dfe
 	ld hl,0e244h		;6dff
@@ -2254,14 +2254,14 @@ L_6EBD:
 	ld b,a			;6ec9
 	and 007h		;6eca
 	ld hl,06dc4h		;6ecc
-	call 04085h		;6ecf
+	call 04085h		;6ecf   ; hl_mas_a: HL = HL + A
 	ld e,(hl)			;6ed2
 	ld d,0f8h		;6ed3
 	ld c,000h		;6ed5
 	ld a,01bh		;6ed7
 	jp 08b28h		;6ed9
 L_6EDC:
-	ld a,(0e241h)		;6edc
+	ld a,(0e241h)		;6edc   ; lee la fase (de 1 a 9)
 	cp 006h		;6edf
 	call z,L_6F6C		;6ee1
 	ld ix,0e900h		;6ee4
@@ -2354,21 +2354,21 @@ L_6F6C:
 	ld a,002h		;6f7b
 L_6F7D:
 	ld de,07a9fh		;6f7d
-	call 044ech		;6f80
+	call 044ech		;6f80   ; palabra_de_de: DE = la palabra DE + 2 x A
 	push hl			;6f83
 	ld hl,02220h		;6f84
-	call 04f4eh		;6f87
+	call 04f4eh		;6f87   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 	pop hl			;6f8a
 	inc hl			;6f8b
 	ld e,(hl)			;6f8c
 	inc hl			;6f8d
 	ld d,(hl)			;6f8e
 	ld hl,00220h		;6f8f
-	jp 04f4eh		;6f92
+	jp 04f4eh		;6f92   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 L_6F95:
 	ld a,(ix+000h)		;6f95
 	dec a			;6f98
-	call 0408fh		;6f99
+	call 0408fh		;6f99   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_6F9C: 14 destinos del despachador p00:408F (call en p01:6F99, el
@@ -2498,7 +2498,7 @@ L_707D:
 	ret z			;7081
 	ld a,(ix+006h)		;7082
 	ld hl,070a2h		;7085
-	call 044f3h		;7088
+	call 044f3h		;7088   ; palabra_de_hl: DE = la palabra HL + 2 x A
 	ex de,hl			;708b
 	ld e,(ix+004h)		;708c
 	ld d,(ix+005h)		;708f
@@ -2538,7 +2538,7 @@ L_70DF:
 	push bc			;70df
 	ld a,b			;70e0
 	ld hl,070f5h		;70e1
-	call 044f3h		;70e4
+	call 044f3h		;70e4   ; palabra_de_hl: DE = la palabra HL + 2 x A
 	ld b,000h		;70e7
 	bit 3,d		;70e9
 	jr nz,L_70EE		;70eb
@@ -2597,14 +2597,14 @@ L_7132:
 	or a			;7140
 	jr nz,L_714E		;7141
 	set 0,b		;7143
-	ld a,(0e243h)		;7145
+	ld a,(0e243h)		;7145   ; lee la posicion del scroll (16 bits)
 	cp 080h		;7148
 	jr c,L_714E		;714a
 	res 0,b		;714c
 L_714E:
 	ld a,b			;714e
 	ld (0f000h),a		;714f
-	call 0408fh		;7152
+	call 0408fh		;7152   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_7155: 4 destinos del despachador p00:408F (call en p01:7152, el
@@ -2635,7 +2635,7 @@ L_716F:
 	call 04540h		;716f
 	and 007h		;7172
 	ld hl,0719eh		;7174
-	call 04085h		;7177
+	call 04085h		;7177   ; hl_mas_a: HL = HL + A
 	ld e,(hl)			;717a
 	jr L_7185		;717b
 L_717D:
@@ -2793,7 +2793,7 @@ L_728B:
 	and 018h		;7291
 	ld b,a			;7293
 	ld a,(ix+00bh)		;7294
-	call 0408fh		;7297
+	call 0408fh		;7297   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_729A: 4 destinos del despachador p00:408F (call en p01:7297, el
@@ -2837,7 +2837,7 @@ L_72D2:
 	ld (ix+00eh),a		;72d7
 	jr z,$+50		;72da
 	ld a,(ix+00bh)		;72dc
-	call 0408fh		;72df
+	call 0408fh		;72df   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_72E2: 4 destinos del despachador p00:408F (call en p01:72DF, el
@@ -2878,7 +2878,7 @@ L_7315:
 	call L_7366		;7315
 	ret c			;7318
 	ld a,(ix+00bh)		;7319
-	call 0408fh		;731c
+	call 0408fh		;731c   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_731F: 4 destinos del despachador p00:408F (call en p01:731C, el
@@ -3118,7 +3118,7 @@ L_74E5:
 	ld a,(ix+007h)		;74e8
 	sub 00fh		;74eb
 	ld hl,074f8h		;74ed
-	call 04085h		;74f0
+	call 04085h		;74f0   ; hl_mas_a: HL = HL + A
 	ld a,(hl)			;74f3
 	ld (ix+00dh),a		;74f4
 	ret			;74f7
@@ -3138,7 +3138,7 @@ DATA_resto_74F8:
 
 L_74FE:
 	ld a,(ix+001h)		;74fe
-	call 0408fh		;7501
+	call 0408fh		;7501   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_7504: 10 destinos del despachador p00:408F (call en p01:7501, el
@@ -3363,7 +3363,7 @@ L_76A6:
 	ld (ix+00ah),001h		;76b5
 	ld a,(ix+00bh)		;76b9
 	ld hl,076d0h		;76bc
-	call 044fch		;76bf
+	call 044fch		;76bf   ; byte_de_hl: A = el byte HL + A
 	ld (ix+007h),a		;76c2
 	ld a,(ix+004h)		;76c5
 	ld (ix+00eh),a		;76c8
@@ -3458,7 +3458,7 @@ L_7752:
 	and a			;775c
 	ret z			;775d
 	dec a			;775e
-	call 0408fh		;775f
+	call 0408fh		;775f   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_7762: 8 destinos del despachador p00:408F (call en p01:775F, el
@@ -3504,7 +3504,7 @@ L_7798:
 L_77A5:
 	ld hl,077bdh		;77a5
 	ld a,(ix+00bh)		;77a8
-	call 044f3h		;77ab
+	call 044f3h		;77ab   ; palabra_de_hl: DE = la palabra HL + 2 x A
 	inc (ix+00fh)		;77ae
 	ld a,(ix+00fh)		;77b1
 	and 004h		;77b4
@@ -3822,7 +3822,7 @@ L_79EC:
 	call L_7A5E		;79fc
 	ld a,(ix+00bh)		;79ff
 	ld hl,07a15h		;7a02
-	call 044fch		;7a05
+	call 044fch		;7a05   ; byte_de_hl: A = el byte HL + A
 	ld (ix+002h),a		;7a08
 	ld (ix+00eh),a		;7a0b
 	call 04544h		;7a0e
@@ -3850,7 +3850,7 @@ L_7A19:
 	or a			;7a1f
 	ret z			;7a20
 	ld a,(ix+001h)		;7a21
-	call 0408fh		;7a24
+	call 0408fh		;7a24   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_7A27: 4 destinos del despachador p00:408F (call en p01:7A24, el
@@ -3964,7 +3964,7 @@ L_7B02:
 	push hl			;7b0e
 L_7B0F:
 	dec a			;7b0f
-	call 0408fh		;7b10
+	call 0408fh		;7b10   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_7B13: 11 destinos del despachador p00:408F (call en p01:7B10, el
@@ -4321,8 +4321,8 @@ L_7D77:
 	ld (hl),008h		;7d8c
 	inc l			;7d8e
 	ld (hl),002h		;7d8f
-	ld a,(0e24eh)		;7d91
-	call 0408fh		;7d94
+	ld a,(0e24eh)		;7d91   ; lee la escena (de 0 a 4)
+	call 0408fh		;7d94   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_7D97: 5 destinos del despachador p00:408F (call en p01:7D94, el

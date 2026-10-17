@@ -25,7 +25,7 @@ L_6009:
 L_600C:
 	jp L_7C53		;600c
 L_600F:
-	jp 0815eh		;600f
+	jp 0815eh		;600f   ; empieza_lista3: 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
 L_6012:
 	jp 0816bh		;6012
 L_6015:
@@ -41,7 +41,7 @@ L_6021:
 L_6024:
 	jp L_61C4		;6024
 L_6027:
-	call 04f0dh		;6027
+	call 04f0dh		;6027   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 	call 04314h		;602a
 	xor a			;602d
 	ld (0e22ah),a		;602e
@@ -50,7 +50,7 @@ L_6027:
 	ld hl,00000h		;6036
 	ld (0e223h),hl		;6039
 	ld hl,00000h		;603c
-	ld (0e216h),hl		;603f
+	ld (0e216h),hl		;603f   ; guarda la cuenta de interrupciones (16 bits)
 	ld a,099h		;6042
 	call L_606C		;6044
 	ret			;6047
@@ -58,7 +58,7 @@ L_6048:
 	call L_607C		;6048
 	ld bc,(0e223h)		;604b
 	ld a,c			;604f
-	call 0408fh		;6050
+	call 0408fh		;6050   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_6053: 6 destinos del despachador p00:408F (call en p07:6050, el
@@ -109,7 +109,7 @@ L_607C:
 	ret			;6089
 L_608A:
 	ld a,b			;608a
-	call 0408fh		;608b
+	call 0408fh		;608b   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_608E: 4 destinos del despachador p00:408F (call en p07:608B, el
@@ -127,7 +127,7 @@ L_6096:
 	call 056f9h		;6096
 	ld de,07526h		;6099
 	ld hl,02128h		;609c
-	call 04f4eh		;609f
+	call 04f4eh		;609f   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 	ld hl,00128h		;60a2
 	ld bc,00488h		;60a5
 	ld a,0f0h		;60a8
@@ -135,7 +135,7 @@ L_6096:
 	call L_61D8		;60ad
 	ld de,06fb5h		;60b0
 	ld hl,03800h		;60b3
-	call 04f7fh		;60b6
+	call 04f7fh		;60b6   ; rachas: descomprime las rachas de DE en la VRAM HL
 	jr $-82		;60b9
 L_60BB:
 	call L_6201		;60bb
@@ -161,7 +161,7 @@ L_60D8:
 	ret			;60db
 L_60DC:
 	ld a,b			;60dc
-	call 0408fh		;60dd
+	call 0408fh		;60dd   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_60E0: 3 destinos del despachador p00:408F (call en p07:60DD, el
@@ -187,7 +187,7 @@ L_60F0:
 	jp L_605F		;60f7
 L_60FA:
 	ld a,b			;60fa
-	call 0408fh		;60fb
+	call 0408fh		;60fb   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_60FE: 2 destinos del despachador p00:408F (call en p07:60FB, el
@@ -202,7 +202,7 @@ DATA_tabla_60FE:
 
 
 L_6102:
-	call 04f0dh		;6102
+	call 04f0dh		;6102   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 	call 05478h		;6105
 	call 056f9h		;6108
 	ld hl,00008h		;610b
@@ -211,14 +211,14 @@ L_6102:
 	call 00056h		;6113   ; BIOS FILVRM - Fills VRAM with value
 	ld de,07526h		;6116
 	ld hl,03128h		;6119
-	call 04f7fh		;611c
+	call 04f7fh		;611c   ; rachas: descomprime las rachas de DE en la VRAM HL
 	ld hl,01128h		;611f
 	ld bc,00488h		;6122
 	ld a,0f0h		;6125
 	call 00056h		;6127   ; BIOS FILVRM - Fills VRAM with value
 	call 054c4h		;612a
 	ld de,07c15h		;612d
-	call 04f5eh		;6130
+	call 04f5eh		;6130   ; lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
 	ld a,007h		;6133
 	call L_7C9F		;6135
 	ld a,008h		;6138
@@ -234,7 +234,7 @@ L_6140:
 	ret			;614e
 L_614F:
 	ld a,b			;614f
-	call 0408fh		;6150
+	call 0408fh		;6150   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_6153: 4 destinos del despachador p00:408F (call en p07:6150, el
@@ -249,7 +249,7 @@ DATA_tabla_6153:
 
 
 L_615B:
-	call 04f0dh		;615b
+	call 04f0dh		;615b   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 	call L_6256		;615e
 	call L_61E4		;6161
 	call L_6298		;6164
@@ -270,8 +270,8 @@ L_617B:
 L_6182:
 	ld a,(0e223h)		;6182
 	ld de,06190h		;6185
-	call 044ech		;6188
-	ld hl,(0e216h)		;618b
+	call 044ech		;6188   ; palabra_de_de: DE = la palabra DE + 2 x A
+	ld hl,(0e216h)		;618b   ; lee la cuenta de interrupciones (16 bits)
 	rst 20h			;618e
 	ret			;618f
 
@@ -291,7 +291,7 @@ DATA_tiempos_6190:
 L_619C:
 	ld de,07526h		;619c
 	ld hl,02130h		;619f
-	call 04f7fh		;61a2
+	call 04f7fh		;61a2   ; rachas: descomprime las rachas de DE en la VRAM HL
 	ld hl,00130h		;61a5
 	ld bc,00488h		;61a8
 	ld a,0f0h		;61ab
@@ -299,7 +299,7 @@ L_619C:
 L_61B0:
 	ld de,07526h		;61b0
 	ld hl,02128h		;61b3
-	call 04f4eh		;61b6
+	call 04f4eh		;61b6   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 	ld hl,00008h		;61b9
 	ld bc,00700h		;61bc
 	ld a,0f0h		;61bf
@@ -307,7 +307,7 @@ L_61B0:
 L_61C4:
 	ld de,07526h		;61c4
 	ld hl,02928h		;61c7
-	call 04f7fh		;61ca
+	call 04f7fh		;61ca   ; rachas: descomprime las rachas de DE en la VRAM HL
 	ld hl,00808h		;61cd
 	ld bc,00700h		;61d0
 	ld a,0f0h		;61d3
@@ -369,7 +369,7 @@ L_6239:
 	jr L_6211		;623b
 L_623D:
 	ld a,(0e300h)		;623d
-	call 04085h		;6240
+	call 04085h		;6240   ; hl_mas_a: HL = HL + A
 	ld a,(0e203h)		;6243
 	and 003h		;6246
 	ret nz			;6248
@@ -393,7 +393,7 @@ L_6263:
 	ld b,a			;6267
 	add a,a			;6268
 	add a,b			;6269
-	call 04085h		;626a
+	call 04085h		;626a   ; hl_mas_a: HL = HL + A
 	ld e,(hl)			;626d
 	inc hl			;626e
 	ld d,(hl)			;626f
@@ -401,7 +401,7 @@ L_6263:
 	push de			;6271
 	pop ix		;6272
 	push hl			;6274
-	call 048feh		;6275
+	call 048feh		;6275   ; caracteres: la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
 	pop hl			;6278
 	xor a			;6279
 	ld (0f000h),a		;627a
@@ -412,7 +412,7 @@ L_6263:
 	push de			;6281
 	pop ix		;6282
 	push hl			;6284
-	call 048b7h		;6285
+	call 048b7h		;6285   ; copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
 	pop hl			;6288
 	ld a,001h		;6289
 	ld (0f000h),a		;628b
@@ -421,14 +421,14 @@ L_6263:
 	ld d,(hl)			;6290
 	push de			;6291
 	pop ix		;6292
-	call 048b7h		;6294
+	call 048b7h		;6294   ; copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
 	ret			;6297
 L_6298:
 	ld a,(0e223h)		;6298
 	ld de,062a7h		;629b
-	call 044ech		;629e
+	call 044ech		;629e   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,03800h		;62a1
-	jp 04f7fh		;62a4
+	jp 04f7fh		;62a4   ; rachas: descomprime las rachas de DE en la VRAM HL
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_62A7: 5 punteros, uno por 0xE223 (de 0 a 4; p07:629B: 0x62A7 + 2
@@ -450,7 +450,7 @@ L_62B3:
 	ret nz			;62b7
 	ld (hl),c			;62b8
 	ld a,(0e300h)		;62b9
-	call 0408fh		;62bc
+	call 0408fh		;62bc   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_62BF: 3 destinos del despachador p00:408F (call en p07:62BC, el
@@ -471,7 +471,7 @@ L_62C6:
 	ld hl,07a9dh		;62c9
 	add a,a			;62cc
 	add a,a			;62cd
-	call 04085h		;62ce
+	call 04085h		;62ce   ; hl_mas_a: HL = HL + A
 	ld de,0e302h		;62d1
 	ld bc,00004h		;62d4
 	ldir		;62d7
@@ -1275,7 +1275,7 @@ DATA_lista_7C15:
 
 
 L_7C37:
-	call 04f0dh		;7c37
+	call 04f0dh		;7c37   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 	call 04319h		;7c3a
 	xor a			;7c3d
 	ld (0e22ah),a		;7c3e
@@ -1284,13 +1284,13 @@ L_7C37:
 	ld hl,00000h		;7c46
 	ld (0e223h),hl		;7c49
 	ld hl,00000h		;7c4c
-	ld (0e216h),hl		;7c4f
+	ld (0e216h),hl		;7c4f   ; guarda la cuenta de interrupciones (16 bits)
 	ret			;7c52
 L_7C53:
 	call L_607C		;7c53
 	ld bc,(0e223h)		;7c56
 	ld a,c			;7c5a
-	call 0408fh		;7c5b
+	call 0408fh		;7c5b   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_7C5E: 6 destinos del despachador p00:408F (call en p07:7C5B, el
@@ -1307,7 +1307,7 @@ DATA_tabla_7C5E:
 
 L_7C6A:
 	ld a,b			;7c6a
-	call 0408fh		;7c6b
+	call 0408fh		;7c6b   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_7C6E: 2 destinos del despachador p00:408F (call en p07:7C6B, el
@@ -1322,11 +1322,11 @@ DATA_tabla_7C6E:
 
 
 L_7C72:
-	call 04f0dh		;7c72
+	call 04f0dh		;7c72   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 	call 05705h		;7c75
 	ld de,07526h		;7c78
 	ld hl,03128h		;7c7b
-	call 04f7fh		;7c7e
+	call 04f7fh		;7c7e   ; rachas: descomprime las rachas de DE en la VRAM HL
 	ld hl,01008h		;7c81
 	ld bc,005c0h		;7c84
 	ld a,0f0h		;7c87
@@ -1334,7 +1334,7 @@ L_7C72:
 	call L_6256		;7c8c
 	ld de,07efbh		;7c8f
 	ld hl,03800h		;7c92
-	call 04f7fh		;7c95
+	call 04f7fh		;7c95   ; rachas: descomprime las rachas de DE en la VRAM HL
 	xor a			;7c98
 	call L_7C9F		;7c99
 	jp L_6067		;7c9c
@@ -1352,7 +1352,7 @@ L_7CAB:
 	jp L_605F		;7cb2
 L_7CB5:
 	ld a,b			;7cb5
-	call 0408fh		;7cb6
+	call 0408fh		;7cb6   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_7CB9: 3 destinos del despachador p00:408F (call en p07:7CB6, el
@@ -1367,12 +1367,12 @@ DATA_tabla_7CB9:
 
 
 L_7CBF:
-	call 04f0dh		;7cbf
+	call 04f0dh		;7cbf   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 	call L_6256		;7cc2
 	call L_7E58		;7cc5
 	ld de,07f50h		;7cc8
 	ld hl,03800h		;7ccb
-	call 04f7fh		;7cce
+	call 04f7fh		;7cce   ; rachas: descomprime las rachas de DE en la VRAM HL
 	ld a,058h		;7cd1
 	call L_606C		;7cd3
 	jp L_6067		;7cd6
@@ -1391,7 +1391,7 @@ L_7CE9:
 	jp L_605F		;7cf0
 L_7CF3:
 	ld a,b			;7cf3
-	call 0408fh		;7cf4
+	call 0408fh		;7cf4   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_7CF7: 4 destinos del despachador p00:408F (call en p07:7CF4, el
@@ -1406,11 +1406,11 @@ DATA_tabla_7CF7:
 
 
 L_7CFF:
-	call 04f0dh		;7cff
+	call 04f0dh		;7cff   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 	call L_6256		;7d02
 	ld de,07f51h		;7d05
 	ld hl,03800h		;7d08
-	call 04f7fh		;7d0b
+	call 04f7fh		;7d0b   ; rachas: descomprime las rachas de DE en la VRAM HL
 	ld a,007h		;7d0e
 	call L_606C		;7d10
 	ld a,002h		;7d13
@@ -1453,7 +1453,7 @@ L_7D50:
 	jp L_605F		;7d5c
 L_7D5F:
 	ld a,b			;7d5f
-	call 0408fh		;7d60
+	call 0408fh		;7d60   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_7D63: 2 destinos del despachador p00:408F (call en p07:7D60, el
@@ -1468,11 +1468,11 @@ DATA_tabla_7D63:
 
 
 L_7D67:
-	call 04f0dh		;7d67
+	call 04f0dh		;7d67   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 	call L_6256		;7d6a
 	ld de,07fa8h		;7d6d
 	ld hl,03800h		;7d70
-	call 04f7fh		;7d73
+	call 04f7fh		;7d73   ; rachas: descomprime las rachas de DE en la VRAM HL
 	ld a,003h		;7d76
 	call L_7C9F		;7d78
 	jp L_6067		;7d7b
@@ -1483,7 +1483,7 @@ L_7D7E:
 	jp L_605F		;7d85
 L_7D88:
 	ld a,b			;7d88
-	call 0408fh		;7d89
+	call 0408fh		;7d89   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_7D8C: 2 destinos del despachador p00:408F (call en p07:7D89, el
@@ -1498,11 +1498,11 @@ DATA_tabla_7D8C:
 
 
 L_7D90:
-	call 04f0dh		;7d90
+	call 04f0dh		;7d90   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 	call L_6256		;7d93
 	ld de,07ff6h		;7d96
 	ld hl,03800h		;7d99
-	call 04f7fh		;7d9c
+	call 04f7fh		;7d9c   ; rachas: descomprime las rachas de DE en la VRAM HL
 	ld a,004h		;7d9f
 	call L_7C9F		;7da1
 	jp L_6067		;7da4
@@ -1513,7 +1513,7 @@ L_7DA7:
 	jp L_605F		;7dae
 L_7DB1:
 	ld a,b			;7db1
-	call 0408fh		;7db2
+	call 0408fh		;7db2   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_7DB5: 4 destinos del despachador p00:408F (call en p07:7DB2, el
@@ -1528,11 +1528,11 @@ DATA_tabla_7DB5:
 
 
 L_7DBD:
-	call 04f0dh		;7dbd
+	call 04f0dh		;7dbd   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 	call 056f9h		;7dc0
 	ld de,07526h		;7dc3
 	ld hl,02928h		;7dc6
-	call 04f7fh		;7dc9
+	call 04f7fh		;7dc9   ; rachas: descomprime las rachas de DE en la VRAM HL
 	ld hl,00928h		;7dcc
 	ld bc,00488h		;7dcf
 	ld a,0f0h		;7dd2
@@ -1542,14 +1542,14 @@ L_7DBD:
 	xor a			;7ddd
 	call 00056h		;7dde   ; BIOS FILVRM - Fills VRAM with value
 	ld de,07c0bh		;7de1
-	call 04f5eh		;7de4
+	call 04f5eh		;7de4   ; lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
 	ld a,005h		;7de7
 	call L_7C9F		;7de9
 	jp L_6067		;7dec
 L_7DEF:
 	ld c,00fh		;7def
 	call L_62B3		;7df1
-	ld hl,(0e216h)		;7df4
+	ld hl,(0e216h)		;7df4   ; lee la cuenta de interrupciones (16 bits)
 	ld de,01a9ah		;7df7
 	rst 20h			;7dfa
 	ret c			;7dfb
@@ -1564,15 +1564,15 @@ L_7E0A:
 	call L_7E19		;7e0a
 	ret c			;7e0d
 	ld hl,00000h		;7e0e
-	ld (0e243h),hl		;7e11
+	ld (0e243h),hl		;7e11   ; guarda la posicion del scroll (16 bits)
 	xor a			;7e14
 	ld (0e222h),a		;7e15
 	ret			;7e18
 L_7E19:
 	ld a,(0e223h)		;7e19
 	ld de,07e27h		;7e1c
-	call 044ech		;7e1f
-	ld hl,(0e216h)		;7e22
+	call 044ech		;7e1f   ; palabra_de_de: DE = la palabra DE + 2 x A
+	ld hl,(0e216h)		;7e22   ; lee la cuenta de interrupciones (16 bits)
 	rst 20h			;7e25
 	ret			;7e26
 
@@ -1599,7 +1599,7 @@ L_7E33:
 	cp 004h		;7e3e
 	ret z			;7e40
 	ld hl,07e54h		;7e41
-	call 04085h		;7e44
+	call 04085h		;7e44   ; hl_mas_a: HL = HL + A
 	ld a,(hl)			;7e47
 	ld hl,00808h		;7e48
 	ld bc,00120h		;7e4b
@@ -1634,7 +1634,7 @@ L_7E58:
 	ret			;7e6f
 L_7E70:
 	ld a,(0e311h)		;7e70
-	call 0408fh		;7e73
+	call 0408fh		;7e73   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_7E76: 5 destinos del despachador p00:408F (call en p07:7E73, el
@@ -1655,24 +1655,24 @@ L_7E80:
 	ld c,a			;7e87
 	add a,a			;7e88
 	add a,c			;7e89
-	call 04085h		;7e8a
-	call 08042h		;7e8d
+	call 04085h		;7e8a   ; hl_mas_a: HL = HL + A
+	call 08042h		;7e8d   ; copia_escena: copia a 0xE3F4 la ficha de 6 bytes de HL y pone 0xE3F0 = 1
 	ld hl,03800h		;7e90
 	ld bc,00200h		;7e93
 	xor a			;7e96
 	call 00056h		;7e97   ; BIOS FILVRM - Fills VRAM with value
 	ld a,(0e312h)		;7e9a
 	ld de,07ee7h		;7e9d
-	call 044ech		;7ea0
+	call 044ech		;7ea0   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,03800h		;7ea3
-	call 04f7fh		;7ea6
+	call 04f7fh		;7ea6   ; rachas: descomprime las rachas de DE en la VRAM HL
 L_7EA9:
 	ld hl,0e311h		;7ea9
 	inc (hl)			;7eac
 	ret			;7ead
 L_7EAE:
 	call 08051h		;7eae
-	ld a,(0e3f0h)		;7eb1
+	ld a,(0e3f0h)		;7eb1   ; lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 	and a			;7eb4
 	ret nz			;7eb5
 	ld a,001h		;7eb6
@@ -1690,11 +1690,11 @@ L_7EC4:
 	cp 00ah		;7ec9
 	jr z,L_7EE2		;7ecb
 	ld hl,082bch		;7ecd
-	call 0815eh		;7ed0
+	call 0815eh		;7ed0   ; empieza_lista3: 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
 	jr L_7EA9		;7ed3
 L_7ED5:
 	call 0816bh		;7ed5
-	ld a,(0e3f0h)		;7ed8
+	ld a,(0e3f0h)		;7ed8   ; lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 	and a			;7edb
 	ret nz			;7edc
 	xor a			;7edd

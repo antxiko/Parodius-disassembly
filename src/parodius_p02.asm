@@ -103,7 +103,7 @@ L_805F:
 	ld a,(ix+000h)		;805f
 	dec a			;8062
 	ret m			;8063
-	call 0408fh		;8064
+	call 0408fh		;8064   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_8067: 8 destinos del despachador p00:408F (call en p02:8064, el
@@ -168,7 +168,7 @@ L_80C4:
 	ld a,(ix+000h)		;80c4
 	dec a			;80c7
 	ret m			;80c8
-	call 0408fh		;80c9
+	call 0408fh		;80c9   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_80CC: 8 destinos del despachador p00:408F (call en p02:80C9, el
@@ -234,7 +234,7 @@ L_8126:
 	ld a,(ix+000h)		;8126
 	dec a			;8129
 	ret m			;812a
-	call 0408fh		;812b
+	call 0408fh		;812b   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_812E: 8 destinos del despachador p00:408F (call en p02:812B, el
@@ -314,7 +314,7 @@ L_81A7:
 	ld a,(iy+000h)		;81a7
 	dec a			;81aa
 	ret m			;81ab
-	call 0408fh		;81ac
+	call 0408fh		;81ac   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_81AF: 8 destinos del despachador p00:408F (call en p02:81AC, el
@@ -438,7 +438,7 @@ L_827B:
 	jp nc,07e2fh		;8289
 L_828C:
 	ld a,020h		;828c
-	call 0408ah		;828e
+	call 0408ah		;828e   ; de_mas_a: DE = DE + A
 	djnz L_827B		;8291
 	ld a,(0e320h)		;8293
 	or a			;8296
@@ -455,7 +455,7 @@ L_82A1:
 	jp nc,07e2fh		;82af
 L_82B2:
 	ld a,020h		;82b2
-	call 0408ah		;82b4
+	call 0408ah		;82b4   ; de_mas_a: DE = DE + A
 	djnz L_82A1		;82b7
 L_82B9:
 	ld a,(iy+00ah)		;82b9
@@ -534,7 +534,7 @@ L_8316:
 	ccf			;8324
 	ret			;8325
 L_8326:
-	ld a,(0e241h)		;8326
+	ld a,(0e241h)		;8326   ; lee la fase (de 1 a 9)
 	cp 006h		;8329
 	ccf			;832b
 	ret nc			;832c
@@ -552,13 +552,13 @@ L_8335:
 	scf			;833e
 	ret			;833f
 L_8340:
-	ld a,(0e241h)		;8340
+	ld a,(0e241h)		;8340   ; lee la fase (de 1 a 9)
 	cp 002h		;8343
 	ret nz			;8345
 	ld a,(0e320h)		;8346
 	and a			;8349
 	ret nz			;834a
-	ld hl,(0e243h)		;834b
+	ld hl,(0e243h)		;834b   ; lee la posicion del scroll (16 bits)
 	ld de,001d1h		;834e
 	rst 20h			;8351
 	ret nz			;8352
@@ -718,12 +718,12 @@ L_843B:
 	add a,a			;8452
 	add a,a			;8453
 	ld de,l847bh		;8454
-	call 0408ah		;8457
+	call 0408ah		;8457   ; de_mas_a: DE = DE + A
 	ex de,hl			;845a
 	ldi		;845b
 	ldi		;845d
 	ld a,01eh		;845f
-	call 0408ah		;8461
+	call 0408ah		;8461   ; de_mas_a: DE = DE + A
 	ldi		;8464
 	ldi		;8466
 L_8468:
@@ -756,10 +756,10 @@ DATA_sin_lector_847F:
 
 
 L_848B:
-	ld a,(0e241h)		;848b
+	ld a,(0e241h)		;848b   ; lee la fase (de 1 a 9)
 	cp 002h		;848e
 	ret nz			;8490
-	ld hl,(0e243h)		;8491
+	ld hl,(0e243h)		;8491   ; lee la posicion del scroll (16 bits)
 	and a			;8494
 	ld de,001d0h		;8495
 	sbc hl,de		;8498
@@ -780,9 +780,9 @@ L_84A1:
 	ldir		;84b5
 L_84B7:
 	ld hl,084cah		;84b7
-	ld a,(0e24eh)		;84ba
+	ld a,(0e24eh)		;84ba   ; lee la escena (de 0 a 4)
 	add a,a			;84bd
-	call 04085h		;84be
+	call 04085h		;84be   ; hl_mas_a: HL = HL + A
 	ld de,0e408h		;84c1
 	ldi		;84c4
 	inc de			;84c6
@@ -847,12 +847,12 @@ L_852C:
 	ld a,b			;8539
 	cp 006h		;853a
 	jr z,L_8556		;853c
-	ld a,(0e241h)		;853e
+	ld a,(0e241h)		;853e   ; lee la fase (de 1 a 9)
 	cp 004h		;8541
 	ret nz			;8543
 	push de			;8544
 	push hl			;8545
-	ld hl,(0e243h)		;8546
+	ld hl,(0e243h)		;8546   ; lee la posicion del scroll (16 bits)
 	ld de,00070h		;8549
 	and a			;854c
 	sbc hl,de		;854d
@@ -879,11 +879,11 @@ L_8565:
 	ld a,b			;8570
 	cp 006h		;8571
 	jr z,L_858B		;8573
-	ld a,(0e241h)		;8575
+	ld a,(0e241h)		;8575   ; lee la fase (de 1 a 9)
 	cp 004h		;8578
 	ret nz			;857a
 	push de			;857b
-	ld hl,(0e243h)		;857c
+	ld hl,(0e243h)		;857c   ; lee la posicion del scroll (16 bits)
 	ld de,00070h		;857f
 	and a			;8582
 	sbc hl,de		;8583
@@ -960,7 +960,7 @@ L_85FD:
 	ld a,(0e40eh)		;85fd
 	and 007h		;8600
 	add a,a			;8602
-	call 04085h		;8603
+	call 04085h		;8603   ; hl_mas_a: HL = HL + A
 	ld c,(hl)			;8606
 	ld a,(de)			;8607
 	ld (hl),a			;8608
@@ -1031,7 +1031,7 @@ L_8667:
 	dec (hl)			;866a
 	jr z,L_868F		;866b
 L_866D:
-	ld a,(0e24eh)		;866d
+	ld a,(0e24eh)		;866d   ; lee la escena (de 0 a 4)
 	ld hl,08694h		;8670
 	dec a			;8673
 	jr nz,L_8679		;8674
@@ -1042,7 +1042,7 @@ L_8679:
 	rra			;867d
 	rra			;867e
 	and 007h		;867f
-	call 04085h		;8681
+	call 04085h		;8681   ; hl_mas_a: HL = HL + A
 	ld a,(hl)			;8684
 	ld (0e407h),a		;8685
 	call 0a552h		;8688
@@ -1100,7 +1100,7 @@ L_86C5:
 	ld a,(0e400h)		;86da
 	cp 002h		;86dd
 	jr nz,L_86EE		;86df
-	ld a,(0e24eh)		;86e1
+	ld a,(0e24eh)		;86e1   ; lee la escena (de 0 a 4)
 	cp 004h		;86e4
 	ld a,008h		;86e6
 	jr nz,L_86EC		;86e8
@@ -1175,7 +1175,7 @@ L_872D:
 	ld (0e274h),a		;874a
 	ld a,008h		;874d
 	ld (0e408h),a		;874f
-	ld a,(0e24eh)		;8752
+	ld a,(0e24eh)		;8752   ; lee la escena (de 0 a 4)
 	dec a			;8755
 	ld a,01fh		;8756
 	jr nz,L_875C		;8758
@@ -1186,9 +1186,9 @@ L_875C:
 	call 04328h		;8762
 	jp 04251h		;8765
 L_8768:
-	ld a,(0e241h)		;8768
+	ld a,(0e241h)		;8768   ; lee la fase (de 1 a 9)
 	dec a			;876b
-	call 0408fh		;876c
+	call 0408fh		;876c   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_876F: 9 destinos del despachador p00:408F (call en p02:876C, el
@@ -1236,7 +1236,7 @@ L_879E:
 	cp 002h		;87b9
 	ret z			;87bb
 	ld hl,l8945h		;87bc
-	call 044fch		;87bf
+	call 044fch		;87bf   ; byte_de_hl: A = el byte HL + A
 	ld (0e330h),a		;87c2
 	ret			;87c5
 L_87C6:
@@ -1507,7 +1507,7 @@ L_898B:
 L_898D:
 	ld a,(ix+000h)		;898d
 	dec a			;8990
-	call 0408fh		;8991
+	call 0408fh		;8991   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_8994: 44 destinos del despachador p00:408F (call en p02:8991, el
@@ -1676,7 +1676,7 @@ L_8AF8:
 	xor a			;8b07
 L_8B08:
 	ld (ix+01fh),a		;8b08
-	call 044fch		;8b0b
+	call 044fch		;8b0b   ; byte_de_hl: A = el byte HL + A
 	ld (ix+01ch),a		;8b0e
 	ret			;8b11
 L_8B12:
@@ -1775,7 +1775,7 @@ L_8B49:
 	ld a,007h		;8b9a
 	ld (de),a			;8b9c
 	ld a,005h		;8b9d
-	call 0408ah		;8b9f
+	call 0408ah		;8b9f   ; de_mas_a: DE = DE + A
 	ld a,(0e8c2h)		;8ba2
 	cp 00fh		;8ba5
 	jr z,L_8BC7		;8ba7
@@ -1803,7 +1803,7 @@ L_8BC7:
 	xor a			;8bc9
 	ld (de),a			;8bca
 	ld a,005h		;8bcb
-	call 0408ah		;8bcd
+	call 0408ah		;8bcd   ; de_mas_a: DE = DE + A
 	ldi		;8bd0
 	ld a,(hl)			;8bd2
 	and 00fh		;8bd3
@@ -1819,7 +1819,7 @@ L_8BC7:
 L_8BE4:
 	ld a,(0e8c2h)		;8be4
 	dec a			;8be7
-	call 0408fh		;8be8
+	call 0408fh		;8be8   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_8BEB: 44 destinos del despachador p00:408F (call en p02:8BE8, el
@@ -1850,7 +1850,7 @@ L_8C4A:
 	push hl			;8c4a
 	ld a,(0e268h)		;8c4b
 	ld hl,08c5ch		;8c4e
-	call 04085h		;8c51
+	call 04085h		;8c51   ; hl_mas_a: HL = HL + A
 	ld a,(0e203h)		;8c54
 	and 007h		;8c57
 	add a,(hl)			;8c59
@@ -1943,14 +1943,14 @@ L_8CDE:
 L_8CE4:
 	ld e,(ix+009h)		;8ce4
 	ld d,(ix+00ah)		;8ce7
-	call 0517ch		;8cea
+	call 0517ch		;8cea   ; menos_de: DE = -DE
 	ld (ix+009h),e		;8ced
 	ld (ix+00ah),d		;8cf0
 	ret			;8cf3
 L_8CF4:
 	ld e,(ix+007h)		;8cf4
 	ld d,(ix+008h)		;8cf7
-	call 0517ch		;8cfa
+	call 0517ch		;8cfa   ; menos_de: DE = -DE
 	ld (ix+007h),e		;8cfd
 	ld (ix+008h),d		;8d00
 	ret			;8d03
@@ -2056,7 +2056,7 @@ L_8DF6:
 	ldir		;8dfa
 	pop hl			;8dfc
 	ld a,020h		;8dfd
-	call 04085h		;8dff
+	call 04085h		;8dff   ; hl_mas_a: HL = HL + A
 	pop bc			;8e02
 	djnz L_8DF6		;8e03
 	ret			;8e05
@@ -2090,7 +2090,7 @@ L_8E32:
 	ldir		;8e36
 	pop de			;8e38
 	ld a,020h		;8e39
-	call 0408ah		;8e3b
+	call 0408ah		;8e3b   ; de_mas_a: DE = DE + A
 	pop bc			;8e3e
 	djnz L_8E32		;8e3f
 L_8E41:
@@ -2313,14 +2313,14 @@ L_8F75:
 	call L_900B		;8f8a
 	ld a,(0e8d2h)		;8f8d
 	and a			;8f90
-	call nz,0517ch		;8f91
+	call nz,0517ch		;8f91   ; menos_de: DE = -DE
 	ld (0e8d4h),de		;8f94
 	ld a,(0e8d8h)		;8f98
 	ld e,a			;8f9b
 	call L_900B		;8f9c
 	ld a,(0e8d3h)		;8f9f
 	and a			;8fa2
-	call nz,0517ch		;8fa3
+	call nz,0517ch		;8fa3   ; menos_de: DE = -DE
 	ld (0e8d6h),de		;8fa6
 	ret			;8faa
 L_8FAB:
@@ -2364,7 +2364,7 @@ L_8FE2:
 	and 00fh		;8fe7
 	add a,e			;8fe9
 	ld hl,09029h		;8fea
-	call 04085h		;8fed
+	call 04085h		;8fed   ; hl_mas_a: HL = HL + A
 	ld a,(hl)			;8ff0
 	ld (0e8d9h),a		;8ff1
 	ld c,a			;8ff4
@@ -2465,7 +2465,7 @@ L_9182:
 	ret nz			;9186
 	ld a,c			;9187
 	ld hl,09198h		;9188
-	call 044fch		;918b
+	call 044fch		;918b   ; byte_de_hl: A = el byte HL + A
 	ld de,08000h		;918e
 	ld c,000h		;9191
 	call L_8B28		;9193
@@ -2523,7 +2523,7 @@ L_91CC:
 	inc (hl)			;91dc
 	ld hl,091e9h		;91dd
 	and 003h		;91e0
-	call 044fch		;91e2
+	call 044fch		;91e2   ; byte_de_hl: A = el byte HL + A
 	ld (ix+01dh),a		;91e5
 	ret			;91e8
 
@@ -2574,7 +2574,7 @@ L_91ED:
 	dec c			;922d
 	dec c			;922e
 	jp z,06a18h		;922f
-	ld a,(0e241h)		;9232
+	ld a,(0e241h)		;9232   ; lee la fase (de 1 a 9)
 	cp 007h		;9235
 	jr nc,L_9243		;9237
 	ld hl,0e335h		;9239
@@ -2668,7 +2668,7 @@ L_92CC:
 L_92F4:
 	ret			;92f4
 L_92F5:
-	ld a,(0e241h)		;92f5
+	ld a,(0e241h)		;92f5   ; lee la fase (de 1 a 9)
 	rra			;92f8
 	jr c,L_9304		;92f9
 	ld (ix+006h),000h		;92fb
@@ -2695,7 +2695,7 @@ L_931B:
 	pop de			;9326
 	jp L_8CBA		;9327
 L_932A:
-	ld a,(0e241h)		;932a
+	ld a,(0e241h)		;932a   ; lee la fase (de 1 a 9)
 	cp 004h		;932d
 	jr nc,L_9337		;932f
 	ld a,(0e24ah)		;9331
@@ -2712,7 +2712,7 @@ L_933A:
 	jr z,L_938D		;9344
 	dec a			;9346
 	ret z			;9347
-	ld a,(0e241h)		;9348
+	ld a,(0e241h)		;9348   ; lee la fase (de 1 a 9)
 	rra			;934b
 	ld a,(ix+006h)		;934c
 	jr nc,L_9356		;934f
@@ -2727,7 +2727,7 @@ L_9359:
 	ld de,00800h		;935c
 	ld a,(ix+028h)		;935f
 	and a			;9362
-	call nz,0517ch		;9363
+	call nz,0517ch		;9363   ; menos_de: DE = -DE
 	call L_8CB3		;9366
 	jp L_8CE4		;9369
 L_936C:
@@ -2742,7 +2742,7 @@ L_936C:
 	ld de,00800h		;9380
 	ld a,(ix+028h)		;9383
 	rra			;9386
-	call nc,0517ch		;9387
+	call nc,0517ch		;9387   ; menos_de: DE = -DE
 	jp L_8CB3		;938a
 L_938D:
 	ld a,(ix+028h)		;938d
@@ -2821,7 +2821,7 @@ L_93FB:
 	ret			;940c
 L_940D:
 	ld a,(ix+001h)		;940d
-	call 0408fh		;9410
+	call 0408fh		;9410   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_9413: 4 destinos del despachador p00:408F (call en p02:9410, el
@@ -3075,11 +3075,11 @@ L_95E0:
 	scf			;95ec
 	ret			;95ed
 L_95EE:
-	ld hl,(0e323h)		;95ee
+	ld hl,(0e323h)		;95ee   ; lee el final del recorrido del mapa (16 bits)
 	ld de,00010h		;95f1
 	or a			;95f4
 	sbc hl,de		;95f5
-	ld de,(0e243h)		;95f7
+	ld de,(0e243h)		;95f7   ; lee la posicion del scroll (16 bits)
 	rst 20h			;95fb
 	ret			;95fc
 L_95FD:
@@ -3133,7 +3133,7 @@ L_9668:
 	rra			;966b
 	rra			;966c
 	ld hl,00400h		;966d
-	call c,05184h		;9670
+	call c,05184h		;9670   ; menos_hl: HL = -HL
 	ld de,0fe00h		;9673
 	jp L_8CDE		;9676
 L_9679:
@@ -3193,7 +3193,7 @@ L_96E6:
 	ld de,0fd00h		;96f0
 	ld a,(ix+00fh)		;96f3
 	or a			;96f6
-	call z,0517ch		;96f7
+	call z,0517ch		;96f7   ; menos_de: DE = -DE
 	jp L_8CB3		;96fa
 L_96FD:
 	call L_9768		;96fd
@@ -3214,11 +3214,11 @@ L_9713:
 	rra			;971e
 	and 003h		;971f
 	ld de,09758h		;9721
-	call 044ech		;9724
+	call 044ech		;9724   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld a,(0e406h)		;9727
 	cp (ix+006h)		;972a
 	push af			;972d
-	call nc,0517ch		;972e
+	call nc,0517ch		;972e   ; menos_de: DE = -DE
 	call L_8CBA		;9731
 	pop af			;9734
 	jr c,L_973B		;9735
@@ -3278,7 +3278,7 @@ L_978E:
 	rra			;9792
 	and 003h		;9793
 	ld hl,0979fh		;9795
-	call 044fch		;9798
+	call 044fch		;9798   ; byte_de_hl: A = el byte HL + A
 	ld d,a			;979b
 	ld e,000h		;979c
 	ret			;979e
@@ -3338,7 +3338,7 @@ L_97EE:
 	jr c,L_9801		;97f8
 	cp b			;97fa
 	ret c			;97fb
-	call 0517ch		;97fc
+	call 0517ch		;97fc   ; menos_de: DE = -DE
 	jr L_9804		;97ff
 L_9801:
 	inc b			;9801
@@ -3348,7 +3348,7 @@ L_9804:
 	call L_8CB3		;9804
 	ld e,(ix+018h)		;9807
 	ld d,(ix+019h)		;980a
-	call 0517ch		;980d
+	call 0517ch		;980d   ; menos_de: DE = -DE
 	jp L_8D04		;9810
 L_9813:
 	ld a,(ix+028h)		;9813
@@ -3392,11 +3392,11 @@ L_9862:
 	ld a,(ix+028h)		;9862
 	rra			;9865
 	push af			;9866
-	call c,05184h		;9867
+	call c,05184h		;9867   ; menos_hl: HL = -HL
 	call L_8CDE		;986a
 	pop af			;986d
 	ld de,00080h		;986e
-	call c,0517ch		;9871
+	call c,0517ch		;9871   ; menos_de: DE = -DE
 	call L_8D04		;9874
 	ld a,(ix+028h)		;9877
 	rra			;987a
@@ -3438,7 +3438,7 @@ L_98AF:
 	jr nc,L_98C7		;98bc
 	ld a,(0e406h)		;98be
 	cp (ix+006h)		;98c1
-	call nc,0517ch		;98c4
+	call nc,0517ch		;98c4   ; menos_de: DE = -DE
 L_98C7:
 	inc (ix+02ah)		;98c7
 	ld a,(ix+02ah)		;98ca
@@ -3476,7 +3476,7 @@ L_98F9:
 	ld a,(ix+006h)		;9908
 	rla			;990b
 	ld de,00200h		;990c
-	call c,0517ch		;990f
+	call c,0517ch		;990f   ; menos_de: DE = -DE
 	call L_8CBA		;9912
 	jp L_8CD4		;9915
 L_9918:
@@ -3508,7 +3508,7 @@ L_9945:
 	ld a,(0e404h)		;994c
 	cp (ix+004h)		;994f
 	ld de,00200h		;9952
-	call c,0517ch		;9955
+	call c,0517ch		;9955   ; menos_de: DE = -DE
 	call L_8CB3		;9958
 	ld (ix+002h),00ch		;995b
 	inc (ix+001h)		;995f
@@ -3619,7 +3619,7 @@ L_9A1E:
 	ld a,(ix+01eh)		;9a1e
 	rra			;9a21
 	and 003h		;9a22
-	call 044fch		;9a24
+	call 044fch		;9a24   ; byte_de_hl: A = el byte HL + A
 	ld (ix+01dh),a		;9a27
 	ret			;9a2a
 
@@ -3687,13 +3687,13 @@ L_9A98:
 	rra			;9a98
 	djnz L_9A98		;9a99
 	call L_9B3A		;9a9b
-	call nc,0517ch		;9a9e
+	call nc,0517ch		;9a9e   ; menos_de: DE = -DE
 	jr L_9AAF		;9aa1
 L_9AA3:
 	ld a,(0e404h)		;9aa3
 	cp (ix+004h)		;9aa6
 	ld de,00180h		;9aa9
-	call c,0517ch		;9aac
+	call c,0517ch		;9aac   ; menos_de: DE = -DE
 L_9AAF:
 	ld a,(ix+006h)		;9aaf
 	add a,004h		;9ab2
@@ -3782,7 +3782,7 @@ L_9B47:
 	ld bc,00702h		;9b4f
 	jr z,L_9B63		;9b52
 	dec a			;9b54
-	ld de,0f0f4h		;9b55
+	ld de,0f0f4h		;9b55   ; apunta a el slot del cartucho vecino (0xFF si no hay)
 	ld bc,00d05h		;9b58
 	jr z,L_9B63		;9b5b
 	ld de,0a8ach		;9b5d
@@ -3823,7 +3823,7 @@ L_9B86:
 L_9B9F:
 	ld a,(ix+00fh)		;9b9f
 	and a			;9ba2
-	call z,0517ch		;9ba3
+	call z,0517ch		;9ba3   ; menos_de: DE = -DE
 	call L_8CBA		;9ba6
 	call 04540h		;9ba9
 	and 007h		;9bac
@@ -3849,7 +3849,7 @@ L_9BC4:
 L_9BD4:
 	add hl,de			;9bd4
 	ex de,hl			;9bd5
-	call 0517ch		;9bd6
+	call 0517ch		;9bd6   ; menos_de: DE = -DE
 	jp L_8CB3		;9bd9
 L_9BDC:
 	ld hl,00600h		;9bdc
@@ -3885,7 +3885,7 @@ L_9BEB:
 L_9C27:
 	call L_9D20		;9c27
 	ld a,(ix+001h)		;9c2a
-	call 0408fh		;9c2d
+	call 0408fh		;9c2d   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_9C30: 6 destinos del despachador p00:408F (call en p02:9C2D, el
@@ -4040,7 +4040,7 @@ L_9D58:
 L_9D5E:
 	and 03fh		;9d5e
 	ld hl,09129h		;9d60
-	call 04085h		;9d63
+	call 04085h		;9d63   ; hl_mas_a: HL = HL + A
 	ld e,(hl)			;9d66
 	ld h,(ix+029h)		;9d67
 	call L_901D		;9d6a
@@ -4144,12 +4144,12 @@ L_9E1A:
 L_9E33:
 	call L_8CC8		;9e33
 	bit 7,d		;9e36
-	call nz,0517ch		;9e38
+	call nz,0517ch		;9e38   ; menos_de: DE = -DE
 	rst 20h			;9e3b
 	ret nc			;9e3c
 	ld e,(ix+018h)		;9e3d
 	ld d,(ix+019h)		;9e40
-	call 0517ch		;9e43
+	call 0517ch		;9e43   ; menos_de: DE = -DE
 	jp L_8D04		;9e46
 L_9E49:
 	call L_8C43		;9e49
@@ -4165,13 +4165,13 @@ L_9E49:
 L_9E63:
 	ld a,(ix+004h)		;9e63
 	cp 060h		;9e66
-	call nc,05184h		;9e68
+	call nc,05184h		;9e68   ; menos_hl: HL = -HL
 	ld a,(ix+00fh)		;9e6b
 	and a			;9e6e
 	ld b,000h		;9e6f
 	jr nz,L_9E78		;9e71
 	ld b,0f8h		;9e73
-	call 0517ch		;9e75
+	call 0517ch		;9e75   ; menos_de: DE = -DE
 L_9E78:
 	ld (ix+006h),b		;9e78
 	jp L_8CDE		;9e7b
@@ -4274,7 +4274,7 @@ L_9F39:
 	ld a,(ix+006h)		;9f4d
 	cp 060h		;9f50
 	ld hl,0fc00h		;9f52
-	call nc,05184h		;9f55
+	call nc,05184h		;9f55   ; menos_hl: HL = -HL
 	ld de,0fe00h		;9f58
 	call L_8CDE		;9f5b
 	ld de,00040h		;9f5e
@@ -4291,7 +4291,7 @@ L_9F64:
 	jr c,L_9F83		;9f7a
 	cp b			;9f7c
 	ret c			;9f7d
-	call 0517ch		;9f7e
+	call 0517ch		;9f7e   ; menos_de: DE = -DE
 	jr L_9F86		;9f81
 L_9F83:
 	inc b			;9f83
@@ -4301,7 +4301,7 @@ L_9F86:
 	call L_8CB3		;9f86
 	ld e,(ix+018h)		;9f89
 	ld d,(ix+019h)		;9f8c
-	call 0517ch		;9f8f
+	call 0517ch		;9f8f   ; menos_de: DE = -DE
 	jp L_8D04		;9f92
 L_9F95:
 	ld bc,0d0d4h		;9f95
@@ -4353,7 +4353,7 @@ L_9FDC:
 L_9FE5:
 	ld (ix+02ah),a		;9fe5
 	srl a		;9fe8
-	call 044fch		;9fea
+	call 044fch		;9fea   ; byte_de_hl: A = el byte HL + A
 	ld (ix+01dh),a		;9fed
 	ret			;9ff0
 L_9FF1:

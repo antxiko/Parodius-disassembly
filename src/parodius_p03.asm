@@ -34,19 +34,19 @@ L_A002:
 	jr c,L_A019		;a015
 	jr z,L_A01C		;a017
 L_A019:
-	call 0517ch		;a019
+	call 0517ch		;a019   ; menos_de: DE = -DE
 L_A01C:
 	call 08cb3h		;a01c
 	bit 2,b		;a01f
 	jp nz,08cd9h		;a021
 	rr b		;a024
 	ld de,0fd00h		;a026
-	call c,0517ch		;a029
+	call c,0517ch		;a029   ; menos_de: DE = -DE
 	jp 08cbah		;a02c
 L_A02F:
 	ld a,(ix+00fh)		;a02f
 	ld hl,0a03ch		;a032
-	call 044fch		;a035
+	call 044fch		;a035   ; byte_de_hl: A = el byte HL + A
 	ld (ix+01ch),a		;a038
 L_A03B:
 	ret			;a03b
@@ -72,7 +72,7 @@ L_A042:
 	ld a,(ix+00fh)		;a051
 	ld de,00080h		;a054
 	bit 0,a		;a057
-	call nz,0517ch		;a059
+	call nz,0517ch		;a059   ; menos_de: DE = -DE
 	jp 08d0bh		;a05c
 L_A05F:
 	ld a,(0e340h)		;a05f
@@ -86,12 +86,12 @@ L_A05F:
 L_A075:
 	call 08cc1h		;a075
 	bit 7,d		;a078
-	call nz,0517ch		;a07a
+	call nz,0517ch		;a07a   ; menos_de: DE = -DE
 	rst 20h			;a07d
 	ret nz			;a07e
 	ld d,(ix+01bh)		;a07f
 	ld e,(ix+01ah)		;a082
-	call 0517ch		;a085
+	call 0517ch		;a085   ; menos_de: DE = -DE
 	jp 08d0bh		;a088
 L_A08B:
 	bit 1,(ix+00fh)		;a08b
@@ -139,7 +139,7 @@ L_A0D9:
 	and 007h		;a0e6
 	add a,a			;a0e8
 	ld hl,0a0f8h		;a0e9
-	call 04085h		;a0ec
+	call 04085h		;a0ec   ; hl_mas_a: HL = HL + A
 	ld d,(hl)			;a0ef
 	inc hl			;a0f0
 	ld h,(hl)			;a0f1
@@ -265,7 +265,7 @@ L_A1CB:
 	ld a,(ix+00fh)		;a1cb
 	dec a			;a1ce
 	jr z,L_A1D4		;a1cf
-	call 0517ch		;a1d1
+	call 0517ch		;a1d1   ; menos_de: DE = -DE
 L_A1D4:
 	ld (ix+02dh),d		;a1d4
 	call 08cbah		;a1d7
@@ -364,7 +364,7 @@ L_A28D:
 L_A29B:
 	push af			;a29b
 	ld hl,0a2bah		;a29c
-	call 044f3h		;a29f
+	call 044f3h		;a29f   ; palabra_de_hl: DE = la palabra HL + 2 x A
 	ld hl,00000h		;a2a2
 	push bc			;a2a5
 L_A2A6:
@@ -374,7 +374,7 @@ L_A2A6:
 	pop af			;a2aa
 	push hl			;a2ab
 	ld hl,0a2c2h		;a2ac
-	call 044f3h		;a2af
+	call 044f3h		;a2af   ; palabra_de_hl: DE = la palabra HL + 2 x A
 	ld hl,00000h		;a2b2
 L_A2B5:
 	add hl,de			;a2b5
@@ -408,7 +408,7 @@ L_A2E2:
 	ld de,00080h		;a2f4
 	ld a,(ix+004h)		;a2f7
 	cp 040h		;a2fa
-	call nc,0517ch		;a2fc
+	call nc,0517ch		;a2fc   ; menos_de: DE = -DE
 	call 08d04h		;a2ff
 	ld de,00080h		;a302
 	call 08d0bh		;a305
@@ -425,7 +425,7 @@ L_A2E2:
 	ld (ix+025h),l		;a31c
 	ld (ix+026h),h		;a31f
 	ex de,hl			;a322
-	call 0517ch		;a323
+	call 0517ch		;a323   ; menos_de: DE = -DE
 	call 08cbah		;a326
 	jp 08cd4h		;a329
 L_A32C:
@@ -451,12 +451,12 @@ L_A350:
 	ld h,(ix+026h)		;a356
 	call 08cc1h		;a359
 	bit 7,d		;a35c
-	call nz,0517ch		;a35e
+	call nz,0517ch		;a35e   ; menos_de: DE = -DE
 	rst 20h			;a361
 	ret nc			;a362
 	ld e,(ix+01ah)		;a363
 	ld d,(ix+01bh)		;a366
-	call 0517ch		;a369
+	call 0517ch		;a369   ; menos_de: DE = -DE
 	jp 08d0bh		;a36c
 L_A36F:
 	ld (ix+017h),000h		;a36f
@@ -529,14 +529,14 @@ L_A3EC:
 L_A3F4:
 	ld a,r		;a3f4
 	rra			;a3f6
-	call c,0517ch		;a3f7
+	call c,0517ch		;a3f7   ; menos_de: DE = -DE
 	jp 08cb3h		;a3fa
 L_A3FD:
 	ld hl,0a4a0h		;a3fd
 	push hl			;a400
 	call L_A479		;a401
 	ld a,(ix+001h)		;a404
-	call 0408fh		;a407
+	call 0408fh		;a407   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_A40A: 4 destinos del despachador p00:408F (call en p03:A407, el
@@ -680,7 +680,7 @@ L_A4F5:
 	add a,a			;a506
 	add a,b			;a507
 	ld de,0a52dh		;a508
-	call 0408ah		;a50b
+	call 0408ah		;a50b   ; de_mas_a: DE = DE + A
 	ld a,(ix+002h)		;a50e
 	inc a			;a511
 	cp 005h		;a512
@@ -688,7 +688,7 @@ L_A4F5:
 	xor a			;a516
 L_A517:
 	ld (ix+002h),a		;a517
-	call 044ech		;a51a
+	call 044ech		;a51a   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld a,(ix+004h)		;a51d
 	add a,e			;a520
 	ld (ix+004h),a		;a521
@@ -719,7 +719,7 @@ L_A552:
 	ld a,(0e203h)		;a552
 	and 00fh		;a555
 	ld hl,0a55dh		;a557
-	jp 044fch		;a55a
+	jp 044fch		;a55a   ; byte_de_hl: A = el byte HL + A
 
 ; ----------------------------------------------------------------------
 ; DATOS resto_A55D: lo apuntan con el banco puesto p03:A557 (0xA55D); el
@@ -751,7 +751,7 @@ L_A58A:
 	ld hl,0a49ch		;a58a
 	push hl			;a58d
 	ld a,(ix+001h)		;a58e
-	call 0408fh		;a591
+	call 0408fh		;a591   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_A594: 6 destinos del despachador p00:408F (call en p03:A591, el
@@ -833,7 +833,7 @@ L_A62A:
 	push hl			;a62d
 	call L_A65E		;a62e
 	ld a,(ix+001h)		;a631
-	call 0408fh		;a634
+	call 0408fh		;a634   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_A637: 4 destinos del despachador p00:408F (call en p03:A634, el
@@ -1087,7 +1087,7 @@ L_A7FC:
 	add a,a			;a803
 	add a,a			;a804
 	ld hl,0ad04h		;a805
-	call 04085h		;a808
+	call 04085h		;a808   ; hl_mas_a: HL = HL + A
 	ld (0f000h),hl		;a80b
 	ld a,(ix+004h)		;a80e
 	add a,(hl)			;a811
@@ -1173,7 +1173,7 @@ L_A88F:
 	ld a,(ix+007h)		;a8a8
 	push de			;a8ab
 	ld hl,0ad14h		;a8ac
-	call 04085h		;a8af
+	call 04085h		;a8af   ; hl_mas_a: HL = HL + A
 	ld d,000h		;a8b2
 	ld e,(hl)			;a8b4
 	ex de,hl			;a8b5
@@ -1227,11 +1227,11 @@ L_A8E3:
 	scf			;a8f3
 	ret			;a8f4
 L_A8F5:
-	ld a,(0e24eh)		;a8f5
+	ld a,(0e24eh)		;a8f5   ; lee la escena (de 0 a 4)
 	add a,a			;a8f8
 	add a,a			;a8f9
 	ld hl,0a916h		;a8fa
-	call 04085h		;a8fd
+	call 04085h		;a8fd   ; hl_mas_a: HL = HL + A
 	ld a,(0e404h)		;a900
 	add a,(hl)			;a903
 	ld e,a			;a904
@@ -1266,11 +1266,11 @@ DATA_resto_A916:
 
 
 L_A92A:
-	ld a,(0e24eh)		;a92a
+	ld a,(0e24eh)		;a92a   ; lee la escena (de 0 a 4)
 	add a,a			;a92d
 	add a,a			;a92e
 	ld hl,0a946h		;a92f
-	call 04085h		;a932
+	call 04085h		;a932   ; hl_mas_a: HL = HL + A
 	ld a,(0e404h)		;a935
 	add a,(hl)			;a938
 	ld e,a			;a939
@@ -1483,7 +1483,7 @@ L_AAA1:
 L_AAA2:
 	ld a,(ix+000h)		;aaa2
 	sub 020h		;aaa5
-	call 0408fh		;aaa7
+	call 0408fh		;aaa7   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_AAAA: 9 destinos del despachador p00:408F (call en p03:AAA7, el
@@ -1562,7 +1562,7 @@ L_AB33:
 L_AB50:
 	call L_AB5C		;ab50
 	ld de,L_AB67		;ab53
-	call 044ech		;ab56
+	call 044ech		;ab56   ; palabra_de_de: DE = la palabra DE + 2 x A
 	jp 05053h		;ab59
 L_AB5C:
 	ld hl,0e336h		;ab5c
@@ -1688,7 +1688,7 @@ L_AC26:
 	ld (hl),a			;ac26
 L_AC27:
 	ld de,06a4bh		;ac27
-	call 0408ah		;ac2a
+	call 0408ah		;ac2a   ; de_mas_a: DE = DE + A
 	ld a,(de)			;ac2d
 	ld (0e9ebh),a		;ac2e
 	ret			;ac31
@@ -1736,7 +1736,7 @@ L_AC70:
 	ld a,(hl)			;ac79
 	ld (hl),000h		;ac7a
 	ld hl,0acb3h		;ac7c
-	call 04085h		;ac7f
+	call 04085h		;ac7f   ; hl_mas_a: HL = HL + A
 	ld a,(hl)			;ac82
 	and a			;ac83
 	jp z,045c3h		;ac84
@@ -1754,7 +1754,7 @@ L_AC87:
 	call nz,0423dh		;ac9a
 	ld a,(0e436h)		;ac9d
 	dec a			;aca0
-	call 0408fh		;aca1
+	call 0408fh		;aca1   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_ACA4: 8 destinos del despachador p00:408F (call en p03:ACA1, el
@@ -1800,7 +1800,7 @@ L_ACD6:
 	ld (0e408h),a		;acdb
 	ld a,004h		;acde
 	ld (0e40ah),a		;ace0
-	ld a,(0e241h)		;ace3
+	ld a,(0e241h)		;ace3   ; lee la fase (de 1 a 9)
 	cp 007h		;ace6
 	ld a,020h		;ace8
 	jr c,L_ACEE		;acea
@@ -2070,7 +2070,7 @@ L_AED9:
 	jr z,L_AEEE		;aee0
 	ld a,(ix+01bh)		;aee2
 	ld hl,0af11h		;aee5
-	call 044f3h		;aee8
+	call 044f3h		;aee8   ; palabra_de_hl: DE = la palabra HL + 2 x A
 	jp L_AF7D		;aeeb
 L_AEEE:
 	ld (ix+001h),000h		;aeee
@@ -2165,7 +2165,7 @@ L_AF87:
 	ld l,(ix+003h)		;af8a
 	ld h,(ix+004h)		;af8d
 	ld a,e			;af90
-	call 04085h		;af91
+	call 04085h		;af91   ; hl_mas_a: HL = HL + A
 	ld a,h			;af94
 	and a			;af95
 	ret nz			;af96
@@ -2183,7 +2183,7 @@ L_AFA0:
 	ld e,a			;afaa
 	ld a,(0e340h)		;afab
 	cp 002h		;afae
-	call z,0517ch		;afb0
+	call z,0517ch		;afb0   ; menos_de: DE = -DE
 	add hl,de			;afb3
 	ld (ix+00ah),l		;afb4
 	ld (ix+00bh),h		;afb7
@@ -2195,7 +2195,7 @@ L_AFA0:
 	ld e,a			;afc4
 	ld a,(0e340h)		;afc5
 	cp 002h		;afc8
-	call z,0517ch		;afca
+	call z,0517ch		;afca   ; menos_de: DE = -DE
 	add hl,de			;afcd
 	ld (ix+00eh),l		;afce
 	ld (ix+00fh),h		;afd1
@@ -2243,7 +2243,7 @@ DATA_resto_AFF7:
 L_B077:
 	ld ix,0e980h		;b077
 	ld a,(0e341h)		;b07b
-	call 0408fh		;b07e
+	call 0408fh		;b07e   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_B081: 8 destinos del despachador p00:408F (call en p03:B07E, el
@@ -2511,7 +2511,7 @@ L_B26C:
 L_B274:
 	ld ix,0e980h		;b274
 	ld a,(0e341h)		;b278
-	call 0408fh		;b27b
+	call 0408fh		;b27b   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_B27E: 3 destinos del despachador p00:408F (call en p03:B27B, el
@@ -2716,7 +2716,7 @@ L_B3DB:
 	dec b			;b3dc
 	ld a,b			;b3dd
 	ld hl,0b3fah		;b3de
-	call 044fch		;b3e1
+	call 044fch		;b3e1   ; byte_de_hl: A = el byte HL + A
 	ld d,a			;b3e4
 	bit 1,b		;b3e5
 	ld e,040h		;b3e7
@@ -2746,7 +2746,7 @@ DATA_resto_B3FA:
 L_B3FE:
 	ld ix,0e980h		;b3fe
 	ld a,(0e341h)		;b402
-	call 0408fh		;b405
+	call 0408fh		;b405   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_B408: 12 destinos del despachador p00:408F (call en p03:B405, el
@@ -2798,7 +2798,7 @@ L_B447:
 	rra			;b455
 	and 00fh		;b456
 	ld hl,0b46bh		;b458
-	call 044fch		;b45b
+	call 044fch		;b45b   ; byte_de_hl: A = el byte HL + A
 	ld (ix+015h),a		;b45e
 	ld (ix+018h),001h		;b461
 L_B465:
@@ -2826,7 +2826,7 @@ L_B47B:
 	ld a,(ix+001h)		;b486
 	cp 006h		;b489
 	ret nc			;b48b
-	call 0408fh		;b48c
+	call 0408fh		;b48c   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_B48F: 6 destinos del despachador p00:408F (call en p03:B48C, el
@@ -2970,9 +2970,9 @@ L_B58A:
 	jr z,L_B5A2		;b591
 	sub 003h		;b593
 	neg		;b595
-	call 04085h		;b597
+	call 04085h		;b597   ; hl_mas_a: HL = HL + A
 	ld a,(ix+015h)		;b59a
-	call 04085h		;b59d
+	call 04085h		;b59d   ; hl_mas_a: HL = HL + A
 	ld a,(hl)			;b5a0
 	ret			;b5a1
 L_B5A2:
@@ -2998,7 +2998,7 @@ L_B5A9:
 	ld hl,0b5d3h		;b5ae
 	add a,a			;b5b1
 	add a,a			;b5b2
-	call 04085h		;b5b3
+	call 04085h		;b5b3   ; hl_mas_a: HL = HL + A
 	ld b,h			;b5b6
 	ld c,l			;b5b7
 	call L_AFA0		;b5b8
@@ -3009,7 +3009,7 @@ L_B5A9:
 	ld a,(ix+017h)		;b5c4
 	and 003h		;b5c7
 	ld hl,0b5dfh		;b5c9
-	call 044fch		;b5cc
+	call 044fch		;b5cc   ; byte_de_hl: A = el byte HL + A
 	ld (ix+009h),a		;b5cf
 	ret			;b5d2
 
@@ -3056,7 +3056,7 @@ L_B607:
 L_B618:
 	ld a,(ix+015h)		;b618
 	ld hl,0b65ah		;b61b
-	call 044f3h		;b61e
+	call 044f3h		;b61e   ; palabra_de_hl: DE = la palabra HL + 2 x A
 	ld a,(ix+019h)		;b621
 	inc a			;b624
 	cp d			;b625
@@ -3071,7 +3071,7 @@ L_B629:
 	add a,e			;b630
 	ld l,(ix+003h)		;b631
 	ld h,(ix+004h)		;b634
-	call 04085h		;b637
+	call 04085h		;b637   ; hl_mas_a: HL = HL + A
 	ld a,h			;b63a
 	and a			;b63b
 	jr nz,L_B656		;b63c
@@ -3243,7 +3243,7 @@ L_B74A:
 L_B74C:
 	ld ix,0e980h		;b74c
 	ld a,(0e341h)		;b750
-	call 0408fh		;b753
+	call 0408fh		;b753   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_B756: 6 destinos del despachador p00:408F (call en p03:B753, el
@@ -3375,7 +3375,7 @@ L_B845:
 	ld a,001h		;b845
 	ld (0f005h),a		;b847
 	ld a,(ix+019h)		;b84a
-	call 0408fh		;b84d
+	call 0408fh		;b84d   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_B850: 4 destinos del despachador p00:408F (call en p03:B84D, el
@@ -3524,7 +3524,7 @@ DATA_resto_B92E:
 
 L_B932:
 	ld a,(0e341h)		;b932
-	call 0408fh		;b935
+	call 0408fh		;b935   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_B938: 4 destinos del despachador p00:408F (call en p03:B935, el
@@ -3642,7 +3642,7 @@ L_BA10:
 L_BA19:
 	call L_BB8E		;ba19
 	ld a,(ix+001h)		;ba1c
-	call 0408fh		;ba1f
+	call 0408fh		;ba1f   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_BA22: 7 destinos del despachador p00:408F (call en p03:BA1F, el
@@ -3877,7 +3877,7 @@ L_BBB6:
 	ld l,(ix+003h)		;bbc4
 	ld h,(ix+004h)		;bbc7
 	ld a,e			;bbca
-	call 04085h		;bbcb
+	call 04085h		;bbcb   ; hl_mas_a: HL = HL + A
 	ld a,h			;bbce
 	and a			;bbcf
 	jr nz,L_BBE3		;bbd0
@@ -3895,7 +3895,7 @@ L_BBE3:
 L_BBE7:
 	ld ix,0e980h		;bbe7
 	ld a,(0e341h)		;bbeb
-	call 0408fh		;bbee
+	call 0408fh		;bbee   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_BBF1: 6 destinos del despachador p00:408F (call en p03:BBEE, el
@@ -4204,7 +4204,7 @@ DATA_resto_BE12:
 L_BE16:
 	ld ix,0e980h		;be16
 	ld a,(0e341h)		;be1a
-	call 0408fh		;be1d
+	call 0408fh		;be1d   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_BE20: 6 destinos del despachador p00:408F (call en p03:BE1D, el
@@ -4263,7 +4263,7 @@ L_BE70:
 	ld a,(ix+007h)		;be76
 	sub 026h		;be79
 	ld hl,0be89h		;be7b
-	call 044f3h		;be7e
+	call 044f3h		;be7e   ; palabra_de_hl: DE = la palabra HL + 2 x A
 	ld c,000h		;be81
 	call L_AF19		;be83
 	jp L_B12F		;be86
@@ -4307,7 +4307,7 @@ L_BEB8:
 	ld hl,0bf13h		;bebc
 	ld a,(ix+015h)		;bebf
 	ld b,a			;bec2
-	call 044f3h		;bec3
+	call 044f3h		;bec3   ; palabra_de_hl: DE = la palabra HL + 2 x A
 	ld a,(ix+003h)		;bec6
 	add a,e			;bec9
 	ld e,a			;beca
@@ -4414,7 +4414,7 @@ L_BF7D:
 	ld l,(ix+003h)		;bf89
 	ld h,(ix+004h)		;bf8c
 	ld a,e			;bf8f
-	call 04085h		;bf90
+	call 04085h		;bf90   ; hl_mas_a: HL = HL + A
 	ld a,h			;bf93
 	and a			;bf94
 	jr nz,L_BFAC		;bf95

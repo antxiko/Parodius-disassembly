@@ -106,3 +106,70 @@ D 0x7FF6 0x8000 rachas_7FF6  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 dest
 D 0x7A9D 0x7C0B resto_7A9D  lo apuntan con el banco puesto p07:62C9 (0x7A9D); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:62C9 (366 bytes)
 F 0x7A9D 16
 # --- fin de los bloques de bloques.py ---
+
+# --- ANOTACIONES AUTOMATICAS (seccion que reescribe tools/anota.py; no editar a mano) ---
+C 0x600F empieza_lista3: 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
+C 0x6027 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
+C 0x603F guarda la cuenta de interrupciones (16 bits)
+C 0x6050 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x608B despacha: salta a la entrada A de la tabla que va detras del call
+C 0x609F rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
+C 0x60B6 rachas: descomprime las rachas de DE en la VRAM HL
+C 0x60DD despacha: salta a la entrada A de la tabla que va detras del call
+C 0x60FB despacha: salta a la entrada A de la tabla que va detras del call
+C 0x6102 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
+C 0x611C rachas: descomprime las rachas de DE en la VRAM HL
+C 0x6130 lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
+C 0x6150 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x615B borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
+C 0x6188 palabra_de_de: DE = la palabra DE + 2 x A
+C 0x618B lee la cuenta de interrupciones (16 bits)
+C 0x61A2 rachas: descomprime las rachas de DE en la VRAM HL
+C 0x61B6 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
+C 0x61CA rachas: descomprime las rachas de DE en la VRAM HL
+C 0x6240 hl_mas_a: HL = HL + A
+C 0x626A hl_mas_a: HL = HL + A
+C 0x6275 caracteres: la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
+C 0x6285 copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
+C 0x6294 copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
+C 0x629E palabra_de_de: DE = la palabra DE + 2 x A
+C 0x62A4 rachas: descomprime las rachas de DE en la VRAM HL
+C 0x62BC despacha: salta a la entrada A de la tabla que va detras del call
+C 0x62CE hl_mas_a: HL = HL + A
+C 0x7C37 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
+C 0x7C4F guarda la cuenta de interrupciones (16 bits)
+C 0x7C5B despacha: salta a la entrada A de la tabla que va detras del call
+C 0x7C6B despacha: salta a la entrada A de la tabla que va detras del call
+C 0x7C72 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
+C 0x7C7E rachas: descomprime las rachas de DE en la VRAM HL
+C 0x7C95 rachas: descomprime las rachas de DE en la VRAM HL
+C 0x7CB6 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x7CBF borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
+C 0x7CCE rachas: descomprime las rachas de DE en la VRAM HL
+C 0x7CF4 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x7CFF borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
+C 0x7D0B rachas: descomprime las rachas de DE en la VRAM HL
+C 0x7D60 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x7D67 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
+C 0x7D73 rachas: descomprime las rachas de DE en la VRAM HL
+C 0x7D89 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x7D90 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
+C 0x7D9C rachas: descomprime las rachas de DE en la VRAM HL
+C 0x7DB2 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x7DBD borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
+C 0x7DC9 rachas: descomprime las rachas de DE en la VRAM HL
+C 0x7DE4 lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
+C 0x7DF4 lee la cuenta de interrupciones (16 bits)
+C 0x7E11 guarda la posicion del scroll (16 bits)
+C 0x7E1F palabra_de_de: DE = la palabra DE + 2 x A
+C 0x7E22 lee la cuenta de interrupciones (16 bits)
+C 0x7E44 hl_mas_a: HL = HL + A
+C 0x7E73 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x7E8A hl_mas_a: HL = HL + A
+C 0x7E8D copia_escena: copia a 0xE3F4 la ficha de 6 bytes de HL y pone 0xE3F0 = 1
+C 0x7EA0 palabra_de_de: DE = la palabra DE + 2 x A
+C 0x7EA6 rachas: descomprime las rachas de DE en la VRAM HL
+C 0x7EB1 lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
+C 0x7ED0 empieza_lista3: 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
+C 0x7ED8 lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
+# --- fin de las anotaciones de anota.py ---

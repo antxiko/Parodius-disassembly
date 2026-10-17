@@ -57,3 +57,59 @@ F 0x9D3E 16
 D 0x9DE5 0x9F33 resto_9DE5  lo apuntan con el banco puesto p08:9D83 (0x9DE5), p08:9DCE (0x9DE5), p08:9D95 (0x9DEB), p08:9B50 (0x9DF4); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p08:9D83, p08:9DCE, p08:9D95, p08:9B50 (334 bytes)
 F 0x9DE5 16
 # --- fin de los bloques de bloques.py ---
+
+# --- ANOTACIONES AUTOMATICAS (seccion que reescribe tools/anota.py; no editar a mano) ---
+L 0x8042 copia_escena copia a 0xE3F4 la ficha de 6 bytes de HL y pone 0xE3F0 = 1
+L 0x80AC caracteres_e3f4 la lista de caracteres de 0xE3F4 con las rachas de p08:8120
+L 0x810A copias_e3f6 las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
+L 0x8120 rachas_8120 rachas de DE a la VRAM sin el 0x80 de otro destino
+L 0x815E empieza_lista3 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
+C 0x8042 apunta a la ficha de 6 bytes de la escena (p08:8042)
+C 0x804D guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2) y el byte siguiente (16 bits)
+C 0x8060 caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
+C 0x806A caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
+C 0x806D copias_e3f6: las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
+C 0x8082 caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
+C 0x8085 copias_e3f6: las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
+C 0x809E caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
+C 0x80A1 copias_e3f6: las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
+C 0x80A8 guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
+C 0x80AC lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
+C 0x80F2 rachas_8120: rachas de DE a la VRAM sin el 0x80 de otro destino
+C 0x8104 rachas_8120: rachas de DE a la VRAM sin el 0x80 de otro destino
+C 0x8112 copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
+C 0x811D copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
+C 0x8120 puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
+C 0x815E guarda la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
+C 0x8167 guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
+C 0x816B lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
+C 0x8177 lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
+C 0x81B4 lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
+C 0x81F3 guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
+C 0x9A63 guarda el principio del recorrido del mapa (16 bits)
+C 0x9AEB rachas: descomprime las rachas de DE en la VRAM HL
+C 0x9AF4 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x9B3E guarda el principio del recorrido del mapa (16 bits)
+C 0x9B53 palabra_de_de: DE = la palabra DE + 2 x A
+C 0x9B59 rachas: descomprime las rachas de DE en la VRAM HL
+C 0x9B62 palabra_de_de: DE = la palabra DE + 2 x A
+C 0x9B65 lee la cuenta de interrupciones (16 bits)
+C 0x9B80 hl_mas_a: HL = HL + A
+C 0x9C0D hl_mas_a: HL = HL + A
+C 0x9C28 palabra_de_de: DE = la palabra DE + 2 x A
+C 0x9C3F despacha: salta a la entrada A de la tabla que va detras del call
+C 0x9CB4 hl_mas_a: HL = HL + A
+C 0x9D0E despacha: salta a la entrada A de la tabla que va detras del call
+C 0x9D36 empieza_lista3: 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
+C 0x9D51 lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
+C 0x9D68 guarda la fase (de 1 a 9)
+C 0x9D71 guarda la posicion del scroll (16 bits)
+C 0x9D7C lee la fase (de 1 a 9)
+C 0x9D86 hl_mas_a: HL = HL + A
+C 0x9D90 byte_de_hl: A = el byte HL + A
+C 0x9D9B hl_mas_a: HL = HL + A
+C 0x9DA3 lee la posicion del scroll (16 bits)
+C 0x9DCA lee la fase (de 1 a 9)
+C 0x9DD1 hl_mas_a: HL = HL + A
+C 0x9DDF hl_mas_a: HL = HL + A
+# --- fin de las anotaciones de anota.py ---

@@ -189,3 +189,10 @@ F 0xBB7B 16
 D 0xBC6D 0xBCBD resto_BC6D  lo apuntan con el banco puesto p09:BC21 (0xBC6D); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p09:BC21 (80 bytes)
 F 0xBC6D 16
 # --- fin de los bloques de bloques.py ---
+
+# --- ANOTACIONES AUTOMATICAS (seccion que reescribe tools/anota.py; no editar a mano) ---
+C 0xBC24 hl_mas_a: HL = HL + A
+C 0xBD9A hl_mas_a: HL = HL + A
+C 0xBE39 palabra_de_hl: DE = la palabra HL + 2 x A
+C 0xBE3C lee la posicion del scroll (16 bits)
+# --- fin de las anotaciones de anota.py ---

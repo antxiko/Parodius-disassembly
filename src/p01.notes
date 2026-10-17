@@ -90,3 +90,103 @@ F 0x7A15 16
 D 0x7A9F 0x7AEF resto_7A9F  lo apuntan con el banco puesto p01:6F7D (0x7A9F); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:6F7D (80 bytes)
 F 0x7A9F 16
 # --- fin de los bloques de bloques.py ---
+
+# --- ANOTACIONES AUTOMATICAS (seccion que reescribe tools/anota.py; no editar a mano) ---
+C 0x6023 lee la fase (de 1 a 9)
+C 0x6032 hl_mas_a: HL = HL + A
+C 0x604D lee la fase (de 1 a 9)
+C 0x6061 lee la fase (de 1 a 9)
+C 0x6092 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x60D5 hl_mas_a: HL = HL + A
+C 0x60E6 banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
+C 0x60F3 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
+C 0x610A palabra_de_de: DE = la palabra DE + 2 x A
+C 0x618C palabra_de_hl: DE = la palabra HL + 2 x A
+C 0x61AC hl_mas_a: HL = HL + A
+C 0x620B lee la fase (de 1 a 9)
+C 0x6214 palabra_de_de: DE = la palabra DE + 2 x A
+C 0x6271 banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
+C 0x628C bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
+C 0x628F lee la posicion del scroll (16 bits)
+C 0x632F despacha: salta a la entrada A de la tabla que va detras del call
+C 0x634E bancos_14_15: pone los bancos 14-15 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
+C 0x6351 lee la fase (de 1 a 9)
+C 0x6357 palabra_de_de: DE = la palabra DE + 2 x A
+C 0x6360 de_mas_a: DE = DE + A
+C 0x636D bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
+C 0x6370 lee la posicion del scroll (16 bits)
+C 0x6375 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
+C 0x6388 lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
+C 0x639C lista_a_vram_aqui: la lista de DE en la VRAM HL (sin destino delante)
+C 0x63AA puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
+C 0x6400 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
+C 0x6409 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
+C 0x640C bancos_12_13: pone los bancos 12-13 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
+C 0x6420 rachas: descomprime las rachas de DE en la VRAM HL
+C 0x6427 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
+C 0x6533 palabra_de_de: DE = la palabra DE + 2 x A
+C 0x656A puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
+C 0x657B puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
+C 0x65AB banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
+C 0x65AE puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
+C 0x65B6 palabra_de_de: DE = la palabra DE + 2 x A
+C 0x65C6 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
+C 0x6612 puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
+C 0x664A lee la fase (de 1 a 9)
+C 0x6651 lee la posicion del scroll (16 bits)
+C 0x6669 puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
+C 0x668D puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
+C 0x6858 guarda la posicion del scroll (16 bits)
+C 0x685F lee la fase (de 1 a 9)
+C 0x6888 guarda la fase (de 1 a 9)
+C 0x6897 apunta a la fase (de 1 a 9)
+C 0x68A4 guarda la posicion del scroll (16 bits)
+C 0x6B2D bancos_14_15: pone los bancos 14-15 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
+C 0x6B36 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
+C 0x6B54 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x6B72 lee la fase (de 1 a 9)
+C 0x6B75 palabra_de_hl: DE = la palabra HL + 2 x A
+C 0x6B78 lee la posicion del scroll (16 bits)
+C 0x6B87 de_mas_a: DE = DE + A
+C 0x6BF5 bancos_14_15: pone los bancos 14-15 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
+C 0x6BFF bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
+C 0x6C09 lee la posicion del scroll (16 bits)
+C 0x6C24 lee la posicion del scroll (16 bits)
+C 0x6C29 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
+C 0x6C3F bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
+C 0x6CA5 hl_mas_a: HL = HL + A
+C 0x6CE6 bancos_14_15: pone los bancos 14-15 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
+C 0x6CF2 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
+C 0x6D1A lee la fase (de 1 a 9)
+C 0x6D1E palabra_de_de: DE = la palabra DE + 2 x A
+C 0x6D24 de_mas_a: DE = DE + A
+C 0x6D3D lee la posicion del scroll (16 bits)
+C 0x6D70 hl_mas_a: HL = HL + A
+C 0x6DA8 hl_mas_a: HL = HL + A
+C 0x6DE7 byte_de_hl: A = el byte HL + A
+C 0x6DF9 lee la fase (de 1 a 9)
+C 0x6ECF hl_mas_a: HL = HL + A
+C 0x6EDC lee la fase (de 1 a 9)
+C 0x6F80 palabra_de_de: DE = la palabra DE + 2 x A
+C 0x6F87 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
+C 0x6F92 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
+C 0x6F99 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x7088 palabra_de_hl: DE = la palabra HL + 2 x A
+C 0x70E4 palabra_de_hl: DE = la palabra HL + 2 x A
+C 0x7145 lee la posicion del scroll (16 bits)
+C 0x7152 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x7177 hl_mas_a: HL = HL + A
+C 0x7297 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x72DF despacha: salta a la entrada A de la tabla que va detras del call
+C 0x731C despacha: salta a la entrada A de la tabla que va detras del call
+C 0x74F0 hl_mas_a: HL = HL + A
+C 0x7501 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x76BF byte_de_hl: A = el byte HL + A
+C 0x775F despacha: salta a la entrada A de la tabla que va detras del call
+C 0x77AB palabra_de_hl: DE = la palabra HL + 2 x A
+C 0x7A05 byte_de_hl: A = el byte HL + A
+C 0x7A24 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x7B10 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x7D91 lee la escena (de 0 a 4)
+C 0x7D94 despacha: salta a la entrada A de la tabla que va detras del call
+# --- fin de las anotaciones de anota.py ---
