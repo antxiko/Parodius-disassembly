@@ -1140,7 +1140,7 @@ L_9BE8:
 	ld a,(0e26dh)		;9be8
 	and a			;9beb
 	ret nz			;9bec
-	ld a,(0e400h)		;9bed
+	ld a,(0e400h)		;9bed   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	dec a			;9bf0
 	ret m			;9bf1
 	call L_9C98		;9bf2
@@ -1365,7 +1365,7 @@ L_9D58:
 	ld (0e243h),hl		;9d71   ; guarda la posicion del scroll (16 bits)
 	jp 05828h		;9d74
 L_9D77:
-	ld a,(0e400h)		;9d77
+	ld a,(0e400h)		;9d77   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	dec a			;9d7a
 	ret m			;9d7b
 	ld a,(0e241h)		;9d7c   ; lee la fase (de 1 a 9)

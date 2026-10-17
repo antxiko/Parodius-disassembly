@@ -474,13 +474,13 @@ L_62C8:
 	ld e,a			;62cb
 	ld a,(0f004h)		;62cc
 	ld d,a			;62cf
-	ld a,c			;62d0
+	ld a,c			;62d0   ; B = los dos bits altos de C
 	rlca			;62d1
 	rlca			;62d2
 	rlca			;62d3
 	and 003h		;62d4
 	ld b,a			;62d6
-	ld a,c			;62d7
+	ld a,c			;62d7   ; A = sus 5 bits bajos: el tipo
 	and 01fh		;62d8
 L_62DA:
 	push ix		;62da
@@ -624,7 +624,7 @@ L_63A7:
 	ld hl,063d2h		;63ad
 	ld b,00ah		;63b0
 L_63B2:
-	ld a,(hl)			;63b2
+	ld a,(hl)			;63b2   ; [y][x] tal cual
 	exx			;63b3
 	out (c),a		;63b4
 	exx			;63b6
@@ -640,7 +640,7 @@ L_63B2:
 	exx			;63c4
 	out (c),a		;63c5
 	exx			;63c7
-	inc hl			;63c8
+	inc hl			;63c8   ; y el color
 	ld a,(hl)			;63c9
 	exx			;63ca
 	out (c),a		;63cb
@@ -747,12 +747,12 @@ L_64B6:
 	ld c,a			;64b9
 	and 030h		;64ba
 	jr nz,L_64C7		;64bc
-	ld a,c			;64be
+	ld a,c			;64be   ; bit 0: p01:64E3
 	rra			;64bf
 	jr c,L_64E3		;64c0
-	rra			;64c2
+	rra			;64c2   ; bit 1: p01:64F4
 	jr c,L_64F4		;64c3
-	xor a			;64c5
+	xor a			;64c5   ; nada: A = 0
 	ret			;64c6
 L_64C7:
 	ld a,(0e21eh)		;64c7   ; elige: el cursor a 0xE225 (0xE226 si es el segundo jugador)
@@ -878,12 +878,12 @@ L_6590:
 	ld b,a			;6594
 	or a			;6595
 	jr z,L_65A6		;6596
-	ld de,0e24fh		;6598
+	ld de,0e24fh		;6598   ; C = la casilla 0xE24F + A (0xE250 la primera)
 	add a,e			;659b
 	ld e,a			;659c
 	ld a,(de)			;659d
 	ld c,a			;659e
-	cp 0ffh		;659f
+	cp 0ffh		;659f   ; con 0xFF el sprite 0
 	jr z,L_65A6		;65a1
 	ld a,b			;65a3
 	jr L_65A7		;65a4
@@ -935,7 +935,7 @@ L_65EA:
 	exx			;65ef
 	out (c),a		;65f0
 	exx			;65f2
-	inc c			;65f3
+	inc c			;65f3   ; la casilla siguiente
 	inc hl			;65f4
 	djnz L_65CF		;65f5
 	ret			;65f7
@@ -975,9 +975,9 @@ L_6628:
 	ld l,a			;662d
 	ld b,004h		;662e
 L_6630:
-	outi		;6630
+	outi		;6630   ; 4 bytes de cada sprite
 	jp nz,L_6630		;6632
-	ld a,e			;6635
+	ld a,e			;6635   ; el siguiente: 3 sprites mas alla (0x0C)
 	add a,00ch		;6636
 	and 07ch		;6638
 	ld e,a			;663a
@@ -1069,7 +1069,7 @@ L_66BF:
 L_66C3:
 	push bc			;66c3   ; copia el dibujo DE (B x C) al escenario en HL, recortado por la derecha
 	call L_66F3		;66c4
-	pop af			;66c7
+	pop af			;66c7   ; C' = lo que se salta del dibujo por fila; D' = 0x20 - ancho
 	sub b			;66c8
 	exx			;66c9
 	ld c,a			;66ca
@@ -1079,7 +1079,7 @@ L_66C3:
 	exx			;66cf
 	ld d,a			;66d0
 	exx			;66d1
-	ld a,c			;66d2
+	ld a,c			;66d2   ; B = filas, C = ancho
 	ld c,b			;66d3
 	ld b,a			;66d4
 	ex de,hl			;66d5
@@ -1089,9 +1089,9 @@ L_66D6:
 	ret nc			;66d9
 	push bc			;66da
 	ld b,000h		;66db
-	ldir		;66dd
+	ldir		;66dd   ; el ancho del dibujo
 	pop bc			;66df
-	exx			;66e0
+	exx			;66e0   ; el dibujo salta lo que no cabe
 	ld a,c			;66e1
 	exx			;66e2
 	add a,l			;66e3
@@ -1099,7 +1099,7 @@ L_66D6:
 	jr nc,L_66E8		;66e5
 	inc h			;66e7
 L_66E8:
-	exx			;66e8
+	exx			;66e8   ; y el escenario pasa a la fila siguiente
 	ld a,d			;66e9
 	exx			;66ea
 	add a,e			;66eb
@@ -1512,11 +1512,11 @@ L_6A54:
 	jr z,L_6A7D		;6a7a
 	dec c			;6a7c
 L_6A7D:
-	add hl,de			;6a7d
+	add hl,de			;6a7d   ; 24 bits con signo
 	adc a,c			;6a7e
 	ld (0e9e5h),a		;6a7f
 	ld (0e9e3h),hl		;6a82
-	and a			;6a85
+	and a			;6a85   ; sale si sigue positivo
 	ret p			;6a86
 L_6A87:
 	xor a			;6a87   ; 0xE9E0 = 0: libre
@@ -1716,12 +1716,12 @@ L_6BB6:
 	jr nz,L_6BC5		;6bc1
 	ld d,0f0h		;6bc3
 L_6BC5:
-	ld c,000h		;6bc5
+	ld c,000h		;6bc5   ; p02:8B28 la crea
 	call 08b28h		;6bc7
 	ld a,(0e8c5h)		;6bca   ; sin 0xE8C5, 0xE8CA + 1 y 0xE8C8 = 1
 	and a			;6bcd
 	ret nz			;6bce
-	ld hl,0e8cah		;6bcf
+	ld hl,0e8cah		;6bcf   ; 0xE8CA + 1 y 0xE8C8 = 1
 	inc (hl)			;6bd2
 	dec l			;6bd3
 	dec l			;6bd4
@@ -1823,17 +1823,17 @@ L_6C74:
 	jr z,L_6C8C		;6c7d
 	cp 007h		;6c7f
 	jr z,L_6C8F		;6c81
-	ld a,(hl)			;6c83
+	ld a,(hl)			;6c83   ; alterna con el bit 0 de 0xE8DB
 	and 001h		;6c84
 	ld a,018h		;6c86
 	ret z			;6c88
-	ld a,088h		;6c89
+	ld a,088h		;6c89   ; 0x88 una de cada dos
 	ret			;6c8b
 L_6C8C:
 	ld a,098h		;6c8c
 	ret			;6c8e
 L_6C8F:
-	ld a,(hl)			;6c8f
+	ld a,(hl)			;6c8f   ; el tipo 7: 0x30 o 0x70
 	and 001h		;6c90
 	ld a,030h		;6c92
 	ret z			;6c94
@@ -1871,13 +1871,13 @@ L_6CBC:
 	ld hl,0e390h		;6cbc   ; busca A en las 4 fichas de 3 bytes de 0xE390; acarreo si no esta
 	ld b,004h		;6cbf
 L_6CC1:
-	cp (hl)			;6cc1
+	cp (hl)			;6cc1   ; A en el byte de la ficha: Z si esta
 	ret z			;6cc2
-	inc l			;6cc3
+	inc l			;6cc3   ; la siguiente, 3 bytes mas alla
 	inc l			;6cc4
 	inc l			;6cc5
 	djnz L_6CC1		;6cc6
-	scf			;6cc8
+	scf			;6cc8   ; no esta: acarreo
 	ret			;6cc9
 L_6CCA:
 	call L_6CE6		;6cca   ; todas las fichas de la lista de p01:6CE6 (0xE8E5) que ya tocan
@@ -2124,9 +2124,9 @@ L_6E10:
 	ld (hl),a			;6e18
 	inc l			;6e19
 	ld (hl),a			;6e1a
-	ld hl,06eaah		;6e1b
+	ld hl,06eaah		;6e1b   ; HL = los 10 bytes de 0x6EAA
 	ld b,00ah		;6e1e
-	ld d,000h		;6e20
+	ld d,000h		;6e20   ; D = cuantos se apuntan
 L_6E22:
 	ld a,(hl)			;6e22   ; los que quedan cerca (a menos de 0x1C) se apuntan en 0xE8F4 (D cuantos)
 	and 0feh		;6e23
@@ -2165,21 +2165,21 @@ L_6E4C:
 	jr c,L_6E58		;6e55
 	xor a			;6e57
 L_6E58:
-	ld (hl),a			;6e58
+	ld (hl),a			;6e58   ; 0xE8E6 = el elegido
 	ld hl,0e8f4h		;6e59
 	add a,l			;6e5c
 	ld l,a			;6e5d
-	ld a,(hl)			;6e5e   ; su posicion respecto al scroll, x 8: la y
+	ld a,(hl)			;6e5e   ; su posicion respecto al scroll, x 8: la x (D)
 	and 0feh		;6e5f
 	sub c			;6e61
 	neg		;6e62
-	sub 020h		;6e64
+	sub 020h		;6e64   ; respecto a 0x20 columnas
 	neg		;6e66
 	add a,a			;6e68
 	add a,a			;6e69
 	add a,a			;6e6a
 	ld d,a			;6e6b
-	ld a,(hl)			;6e6c   ; el bit 0 elige la x (0x28 o 0x88) y B
+	ld a,(hl)			;6e6c   ; el bit 0 elige la y (E = 0x28 arriba u 0x88 abajo) y B
 	rra			;6e6d
 	ld e,028h		;6e6e
 	ld b,002h		;6e70
@@ -2199,7 +2199,7 @@ L_6E7F:
 	call 08b28h		;6e86
 	pop bc			;6e89
 	pop de			;6e8a
-	bit 1,b		;6e8b
+	bit 1,b		;6e8b   ; la segunda, con B = 4 o 5
 	ld b,004h		;6e8d
 	jr z,L_6E92		;6e8f
 	inc b			;6e91
@@ -2267,7 +2267,7 @@ L_6EDC:
 	ld ix,0e900h		;6ee4   ; las 8 fichas de 0xE900 con algo dentro
 	ld b,008h		;6ee8
 L_6EEA:
-	ld a,(ix+000h)		;6eea
+	ld a,(ix+000h)		;6eea   ; lee el tipo de la ficha (0: libre)
 	or a			;6eed
 	jr z,L_6EFA		;6eee
 	call L_6F02		;6ef0   ; p01:6F02; sin acarreo, p01:6F0D
@@ -2306,7 +2306,7 @@ L_6F24:
 	ld a,(ix+006h)		;6f24   ; la x 8 menos
 	sub 008h		;6f27
 	jr c,L_6F2F		;6f29
-	ld (ix+006h),a		;6f2b
+	ld (ix+006h),a		;6f2b   ; guarda la x de la ficha
 	ret			;6f2e
 L_6F2F:
 	ld a,(ix+000h)		;6f2f   ; salen por la izquierda: la ficha se libera (el tipo 4 resta 1 a 0xE3E8)
@@ -2317,7 +2317,7 @@ L_6F2F:
 	ld hl,0e3e8h		;6f3a
 	dec (hl)			;6f3d
 L_6F3E:
-	ld (ix+000h),000h		;6f3e
+	ld (ix+000h),000h		;6f3e   ; el tipo de la ficha (0: libre) = 0x00
 	ret			;6f42
 L_6F43:
 	ld (ix+001h),0ffh		;6f43   ; el tipo 0x0A: IX+01 = 0xFF e IX+02 = 0x1E
@@ -2335,7 +2335,7 @@ L_6F4C:
 	jr z,L_6F5E		;6f5b
 	ret			;6f5d
 L_6F5E:
-	ld a,(ix+006h)		;6f5e
+	ld a,(ix+006h)		;6f5e   ; lee la x de la ficha
 	cp 0e0h		;6f61
 	ld a,0ffh		;6f63
 	jr nc,L_6F68		;6f65
@@ -2389,10 +2389,10 @@ L_6FB8:
 	ld de,00008h		;6fbc
 	ld b,004h		;6fbf
 L_6FC1:
-	ld a,(ix+000h)		;6fc1
+	ld a,(ix+000h)		;6fc1   ; cada objeto con algo dentro
 	or a			;6fc4
 	call nz,L_6FCD		;6fc5
-	add ix,de		;6fc8
+	add ix,de		;6fc8   ; el siguiente (8 bytes)
 	djnz L_6FC1		;6fca
 	ret			;6fcc
 L_6FCD:
@@ -2419,9 +2419,9 @@ L_6FF1:
 	ld iy,0ecc0h		;6ff5
 	ld b,004h		;6ff9
 L_6FFB:
-	push bc			;6ffb
+	push bc			;6ffb   ; cada objeto, con su copia de 0x10 bytes en IY
 	call L_700C		;6ffc
-	ld bc,00008h		;6fff
+	ld bc,00008h		;6fff   ; el siguiente: 8 bytes en IX y 0x10 en IY
 	add ix,bc		;7002
 	ld c,010h		;7004
 	add iy,bc		;7006
@@ -2429,7 +2429,7 @@ L_6FFB:
 	djnz L_6FFB		;7009
 	ret			;700b
 L_700C:
-	ld a,(ix+000h)		;700c
+	ld a,(ix+000h)		;700c   ; sin nada dentro, nada
 	or a			;700f
 	ret z			;7010
 	ld l,(ix+002h)		;7011   ; IX+04/05 = su sitio en el escenario
@@ -2437,7 +2437,7 @@ L_700C:
 	call 05168h		;7017
 	ld (ix+004h),l		;701a
 	ld (ix+005h),h		;701d
-	push iy		;7020
+	push iy		;7020   ; DE = la copia (IY): 4 filas de 4
 	pop de			;7022
 	ld a,004h		;7023
 L_7025:
@@ -2453,9 +2453,9 @@ L_7031:
 	ld iy,0ecc0h		;7035
 	ld b,004h		;7039
 L_703B:
-	push bc			;703b
+	push bc			;703b   ; cada objeto y su copia
 	call L_704C		;703c
-	ld bc,00008h		;703f
+	ld bc,00008h		;703f   ; el siguiente
 	add ix,bc		;7042
 	ld c,010h		;7044
 	add iy,bc		;7046
@@ -2463,18 +2463,18 @@ L_703B:
 	djnz L_703B		;7049
 	ret			;704b
 L_704C:
-	ld a,(ix+000h)		;704c
+	ld a,(ix+000h)		;704c   ; sin nada dentro, nada
 	or a			;704f
 	ret z			;7050
-	ld e,(ix+004h)		;7051
+	ld e,(ix+004h)		;7051   ; DE = su sitio en el escenario, HL = la copia
 	ld d,(ix+005h)		;7054
 	push iy		;7057
 	pop hl			;7059
 	ld a,004h		;705a
 L_705C:
-	ld bc,00004h		;705c
+	ld bc,00004h		;705c   ; 4 caracteres de la copia al escenario
 	ldir		;705f
-	ld c,01ch		;7061
+	ld c,01ch		;7061   ; y la fila siguiente (0x20 - 4)
 	ex de,hl			;7063
 	add hl,bc			;7064
 	ex de,hl			;7065
@@ -2485,7 +2485,7 @@ L_706A:
 	ld ix,0eb80h		;706a   ; los pinta: el dibujo de 4 x 4 de 0x70A2 + 2 x IX+06 en su sitio
 	ld b,004h		;706e
 L_7070:
-	push bc			;7070
+	push bc			;7070   ; cada uno de los 4 objetos
 	call L_707D		;7071
 	ld bc,00008h		;7074
 	add ix,bc		;7077
@@ -2504,9 +2504,9 @@ L_707D:
 	ld d,(ix+005h)		;708f
 	ld a,004h		;7092
 L_7094:
-	ld bc,00004h		;7094
+	ld bc,00004h		;7094   ; 4 caracteres del dibujo al escenario
 	ldir		;7097
-	ld c,01ch		;7099
+	ld c,01ch		;7099   ; y la fila siguiente
 	ex de,hl			;709b
 	add hl,bc			;709c
 	ex de,hl			;709d
@@ -2676,37 +2676,37 @@ DATA_resto_719E:
 L_71A6:
 	ld (ix+008h),00ch		;71a6   ; al crearla: IX+08 = 0x0C, IX+02 = 0x30, 4 x 3 caracteres, la cuenta IX+0E = 0x30
 	ld (ix+002h),030h		;71aa
-	ld (ix+009h),004h		;71ae
-	ld (ix+00ah),003h		;71b2
-	ld (ix+00eh),030h		;71b6
+	ld (ix+009h),004h		;71ae   ; el ancho de la ficha en caracteres = 0x04
+	ld (ix+00ah),003h		;71b2   ; el alto de la ficha en caracteres = 0x03
+	ld (ix+00eh),030h		;71b6   ; una cuenta de cuadros de la ficha = 0x30
 	ld (ix+007h),000h		;71ba   ; el dibujo 0 (2 con IX+0B)
-	ld a,(ix+00bh)		;71be
+	ld a,(ix+00bh)		;71be   ; lee la variante de la ficha (0xF011 al crearla)
 	or a			;71c1
 	ret z			;71c2
-	ld (ix+007h),002h		;71c3
+	ld (ix+007h),002h		;71c3   ; el dibujo de la ficha (p00:5BB0) = 0x02
 	ret			;71c7
 L_71C8:
 	ld a,(ix+006h)		;71c8   ; a partir de x = 0x20: cada 0x30 cuadros cambia de dibujo
 	cp 020h		;71cb
 	ret c			;71cd
-	ld a,(ix+001h)		;71ce
+	ld a,(ix+001h)		;71ce   ; lee el paso de la ficha
 	dec a			;71d1
 	jr z,L_71EB		;71d2
-	dec (ix+00eh)		;71d4
+	dec (ix+00eh)		;71d4   ; baja una cuenta de cuadros de la ficha
 	ret nz			;71d7
-	ld (ix+00eh),030h		;71d8
-	inc (ix+007h)		;71dc
+	ld (ix+00eh),030h		;71d8   ; una cuenta de cuadros de la ficha = 0x30
+	inc (ix+007h)		;71dc   ; sube el dibujo de la ficha (p00:5BB0)
 	call 04292h		;71df   ; el sonido 0x18
 L_71E2:
 	ld a,(ix+001h)		;71e2   ; IX+01 cambia entre 0 y 1
 	xor 001h		;71e5
-	ld (ix+001h),a		;71e7
+	ld (ix+001h),a		;71e7   ; guarda el paso de la ficha
 	ret			;71ea
 L_71EB:
 	dec (ix+00eh)		;71eb   ; con IX+01 = 1 vuelve al dibujo de antes
 	jr nz,L_71F9		;71ee
-	ld (ix+00eh),030h		;71f0
-	dec (ix+007h)		;71f4
+	ld (ix+00eh),030h		;71f0   ; una cuenta de cuadros de la ficha = 0x30
+	dec (ix+007h)		;71f4   ; baja el dibujo de la ficha (p00:5BB0)
 	jr L_71E2		;71f7
 L_71F9:
 	ld a,(ix+00eh)		;71f9   ; a partir de 0x17 de cuenta, cada 8 cuadros, si p01:6B66 lo deja:
@@ -2719,7 +2719,7 @@ L_71F9:
 	ld a,(ix+006h)		;7206   ; una del tipo 6 en x + 8 e y + 0x14 (o y - 4 con IX+0B)
 	add a,008h		;7209
 	ld d,a			;720b
-	ld a,(ix+00bh)		;720c
+	ld a,(ix+00bh)		;720c   ; lee la variante de la ficha (0xF011 al crearla)
 	or a			;720f
 	ld a,014h		;7210
 	ld b,000h		;7212
@@ -2727,7 +2727,7 @@ L_71F9:
 	inc b			;7216
 	ld a,0fch		;7217
 L_7219:
-	add a,(ix+004h)		;7219
+	add a,(ix+004h)		;7219   ; le suma la y de la ficha
 	ld e,a			;721c
 	ld a,006h		;721d
 	ld c,000h		;721f
@@ -2735,10 +2735,10 @@ L_7219:
 L_7224:
 	ld (ix+00dh),0ffh		;7224   ; al crearla: IX+0D = 0xFF, IX+0E/0F/09/0A = 1
 	ld a,001h		;7228
-	ld (ix+00eh),a		;722a
-	ld (ix+00fh),a		;722d
-	ld (ix+009h),a		;7230
-	ld (ix+00ah),a		;7233
+	ld (ix+00eh),a		;722a   ; guarda una cuenta de cuadros de la ficha
+	ld (ix+00fh),a		;722d   ; guarda otra cuenta de la ficha
+	ld (ix+009h),a		;7230   ; guarda el ancho de la ficha en caracteres
+	ld (ix+00ah),a		;7233   ; guarda el alto de la ficha en caracteres
 	ld a,(ix+00bh)		;7236   ; el dibujo 0xF6 (0xF8 con el bit 0 de IX+0B)
 	rra			;7239
 	ld b,0f6h		;723a
@@ -2746,11 +2746,11 @@ L_7224:
 	inc b			;723e
 	inc b			;723f
 L_7240:
-	ld (ix+007h),b		;7240
+	ld (ix+007h),b		;7240   ; guarda el dibujo de la ficha (p00:5BB0)
 	ret			;7243
 L_7244:
 	call L_724F		;7244   ; p01:724F y, si sigue viva, p01:7315
-	ld a,(ix+000h)		;7247
+	ld a,(ix+000h)		;7247   ; lee el tipo de la ficha (0: libre)
 	or a			;724a
 	ret z			;724b
 	jp L_7315		;724c
@@ -2761,19 +2761,19 @@ L_724F:
 	dec a			;7255
 	jp z,L_72D2		;7256
 	ld a,(ix+00eh)		;7259   ; IX+0E crece IX+0F cada cuadro
-	add a,(ix+00fh)		;725c
-	ld (ix+00eh),a		;725f
+	add a,(ix+00fh)		;725c   ; le suma otra cuenta de la ficha
+	ld (ix+00eh),a		;725f   ; guarda una cuenta de cuadros de la ficha
 	call L_728B		;7262
 	ld a,(ix+00bh)		;7265   ; con el bit 0 de IX+0B, hasta 0x20; sin el, hasta 0x16; a 2 empieza la espera
 	rra			;7268
-	ld a,(ix+00eh)		;7269
+	ld a,(ix+00eh)		;7269   ; lee una cuenta de cuadros de la ficha
 	jr nc,L_727A		;726c
 	cp 002h		;726e
 	jr z,L_7283		;7270
 	cp 020h		;7272
 	ret nz			;7274
 L_7275:
-	ld (ix+001h),002h		;7275
+	ld (ix+001h),002h		;7275   ; el paso de la ficha = 0x02
 	ret			;7279
 L_727A:
 	cp 002h		;727a
@@ -2783,7 +2783,7 @@ L_727A:
 	jr L_7275		;7281
 L_7283:
 	inc (ix+001h)		;7283   ; IX+01 + 1 y la cuenta IX+0F = 0x10
-	ld (ix+00fh),010h		;7286
+	ld (ix+00fh),010h		;7286   ; otra cuenta de la ficha = 0x10
 	ret			;728a
 L_728B:
 	ld a,(ix+00fh)		;728b   ; B = 8 x (IX+0F & 3); el lado por el que crece segun IX+0B (tabla de detras)
@@ -2792,7 +2792,7 @@ L_728B:
 	rla			;7290
 	and 018h		;7291
 	ld b,a			;7293
-	ld a,(ix+00bh)		;7294
+	ld a,(ix+00bh)		;7294   ; lee la variante de la ficha (0xF011 al crearla)
 	call 0408fh		;7297   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -2810,33 +2810,33 @@ DATA_tabla_729A:
 L_72A2:
 	ld a,(ix+004h)		;72a2   ; hacia arriba: la y B menos
 	sub b			;72a5
-	ld (ix+004h),a		;72a6
+	ld (ix+004h),a		;72a6   ; guarda la y de la ficha
 L_72A9:
 	ld a,(ix+00ah)		;72a9   ; y el alto IX+0A crece
-	add a,(ix+00fh)		;72ac
-	ld (ix+00ah),a		;72af
+	add a,(ix+00fh)		;72ac   ; le suma otra cuenta de la ficha
+	ld (ix+00ah),a		;72af   ; guarda el alto de la ficha en caracteres
 	ret			;72b2
 L_72B3:
 	ld a,(ix+006h)		;72b3   ; hacia la izquierda: la x B menos
 	sub b			;72b6
-	ld (ix+006h),a		;72b7
+	ld (ix+006h),a		;72b7   ; guarda la x de la ficha
 L_72BA:
 	ld a,(ix+009h)		;72ba   ; y el ancho IX+09 crece
-	add a,(ix+00fh)		;72bd
-	ld (ix+009h),a		;72c0
+	add a,(ix+00fh)		;72bd   ; le suma otra cuenta de la ficha
+	ld (ix+009h),a		;72c0   ; guarda el ancho de la ficha en caracteres
 	ret			;72c3
 L_72C4:
 	dec (ix+00fh)		;72c4   ; la espera: cada 2 cuadros, IX+01 - 1 y el sonido 0x10
 	ret nz			;72c7
-	ld (ix+00fh),002h		;72c8
-	dec (ix+001h)		;72cc
+	ld (ix+00fh),002h		;72c8   ; otra cuenta de la ficha = 0x02
+	dec (ix+001h)		;72cc   ; baja el paso de la ficha
 	jp 0426fh		;72cf   ; sonido_10: pide el sonido 0x10
 L_72D2:
 	ld a,(ix+00eh)		;72d2   ; encoge: IX+0E - 2; a 0, se acaba
 	sub 002h		;72d5
-	ld (ix+00eh),a		;72d7
+	ld (ix+00eh),a		;72d7   ; guarda una cuenta de cuadros de la ficha
 	jr z,$+50		;72da
-	ld a,(ix+00bh)		;72dc
+	ld a,(ix+00bh)		;72dc   ; lee la variante de la ficha (0xF011 al crearla)
 	call 0408fh		;72df   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -2854,20 +2854,20 @@ DATA_tabla_72E2:
 L_72EA:
 	ld a,(ix+004h)		;72ea   ; hacia abajo: la y 16 mas
 	add a,010h		;72ed
-	ld (ix+004h),a		;72ef
+	ld (ix+004h),a		;72ef   ; guarda la y de la ficha
 L_72F2:
 	ld a,(ix+00ah)		;72f2   ; y el alto 2 menos
 	sub 002h		;72f5
-	ld (ix+00ah),a		;72f7
+	ld (ix+00ah),a		;72f7   ; guarda el alto de la ficha en caracteres
 	ret			;72fa
 L_72FB:
 	ld a,(ix+006h)		;72fb   ; hacia la derecha: la x 16 mas
 	add a,010h		;72fe
-	ld (ix+006h),a		;7300
+	ld (ix+006h),a		;7300   ; guarda la x de la ficha
 L_7303:
 	ld a,(ix+009h)		;7303   ; y el ancho 2 menos
 	sub 002h		;7306
-	ld (ix+009h),a		;7308
+	ld (ix+009h),a		;7308   ; guarda el ancho de la ficha en caracteres
 	ret			;730b
 L_730C:
 	ld (ix+000h),000h		;730c   ; la ficha se libera y 0xE8E9 - 1
@@ -2877,7 +2877,7 @@ L_730C:
 L_7315:
 	call L_7366		;7315   ; si toca algo del escenario (p01:7366) se acaba; si no, mira por el lado de IX+0B
 	ret c			;7318
-	ld a,(ix+00bh)		;7319
+	ld a,(ix+00bh)		;7319   ; lee la variante de la ficha (0xF011 al crearla)
 	call 0408fh		;731c   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -2894,7 +2894,7 @@ DATA_tabla_731F:
 
 L_7327:
 	ld l,(ix+004h)		;7327   ; el caracter del escenario en su posicion
-	ld h,(ix+006h)		;732a
+	ld h,(ix+006h)		;732a   ; lee la x de la ficha
 L_732D:
 	call 05168h		;732d   ; con uno por encima de 0xE330 - 1, la ficha se libera (acarreo)
 	ld a,(0e330h)		;7330
@@ -2906,8 +2906,8 @@ L_732D:
 	ret			;733a
 L_733B:
 	ld a,(ix+004h)		;733b   ; el de debajo: y + 8 x alto - 8
-	ld h,(ix+006h)		;733e
-	ld b,(ix+00ah)		;7341
+	ld h,(ix+006h)		;733e   ; lee la x de la ficha
+	ld b,(ix+00ah)		;7341   ; lee el alto de la ficha en caracteres
 L_7344:
 	add a,008h		;7344
 	djnz L_7344		;7346
@@ -2916,14 +2916,14 @@ L_7344:
 	jr L_732D		;734b
 L_734D:
 	ld l,(ix+004h)		;734d   ; los dos de la derecha: x + 8 x ancho y x + 8 x ancho - 8
-	ld a,(ix+006h)		;7350
-	ld b,(ix+009h)		;7353
+	ld a,(ix+006h)		;7350   ; lee la x de la ficha
+	ld b,(ix+009h)		;7353   ; lee el ancho de la ficha en caracteres
 L_7356:
-	add a,008h		;7356
+	add a,008h		;7356   ; la x de la columna de la derecha
 	djnz L_7356		;7358
 	ld h,a			;735a
 	push hl			;735b
-	sub 008h		;735c
+	sub 008h		;735c   ; y la de al lado
 	ld h,a			;735e
 	call L_732D		;735f
 	pop hl			;7362
@@ -2935,39 +2935,39 @@ L_7366:
 	jr z,L_738A		;736a
 	rra			;736c   ; con el bit 0: la columna de la derecha, fila a fila
 	ret nc			;736d
-	ld l,(ix+004h)		;736e
-	ld b,(ix+00ah)		;7371
-	ld a,(ix+006h)		;7374
+	ld l,(ix+004h)		;736e   ; lee la y de la ficha
+	ld b,(ix+00ah)		;7371   ; lee el alto de la ficha en caracteres
+	ld a,(ix+006h)		;7374   ; lee la x de la ficha
 	add a,008h		;7377
 	ld h,a			;7379
 L_737A:
-	push bc			;737a
+	push bc			;737a   ; cada fila de la columna
 	push hl			;737b
 	call L_732D		;737c
 	pop hl			;737f
 	pop bc			;7380
 	ret c			;7381
-	ld a,l			;7382
+	ld a,l			;7382   ; la y 8 mas
 	add a,008h		;7383
 	ld l,a			;7385
 	djnz L_737A		;7386
 	xor a			;7388   ; no toca nada
 	ret			;7389
 L_738A:
-	ld l,(ix+004h)		;738a
+	ld l,(ix+004h)		;738a   ; lee la y de la ficha
 	ld h,0f8h		;738d
 	jr L_732D		;738f
 L_7391:
 	ld (ix+00eh),004h		;7391   ; al crearla: cuenta 4, IX+08 = 0x20, 8 x 1 caracteres, dibujo 0x0C (0x0E con IX+0B)
 	ld (ix+008h),020h		;7395
 	ld (ix+00dh),0ffh		;7399
-	ld (ix+009h),008h		;739d
-	ld (ix+00ah),001h		;73a1
-	ld (ix+007h),00ch		;73a5
-	ld a,(ix+00bh)		;73a9
+	ld (ix+009h),008h		;739d   ; el ancho de la ficha en caracteres = 0x08
+	ld (ix+00ah),001h		;73a1   ; el alto de la ficha en caracteres = 0x01
+	ld (ix+007h),00ch		;73a5   ; el dibujo de la ficha (p00:5BB0) = 0x0C
+	ld a,(ix+00bh)		;73a9   ; lee la variante de la ficha (0xF011 al crearla)
 	or a			;73ac
 	ret z			;73ad
-	ld (ix+007h),00eh		;73ae
+	ld (ix+007h),00eh		;73ae   ; el dibujo de la ficha (p00:5BB0) = 0x0E
 	ret			;73b2
 L_73B3:
 	ld a,(ix+006h)		;73b3   ; en x = 0xC8, el sonido 0x14; mas a la derecha, nada
@@ -2982,28 +2982,28 @@ L_73B3:
 	ld a,(ix+00bh)		;73c6   ; con IX+0B, crece hacia arriba: cada 4 cuadros la y 8 menos y el alto + 1, hasta 6
 	or a			;73c9
 	jr z,L_73F1		;73ca
-	dec (ix+00eh)		;73cc
+	dec (ix+00eh)		;73cc   ; baja una cuenta de cuadros de la ficha
 	ret nz			;73cf
-	ld (ix+00eh),004h		;73d0
-	ld a,(ix+004h)		;73d4
+	ld (ix+00eh),004h		;73d0   ; una cuenta de cuadros de la ficha = 0x04
+	ld a,(ix+004h)		;73d4   ; lee la y de la ficha
 	sub 008h		;73d7
-	ld (ix+004h),a		;73d9
-	inc (ix+00ah)		;73dc
-	ld a,(ix+00ah)		;73df
+	ld (ix+004h),a		;73d9   ; guarda la y de la ficha
+	inc (ix+00ah)		;73dc   ; sube el alto de la ficha en caracteres
+	ld a,(ix+00ah)		;73df   ; lee el alto de la ficha en caracteres
 	cp 006h		;73e2
 	ret nz			;73e4
 L_73E5:
 	ld (ix+00dh),000h		;73e5   ; crecida: IX+0D = 0, la espera (0x11) y el paso siguiente
-	inc (ix+001h)		;73e9
-	ld (ix+00eh),011h		;73ec
+	inc (ix+001h)		;73e9   ; sube el paso de la ficha
+	ld (ix+00eh),011h		;73ec   ; una cuenta de cuadros de la ficha = 0x11
 	ret			;73f0
 L_73F1:
 	dec (ix+00eh)		;73f1   ; sin IX+0B, crece hacia abajo: el dibujo - 1 y el alto + 1
 	ret nz			;73f4
-	ld (ix+00eh),004h		;73f5
-	dec (ix+007h)		;73f9
-	inc (ix+00ah)		;73fc
-	ld a,(ix+00ah)		;73ff
+	ld (ix+00eh),004h		;73f5   ; una cuenta de cuadros de la ficha = 0x04
+	dec (ix+007h)		;73f9   ; baja el dibujo de la ficha (p00:5BB0)
+	inc (ix+00ah)		;73fc   ; sube el alto de la ficha en caracteres
+	ld a,(ix+00ah)		;73ff   ; lee el alto de la ficha en caracteres
 	cp 006h		;7402
 	ret nz			;7404
 	jr L_73E5		;7405
@@ -3012,8 +3012,8 @@ L_7407:
 	sub 010h		;740a
 	ret c			;740c
 	call L_749C		;740d
-	dec (ix+00eh)		;7410
-	ld a,(ix+00eh)		;7413
+	dec (ix+00eh)		;7410   ; baja una cuenta de cuadros de la ficha
+	ld a,(ix+00eh)		;7413   ; lee una cuenta de cuadros de la ficha
 	or a			;7416
 	jr z,L_7449		;7417
 	and 007h		;7419   ; cada 8 cuadros, si p01:6B66 lo deja y el jugador (0xE406) queda a la izquierda:
@@ -3021,48 +3021,48 @@ L_7407:
 	call L_6B66		;741c
 	ret nc			;741f
 	ld a,(0e406h)		;7420
-	cp (ix+006h)		;7423
+	cp (ix+006h)		;7423   ; compara con la x de la ficha
 	ret nc			;7426
 	ld a,(ix+006h)		;7427   ; una del tipo 5 desde su punta (x - 8)
 	sub 008h		;742a
 	ld d,a			;742c
-	ld a,(ix+00bh)		;742d
+	ld a,(ix+00bh)		;742d   ; lee la variante de la ficha (0xF011 al crearla)
 	or a			;7430
 	ld a,000h		;7431
 	jr nz,L_743E		;7433
 	ld a,0f8h		;7435
-	ld b,(ix+00ah)		;7437
+	ld b,(ix+00ah)		;7437   ; lee el alto de la ficha en caracteres
 L_743A:
 	add a,008h		;743a
 	djnz L_743A		;743c
 L_743E:
-	add a,(ix+004h)		;743e
+	add a,(ix+004h)		;743e   ; le suma la y de la ficha
 	ld e,a			;7441
 	ld a,005h		;7442
 	ld c,000h		;7444
 	jp 08b20h		;7446
 L_7449:
 	ld (ix+00dh),0ffh		;7449   ; la espera acabada: IX+0D = 0xFF, el dibujo 7 (0x0E con IX+0B) y a encoger
-	ld (ix+00eh),004h		;744d
-	inc (ix+001h)		;7451
-	ld (ix+007h),007h		;7454
-	ld a,(ix+00bh)		;7458
+	ld (ix+00eh),004h		;744d   ; una cuenta de cuadros de la ficha = 0x04
+	inc (ix+001h)		;7451   ; sube el paso de la ficha
+	ld (ix+007h),007h		;7454   ; el dibujo de la ficha (p00:5BB0) = 0x07
+	ld a,(ix+00bh)		;7458   ; lee la variante de la ficha (0xF011 al crearla)
 	or a			;745b
 	ret z			;745c
-	ld (ix+007h),00eh		;745d
+	ld (ix+007h),00eh		;745d   ; el dibujo de la ficha (p00:5BB0) = 0x0E
 	ret			;7461
 L_7462:
 	ld a,(ix+00bh)		;7462   ; con IX+0B encoge hacia abajo: cada 4 cuadros la y 8 mas y el alto - 1
 	or a			;7465
 	jr z,L_7487		;7466
-	dec (ix+00eh)		;7468
+	dec (ix+00eh)		;7468   ; baja una cuenta de cuadros de la ficha
 	ret nz			;746b
-	ld (ix+00eh),004h		;746c
-	ld a,(ix+004h)		;7470
+	ld (ix+00eh),004h		;746c   ; una cuenta de cuadros de la ficha = 0x04
+	ld a,(ix+004h)		;7470   ; lee la y de la ficha
 	add a,008h		;7473
-	ld (ix+004h),a		;7475
-	dec (ix+00ah)		;7478
-	ld a,(ix+00ah)		;747b
+	ld (ix+004h),a		;7475   ; guarda la y de la ficha
+	dec (ix+00ah)		;7478   ; baja el alto de la ficha en caracteres
+	ld a,(ix+00ah)		;747b   ; lee el alto de la ficha en caracteres
 	dec a			;747e
 	ret nz			;747f
 L_7480:
@@ -3071,10 +3071,10 @@ L_7480:
 L_7487:
 	dec (ix+00eh)		;7487   ; sin IX+0B: el dibujo + 1 y el alto - 1
 	ret nz			;748a
-	ld (ix+00eh),004h		;748b
-	inc (ix+007h)		;748f
-	dec (ix+00ah)		;7492
-	ld a,(ix+00ah)		;7495
+	ld (ix+00eh),004h		;748b   ; una cuenta de cuadros de la ficha = 0x04
+	inc (ix+007h)		;748f   ; sube el dibujo de la ficha (p00:5BB0)
+	dec (ix+00ah)		;7492   ; baja el alto de la ficha en caracteres
+	ld a,(ix+00ah)		;7495   ; lee el alto de la ficha en caracteres
 	dec a			;7498
 	ret nz			;7499
 	jr L_7480		;749a
@@ -3082,24 +3082,24 @@ L_749C:
 	ld a,(0e203h)		;749c   ; cada 8 cuadros el dibujo cambia (xor 1, o xor 3 con IX+0B)
 	and 007h		;749f
 	ret nz			;74a1
-	ld a,(ix+00bh)		;74a2
+	ld a,(ix+00bh)		;74a2   ; lee la variante de la ficha (0xF011 al crearla)
 	or a			;74a5
 	ld b,001h		;74a6
 	jr z,L_74AC		;74a8
 	ld b,003h		;74aa
 L_74AC:
-	ld a,(ix+007h)		;74ac
+	ld a,(ix+007h)		;74ac   ; lee el dibujo de la ficha (p00:5BB0)
 	xor b			;74af
-	ld (ix+007h),a		;74b0
+	ld (ix+007h),a		;74b0   ; guarda el dibujo de la ficha (p00:5BB0)
 	ret			;74b3
 L_74B4:
 	call L_74D0		;74b4   ; al crearla: 3 x 3 caracteres, dibujo 0x0F, IX+08 = 0x20 y la cuenta 0x20
 	ld (ix+008h),020h		;74b7
-	ld (ix+009h),003h		;74bb
-	ld (ix+00ah),003h		;74bf
-	ld (ix+007h),00fh		;74c3
+	ld (ix+009h),003h		;74bb   ; el ancho de la ficha en caracteres = 0x03
+	ld (ix+00ah),003h		;74bf   ; el alto de la ficha en caracteres = 0x03
+	ld (ix+007h),00fh		;74c3   ; el dibujo de la ficha (p00:5BB0) = 0x0F
 	ld (ix+00dh),0ffh		;74c7
-	ld (ix+00eh),020h		;74cb
+	ld (ix+00eh),020h		;74cb   ; una cuenta de cuadros de la ficha = 0x20
 	ret			;74cf
 L_74D0:
 	ld c,01fh		;74d0   ; IX+0C = una espera al azar de 4 a 0x23 (hasta 0x43 con la dificultad por debajo de 7)
@@ -3115,7 +3115,7 @@ L_74DB:
 	ret			;74e4
 L_74E5:
 	call L_74FE		;74e5   ; la rutina de su paso y IX+0D = el byte 0x74F8 + (dibujo - 0x0F)
-	ld a,(ix+007h)		;74e8
+	ld a,(ix+007h)		;74e8   ; lee el dibujo de la ficha (p00:5BB0)
 	sub 00fh		;74eb
 	ld hl,074f8h		;74ed
 	call 04085h		;74f0   ; hl_mas_a: HL = HL + A
@@ -3164,24 +3164,24 @@ L_7518:
 	jr c,L_7528		;7524
 	ld a,014h		;7526
 L_7528:
-	ld (ix+007h),a		;7528
+	ld (ix+007h),a		;7528   ; guarda el dibujo de la ficha (p00:5BB0)
 	ret			;752b
 L_752C:
 	ld (ix+00eh),008h		;752c   ; al acabar: cuenta 8, dibujo 0x0F y el paso siguiente
-	ld (ix+007h),00fh		;7530
-	inc (ix+001h)		;7534
+	ld (ix+007h),00fh		;7530   ; el dibujo de la ficha (p00:5BB0) = 0x0F
+	inc (ix+001h)		;7534   ; sube el paso de la ficha
 	ret			;7537
 L_7538:
 	dec (ix+00eh)		;7538   ; paso 1: cada 8 cuadros el dibujo + 1, hasta 0x13
 	ret nz			;753b
-	ld (ix+00eh),008h		;753c
-	inc (ix+007h)		;7540
-	ld a,(ix+007h)		;7543
+	ld (ix+00eh),008h		;753c   ; una cuenta de cuadros de la ficha = 0x08
+	inc (ix+007h)		;7540   ; sube el dibujo de la ficha (p00:5BB0)
+	ld a,(ix+007h)		;7543   ; lee el dibujo de la ficha (p00:5BB0)
 	cp 013h		;7546
 	ret nz			;7548
 	inc (ix+001h)		;7549   ; y el paso siguiente con IX+0E = 0x10 e IX+0F = 0x40
-	ld (ix+00eh),010h		;754c
-	ld (ix+00fh),040h		;7550
+	ld (ix+00eh),010h		;754c   ; una cuenta de cuadros de la ficha = 0x10
+	ld (ix+00fh),040h		;7550   ; otra cuenta de la ficha = 0x40
 	ret			;7554
 L_7555:
 	call L_7607		;7555   ; p01:7607, p01:75DF y el parpadeo
@@ -3191,30 +3191,30 @@ L_755B:
 	ld a,(0e203h)		;755b   ; cada 4 cuadros el dibujo xor 1
 	and 003h		;755e
 	ret nz			;7560
-	ld a,(ix+007h)		;7561
+	ld a,(ix+007h)		;7561   ; lee el dibujo de la ficha (p00:5BB0)
 	xor 001h		;7564
-	ld (ix+007h),a		;7566
+	ld (ix+007h),a		;7566   ; guarda el dibujo de la ficha (p00:5BB0)
 	ret			;7569
 L_756A:
 	call L_755B		;756a   ; cada 2 cuadros la x 8 menos hasta 0
 	ld bc,0f800h		;756d
 L_7570:
-	dec (ix+00fh)		;7570
+	dec (ix+00fh)		;7570   ; baja otra cuenta de la ficha
 	ret nz			;7573
-	ld (ix+00fh),002h		;7574
-	ld a,(ix+006h)		;7578
+	ld (ix+00fh),002h		;7574   ; otra cuenta de la ficha = 0x02
+	ld a,(ix+006h)		;7578   ; lee la x de la ficha
 	add a,b			;757b
-	ld (ix+006h),a		;757c
+	ld (ix+006h),a		;757c   ; guarda la x de la ficha
 	cp c			;757f
 	ret nz			;7580
 	inc (ix+001h)		;7581   ; el paso siguiente; en los pasos 6 y 8, IX+0F = 0x20
-	ld a,(ix+001h)		;7584
+	ld a,(ix+001h)		;7584   ; lee el paso de la ficha
 	cp 006h		;7587
 	jr z,L_758E		;7589
 	cp 008h		;758b
 	ret nz			;758d
 L_758E:
-	ld (ix+00fh),020h		;758e
+	ld (ix+00fh),020h		;758e   ; otra cuenta de la ficha = 0x20
 	ret			;7592
 L_7593:
 	call L_755B		;7593   ; espera a que las 4 primeras fichas de 0xE900 esten libres
@@ -3222,13 +3222,13 @@ L_7593:
 	ld b,004h		;7599
 	ld hl,0e900h		;759b   ; apunta a las 8 fichas de 0x10 bytes que se pintan en el escenario
 L_759E:
-	ld a,(hl)			;759e
+	ld a,(hl)			;759e   ; las 4 primeras fichas: si alguna esta ocupada, espera
 	or a			;759f
 	ret nz			;75a0
 	ld de,00010h		;75a1
 	add hl,de			;75a4
 	djnz L_759E		;75a5
-	jr L_7610		;75a7
+	jr L_7610		;75a7   ; todas libres: el paso siguiente
 L_75A9:
 	call L_755B		;75a9   ; cada 2 cuadros la x 8 mas hasta 0xE0
 	ld bc,008e0h		;75ac
@@ -3236,32 +3236,32 @@ L_75A9:
 L_75B1:
 	dec (ix+00fh)		;75b1   ; la cuenta IX+0F y el paso siguiente (6 cuadros)
 	jr nz,L_7558		;75b4
-	inc (ix+001h)		;75b6
-	ld (ix+00fh),006h		;75b9
+	inc (ix+001h)		;75b6   ; sube el paso de la ficha
+	ld (ix+00fh),006h		;75b9   ; otra cuenta de la ficha = 0x06
 	ret			;75bd
 L_75BE:
 	call L_7558		;75be
-	dec (ix+00fh)		;75c1
+	dec (ix+00fh)		;75c1   ; baja otra cuenta de la ficha
 	ret nz			;75c4
-	ld (ix+00fh),006h		;75c5
-	inc (ix+001h)		;75c9
+	ld (ix+00fh),006h		;75c5   ; otra cuenta de la ficha = 0x06
+	inc (ix+001h)		;75c9   ; sube el paso de la ficha
 	ret			;75cc
 L_75CD:
 	call L_75A9		;75cd   ; en el paso 0x0A vuelve al 6
-	ld a,(ix+001h)		;75d0
+	ld a,(ix+001h)		;75d0   ; lee el paso de la ficha
 	cp 00ah		;75d3
 	ret nz			;75d5
-	ld (ix+001h),006h		;75d6
-	ld (ix+00fh),020h		;75da
+	ld (ix+001h),006h		;75d6   ; el paso de la ficha = 0x06
+	ld (ix+00fh),020h		;75da   ; otra cuenta de la ficha = 0x20
 	ret			;75de
 L_75DF:
 	dec (ix+00ch)		;75df   ; cuando IX+0C llega a 0: otra espera y una del tipo 0x1F desde su centro (+4, +4)
 	ret nz			;75e2
 	call L_74D0		;75e3
-	ld a,(ix+004h)		;75e6
+	ld a,(ix+004h)		;75e6   ; lee la y de la ficha
 	add a,004h		;75e9
 	ld e,a			;75eb
-	ld a,(ix+006h)		;75ec
+	ld a,(ix+006h)		;75ec   ; lee la x de la ficha
 	add a,004h		;75ef
 	ld d,a			;75f1
 	ld c,000h		;75f2
@@ -3279,16 +3279,16 @@ L_7607:
 	ld a,(ix+00bh)		;7607   ; sin IX+0B: la cuenta IX+0F y el paso siguiente
 	or a			;760a
 	ret nz			;760b
-	dec (ix+00fh)		;760c
+	dec (ix+00fh)		;760c   ; baja otra cuenta de la ficha
 	ret nz			;760f
 L_7610:
-	inc (ix+001h)		;7610
-	ld (ix+00fh),004h		;7613
+	inc (ix+001h)		;7610   ; sube el paso de la ficha
+	ld (ix+00fh),004h		;7613   ; otra cuenta de la ficha = 0x04
 	ret			;7617
 L_7618:
 	ld (ix+00dh),0ffh		;7618   ; al crearla: IX+0D = 0xFF, 1 x 2 caracteres
-	ld (ix+00ah),002h		;761c
-	ld (ix+009h),001h		;7620
+	ld (ix+00ah),002h		;761c   ; el alto de la ficha en caracteres = 0x02
+	ld (ix+009h),001h		;7620   ; el ancho de la ficha en caracteres = 0x01
 	call L_7660		;7624
 L_7627:
 	ld a,(0e268h)		;7627   ; IX+0E = 0x0A - (dificultad / 4 & 3)
@@ -3297,7 +3297,7 @@ L_7627:
 	and 003h		;762c
 	neg		;762e
 	add a,00ah		;7630
-	ld (ix+00eh),a		;7632
+	ld (ix+00eh),a		;7632   ; guarda una cuenta de cuadros de la ficha
 	ret			;7635
 L_7636:
 	call L_7643		;7636   ; cada IX+02 cuadros se mueve con el scroll (p01:6F24)
@@ -3309,17 +3309,17 @@ L_7643:
 	dec (ix+00eh)		;7643   ; cada IX+0E cuadros la y 8 menos (sin bajar de 0) y el alto + 2
 	ret nz			;7646
 	call L_7627		;7647
-	ld a,(ix+004h)		;764a
+	ld a,(ix+004h)		;764a   ; lee la y de la ficha
 	sub 008h		;764d
 	ld b,002h		;764f
 	jr nc,L_7655		;7651
 	dec b			;7653
 	xor a			;7654
 L_7655:
-	ld (ix+004h),a		;7655
-	ld a,(ix+00ah)		;7658
+	ld (ix+004h),a		;7655   ; guarda la y de la ficha
+	ld a,(ix+00ah)		;7658   ; lee el alto de la ficha en caracteres
 	add a,b			;765b
-	ld (ix+00ah),a		;765c
+	ld (ix+00ah),a		;765c   ; guarda el alto de la ficha en caracteres
 	ret			;765f
 L_7660:
 	ld a,(0e268h)		;7660   ; IX+02 = 4 - (dificultad / 4 & 1)
@@ -3332,12 +3332,12 @@ L_7660:
 	ret			;766e
 L_766F:
 	ld (ix+00dh),0ffh		;766f   ; al crearla: dibujo 4, 4 x 2 caracteres y cuenta 6
-	ld (ix+007h),004h		;7673
-	ld (ix+00ah),002h		;7677
-	ld (ix+009h),004h		;767b
+	ld (ix+007h),004h		;7673   ; el dibujo de la ficha (p00:5BB0) = 0x04
+	ld (ix+00ah),002h		;7677   ; el alto de la ficha en caracteres = 0x02
+	ld (ix+009h),004h		;767b   ; el ancho de la ficha en caracteres = 0x04
 	ld (ix+002h),004h		;767f
 L_7683:
-	ld (ix+00eh),006h		;7683
+	ld (ix+00eh),006h		;7683   ; una cuenta de cuadros de la ficha = 0x06
 	ret			;7687
 L_7688:
 	call L_7696		;7688   ; el parpadeo y cada 4 cuadros con el scroll
@@ -3349,24 +3349,24 @@ L_7696:
 	dec (ix+00eh)		;7696   ; cada 6 cuadros el dibujo xor 1
 	ret nz			;7699
 	call L_7683		;769a
-	ld a,(ix+007h)		;769d
+	ld a,(ix+007h)		;769d   ; lee el dibujo de la ficha (p00:5BB0)
 	xor 001h		;76a0
-	ld (ix+007h),a		;76a2
+	ld (ix+007h),a		;76a2   ; guarda el dibujo de la ficha (p00:5BB0)
 	ret			;76a5
 L_76A6:
 	ld (ix+00dh),0ffh		;76a6   ; al crearla: 0xE99E = 0, 1 de alto, el dibujo del byte 0x76D0 + IX+0B
 	xor a			;76aa
-	ld (ix+00fh),a		;76ab
+	ld (ix+00fh),a		;76ab   ; guarda otra cuenta de la ficha
 	ld (0e99eh),a		;76ae
 	dec a			;76b1
 	ld (ix+008h),a		;76b2
-	ld (ix+00ah),001h		;76b5
-	ld a,(ix+00bh)		;76b9
+	ld (ix+00ah),001h		;76b5   ; el alto de la ficha en caracteres = 0x01
+	ld a,(ix+00bh)		;76b9   ; lee la variante de la ficha (0xF011 al crearla)
 	ld hl,076d0h		;76bc
 	call 044fch		;76bf   ; byte_de_hl: A = el byte HL + A
-	ld (ix+007h),a		;76c2
+	ld (ix+007h),a		;76c2   ; guarda el dibujo de la ficha (p00:5BB0)
 	ld a,(ix+004h)		;76c5   ; IX+0E = la y
-	ld (ix+00eh),a		;76c8
+	ld (ix+00eh),a		;76c8   ; guarda una cuenta de cuadros de la ficha
 L_76CB:
 	ld (ix+002h),002h		;76cb
 	ret			;76cf
@@ -3395,7 +3395,7 @@ L_76D3:
 	ld a,(ix+001h)		;76e4   ; segun IX+01 e IX+0B: 1 p01:773D; IX+0B 1 p01:76FD, 2 p01:772B
 	dec a			;76e7
 	jr z,L_773D		;76e8
-	ld a,(ix+00bh)		;76ea
+	ld a,(ix+00bh)		;76ea   ; lee la variante de la ficha (0xF011 al crearla)
 	dec a			;76ed
 	jr z,L_76FD		;76ee
 	dec a			;76f0
@@ -3404,9 +3404,9 @@ L_76F3:
 	ld a,(ix+004h)		;76f3   ; la y 8 menos (si se pasa de 0, p01:7739)
 	sub 008h		;76f6
 	jr c,L_7739		;76f8
-	ld (ix+00eh),a		;76fa
+	ld (ix+00eh),a		;76fa   ; guarda una cuenta de cuadros de la ficha
 L_76FD:
-	ld a,(0e99eh)		;76fd
+	ld a,(0e99eh)		;76fd   ; 0xE99E - 1: con 0, 1, 4 o 6 no se mueve
 	dec a			;7700
 	cp 002h		;7701
 	jr c,L_7720		;7703
@@ -3414,44 +3414,44 @@ L_76FD:
 	jr z,L_7720		;7707
 	cp 007h		;7709
 	jr z,L_7720		;770b
-	ld a,(ix+006h)		;770d
+	ld a,(ix+006h)		;770d   ; la x 8 menos (si se pasa de 0, p01:7739)
 	sub 008h		;7710
 	jr c,L_7739		;7712
-	ld (ix+006h),a		;7714
-	ld a,(0e99eh)		;7717
+	ld (ix+006h),a		;7714   ; guarda la x de la ficha
+	ld a,(0e99eh)		;7717   ; sin 0xE99E, el alto + 1
 	and a			;771a
 	jr nz,L_7720		;771b
-	inc (ix+00ah)		;771d
+	inc (ix+00ah)		;771d   ; sube el alto de la ficha en caracteres
 L_7720:
-	ld a,(ix+00eh)		;7720
-	ld (ix+004h),a		;7723
+	ld a,(ix+00eh)		;7720   ; la y vuelve a IX+0E y 0xE99E = 0
+	ld (ix+004h),a		;7723   ; guarda la y de la ficha
 	xor a			;7726
 	ld (0e99eh),a		;7727
 	ret			;772a
 L_772B:
-	ld a,(ix+00ah)		;772b
+	ld a,(ix+00ah)		;772b   ; la variante 2: solo mientras su parte de abajo quede por encima de 0xB8
 	inc a			;772e
 	add a,a			;772f
 	add a,a			;7730
 	add a,a			;7731
-	add a,(ix+004h)		;7732
+	add a,(ix+004h)		;7732   ; le suma la y de la ficha
 	cp 0b8h		;7735
 	jr c,L_76FD		;7737
 L_7739:
-	inc (ix+001h)		;7739
+	inc (ix+001h)		;7739   ; el paso siguiente
 	ret			;773c
 L_773D:
-	dec (ix+00ah)		;773d
+	dec (ix+00ah)		;773d   ; el alto - 1; a 0, se libera
 	jp z,L_6F2F		;7740
-	ld a,(ix+00bh)		;7743
+	ld a,(ix+00bh)		;7743   ; la variante 2 baja 8
 	cp 002h		;7746
 	ret nz			;7748
-	ld a,(ix+004h)		;7749
+	ld a,(ix+004h)		;7749   ; lee la y de la ficha
 	add a,008h		;774c
-	ld (ix+004h),a		;774e
+	ld (ix+004h),a		;774e   ; guarda la y de la ficha
 	ret			;7751
 L_7752:
-	ld a,(ix+001h)		;7752
+	ld a,(ix+001h)		;7752   ; en el paso 0, segun 0xE99E (que pone el escenario), la entrada de la tabla de detras
 	and a			;7755
 	jp nz,L_7798		;7756
 	ld a,(0e99eh)		;7759
@@ -3474,26 +3474,26 @@ DATA_tabla_7762:
 
 
 L_7772:
-	ld a,(ix+004h)		;7772
+	ld a,(ix+004h)		;7772   ; IX+0E = la y + 8; la variante 2 sigue en p01:76FD
 	add a,008h		;7775
-	ld (ix+00eh),a		;7777
-	ld a,(ix+00bh)		;777a
+	ld (ix+00eh),a		;7777   ; guarda una cuenta de cuadros de la ficha
+	ld a,(ix+00bh)		;777a   ; lee la variante de la ficha (0xF011 al crearla)
 	cp 002h		;777d
 	jp nz,L_76FD		;777f
 	jr $-87		;7782
 L_7784:
-	call L_778F		;7784
+	call L_778F		;7784   ; la x 8 mas y p01:76F3
 	jp L_76F3		;7787
 L_778A:
-	call L_778F		;778a
+	call L_778F		;778a   ; la x 8 mas y p01:7772
 	jr L_7772		;778d
 L_778F:
-	ld a,(ix+006h)		;778f
+	ld a,(ix+006h)		;778f   ; la x 8 mas
 	add a,008h		;7792
-	ld (ix+006h),a		;7794
+	ld (ix+006h),a		;7794   ; guarda la x de la ficha
 	ret			;7797
 L_7798:
-	ld a,(0e99eh)		;7798
+	ld a,(0e99eh)		;7798   ; en el paso 1, con 0xE99E par y distinto de 0, p01:773D
 	and a			;779b
 	ret z			;779c
 	dec a			;779d
@@ -3502,16 +3502,16 @@ L_7798:
 	ret nz			;77a1
 	jp L_773D		;77a2
 L_77A5:
-	ld hl,077bdh		;77a5
-	ld a,(ix+00bh)		;77a8
+	ld hl,077bdh		;77a5   ; el dibujo: dos de la tabla 0x77BD + 2 x variante, alternando cada 4 cuadros
+	ld a,(ix+00bh)		;77a8   ; lee la variante de la ficha (0xF011 al crearla)
 	call 044f3h		;77ab   ; palabra_de_hl: DE = la palabra HL + 2 x A
-	inc (ix+00fh)		;77ae
-	ld a,(ix+00fh)		;77b1
+	inc (ix+00fh)		;77ae   ; sube otra cuenta de la ficha
+	ld a,(ix+00fh)		;77b1   ; lee otra cuenta de la ficha
 	and 004h		;77b4
 	jr z,L_77B9		;77b6
 	ld d,e			;77b8
 L_77B9:
-	ld (ix+007h),d		;77b9
+	ld (ix+007h),d		;77b9   ; guarda el dibujo de la ficha (p00:5BB0)
 	ret			;77bc
 
 ; ----------------------------------------------------------------------
@@ -3528,9 +3528,9 @@ DATA_resto_77BD:
 
 
 L_77C3:
-	ld (ix+00dh),0ffh		;77c3
+	ld (ix+00dh),0ffh		;77c3   ; al crearla: IX+0D = 0xFF
 L_77C7:
-	ld a,(0e24ah)		;77c7
+	ld a,(0e24ah)		;77c7   ; la espera IX+02: 0x40 (0x30 con 0xE24A) + un azar de 0 a 0x1F
 	or a			;77ca
 	ld c,040h		;77cb
 	jr z,L_77D1		;77cd
@@ -3542,10 +3542,10 @@ L_77D1:
 	ld (ix+002h),a		;77d7
 	ret			;77da
 L_77DB:
-	ld a,(ix+006h)		;77db
+	ld a,(ix+006h)		;77db   ; por debajo de x = 0x20 se libera
 	cp 020h		;77de
 	jp c,L_6F2F		;77e0
-	ld a,(ix+001h)		;77e3
+	ld a,(ix+001h)		;77e3   ; paso 0: al acabar la espera, IX+0C = 1 (2 con la dificultad de 0x0A en adelante)
 	or a			;77e6
 	jr nz,L_7808		;77e7
 	dec (ix+002h)		;77e9
@@ -3557,29 +3557,29 @@ L_77DB:
 	inc a			;77f6
 L_77F7:
 	ld (ix+00ch),a		;77f7
-	inc (ix+001h)		;77fa
+	inc (ix+001h)		;77fa   ; sube el paso de la ficha
 L_77FD:
-	call 04544h		;77fd
+	call 04544h		;77fd   ; la espera: 4 + un azar de 0 a 7
 	and 007h		;7800
 	add a,004h		;7802
 	ld (ix+002h),a		;7804
 	ret			;7807
 L_7808:
-	dec (ix+002h)		;7808
+	dec (ix+002h)		;7808   ; paso 1: cada espera, un disparo (p01:781B); al acabar IX+0C, vuelve al paso 0
 	ret nz			;780b
 	call L_77FD		;780c
 	call L_781B		;780f
 	dec (ix+00ch)		;7812
 	ret nz			;7815
-	dec (ix+001h)		;7816
+	dec (ix+001h)		;7816   ; baja el paso de la ficha
 	jr L_77C7		;7819
 L_781B:
-	bit 0,(ix+00bh)		;781b
+	bit 0,(ix+00bh)		;781b   ; el disparo hacia y = 0x10 (0x9A con el bit 0 de la variante) desde su x
 	ld e,010h		;781f
 	jr z,L_7825		;7821
 	ld e,09ah		;7823
 L_7825:
-	ld d,(ix+006h)		;7825
+	ld d,(ix+006h)		;7825   ; 0xE385 = 1 mientras p02:8EE0 lo crea
 	ld a,001h		;7828
 	ld (0e385h),a		;782a
 	call 08ee0h		;782d
@@ -3587,33 +3587,33 @@ L_7825:
 	ld (0e385h),a		;7831
 	ret			;7834
 L_7835:
-	xor a			;7835
-	ld (ix+00fh),a		;7836
-	ld (ix+00bh),a		;7839
+	xor a			;7835   ; al crearla: la variante 0, IX+0D = 0xFF, dibujo 0x19, IX+08 = 0x63
+	ld (ix+00fh),a		;7836   ; guarda otra cuenta de la ficha
+	ld (ix+00bh),a		;7839   ; guarda la variante de la ficha (0xF011 al crearla)
 	dec a			;783c
 	ld (ix+00dh),a		;783d
-	ld (ix+007h),019h		;7840
+	ld (ix+007h),019h		;7840   ; el dibujo de la ficha (p00:5BB0) = 0x19
 	ld (ix+008h),063h		;7844
-	ld (ix+009h),00ah		;7848
-	ld (ix+00ah),00dh		;784c
-	ld (ix+001h),080h		;7850
-	ld de,0e3ebh		;7854
+	ld (ix+009h),00ah		;7848   ; 10 x 13 caracteres y el paso 0x80
+	ld (ix+00ah),00dh		;784c   ; el alto de la ficha en caracteres = 0x0D
+	ld (ix+001h),080h		;7850   ; el paso de la ficha = 0x80
+	ld de,0e3ebh		;7854   ; las 4 piezas de 0xE3EB: 0, 2, 4 y 6 con un azar en la cifra alta
 	ld b,004h		;7857
 L_7859:
-	ld a,b			;7859
+	ld a,b			;7859   ; la pieza k: la cuenta 8 - 2k
 	add a,a			;785a
 	sub 008h		;785b
 	neg		;785d
 	ld (de),a			;785f
 	ex de,hl			;7860
-	call L_7952		;7861
+	call L_7952		;7861   ; y un azar en la cifra alta
 	ex de,hl			;7864
 	inc de			;7865
 	djnz L_7859		;7866
-	call L_799D		;7868
+	call L_799D		;7868   ; p01:799D y la espera de p01:790B
 	call L_790B		;786b
 L_786E:
-	ld c,000h		;786e
+	ld c,000h		;786e   ; IX+02 = IX+08 / 0x14 + 1
 	ld a,(ix+008h)		;7870
 L_7873:
 	sub 014h		;7873
@@ -3622,17 +3622,17 @@ L_7873:
 	ld (ix+002h),c		;7878
 	ret			;787b
 L_787C:
-	ld a,(ix+001h)		;787c
+	ld a,(ix+001h)		;787c   ; con el paso 0xFF, p01:78A7
 	inc a			;787f
 	jr z,L_78A7		;7880
-	call L_793F		;7882
+	call L_793F		;7882   ; las piezas cuentan (p01:793F); sin 0xE327 no hace mas
 	ld a,(0e327h)		;7885
 	and a			;7888
 	ret z			;7889
-	ld (ix+00dh),003h		;788a
+	ld (ix+00dh),003h		;788a   ; IX+0D = 3, los disparos (p01:795F) y el movimiento (p01:7916)
 	call L_795F		;788e
 	call L_7916		;7891
-	ld a,(ix+001h)		;7894
+	ld a,(ix+001h)		;7894   ; segun la cifra baja del paso: 1 p01:78B3, 2 p01:78C5; 0 cuenta IX+0C
 	and 00fh		;7897
 	dec a			;7899
 	jr z,L_78B3		;789a
@@ -3640,42 +3640,42 @@ L_787C:
 	jr z,L_78C5		;789d
 	dec (ix+00ch)		;789f
 	ret nz			;78a2
-	inc (ix+001h)		;78a3
+	inc (ix+001h)		;78a3   ; sube el paso de la ficha
 	ret			;78a6
 L_78A7:
-	dec (ix+002h)		;78a7
+	dec (ix+002h)		;78a7   ; paso 0xFF: al acabar IX+02 se libera (y 0xE3EA = 0)
 	ret nz			;78aa
 	xor a			;78ab
-	ld (ix+000h),a		;78ac
+	ld (ix+000h),a		;78ac   ; guarda el tipo de la ficha (0: libre)
 	ld (0e3eah),a		;78af
 	ret			;78b2
 L_78B3:
-	ld a,(ix+00bh)		;78b3
+	ld a,(ix+00bh)		;78b3   ; la cifra alta de la variante = 3 y la cuenta 0x10
 	and 00fh		;78b6
 	or 030h		;78b8
-	ld (ix+00bh),a		;78ba
+	ld (ix+00bh),a		;78ba   ; guarda la variante de la ficha (0xF011 al crearla)
 	ld (ix+00ch),010h		;78bd
-	inc (ix+001h)		;78c1
+	inc (ix+001h)		;78c1   ; sube el paso de la ficha
 	ret			;78c4
 L_78C5:
-	dec (ix+00ch)		;78c5
+	dec (ix+00ch)		;78c5   ; cada 0x10 cuadros, dos del tipo 0x0E en y + 0x18 e y + 0x38
 	ret nz			;78c8
 	ld (ix+00ch),010h		;78c9
 	ld b,002h		;78cd
 L_78CF:
-	push bc			;78cf
+	push bc			;78cf   ; las dos: la de arriba en y + 0x18 y la de abajo en y + 0x38
 	ld a,b			;78d0
 	ld e,018h		;78d1
 	dec a			;78d3
 	jr z,L_78D8		;78d4
 	ld e,038h		;78d6
 L_78D8:
-	ld a,(ix+004h)		;78d8
+	ld a,(ix+004h)		;78d8   ; lee la y de la ficha
 	add a,e			;78db
 	ld e,a			;78dc
-	ld d,(ix+006h)		;78dd
+	ld d,(ix+006h)		;78dd   ; lee la x de la ficha
 	ld bc,00000h		;78e0
-	ld hl,0e3bah		;78e3
+	ld hl,0e3bah		;78e3   ; 0xE3BA cuenta: una de cada 16, B = 1
 	inc (hl)			;78e6
 	ld a,(hl)			;78e7
 	and 00fh		;78e8
@@ -3686,45 +3686,45 @@ L_78ED:
 	call 08b20h		;78ef
 	pop bc			;78f2
 	djnz L_78CF		;78f3
-	call 04373h		;78f5   ; sonido_4B: pide el sonido 0x4B
-	ld a,(ix+00bh)		;78f8
+	call 04373h		;78f5   ; el sonido 0x4B
+	ld a,(ix+00bh)		;78f8   ; la variante 0x10 menos; al llegar la cifra alta a 0, la cifra baja del paso
 	sub 010h		;78fb
-	ld (ix+00bh),a		;78fd
+	ld (ix+00bh),a		;78fd   ; guarda la variante de la ficha (0xF011 al crearla)
 	and 0f0h		;7900
 	ret nz			;7902
-	ld a,(ix+001h)		;7903
+	ld a,(ix+001h)		;7903   ; lee el paso de la ficha
 	and 0f0h		;7906
-	ld (ix+001h),a		;7908
+	ld (ix+001h),a		;7908   ; guarda el paso de la ficha
 L_790B:
-	ld a,(0e268h)		;790b   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
+	ld a,(0e268h)		;790b   ; IX+0C = 0x12 - dificultad
 	neg		;790e
 	add a,012h		;7910
 	ld (ix+00ch),a		;7912
 	ret			;7915
 L_7916:
-	dec (ix+002h)		;7916
+	dec (ix+002h)		;7916   ; cada IX+02 cuadros se mueve 8 arriba o abajo segun el bit 0 de la variante
 	ret nz			;7919
 	call L_786E		;791a
-	bit 0,(ix+00bh)		;791d
-	ld a,(ix+004h)		;7921
+	bit 0,(ix+00bh)		;791d   ; mira el bit 0 de la variante de la ficha (0xF011 al crearla)
+	ld a,(ix+004h)		;7921   ; lee la y de la ficha
 	jr nz,L_792C		;7924
 	sub 008h		;7926
 	jr c,L_7936		;7928
 	jr L_7932		;792a
 L_792C:
-	add a,008h		;792c
+	add a,008h		;792c   ; hacia abajo hasta 0x48
 	cp 049h		;792e
 	jr nc,L_7936		;7930
 L_7932:
-	ld (ix+004h),a		;7932
+	ld (ix+004h),a		;7932   ; guarda la y de la ficha
 	ret			;7935
 L_7936:
-	ld a,(ix+00bh)		;7936
+	ld a,(ix+00bh)		;7936   ; en el borde cambia de sentido
 	xor 001h		;7939
-	ld (ix+00bh),a		;793b
+	ld (ix+00bh),a		;793b   ; guarda la variante de la ficha (0xF011 al crearla)
 	ret			;793e
 L_793F:
-	ld hl,0e3ebh		;793f
+	ld hl,0e3ebh		;793f   ; las 4 piezas de 0xE3EB cuentan 0x10 cada una
 	ld b,004h		;7942
 L_7944:
 	call L_794B		;7944
@@ -3732,13 +3732,13 @@ L_7944:
 	djnz L_7944		;7948
 	ret			;794a
 L_794B:
-	ld a,(hl)			;794b
+	ld a,(hl)			;794b   ; al acabar la cuenta, otra al azar (R) en la cifra alta y la baja xor 1
 	sub 010h		;794c
 	ld (hl),a			;794e
 	and 0f0h		;794f
 	ret nz			;7951
 L_7952:
-	ld a,r		;7952
+	ld a,r		;7952   ; la cifra alta de (HL) al azar (R) y la baja xor 1
 	and 070h		;7954
 	ld c,a			;7956
 	ld a,(hl)			;7957
@@ -3748,84 +3748,84 @@ L_7952:
 	ld (hl),a			;795d
 	ret			;795e
 L_795F:
-	ld a,(0e22ch)		;795f
+	ld a,(0e22ch)		;795f   ; con 0xE22C, solo con la dificultad de 8 en adelante
 	and a			;7962
 	jr z,L_796B		;7963
 	ld a,(0e268h)		;7965   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	cp 008h		;7968
 	ret c			;796a
 L_796B:
-	dec (ix+00eh)		;796b
+	dec (ix+00eh)		;796b   ; cada 8 cuadros (IX+0E), un disparo desde x - 8 y una y al azar
 	ret nz			;796e
-	ld (ix+00eh),008h		;796f
-	ld a,(ix+006h)		;7973
+	ld (ix+00eh),008h		;796f   ; una cuenta de cuadros de la ficha = 0x08
+	ld a,(ix+006h)		;7973   ; lee la x de la ficha
 	sub 008h		;7976
 	ld d,a			;7978
 	call 04544h		;7979
 	adc a,c			;797c
 	and 01ch		;797d
 	add a,010h		;797f
-	add a,(ix+004h)		;7981
+	add a,(ix+004h)		;7981   ; le suma la y de la ficha
 	ld e,a			;7984
 	call 08edch		;7985
-	ld a,(ix+001h)		;7988
+	ld a,(ix+001h)		;7988   ; el paso 0x10 menos; al llegar a 0, el bit 7
 	sub 010h		;798b
-	ld (ix+001h),a		;798d
+	ld (ix+001h),a		;798d   ; guarda el paso de la ficha
 	and 0f0h		;7990
 	ret nz			;7992
-	ld a,(ix+001h)		;7993
+	ld a,(ix+001h)		;7993   ; lee el paso de la ficha
 	and 00fh		;7996
 	or 080h		;7998
-	ld (ix+001h),a		;799a
+	ld (ix+001h),a		;799a   ; guarda el paso de la ficha
 L_799D:
-	call 08c4ah		;799d
-	ld (ix+00eh),a		;79a0
+	call 08c4ah		;799d   ; IX+0E = lo que da p02:8C4A
+	ld (ix+00eh),a		;79a0   ; guarda una cuenta de cuadros de la ficha
 	ret			;79a3
 L_79A4:
-	ld (ix+00dh),0ffh		;79a4
-	ld (ix+009h),004h		;79a8
-	ld (ix+00ah),002h		;79ac
+	ld (ix+00dh),0ffh		;79a4   ; al crearla: 4 x 2 caracteres, dibujo 0x1D y cuenta 2
+	ld (ix+009h),004h		;79a8   ; el ancho de la ficha en caracteres = 0x04
+	ld (ix+00ah),002h		;79ac   ; el alto de la ficha en caracteres = 0x02
 	ld (ix+002h),002h		;79b0
-	ld (ix+007h),01dh		;79b4
+	ld (ix+007h),01dh		;79b4   ; el dibujo de la ficha (p00:5BB0) = 0x1D
 	ret			;79b8
 L_79B9:
-	ld a,(ix+001h)		;79b9
+	ld a,(ix+001h)		;79b9   ; paso 0: espera a que el jugador (0xE406) quede a la derecha
 	dec a			;79bc
 	jr z,L_79CC		;79bd
 	dec a			;79bf
 	ret z			;79c0
 	ld a,(0e406h)		;79c1
-	cp (ix+006h)		;79c4
+	cp (ix+006h)		;79c4   ; compara con la x de la ficha
 	ret c			;79c7
 L_79C8:
-	inc (ix+001h)		;79c8
+	inc (ix+001h)		;79c8   ; sube el paso de la ficha
 	ret			;79cb
 L_79CC:
-	dec (ix+002h)		;79cc
+	dec (ix+002h)		;79cc   ; paso 1: cada 2 cuadros baja 8 hasta tocar algo (p01:7A91)
 	ret nz			;79cf
 	ld (ix+002h),002h		;79d0
-	ld a,(ix+004h)		;79d4
+	ld a,(ix+004h)		;79d4   ; lee la y de la ficha
 	add a,008h		;79d7
-	ld (ix+004h),a		;79d9
+	ld (ix+004h),a		;79d9   ; guarda la y de la ficha
 	add a,008h		;79dc
 	ld l,a			;79de
 	call L_7A91		;79df
 	ret nc			;79e2
-	dec (ix+00ah)		;79e3
+	dec (ix+00ah)		;79e3   ; al tocar: el alto - 1, el paso siguiente y el sonido 0x4C
 	call L_79C8		;79e6
 	jp 04378h		;79e9   ; sonido_4C: pide el sonido 0x4C
 L_79EC:
-	ld (ix+00dh),0ffh		;79ec
-	ld (ix+009h),004h		;79f0
-	ld (ix+00ah),004h		;79f4
-	ld (ix+007h),01eh		;79f8
+	ld (ix+00dh),0ffh		;79ec   ; al crearla: 4 x 4 caracteres, dibujo 0x1E
+	ld (ix+009h),004h		;79f0   ; el ancho de la ficha en caracteres = 0x04
+	ld (ix+00ah),004h		;79f4   ; el alto de la ficha en caracteres = 0x04
+	ld (ix+007h),01eh		;79f8   ; el dibujo de la ficha (p00:5BB0) = 0x1E
 	call L_7A5E		;79fc
-	ld a,(ix+00bh)		;79ff
+	ld a,(ix+00bh)		;79ff   ; la cuenta IX+02 = IX+0E = el byte 0x7A15 + variante
 	ld hl,07a15h		;7a02
 	call 044fch		;7a05   ; byte_de_hl: A = el byte HL + A
 	ld (ix+002h),a		;7a08
-	ld (ix+00eh),a		;7a0b
-	call 04544h		;7a0e
+	ld (ix+00eh),a		;7a0b   ; guarda una cuenta de cuadros de la ficha
+	call 04544h		;7a0e   ; una de cada dos empieza bajando
 	rra			;7a11
 	ret nc			;7a12
 	jr $+62		;7a13
@@ -3844,12 +3844,12 @@ DATA_resto_7A15:
 
 
 L_7A19:
-	ld a,(ix+006h)		;7a19
+	ld a,(ix+006h)		;7a19   ; con la x en 0 o en 0xF0 o mas, nada; si no, su paso (tabla de detras)
 	cp 0f0h		;7a1c
 	ret nc			;7a1e
 	or a			;7a1f
 	ret z			;7a20
-	ld a,(ix+001h)		;7a21
+	ld a,(ix+001h)		;7a21   ; lee el paso de la ficha
 	call 0408fh		;7a24   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -3865,46 +3865,46 @@ DATA_tabla_7A27:
 
 
 L_7A2F:
-	dec (ix+002h)		;7a2f
+	dec (ix+002h)		;7a2f   ; baja: cada IX+0E cuadros, 8 mas mientras no toque nada 0x20 mas abajo
 	ret nz			;7a32
-	ld a,(ix+00eh)		;7a33
+	ld a,(ix+00eh)		;7a33   ; lee una cuenta de cuadros de la ficha
 	ld (ix+002h),a		;7a36
-	ld a,(ix+004h)		;7a39
+	ld a,(ix+004h)		;7a39   ; lee la y de la ficha
 	add a,020h		;7a3c
 	ld l,a			;7a3e
 	call L_7A91		;7a3f
 	jr c,L_7A4E		;7a42
 	ld b,008h		;7a44
 L_7A46:
-	ld a,(ix+004h)		;7a46
+	ld a,(ix+004h)		;7a46   ; lee la y de la ficha
 	add a,b			;7a49
-	ld (ix+004h),a		;7a4a
+	ld (ix+004h),a		;7a4a   ; guarda la y de la ficha
 	ret			;7a4d
 L_7A4E:
-	call 0437dh		;7a4e   ; sonido_4D: pide el sonido 0x4D
+	call 0437dh		;7a4e   ; toca: el sonido 0x4D y el paso siguiente
 L_7A51:
-	inc (ix+001h)		;7a51
+	inc (ix+001h)		;7a51   ; sube el paso de la ficha
 	ret			;7a54
 L_7A55:
-	dec (ix+00fh)		;7a55
+	dec (ix+00fh)		;7a55   ; la espera IX+0F y el paso siguiente
 	ret nz			;7a58
 	call L_7A5E		;7a59
 	jr L_7A51		;7a5c
 L_7A5E:
-	ld a,(ix+00bh)		;7a5e
+	ld a,(ix+00bh)		;7a5e   ; la espera: 0x28 (8 con la variante)
 	or a			;7a61
 	ld a,008h		;7a62
 	jr nz,L_7A68		;7a64
 	ld a,028h		;7a66
 L_7A68:
-	ld (ix+00fh),a		;7a68
+	ld (ix+00fh),a		;7a68   ; guarda otra cuenta de la ficha
 	ret			;7a6b
 L_7A6C:
-	dec (ix+002h)		;7a6c
+	dec (ix+002h)		;7a6c   ; sube: cada IX+0E cuadros 8 menos mientras no toque nada 8 por encima
 	ret nz			;7a6f
-	ld a,(ix+00eh)		;7a70
+	ld a,(ix+00eh)		;7a70   ; lee una cuenta de cuadros de la ficha
 	ld (ix+002h),a		;7a73
-	ld a,(ix+004h)		;7a76
+	ld a,(ix+004h)		;7a76   ; lee la y de la ficha
 	sub 008h		;7a79
 	ld l,a			;7a7b
 	call L_7A91		;7a7c
@@ -3912,13 +3912,13 @@ L_7A6C:
 	ld b,0f8h		;7a81
 	jr L_7A46		;7a83
 L_7A85:
-	dec (ix+00fh)		;7a85
+	dec (ix+00fh)		;7a85   ; la espera y vuelta al paso 0
 	ret nz			;7a88
 	call L_7A5E		;7a89
-	ld (ix+001h),000h		;7a8c
+	ld (ix+001h),000h		;7a8c   ; el paso de la ficha = 0x00
 	ret			;7a90
 L_7A91:
-	ld a,(ix+006h)		;7a91
+	ld a,(ix+006h)		;7a91   ; el caracter del escenario en x + 8 y la y de L; acarreo si pasa de 0xE330
 	add a,008h		;7a94
 	ld h,a			;7a96
 	call 05168h		;7a97
@@ -3944,18 +3944,18 @@ DATA_resto_7A9F:
 
 
 L_7AEF:
-	ld iy,0e470h		;7aef
+	ld iy,0e470h		;7aef   ; los 9 disparos de 0xE470 (IY), cada uno con la rutina de su tipo
 	ld b,009h		;7af3
 L_7AF5:
-	push bc			;7af5
+	push bc			;7af5   ; cada disparo, con su rutina
 	call L_7B02		;7af6
-	ld bc,00010h		;7af9
+	ld bc,00010h		;7af9   ; el siguiente (0x10)
 	add iy,bc		;7afc
 	pop bc			;7afe
 	djnz L_7AF5		;7aff
 	ret			;7b01
 L_7B02:
-	ld a,(iy+000h)		;7b02
+	ld a,(iy+000h)		;7b02   ; IY+00 = el tipo (0 libre); del 4 en adelante vuelven por p01:7B23
 	or a			;7b05
 	ret z			;7b06
 	cp 004h		;7b07
@@ -3981,7 +3981,7 @@ DATA_tabla_7B13:
 
 
 L_7B29:
-	ld b,a			;7b29
+	ld b,a			;7b29   ; IY+0C = A (IY+0D en el tipo 5)
 	ld a,(iy+000h)		;7b2a
 	cp 005h		;7b2d
 	jr z,L_7B35		;7b2f
@@ -3991,35 +3991,35 @@ L_7B35:
 	ld (iy+00dh),b		;7b35
 	ret			;7b38
 L_7B39:
-	xor a			;7b39
-	ld (0e434h),a		;7b3a
+	xor a			;7b39   ; 0xE434 = 0
+	ld (0e434h),a		;7b3a   ; guarda los cuadros con el boton 1 pulsado (a 0x0F dispara otra vez)
 	ret			;7b3d
 L_7B3E:
-	ld a,(0e400h)		;7b3e
+	ld a,(0e400h)		;7b3e   ; sin jugador (0xE400 a 0 o con el bit 7), nada
 	dec a			;7b41
 	ret m			;7b42
-	ld a,(0e208h)		;7b43   ; lee los mandos recien pulsados
+	ld a,(0e208h)		;7b43   ; el boton 1 recien pulsado dispara; mantenido, cada 15 cuadros (0xE434)
 	and 010h		;7b46
 	jr nz,L_7B59		;7b48
 	ld a,(0e209h)		;7b4a   ; lee los mandos (el joystick 1 y las filas 4 y 8 del teclado)
 	and 010h		;7b4d
 	jr z,L_7B39		;7b4f
-	ld hl,0e434h		;7b51
+	ld hl,0e434h		;7b51   ; apunta a los cuadros con el boton 1 pulsado (a 0x0F dispara otra vez)
 	inc (hl)			;7b54
 	ld a,(hl)			;7b55
 	cp 00fh		;7b56
 	ret c			;7b58
 L_7B59:
-	call L_7B39		;7b59
-	ld ix,0e400h		;7b5c
+	call L_7B39		;7b59   ; las tres fichas que disparan: 0xE400, 0xE410 y 0xE420
+	ld ix,0e400h		;7b5c   ; apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	exx			;7b60
-	ld de,00300h		;7b61
+	ld de,00300h		;7b61   ; E' = 0, 0x20, 0x40: su sitio en la tabla de disparos
 L_7B64:
-	exx			;7b64
+	exx			;7b64   ; cada ficha que dispara, con algo dentro
 	ld a,(ix+000h)		;7b65
 	or a			;7b68
 	call nz,L_7B7A		;7b69
-	ld bc,00010h		;7b6c
+	ld bc,00010h		;7b6c   ; la siguiente: 0x10 mas alla y su hueco de disparos 0x20 mas alla
 	add ix,bc		;7b6f
 	exx			;7b71
 	ld a,e			;7b72
@@ -4029,7 +4029,7 @@ L_7B64:
 	jr nz,L_7B64		;7b77
 	ret			;7b79
 L_7B7A:
-	ld a,(0e436h)		;7b7a
+	ld a,(0e436h)		;7b7a   ; segun 0xE436: 1 p01:7CD6; 4 p01:7C74; los demas, lo normal
 	dec a			;7b7d
 	jr z,L_7B92		;7b7e
 	cp 003h		;7b80
@@ -4045,27 +4045,27 @@ L_7B92:
 	call L_7CD6		;7b92
 	jr L_7BAC		;7b95
 L_7B97:
-	ld a,(0e430h)		;7b97
+	ld a,(0e430h)		;7b97   ; con 0xE430, p01:7D47; con 0xE431, p01:7DB7
 	or a			;7b9a
 	call nz,L_7D47		;7b9b
 	ld a,(0e431h)		;7b9e
 	or a			;7ba1
 	call nz,L_7DB7		;7ba2
 L_7BA5:
-	ld a,(0e432h)		;7ba5
+	ld a,(0e432h)		;7ba5   ; con 0xE432, p01:7DF5
 	or a			;7ba8
 	call nz,L_7DF5		;7ba9
 L_7BAC:
-	push ix		;7bac
+	push ix		;7bac   ; el jugador (0xE400) con 0xE436 = 2: p01:7BCC
 	pop hl			;7bae
-	ld de,0e400h		;7baf
+	ld de,0e400h		;7baf   ; apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	rst 20h			;7bb2
 	jr nz,L_7BBC		;7bb3
 	ld a,(0e436h)		;7bb5
 	cp 002h		;7bb8
 	jr z,L_7BCC		;7bba
 L_7BBC:
-	ld a,(0e436h)		;7bbc
+	ld a,(0e436h)		;7bbc   ; con 0xE436 = 8, o con 0xE433, p01:7EB2
 	cp 008h		;7bbf
 	jp z,L_7EB2		;7bc1
 	ld a,(0e433h)		;7bc4
@@ -4073,13 +4073,13 @@ L_7BBC:
 	call nz,L_7EB2		;7bc8
 	ret			;7bcb
 L_7BCC:
-	ld a,(ix+004h)		;7bcc
+	ld a,(ix+004h)		;7bcc   ; dentro de la pantalla (y < 0xA5, x < 0xE8) y con su hueco de 0xE4D0 libre:
 	cp 0a5h		;7bcf
 	ret nc			;7bd1
 	ld a,(ix+006h)		;7bd2
 	cp 0e8h		;7bd5
 	ret nc			;7bd7
-	ld hl,0e4d0h		;7bd8
+	ld hl,0e4d0h		;7bd8   ; su hueco de 0xE4D0 (E' / 2)
 	exx			;7bdb
 	ld a,e			;7bdc
 	exx			;7bdd
@@ -4089,18 +4089,18 @@ L_7BCC:
 	ld a,(hl)			;7be2
 	or a			;7be3
 	ret nz			;7be4
-	ld (hl),008h		;7be5
-	inc l			;7be7
+	ld (hl),008h		;7be5   ; tipo 8, en y + 0x0C, dibujo 0x28, color 6, 0x10 y 0x0C x 0x0C
+	inc l			;7be7   ; IY+01 = 0
 	ld (hl),000h		;7be8
 	ld de,00c00h		;7bea
 	call L_7FE6		;7bed
-	inc l			;7bf0
+	inc l			;7bf0   ; el dibujo 0x28, el color 6 y 0x10
 	ld (hl),028h		;7bf1
 	inc l			;7bf3
 	ld (hl),006h		;7bf4
 	inc l			;7bf6
 	ld (hl),010h		;7bf7
-	ld a,l			;7bf9
+	ld a,l			;7bf9   ; 0x0C x 0x0C
 	add a,004h		;7bfa
 	ld l,a			;7bfc
 	ld (hl),00ch		;7bfd
@@ -4108,10 +4108,10 @@ L_7BCC:
 	ld (hl),00ch		;7c00
 	ret			;7c02
 L_7C03:
-	ld a,(0e436h)		;7c03
+	ld a,(0e436h)		;7c03   ; sin 0xE436, se acaba
 	and a			;7c06
 	jp z,L_7E2F		;7c07
-	ld a,(iy+001h)		;7c0a
+	ld a,(iy+001h)		;7c0a   ; con IY+01 distinto de 1: si no toca el escenario 0x10 mas abajo, p01:7C4C
 	dec a			;7c0d
 	jr z,L_7C1E		;7c0e
 	ld h,(iy+005h)		;7c10
@@ -4121,41 +4121,41 @@ L_7C03:
 	call L_7FB0		;7c19
 	jr nc,L_7C4C		;7c1c
 L_7C1E:
-	ld ix,0e500h		;7c1e   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+	ld ix,0e500h		;7c1e   ; mira las 12 fichas de 0xE500 (menos las del tipo 0x26 y sin el bit 1 de IX+10)
 	ld b,00ch		;7c22
 L_7C24:
-	push bc			;7c24
+	push bc			;7c24   ; cada ficha de 0xE500
 	ld a,(ix+000h)		;7c25
 	and a			;7c28
 	jr z,L_7C42		;7c29
-	cp 026h		;7c2b
+	cp 026h		;7c2b   ; salvo las vacias y las del tipo 0x26
 	jr z,L_7C42		;7c2d
-	bit 1,(ix+010h)		;7c2f
+	bit 1,(ix+010h)		;7c2f   ; y solo con el bit 1 de IX+10
 	jr z,L_7C42		;7c33
-	ld a,(ix+004h)		;7c35
+	ld a,(ix+004h)		;7c35   ; a menos de 0x10 en y: p03:A706
 	sub (iy+003h)		;7c38
 	add a,010h		;7c3b
 	cp 020h		;7c3d
 	call c,0a706h		;7c3f
 L_7C42:
-	pop bc			;7c42
+	pop bc			;7c42   ; la siguiente (0x40)
 	ld de,00040h		;7c43
 	add ix,de		;7c46
 	djnz L_7C24		;7c48
 	jr L_7C63		;7c4a
 L_7C4C:
-	dec (iy+008h)		;7c4c
+	dec (iy+008h)		;7c4c   ; IY+08 cuenta; al acabar, IY+01 = 1
 	jr nz,L_7C56		;7c4f
 	ld (iy+001h),001h		;7c51
 	ret			;7c55
 L_7C56:
-	ld a,(iy+003h)		;7c56
+	ld a,(iy+003h)		;7c56   ; baja 2 hasta y = 0xA8 (si no, se acaba)
 	add a,002h		;7c59
 	cp 0a8h		;7c5b
 	jp nc,L_7E2F		;7c5d
 	ld (iy+003h),a		;7c60
 L_7C63:
-	ld a,(0e320h)		;7c63
+	ld a,(0e320h)		;7c63   ; con el scroll, la x 8 menos; al salirse, se acaba
 	and a			;7c66
 	ret z			;7c67
 	ld a,(iy+005h)		;7c68
@@ -4164,14 +4164,14 @@ L_7C63:
 	ld (iy+005h),a		;7c70
 	ret			;7c73
 L_7C74:
-	ld hl,0e480h		;7c74
+	ld hl,0e480h		;7c74   ; con 0xE436 = 4: un disparo del tipo 6 en el hueco de 0xE480
 	call L_7FD0		;7c77
 	ret nz			;7c7a
 	ld a,006h		;7c7b
 	ld (hl),a			;7c7d
 	inc l			;7c7e
 	ld (hl),004h		;7c7f
-	ld de,00800h		;7c81
+	ld de,00800h		;7c81   ; en (y + 8, x) alineado a 8, la cifra de la y + 0x20 y 0x10 x 8
 	call L_7FE6		;7c84
 	and 0f8h		;7c87
 	ld (hl),a			;7c89
@@ -4186,31 +4186,31 @@ L_7C74:
 	ld (hl),010h		;7c97
 	inc l			;7c99
 	ld (hl),008h		;7c9a
-	jp 04242h		;7c9c   ; sonido_07: pide el sonido 0x07
+	jp 04242h		;7c9c   ; y el sonido 0x07
 L_7C9F:
-	push iy		;7c9f
+	push iy		;7c9f   ; la y 6 menos (al pasar de 0, se acaba)
 	pop hl			;7ca1
 	inc l			;7ca2
 	inc l			;7ca3
 	inc l			;7ca4
-	ld a,(hl)			;7ca5
+	ld a,(hl)			;7ca5   ; la y 6 menos
 	sub 006h		;7ca6
 	jp c,L_7E2F		;7ca8
 	ld (hl),a			;7cab
 	inc l			;7cac
 	inc l			;7cad
-	ld d,020h		;7cae
+	ld d,020h		;7cae   ; la cifra alta de la y: el dibujo
 	jp L_7FF8		;7cb0
 L_7CB3:
-	call L_7C9F		;7cb3
-	dec (iy+001h)		;7cb6
+	call L_7C9F		;7cb3   ; cada 4 cuadros la x 8 menos y el largo IY+0A + 1 (o + 2)
+	dec (iy+001h)		;7cb6   ; cada 4 cuadros:
 	ret nz			;7cb9
 	ld (iy+001h),004h		;7cba
 	ld a,(iy+005h)		;7cbe
 	or a			;7cc1
 	ld b,001h		;7cc2
 	jr z,L_7CCC		;7cc4
-	inc b			;7cc6
+	inc b			;7cc6   ; la x 8 menos (si no esta en 0) y el largo + 2
 	sub 008h		;7cc7
 	ld (iy+005h),a		;7cc9
 L_7CCC:
@@ -4219,7 +4219,7 @@ L_7CCC:
 	ld (iy+00ah),a		;7cd0
 	jp L_7E6D		;7cd3
 L_7CD6:
-	ld hl,0e470h		;7cd6
+	ld hl,0e470h		;7cd6   ; con 0xE436 = 1: un disparo del tipo 5 en 0xE470 desde (y, x + 0x10)
 	call L_7FD0		;7cd9
 	ret nz			;7cdc
 	ld (hl),005h		;7cdd
@@ -4237,7 +4237,7 @@ L_7CD6:
 	and 0f8h		;7cf1
 	ld (hl),a			;7cf3
 	inc l			;7cf4
-	ld (hl),01fh		;7cf5
+	ld (hl),01fh		;7cf5   ; dibujo 0x1F, 0x10 x 0x10 y el sonido 0x05
 	inc l			;7cf7
 	inc l			;7cf8
 	inc l			;7cf9
@@ -4250,25 +4250,25 @@ L_7CD6:
 	ld (hl),010h		;7d02
 	jp 04238h		;7d04   ; sonido_05: pide el sonido 0x05
 L_7D07:
-	ld a,(iy+005h)		;7d07
+	ld a,(iy+005h)		;7d07   ; la x 8 mas (al salirse, se acaba); cada 4 cuadros crece IY+0A
 	add a,008h		;7d0a
 	jp c,L_7E2F		;7d0c
 	ld (iy+005h),a		;7d0f
-	dec (iy+001h)		;7d12
+	dec (iy+001h)		;7d12   ; cada 4 cuadros:
 	ret nz			;7d15
 	ld (iy+001h),004h		;7d16
 	ld a,(iy+003h)		;7d1a
 	or a			;7d1d
 	ld b,001h		;7d1e
 	jr z,L_7D28		;7d20
-	inc b			;7d22
+	inc b			;7d22   ; la y 8 menos (si no esta en 0) y el largo + 2
 	sub 008h		;7d23
 	ld (iy+003h),a		;7d25
 L_7D28:
-	ld a,(iy+00ah)		;7d28
+	ld a,(iy+00ah)		;7d28   ; el largo IY+0A + B
 	add a,b			;7d2b
 	ld (iy+00ah),a		;7d2c
-	ld a,(iy+003h)		;7d2f
+	ld a,(iy+003h)		;7d2f   ; sin pasar del borde: (y / 8 + largo) no llega a 0x17
 	rra			;7d32
 	rra			;7d33
 	rra			;7d34
@@ -4276,15 +4276,15 @@ L_7D28:
 	add a,(iy+00ah)		;7d37
 	sub 017h		;7d3a
 	ret c			;7d3c
-	inc a			;7d3d
+	inc a			;7d3d   ; lo que se pase, fuera del largo
 	neg		;7d3e
 	add a,(iy+00ah)		;7d40
 	ld (iy+00ah),a		;7d43
 	ret			;7d46
 L_7D47:
-	dec a			;7d47
+	dec a			;7d47   ; con 0xE430 = 1 en 0xE470; con mas, en 0xE470 o 0xE480
 	jr z,L_7D5B		;7d48
-	ld hl,0e470h		;7d4a
+	ld hl,0e470h		;7d4a   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
 	call L_7FD0		;7d4d
 	jr z,L_7D77		;7d50
 	ld hl,0e480h		;7d52
@@ -4292,10 +4292,10 @@ L_7D47:
 	jr z,L_7D77		;7d58
 	ret			;7d5a
 L_7D5B:
-	ld hl,0e470h		;7d5b
+	ld hl,0e470h		;7d5b   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
 	call L_7FD0		;7d5e
 	jr nz,$+76		;7d61
-	ld a,(0e436h)		;7d63
+	ld a,(0e436h)		;7d63   ; con 0xE436 = 4, o si el de 0xE480 esta libre
 	cp 004h		;7d66
 	jr z,L_7D77		;7d68
 	push hl			;7d6a
@@ -4307,7 +4307,7 @@ L_7D5B:
 	jr nz,$+59		;7d72
 	call L_7DB1		;7d74
 L_7D77:
-	ld (hl),001h		;7d77
+	ld (hl),001h		;7d77   ; un disparo del tipo 1 en (y + 8, x + 8) y el de su personaje (tabla de detras)
 	inc l			;7d79
 	ld de,00808h		;7d7a
 	call L_7FE6		;7d7d
@@ -4337,21 +4337,21 @@ DATA_tabla_7D97:
 
 
 L_7DA1:
-	ld a,(iy+005h)		;7da1
+	ld a,(iy+005h)		;7da1   ; la x 0x0C mas (al salirse, se acaba)
 	add a,00ch		;7da4
 	jp c,L_7E2F		;7da6
 	ld (iy+005h),a		;7da9
 	ret			;7dac
 L_7DAD:
-	ld a,001h		;7dad
+	ld a,001h		;7dad   ; 0xE435 = 1
 	jr L_7DB3		;7daf
 L_7DB1:
-	ld a,000h		;7db1
+	ld a,000h		;7db1   ; 0xE435 = 0
 L_7DB3:
 	ld (0e435h),a		;7db3
 	ret			;7db6
 L_7DB7:
-	ld a,(0e435h)		;7db7
+	ld a,(0e435h)		;7db7   ; sin 0xE435 y con el hueco de 0xE480: un disparo del tipo 2
 	or a			;7dba
 	ret nz			;7dbb
 	ld hl,0e480h		;7dbc
@@ -4361,7 +4361,7 @@ L_7DB7:
 	inc l			;7dc5
 	ld de,00808h		;7dc6
 	call L_7FE6		;7dc9
-	inc l			;7dcc
+	inc l			;7dcc   ; dibujo 0x18, color 5, 8 x 2 y el sonido 0x03
 	ld (hl),018h		;7dcd
 	inc l			;7dcf
 	ld (hl),005h		;7dd0
@@ -4373,7 +4373,7 @@ L_7DB7:
 	ld (hl),002h		;7dd9
 	jp 0422eh		;7ddb   ; sonido_03: pide el sonido 0x03
 L_7DDE:
-	ld a,(iy+003h)		;7dde
+	ld a,(iy+003h)		;7dde   ; en diagonal: la y 6 menos y la x 6 mas
 	sub 006h		;7de1
 	jp c,L_7E2F		;7de3
 	ld (iy+003h),a		;7de6
@@ -4383,13 +4383,13 @@ L_7DDE:
 	ld (iy+005h),a		;7df1
 	ret			;7df4
 L_7DF5:
-	ld hl,0e470h		;7df5
+	ld hl,0e470h		;7df5   ; con 0xE432: un disparo del tipo 4 en 0xE470 que se queda con IX (su ficha)
 	call L_7FD0		;7df8
 	ret nz			;7dfb
-	ld (hl),004h		;7dfc
+	ld (hl),004h		;7dfc   ; IY+00 = 4 e IY+01 = 0
 	inc l			;7dfe
 	ld (hl),000h		;7dff
-	ld de,00810h		;7e01
+	ld de,00810h		;7e01   ; en (y + 8, x + 0x10) alineado a 8
 	call L_7FE6		;7e04
 	and 0f8h		;7e07
 	ld (hl),a			;7e09
@@ -4397,7 +4397,7 @@ L_7DF5:
 	call L_7FF5		;7e0c
 	inc l			;7e0f
 	inc l			;7e10
-	push ix		;7e11
+	push ix		;7e11   ; IY+08/09 = la ficha que lo dispara (IX)
 	pop bc			;7e13
 	ld (hl),c			;7e14
 	inc l			;7e15
@@ -4405,7 +4405,7 @@ L_7DF5:
 	inc l			;7e17
 	ld (hl),000h		;7e18
 	inc l			;7e1a
-	ld a,(0e432h)		;7e1b
+	ld a,(0e432h)		;7e1b   ; dibujo 0x0F (0x1C si 0xE432 no es 1) y el sonido 0x04
 	dec a			;7e1e
 	ld a,00fh		;7e1f
 	jr z,L_7E25		;7e21
@@ -4418,21 +4418,21 @@ L_7E25:
 	ld (hl),002h		;7e2a
 	jp 04233h		;7e2c   ; sonido_04: pide el sonido 0x04
 L_7E2F:
-	ld (iy+000h),000h		;7e2f
+	ld (iy+000h),000h		;7e2f   ; el disparo se acaba
 	ret			;7e33
 L_7E34:
-	push iy		;7e34
+	push iy		;7e34   ; segun IY+01: 0 sigue a su ficha (IY+08/09), 1 p01:7E89, mas p01:7E98
 	pop hl			;7e36
 	inc l			;7e37
 	ld a,(hl)			;7e38
 	dec a			;7e39
 	jr z,L_7E89		;7e3a
 	jp p,L_7E98		;7e3c
-	ld c,(iy+008h)		;7e3f
+	ld c,(iy+008h)		;7e3f   ; IX = la ficha que lo disparo (IY+08/09)
 	ld b,(iy+009h)		;7e42
 	push bc			;7e45
 	pop ix		;7e46
-	ld de,00810h		;7e48
+	ld de,00810h		;7e48   ; su posicion: (y + 8, x + 0x10); si la x pasa de 0xF8, se acaba
 	call L_7FE6		;7e4b
 	and 0f8h		;7e4e
 	cp 0f8h		;7e50
@@ -4440,39 +4440,39 @@ L_7E34:
 	ld (hl),a			;7e54
 	ld d,020h		;7e55
 	call L_7FF5		;7e57
-	ld a,004h		;7e5a
+	ld a,004h		;7e5a   ; HL = IY+06
 	add a,l			;7e5c
 	ld l,a			;7e5d
-	ld b,004h		;7e5e
+	ld b,004h		;7e5e   ; las 4 cuentas de IY+06: cada una sube y la de detras baja; al acabar, el paso siguiente
 L_7E60:
-	inc (hl)			;7e60
+	inc (hl)			;7e60   ; la cuenta sube y la de al lado baja
 	inc l			;7e61
 	dec (hl)			;7e62
 	jr z,L_7E6A		;7e63
-	dec l			;7e65
+	dec l			;7e65   ; hasta 4 veces
 	djnz L_7E60		;7e66
 	jr L_7E6D		;7e68
 L_7E6A:
 	inc (iy+001h)		;7e6a
 L_7E6D:
-	ld a,(iy+00ah)		;7e6d
+	ld a,(iy+00ah)		;7e6d   ; el largo IY+0A no pasa del borde derecho
 	add a,a			;7e70
 	add a,a			;7e71
 	add a,a			;7e72
-	neg		;7e73
+	neg		;7e73   ; HL = 0 - 8 x largo - x
 	sub (iy+005h)		;7e75
 	ret nc			;7e78
-	neg		;7e79
+	neg		;7e79   ; lo que se pasa, en columnas
 	rra			;7e7b
 	rra			;7e7c
 	rra			;7e7d
 	and 01fh		;7e7e
-	sub (iy+00ah)		;7e80
+	sub (iy+00ah)		;7e80   ; fuera del largo
 	neg		;7e83
 	ld (iy+00ah),a		;7e85
 	ret			;7e88
 L_7E89:
-	call L_7EA9		;7e89
+	call L_7EA9		;7e89   ; la x 0x20 mas; con el largo a 0 se acaba
 	jr c,L_7E2F		;7e8c
 	call L_7E6D		;7e8e
 	ld a,(iy+00ah)		;7e91
@@ -4480,7 +4480,7 @@ L_7E89:
 	ret nz			;7e95
 	jr L_7E2F		;7e96
 L_7E98:
-	call L_7EA9		;7e98
+	call L_7EA9		;7e98   ; la x 0x20 mas y el largo 5 menos
 	jr c,L_7E2F		;7e9b
 	ld a,(iy+00ah)		;7e9d
 	sub 005h		;7ea0
@@ -4489,30 +4489,30 @@ L_7E98:
 	ld (iy+00ah),a		;7ea5
 	ret			;7ea8
 L_7EA9:
-	ld a,(iy+005h)		;7ea9
+	ld a,(iy+005h)		;7ea9   ; la x 0x20 mas
 	add a,020h		;7eac
 	ld (iy+005h),a		;7eae
 	ret			;7eb1
 L_7EB2:
-	ld a,(0e436h)		;7eb2
+	ld a,(0e436h)		;7eb2   ; con 0xE436 = 8, BC = 0x5005; si no 0x1C0A
 	cp 008h		;7eb5
 	ld bc,01c0ah		;7eb7
 	jr nz,L_7EBF		;7eba
 	ld bc,05005h		;7ebc
 L_7EBF:
-	ld a,(0e433h)		;7ebf
+	ld a,(0e433h)		;7ebf   ; E = 0 con 0xE433 = 1, 1 si no
 	ld e,000h		;7ec2
 	dec a			;7ec4
 	jr z,L_7EC8		;7ec5
 	inc e			;7ec7
 L_7EC8:
-	ld a,(ix+004h)		;7ec8
+	ld a,(ix+004h)		;7ec8   ; dentro de la pantalla y con su hueco de 0xE4D0 libre: un disparo del tipo 3
 	cp 0a5h		;7ecb
 	ret nc			;7ecd
 	ld a,(ix+006h)		;7ece
 	cp 0e8h		;7ed1
 	ret nc			;7ed3
-	ld hl,0e4d0h		;7ed4
+	ld hl,0e4d0h		;7ed4   ; su hueco de 0xE4D0 (E' / 2)
 	exx			;7ed7
 	ld a,e			;7ed8
 	exx			;7ed9
@@ -4522,12 +4522,12 @@ L_7EC8:
 	ld a,(hl)			;7ede
 	or a			;7edf
 	ret nz			;7ee0
-	ld (hl),003h		;7ee1
+	ld (hl),003h		;7ee1   ; IY+00 = 3 e IY+01 = E
 	inc l			;7ee3
 	ld (hl),e			;7ee4
-	ld de,00808h		;7ee5
+	ld de,00808h		;7ee5   ; en (y + 8, x + 8)
 	call L_7FE6		;7ee8
-	inc l			;7eeb
+	inc l			;7eeb   ; dibujo B, color C; IY+08 = 1 con 0xE436 = 8
 	ld (hl),b			;7eec
 	inc l			;7eed
 	ld (hl),c			;7eee
@@ -4540,19 +4540,19 @@ L_7EC8:
 	jr z,L_7EFD		;7efa
 	xor a			;7efc
 L_7EFD:
-	ld (hl),a			;7efd
+	ld (hl),a			;7efd   ; IY+08 = A
 	inc l			;7efe
 	inc l			;7eff
 	inc l			;7f00
-	ld (hl),008h		;7f01
+	ld (hl),008h		;7f01   ; 8 x 2
 	inc l			;7f03
 	ld (hl),002h		;7f04
 	ret			;7f06
 L_7F07:
-	ld a,(iy+009h)		;7f07
+	ld a,(iy+009h)		;7f07   ; con IY+09 distinto de 0, p01:7FB7
 	and a			;7f0a
 	jp nz,L_7FB7		;7f0b
-	push iy		;7f0e
+	push iy		;7f0e   ; mira el escenario debajo, a la derecha y en diagonal (p01:7FB0)
 	pop hl			;7f10
 	ld h,(iy+005h)		;7f11
 	ld a,(iy+003h)		;7f14
@@ -4574,7 +4574,7 @@ L_7F07:
 	ld l,(iy+003h)		;7f36
 	call L_7FB0		;7f39
 	jp c,L_7E2F		;7f3c
-	ld a,(iy+003h)		;7f3f
+	ld a,(iy+003h)		;7f3f   ; alineado a 8 y p01:7F85
 	and 0f8h		;7f42
 	ld (iy+003h),a		;7f44
 	jp L_7F85		;7f47
@@ -4582,7 +4582,7 @@ L_7F4A:
 	call L_7F62		;7f4a
 	jp L_7F85		;7f4d
 L_7F50:
-	ld (iy+006h),01ch		;7f50
+	ld (iy+006h),01ch		;7f50   ; dibujo 0x1C; DE = 0x100 (0x80 con el bit 0 de IY+01)
 	bit 0,(iy+001h)		;7f54
 	ld de,00100h		;7f58
 	jr z,L_7F5F		;7f5b
@@ -4590,7 +4590,7 @@ L_7F50:
 L_7F5F:
 	call L_7F9E		;7f5f
 L_7F62:
-	ld (iy+006h),01ch		;7f62
+	ld (iy+006h),01ch		;7f62   ; baja: la y + 4 (6 con el bit 0)
 	bit 0,(iy+001h)		;7f66
 	ld de,00400h		;7f6a
 	jr z,L_7F71		;7f6d
@@ -4601,12 +4601,12 @@ L_7F71:
 	ld (iy+002h),a		;7f75
 	ld a,(iy+003h)		;7f78
 	adc a,d			;7f7b
-	cp 0a8h		;7f7c
+	cp 0a8h		;7f7c   ; hasta y = 0xA8
 	jp nc,L_7E2F		;7f7e
 	ld (iy+003h),a		;7f81
 	ret			;7f84
 L_7F85:
-	ld a,(0e203h)		;7f85   ; lee la cuenta de cuadros del juego
+	ld a,(0e203h)		;7f85   ; el dibujo 0x1C o 0x20 cada 2 cuadros
 	and 002h		;7f88
 	ld a,01ch		;7f8a
 	jr z,L_7F90		;7f8c
@@ -4618,7 +4618,7 @@ L_7F90:
 	jr z,L_7F9E		;7f9a
 	ld d,006h		;7f9c
 L_7F9E:
-	ld a,(iy+004h)		;7f9e
+	ld a,(iy+004h)		;7f9e   ; avanza: la x + 4 (6 con el bit 0); al salirse, se acaba
 	add a,e			;7fa1
 	ld (iy+004h),a		;7fa2
 	ld a,(iy+005h)		;7fa5
@@ -4627,11 +4627,11 @@ L_7F9E:
 	ld (iy+005h),a		;7fac
 	ret			;7faf
 L_7FB0:
-	ld a,(0e330h)		;7fb0
+	ld a,(0e330h)		;7fb0   ; C = 0xE330 y p02:82C3
 	ld c,a			;7fb3
 	jp 082c3h		;7fb4
 L_7FB7:
-	ld a,(iy+003h)		;7fb7
+	ld a,(iy+003h)		;7fb7   ; en diagonal: la y y la x 6 mas
 	add a,006h		;7fba
 	cp 0a8h		;7fbc
 	jp nc,L_7E2F		;7fbe
@@ -4642,13 +4642,13 @@ L_7FB7:
 	ld (iy+005h),a		;7fcc
 	ret			;7fcf
 L_7FD0:
-	ld a,(ix+004h)		;7fd0
+	ld a,(ix+004h)		;7fd0   ; Z si la ficha esta dentro (y < 0xA6, x < 0xD9) y su hueco (HL + E') esta libre
 	cp 0a6h		;7fd3
 	jr nc,L_7FE4		;7fd5
 	ld a,(ix+006h)		;7fd7
 	cp 0d9h		;7fda
 	jr nc,L_7FE4		;7fdc
-	exx			;7fde
+	exx			;7fde   ; HL + E': el hueco de esta ficha
 	ld a,e			;7fdf
 	exx			;7fe0
 	add a,l			;7fe1
@@ -4658,22 +4658,22 @@ L_7FE4:
 	or a			;7fe4
 	ret			;7fe5
 L_7FE6:
-	ld a,(ix+004h)		;7fe6
+	ld a,(ix+004h)		;7fe6   ; IY+03 = la y + D y IY+05 = la x + E
 	add a,d			;7fe9
 	inc l			;7fea
 	inc l			;7feb
 	ld (hl),a			;7fec
 L_7FED:
-	ld a,(ix+006h)		;7fed
+	ld a,(ix+006h)		;7fed   ; IY+05 = la x de IX + E
 	add a,e			;7ff0
 	inc l			;7ff1
 	inc l			;7ff2
 	ld (hl),a			;7ff3
 	ret			;7ff4
 L_7FF5:
-	ld a,(ix+004h)		;7ff5
+	ld a,(ix+004h)		;7ff5   ; el byte de detras: los bits 1-2 de la y + D
 L_7FF8:
-	rra			;7ff8
+	rra			;7ff8   ; los bits 1-2 de la y + D, en el byte siguiente
 	and 003h		;7ff9
 	add a,d			;7ffb
 	inc l			;7ffc

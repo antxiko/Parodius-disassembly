@@ -889,7 +889,7 @@ L_A689:
 	push bc			;a689
 	bit 1,(ix+010h)		;a68a
 	jr z,L_A6A6		;a68e
-	ld iy,0e470h		;a690
+	ld iy,0e470h		;a690   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
 	ld de,00010h		;a694
 	ld b,009h		;a697
 L_A699:
@@ -1060,10 +1060,10 @@ L_A7D0:
 	ld ix,0e900h		;a7d2   ; apunta a las 8 fichas de 0x10 bytes que se pintan en el escenario
 L_A7D6:
 	push bc			;a7d6
-	ld a,(ix+000h)		;a7d7
+	ld a,(ix+000h)		;a7d7   ; lee el tipo de la ficha (0: libre)
 	and a			;a7da
 	jr z,L_A7F3		;a7db
-	ld iy,0e470h		;a7dd
+	ld iy,0e470h		;a7dd   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
 	ld de,00010h		;a7e1
 	ld b,009h		;a7e4
 L_A7E6:
@@ -1300,7 +1300,7 @@ DATA_resto_A946:
 
 
 L_A95A:
-	ld a,(0e400h)		;a95a
+	ld a,(0e400h)		;a95a   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	dec a			;a95d
 	ret m			;a95e
 	call L_A8F5		;a95f
@@ -1351,7 +1351,7 @@ L_A9A9:
 	ld a,(0e436h)		;a9a9
 	cp 005h		;a9ac
 	ret z			;a9ae
-	ld a,(0e400h)		;a9af
+	ld a,(0e400h)		;a9af   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	cp 002h		;a9b2
 	ret nz			;a9b4
 	ld a,(0e404h)		;a9b5
@@ -1388,7 +1388,7 @@ L_A9F2:
 	ld a,(0e436h)		;a9f2
 	cp 005h		;a9f5
 	ret z			;a9f7
-	ld a,(0e400h)		;a9f8
+	ld a,(0e400h)		;a9f8   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	cp 002h		;a9fb
 	ret nz			;a9fd
 	ld a,(0e404h)		;a9fe
@@ -1415,12 +1415,12 @@ L_AA1F:
 	ld (0e401h),a		;aa25
 	ld (0e256h),a		;aa28
 	inc a			;aa2b
-	ld (0e400h),a		;aa2c
+	ld (0e400h),a		;aa2c   ; guarda la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	call 084b7h		;aa2f
 	call 04676h		;aa32
 	jp 06578h		;aa35
 L_AA38:
-	ld a,(0e400h)		;aa38
+	ld a,(0e400h)		;aa38   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	inc a			;aa3b
 	ret z			;aa3c
 	call L_A92A		;aa3d
@@ -1451,7 +1451,7 @@ L_AA66:
 L_AA72:
 	bit 0,(ix+010h)		;aa72
 	jr z,L_AA9A		;aa76
-	ld a,(ix+004h)		;aa78
+	ld a,(ix+004h)		;aa78   ; lee la y
 	sub e			;aa7b
 	jp nc,L_AA88		;aa7c
 	neg		;aa7f
@@ -1595,7 +1595,7 @@ L_AB77:
 	ld a,(0e9e5h)		;ab7c
 	and a			;ab7f
 	ret nz			;ab80
-	ld iy,0e470h		;ab81
+	ld iy,0e470h		;ab81   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
 	ld de,00010h		;ab85
 	ld bc,00910h		;ab88
 L_AB8B:
@@ -1693,7 +1693,7 @@ L_AC27:
 	ld (0e9ebh),a		;ac2e
 	ret			;ac31
 L_AC32:
-	ld a,(0e400h)		;ac32
+	ld a,(0e400h)		;ac32   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	or a			;ac35
 	ret z			;ac36
 	ld a,(0e9e0h)		;ac37
@@ -1865,7 +1865,7 @@ L_AD52:
 	ld l,(ix+015h)		;ad64
 	ld h,(ix+016h)		;ad67
 L_AD6A:
-	ld iy,0e470h		;ad6a
+	ld iy,0e470h		;ad6a   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
 	ld b,009h		;ad6e
 L_AD70:
 	push bc			;ad70

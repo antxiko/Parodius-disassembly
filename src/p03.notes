@@ -135,6 +135,7 @@ C 0xA60A sonido_52: pide el sonido 0x52
 C 0xA634 despacha: salta a la entrada A de la tabla que va detras del call
 C 0xA67F sonido_10: pide el sonido 0x10
 C 0xA682 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+C 0xA690 apunta a los disparos del jugador (9 fichas de 0x10, IY)
 C 0xA703 sonido_0B: pide el sonido 0x0B
 C 0xA768 sonido_0C: pide el sonido 0x0C
 C 0xA76F sonido_27: pide el sonido 0x27
@@ -145,6 +146,8 @@ C 0xA7A0 sonido_19: pide el sonido 0x19
 C 0xA7A5 sonido_29: pide el sonido 0x29
 C 0xA7A8 sonido_1A: pide el sonido 0x1A
 C 0xA7D2 apunta a las 8 fichas de 0x10 bytes que se pintan en el escenario
+C 0xA7D7 lee el tipo de la ficha (0: libre)
+C 0xA7DD apunta a los disparos del jugador (9 fichas de 0x10, IY)
 C 0xA808 hl_mas_a: HL = HL + A
 C 0xA899 sonido_1A: pide el sonido 0x1A
 C 0xA8AF hl_mas_a: HL = HL + A
@@ -152,24 +155,33 @@ C 0xA8F5 lee el personaje (de 0 a 4; se elige en p01:64C7)
 C 0xA8FD hl_mas_a: HL = HL + A
 C 0xA92A lee el personaje (de 0 a 4; se elige en p01:64C7)
 C 0xA932 hl_mas_a: HL = HL + A
+C 0xA95A lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0xA962 apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
+C 0xA9AF lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0xA9BF apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
+C 0xA9F8 lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+C 0xAA2C guarda la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+C 0xAA38 lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0xAA5D lee las marcas de la partida: bit 7 el segundo jugador, bit 5 partida de dos
 C 0xAA66 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+C 0xAA78 lee la y
 C 0xAAA7 despacha: salta a la entrada A de la tabla que va detras del call
 C 0xAAD8 sonido_22: pide el sonido 0x22
 C 0xAAF5 sonido_06: pide el sonido 0x06
 C 0xAB11 sonido_4F: pide el sonido 0x4F
 C 0xAB1D sonido_08: pide el sonido 0x08
 C 0xAB56 palabra_de_de: DE = la palabra DE + 2 x A
+C 0xAB81 apunta a los disparos del jugador (9 fichas de 0x10, IY)
 C 0xABE0 sonido_2A: pide el sonido 0x2A
 C 0xAC2A de_mas_a: DE = DE + A
+C 0xAC32 lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0xAC7F hl_mas_a: HL = HL + A
 C 0xAC96 sonido_08: pide el sonido 0x08
 C 0xAC9A sonido_06: pide el sonido 0x06
 C 0xACA1 despacha: salta a la entrada A de la tabla que va detras del call
 C 0xACC4 guarda la cuenta de 0x3C cuadros del reloj y el byte siguiente (16 bits)
 C 0xACE3 lee la fase (de 1 a 9)
+C 0xAD6A apunta a los disparos del jugador (9 fichas de 0x10, IY)
 C 0xADF7 sonido_0B: pide el sonido 0x0B
 C 0xAE0F sonido_2E: pide el sonido 0x2E
 C 0xAE12 sonido_0B: pide el sonido 0x0B

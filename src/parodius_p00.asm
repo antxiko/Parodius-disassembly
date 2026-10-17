@@ -3480,8 +3480,8 @@ L_5756:
 	ld (0e401h),a		;5766   ; y 0xE401, 0xE402, 0xE40B, 0xE410 y 0xE420 a 0
 	ld (0e402h),a		;5769
 	ld (0e40bh),a		;576c
-	ld (0e410h),a		;576f
-	ld (0e420h),a		;5772
+	ld (0e410h),a		;576f   ; guarda la segunda ficha que dispara como el jugador
+	ld (0e420h),a		;5772   ; guarda la tercera ficha que dispara como el jugador
 	ret			;5775
 L_5776:
 	xor a			;5776   ; B bytes de HL a 0
@@ -3976,7 +3976,7 @@ L_5AE9:
 L_5AEF:
 	xor a			;5aef   ; 0xF000 = 0 y cada ficha con algo dentro
 	ld (0f000h),a		;5af0
-	ld a,(ix+000h)		;5af3
+	ld a,(ix+000h)		;5af3   ; lee el tipo de la ficha (0: libre)
 	or a			;5af6
 	call nz,L_5B02		;5af7
 	ld de,00010h		;5afa   ; la ficha siguiente (0x10 bytes)

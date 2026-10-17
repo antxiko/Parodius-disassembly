@@ -231,6 +231,11 @@ RAM = {
     0xE323: ("el final del recorrido del mapa (16 bits)", "p00:5885"),
     0xE3F0: ("el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)", "p08:804D, p08:8167"),
     0xE3F4: ("la ficha de 6 bytes de la escena (p08:8042)", "p08:8042"),
+    0xE400: ("la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)", "p01:7B5C, p00:4537"),
+    0xE410: ("la segunda ficha que dispara como el jugador", "p01:7B5C, p02:85D2"),
+    0xE420: ("la tercera ficha que dispara como el jugador", "p01:7B5C, p02:85E7"),
+    0xE434: ("los cuadros con el boton 1 pulsado (a 0x0F dispara otra vez)", "p01:7B51"),
+    0xE470: ("los disparos del jugador (9 fichas de 0x10, IY)", "p01:7AEF, p01:7CD6"),
     0xE500: ("las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario", "p00:5EB5, p00:45C3"),
     0xE800: ("las 9 fichas de 0x10 bytes que van a sprites (0xEB58)", "p00:5E6C"),
     0xE900: ("las 8 fichas de 0x10 bytes que se pintan en el escenario", "p00:5AE9"),
@@ -276,7 +281,34 @@ CAMPOS_CANAL = {
 CARGAS_CANAL = tuple(0xE000 + 0x2D * k for k in range(8))
 IX_CANAL_POR_DEFECTO = {4: ((0x66A7, 0x6D6E),)}
 
-FICHAS = ((CARGAS_CANAL, IX_CANAL_POR_DEFECTO, CAMPOS_CANAL),)
+# Las fichas de 0xE900 (8 x 0x10): las crea p01:62FE (tipo, paso, y, x, la
+# variante de 0xF011 en IX+0B) y las pinta p00:5BB3 (dibujo, ancho y alto).
+# Las rutinas de cada tipo (p01:6F02-7AEE, salvo los objetos de 0xEB80 de
+# p01:6FB8-70D7) corren con IX en la ficha.
+CAMPOS_E900 = {
+    0x00: "el tipo de la ficha (0: libre)",
+    0x01: "el paso de la ficha",
+    0x04: "la y de la ficha",
+    0x06: "la x de la ficha",
+    0x07: "el dibujo de la ficha (p00:5BB0)",
+    0x09: "el ancho de la ficha en caracteres",
+    0x0A: "el alto de la ficha en caracteres",
+    0x0B: "la variante de la ficha (0xF011 al crearla)",
+    0x0E: "una cuenta de cuadros de la ficha",
+    0x0F: "otra cuenta de la ficha",
+}
+IX_E900_POR_DEFECTO = {1: ((0x6F02, 0x6FB8), (0x70D8, 0x7AEF))}
+
+# Las de 0xE500 (12 x 0x40) y 0xE800 (9 x 0x10), con lo que lee p00:5EA7 y
+# p00:5E63 para sus sprites; de momento solo donde se carga IX con ellas.
+CAMPOS_E500 = {0x04: "la y", 0x06: "la x", 0x0B: "las marcas (bit 7: se ve; bit 0: va al escenario)",
+               0x1C: "el dibujo del sprite", 0x1D: "el color del sprite"}
+CAMPOS_E800 = {0x04: "la y", 0x06: "la x", 0x0B: "el dibujo del sprite", 0x0C: "el color del sprite"}
+
+FICHAS = ((CARGAS_CANAL, IX_CANAL_POR_DEFECTO, CAMPOS_CANAL),
+          ((0xE900,), IX_E900_POR_DEFECTO, CAMPOS_E900),
+          ((0xE500,), {}, CAMPOS_E500),
+          ((0xE800,), {}, CAMPOS_E800))
 
 # Los registros del SCC que escribe el motor de sonido (banco 4).
 SCC_BANCOS = (4,)

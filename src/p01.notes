@@ -62,6 +62,8 @@ C 0x62A2 con 0xE320, lo mismo con 0xF004 = 0xF8
 C 0x62B2 la ficha 0xE350: si ya toca, 0xE350 + 1 y p01:62BF
 C 0x62BF con el bit 7 de C, solo si 0xE24A
 C 0x62C8 E = la y (bits 3-7 de B), D = 0xF004, B = los bits 6-7 de C y A = sus 5 bits bajos
+C 0x62D0 B = los dos bits altos de C
+C 0x62D7 A = sus 5 bits bajos: el tipo
 C 0x62E2 0xF010 = A, 0xF011 = B, 0xF012 = la posicion
 C 0x62ED busca una ficha vacia en 0xE900 (8 x 0x10)
 C 0x62FC no hay: Z
@@ -80,11 +82,16 @@ C 0x637B 0xE21C y el cursor (0xE21E) a 0
 C 0x6382 los graficos (p01:63FA) y la lista de 0x6476
 C 0x638B el letrero de 0x639F en 0x3894 (el de 0x63A3 si elige el segundo jugador)
 C 0x63A7 los 10 sprites de 0x63D2 a 0x3B00: [y][x][dibujo][color]
+C 0x63B2 [y][x] tal cual
 C 0x63BE el dibujo + 8 cada 8 cuadros: dos dibujos que se alternan
+C 0x63C8 y el color
 C 0x63FA las rachas de 0x642B en los tres tercios desde 0x2300 y las de 0x6451 desde 0x0300
 C 0x640C con 12-13, las 5 rachas de la lista de 0x6462 ([rachas][destino])
 C 0x64A8 cada cuadro de la eleccion: sprites, mandos y cursor; NZ al elegir
 C 0x64B6 los recien pulsados: bits 4-5 (los botones) eligen, bit 0 (arriba) y bit 1 (abajo) mueven el cursor
+C 0x64BE bit 0: p01:64E3
+C 0x64C2 bit 1: p01:64F4
+C 0x64C5 nada: A = 0
 C 0x64C7 elige: el cursor a 0xE225 (0xE226 si es el segundo jugador)
 C 0x64DA 0xE21C = 1 y el sonido 0x50
 C 0x64E3 arriba: borra el cursor y 0xE21E - 1 (del 0 al 4)
@@ -100,11 +107,14 @@ C 0x6578 la barra de 7 casillas en 0x3AC1
 C 0x657E las casillas (p01:65C9); con 0xE436, nada mas
 C 0x6586 el sprite: con 0xE436, el 0xE436 + 7
 C 0x6590 sin el, el de la casilla encendida (0xE24D), o el 0 si no la hay o ya no se puede
+C 0x6598 C = la casilla 0xE24F + A (0xE250 la primera)
+C 0x659F con 0xFF el sprite 0
 C 0x65A7 con el 9 en 0xA000, el sprite A de 0xAF42 (64 bytes) en 0x31E0
 C 0x65BC 8 x 8 bytes con outi
 C 0x65C9 cada casilla, dos caracteres: 0x26 normal, 0x28 encendida
 C 0x65D3 si ya no se puede pedir (0xFF): 0x2A, o 0x2C encendida
 C 0x65EA el caracter y el siguiente
+C 0x65F3 la casilla siguiente
 C 0x65F8 con 0xE274, el sonido 0x42
 C 0x6600 la casilla encendida pasa a la siguiente (de la 7 a la 1)
 C 0x660C y se repinta la barra
@@ -112,6 +122,8 @@ C 0x660F los atributos de sprite de la RAM (0xEB00) a la VRAM (0x3B00)
 C 0x6616 con 0xE400 = 0xFF, los 0x80 bytes tal cual
 C 0x661C si no, cada cuadro empieza por otro: 0xE21A + 0x1C (de 4 en 4)
 C 0x6628 los 32 sprites, saltando 0x0C bytes (3 sprites) cada vez
+C 0x6630 4 bytes de cada sprite
+C 0x6635 el siguiente: 3 sprites mas alla (0x0C)
 C 0x664A en la fase 4, con el scroll entre 0x70 y 0x12F
 C 0x665F y cada 32 cuadros (bit 5 de la cuenta):
 C 0x6666 el escenario a la VRAM con los caracteres 0x53-0x95 a 0
@@ -121,7 +133,12 @@ C 0x66A8 borra un rectangulo de B x C del escenario en la posicion HL
 C 0x66AC fuera de la pantalla (fila 0xF0 o mas) para
 C 0x66B3 una fila de B ceros y la siguiente
 C 0x66C3 copia el dibujo DE (B x C) al escenario en HL, recortado por la derecha
+C 0x66C7 C' = lo que se salta del dibujo por fila; D' = 0x20 - ancho
+C 0x66D2 B = filas, C = ancho
 C 0x66D6 cada fila: los caracteres que caben y el resto del dibujo se salta
+C 0x66DD el ancho del dibujo
+C 0x66E0 el dibujo salta lo que no cabe
+C 0x66E8 y el escenario pasa a la fila siguiente
 C 0x66F3 HL = el sitio en el escenario; B = lo que cabe hasta la columna 0x20
 C 0x6702 el cuadro de la partida: con 0xE332, la entrada p07:601B y nada mas
 C 0x6709 con 0xE3B9 = 1, p01:689E
@@ -159,6 +176,8 @@ C 0x6A32 con 0xE26E distinto de 0, 0xE9E0 = 0xE26E y p03:AC27
 C 0x6A54 cada cuadro, si 0xE9E0 esta en marcha: p01:6A8C
 C 0x6A5C 0xE9E1/E9E2 + 0xE9E6; con la parte alta en 0xA5 o mas se acaba
 C 0x6A6C 0xE9E3-0xE9E5 (24 bits) + 0xE9E8 con su signo; al pasar a negativo, se acaba
+C 0x6A7D 24 bits con signo
+C 0x6A85 sale si sigue positivo
 C 0x6A87 0xE9E0 = 0: libre
 C 0x6A8C 0xE9E6 se acerca a 0 de 8 en 8
 C 0x6AA9 0xE9E8 baja 0x20 cada cuadro, sin bajar de -0x300
@@ -180,7 +199,9 @@ C 0x6B8C 0xE8C8: 0 p01:6BE0; 1 p01:6BD8; otro, cuenta 0xE8C9
 C 0x6B99 0xE8C9 = 8 cuadros entre una y otra (4 con el tipo 1 sin 0xE22C)
 C 0x6BAE 0xE8CA cuenta cuantas quedan; al acabar, 0xE8C8 = 0
 C 0x6BB6 crea una del tipo 0xE8CB en la y de 0xE8CD (x 0xF8, o 0xF0 con el tipo 1)
+C 0x6BC5 p02:8B28 la crea
 C 0x6BCA sin 0xE8C5, 0xE8CA + 1 y 0xE8C8 = 1
+C 0x6BCF 0xE8CA + 1 y 0xE8C8 = 1
 C 0x6BD8 0xE8C7 + 1, hasta 7
 C 0x6BE0 con 0xE3E6, una vez cada 64 cuadros; si no, solo con 0xE320
 C 0x6BF5 con 14-15, el byte de 0xBD18 del tramo de scroll (0: nada)
@@ -194,8 +215,14 @@ C 0x6C48 cuantas: 6 del tipo 1, 3 del tipo 4, 2 de los demas
 C 0x6C5D un hueco en 0xE390 (fichas de 3); si no lo hay, nada
 C 0x6C68 [0xE8CE][cuantas][cuantas] en el hueco
 C 0x6C74 la y segun el tipo: 0x98 el 4; 0x30/0x70 el 7; 0x18/0x88 los demas (alternando)
+C 0x6C83 alterna con el bit 0 de 0xE8DB
+C 0x6C89 0x88 una de cada dos
+C 0x6C8F el tipo 7: 0x30 o 0x70
 C 0x6C98 C = el byte 0x6CAC + (0xE8CF & 0x0F), y 0xE8CF + 1
 C 0x6CBC busca A en las 4 fichas de 3 bytes de 0xE390; acarreo si no esta
+C 0x6CC1 A en el byte de la ficha: Z si esta
+C 0x6CC3 la siguiente, 3 bytes mas alla
+C 0x6CC8 no esta: acarreo
 C 0x6CCA todas las fichas de la lista de p01:6CE6 (0xE8E5) que ya tocan
 C 0x6CD6 con 0xE320, lo mismo con 0xF004 = 0xF8
 C 0x6CE6 con 14-15, la ficha 0xE8E5 de 0xBC00 + 2 x (fase - 1)
@@ -216,14 +243,19 @@ C 0x6DCC cada 0x4C - 4 x dificultad cuadros, una del tipo 0x18 (y de 0x6DF5)
 C 0x6DF9 solo en la fase 5 y con 0xE244 distinto de 0; C = 0xE243
 C 0x6E07 0xE8F0 cuenta la espera
 C 0x6E10 0xE8F4-0xE8F7 a 0 y mira los 10 bytes de 0x6EAA
+C 0x6E1B HL = los 10 bytes de 0x6EAA
+C 0x6E20 D = cuantos se apuntan
 C 0x6E22 los que quedan cerca (a menos de 0x1C) se apuntan en 0xE8F4 (D cuantos)
 C 0x6E36 sin ninguno, nada
 C 0x6E39 la espera: 0x2E - 2 x dificultad (el doble si solo hay uno)
 C 0x6E4F 0xE8E6 elige uno de ellos por turno
-C 0x6E5E su posicion respecto al scroll, x 8: la y
-C 0x6E6C el bit 0 elige la x (0x28 o 0x88) y B
+C 0x6E58 0xE8E6 = el elegido
+C 0x6E5E su posicion respecto al scroll, x 8: la x (D)
+C 0x6E64 respecto a 0x20 columnas
+C 0x6E6C el bit 0 elige la y (E = 0x28 arriba u 0x88 abajo) y B
 C 0x6E78 por debajo de 0xE406, B + 1
 C 0x6E82 dos del tipo 0x19
+C 0x6E8B la segunda, con B = 4 o 5
 C 0x6EA0 apunta E en 0xE8F4 + D
 C 0x6EB4 cada 0x28 - 2 x dificultad cuadros, una del tipo 0x1B (y de 0x6DC4)
 C 0x6EDC en la fase 6, antes p01:6F6C
@@ -240,13 +272,28 @@ C 0x6F4C tipos 1, 3 y 0x0A: IX+0D = 0xFF con la x de 0xE0 en adelante, 0 si no
 C 0x6F6C en la fase 6, cada 4 cuadros: las rachas de 0x7A9F (o 0x7AA1 cada 8) en 0x2220 y 0x0220
 C 0x6F95 la rutina del tipo IX+00 (tabla de detras)
 C 0x6FB8 los 4 objetos de 0xEB80 (8 bytes cada uno) con algo dentro
+C 0x6FC1 cada objeto con algo dentro
+C 0x6FC8 el siguiente (8 bytes)
 C 0x6FCD p01:6FE0 y, al avanzar el scroll, IX+03 8 menos; al salirse, se libera
 C 0x6FE0 cada 4 cuadros (IX+01), IX+06 - 1; al bajar de 0, se libera
 C 0x6FF1 guarda lo que hay debajo de cada objeto (4 x 4 del escenario) en 0xECC0 + 0x10 x k
+C 0x6FFB cada objeto, con su copia de 0x10 bytes en IY
+C 0x6FFF el siguiente: 8 bytes en IX y 0x10 en IY
+C 0x700C sin nada dentro, nada
 C 0x7011 IX+04/05 = su sitio en el escenario
+C 0x7020 DE = la copia (IY): 4 filas de 4
 C 0x7025 4 filas de 4 caracteres
 C 0x7031 lo devuelve al escenario
+C 0x703B cada objeto y su copia
+C 0x703F el siguiente
+C 0x704C sin nada dentro, nada
+C 0x7051 DE = su sitio en el escenario, HL = la copia
+C 0x705C 4 caracteres de la copia al escenario
+C 0x7061 y la fila siguiente (0x20 - 4)
 C 0x706A los pinta: el dibujo de 4 x 4 de 0x70A2 + 2 x IX+06 en su sitio
+C 0x7070 cada uno de los 4 objetos
+C 0x7094 4 caracteres del dibujo al escenario
+C 0x7099 y la fila siguiente
 C 0x70D8 0xE3E8 = 8 y 8 fichas del tipo 4 con las posiciones de 0x70F5
 C 0x70E7 B = 1 si la posicion no lleva el bit 3 de D
 C 0x7107 salvo con 0xE436 = 3
@@ -293,8 +340,12 @@ C 0x7327 el caracter del escenario en su posicion
 C 0x732D con uno por encima de 0xE330 - 1, la ficha se libera (acarreo)
 C 0x733B el de debajo: y + 8 x alto - 8
 C 0x734D los dos de la derecha: x + 8 x ancho y x + 8 x ancho - 8
+C 0x7356 la x de la columna de la derecha
+C 0x735C y la de al lado
 C 0x7366 IX+0B = 1: mira en x = 0xF8
 C 0x736C con el bit 0: la columna de la derecha, fila a fila
+C 0x737A cada fila de la columna
+C 0x7382 la y 8 mas
 C 0x7388 no toca nada
 C 0x7391 al crearla: cuenta 4, IX+08 = 0x20, 8 x 1 caracteres, dibujo 0x0C (0x0E con IX+0B)
 C 0x73B3 en x = 0xC8, el sonido 0x14; mas a la derecha, nada
@@ -323,6 +374,8 @@ C 0x755B cada 4 cuadros el dibujo xor 1
 C 0x756A cada 2 cuadros la x 8 menos hasta 0
 C 0x7581 el paso siguiente; en los pasos 6 y 8, IX+0F = 0x20
 C 0x7593 espera a que las 4 primeras fichas de 0xE900 esten libres
+C 0x759E las 4 primeras fichas: si alguna esta ocupada, espera
+C 0x75A7 todas libres: el paso siguiente
 C 0x75A9 cada 2 cuadros la x 8 mas hasta 0xE0
 C 0x75B1 la cuenta IX+0F y el paso siguiente (6 cuadros)
 C 0x75CD en el paso 0x0A vuelve al 6
@@ -342,6 +395,178 @@ C 0x76C5 IX+0E = la y
 C 0x76D3 p01:77A5, p01:7752 y cada 2 cuadros el paso
 C 0x76E4 segun IX+01 e IX+0B: 1 p01:773D; IX+0B 1 p01:76FD, 2 p01:772B
 C 0x76F3 la y 8 menos (si se pasa de 0, p01:7739)
+C 0x76FD 0xE99E - 1: con 0, 1, 4 o 6 no se mueve
+C 0x770D la x 8 menos (si se pasa de 0, p01:7739)
+C 0x7717 sin 0xE99E, el alto + 1
+C 0x7720 la y vuelve a IX+0E y 0xE99E = 0
+C 0x772B la variante 2: solo mientras su parte de abajo quede por encima de 0xB8
+C 0x7739 el paso siguiente
+C 0x773D el alto - 1; a 0, se libera
+C 0x7743 la variante 2 baja 8
+C 0x7752 en el paso 0, segun 0xE99E (que pone el escenario), la entrada de la tabla de detras
+C 0x7772 IX+0E = la y + 8; la variante 2 sigue en p01:76FD
+C 0x7784 la x 8 mas y p01:76F3
+C 0x778A la x 8 mas y p01:7772
+C 0x778F la x 8 mas
+C 0x7798 en el paso 1, con 0xE99E par y distinto de 0, p01:773D
+C 0x77A5 el dibujo: dos de la tabla 0x77BD + 2 x variante, alternando cada 4 cuadros
+C 0x77C3 al crearla: IX+0D = 0xFF
+C 0x77C7 la espera IX+02: 0x40 (0x30 con 0xE24A) + un azar de 0 a 0x1F
+C 0x77DB por debajo de x = 0x20 se libera
+C 0x77E3 paso 0: al acabar la espera, IX+0C = 1 (2 con la dificultad de 0x0A en adelante)
+C 0x77FD la espera: 4 + un azar de 0 a 7
+C 0x7808 paso 1: cada espera, un disparo (p01:781B); al acabar IX+0C, vuelve al paso 0
+C 0x781B el disparo hacia y = 0x10 (0x9A con el bit 0 de la variante) desde su x
+C 0x7825 0xE385 = 1 mientras p02:8EE0 lo crea
+C 0x7835 al crearla: la variante 0, IX+0D = 0xFF, dibujo 0x19, IX+08 = 0x63
+C 0x7848 10 x 13 caracteres y el paso 0x80
+C 0x7854 las 4 piezas de 0xE3EB: 0, 2, 4 y 6 con un azar en la cifra alta
+C 0x7859 la pieza k: la cuenta 8 - 2k
+C 0x7861 y un azar en la cifra alta
+C 0x7868 p01:799D y la espera de p01:790B
+C 0x786E IX+02 = IX+08 / 0x14 + 1
+C 0x787C con el paso 0xFF, p01:78A7
+C 0x7882 las piezas cuentan (p01:793F); sin 0xE327 no hace mas
+C 0x788A IX+0D = 3, los disparos (p01:795F) y el movimiento (p01:7916)
+C 0x7894 segun la cifra baja del paso: 1 p01:78B3, 2 p01:78C5; 0 cuenta IX+0C
+C 0x78A7 paso 0xFF: al acabar IX+02 se libera (y 0xE3EA = 0)
+C 0x78B3 la cifra alta de la variante = 3 y la cuenta 0x10
+C 0x78C5 cada 0x10 cuadros, dos del tipo 0x0E en y + 0x18 e y + 0x38
+C 0x78CF las dos: la de arriba en y + 0x18 y la de abajo en y + 0x38
+C 0x78E3 0xE3BA cuenta: una de cada 16, B = 1
+C 0x78F5 el sonido 0x4B
+C 0x78F8 la variante 0x10 menos; al llegar la cifra alta a 0, la cifra baja del paso
+C 0x790B IX+0C = 0x12 - dificultad
+C 0x7916 cada IX+02 cuadros se mueve 8 arriba o abajo segun el bit 0 de la variante
+C 0x792C hacia abajo hasta 0x48
+C 0x7936 en el borde cambia de sentido
+C 0x793F las 4 piezas de 0xE3EB cuentan 0x10 cada una
+C 0x794B al acabar la cuenta, otra al azar (R) en la cifra alta y la baja xor 1
+C 0x7952 la cifra alta de (HL) al azar (R) y la baja xor 1
+C 0x795F con 0xE22C, solo con la dificultad de 8 en adelante
+C 0x796B cada 8 cuadros (IX+0E), un disparo desde x - 8 y una y al azar
+C 0x7988 el paso 0x10 menos; al llegar a 0, el bit 7
+C 0x799D IX+0E = lo que da p02:8C4A
+C 0x79A4 al crearla: 4 x 2 caracteres, dibujo 0x1D y cuenta 2
+C 0x79B9 paso 0: espera a que el jugador (0xE406) quede a la derecha
+C 0x79CC paso 1: cada 2 cuadros baja 8 hasta tocar algo (p01:7A91)
+C 0x79E3 al tocar: el alto - 1, el paso siguiente y el sonido 0x4C
+C 0x79EC al crearla: 4 x 4 caracteres, dibujo 0x1E
+C 0x79FF la cuenta IX+02 = IX+0E = el byte 0x7A15 + variante
+C 0x7A0E una de cada dos empieza bajando
+C 0x7A19 con la x en 0 o en 0xF0 o mas, nada; si no, su paso (tabla de detras)
+C 0x7A2F baja: cada IX+0E cuadros, 8 mas mientras no toque nada 0x20 mas abajo
+C 0x7A4E toca: el sonido 0x4D y el paso siguiente
+C 0x7A55 la espera IX+0F y el paso siguiente
+C 0x7A5E la espera: 0x28 (8 con la variante)
+C 0x7A6C sube: cada IX+0E cuadros 8 menos mientras no toque nada 8 por encima
+C 0x7A85 la espera y vuelta al paso 0
+C 0x7A91 el caracter del escenario en x + 8 y la y de L; acarreo si pasa de 0xE330
+C 0x7AEF los 9 disparos de 0xE470 (IY), cada uno con la rutina de su tipo
+C 0x7AF5 cada disparo, con su rutina
+C 0x7AF9 el siguiente (0x10)
+C 0x7B02 IY+00 = el tipo (0 libre); del 4 en adelante vuelven por p01:7B23
+C 0x7B29 IY+0C = A (IY+0D en el tipo 5)
+C 0x7B39 0xE434 = 0
+C 0x7B3E sin jugador (0xE400 a 0 o con el bit 7), nada
+C 0x7B43 el boton 1 recien pulsado dispara; mantenido, cada 15 cuadros (0xE434)
+C 0x7B59 las tres fichas que disparan: 0xE400, 0xE410 y 0xE420
+C 0x7B61 E' = 0, 0x20, 0x40: su sitio en la tabla de disparos
+C 0x7B64 cada ficha que dispara, con algo dentro
+C 0x7B6C la siguiente: 0x10 mas alla y su hueco de disparos 0x20 mas alla
+C 0x7B7A segun 0xE436: 1 p01:7CD6; 4 p01:7C74; los demas, lo normal
+C 0x7B97 con 0xE430, p01:7D47; con 0xE431, p01:7DB7
+C 0x7BA5 con 0xE432, p01:7DF5
+C 0x7BAC el jugador (0xE400) con 0xE436 = 2: p01:7BCC
+C 0x7BBC con 0xE436 = 8, o con 0xE433, p01:7EB2
+C 0x7BCC dentro de la pantalla (y < 0xA5, x < 0xE8) y con su hueco de 0xE4D0 libre:
+C 0x7BD8 su hueco de 0xE4D0 (E' / 2)
+C 0x7BE5 tipo 8, en y + 0x0C, dibujo 0x28, color 6, 0x10 y 0x0C x 0x0C
+C 0x7BE7 IY+01 = 0
+C 0x7BF0 el dibujo 0x28, el color 6 y 0x10
+C 0x7BF9 0x0C x 0x0C
+C 0x7C03 sin 0xE436, se acaba
+C 0x7C0A con IY+01 distinto de 1: si no toca el escenario 0x10 mas abajo, p01:7C4C
+C 0x7C1E mira las 12 fichas de 0xE500 (menos las del tipo 0x26 y sin el bit 1 de IX+10)
+C 0x7C24 cada ficha de 0xE500
+C 0x7C2B salvo las vacias y las del tipo 0x26
+C 0x7C2F y solo con el bit 1 de IX+10
+C 0x7C35 a menos de 0x10 en y: p03:A706
+C 0x7C42 la siguiente (0x40)
+C 0x7C4C IY+08 cuenta; al acabar, IY+01 = 1
+C 0x7C56 baja 2 hasta y = 0xA8 (si no, se acaba)
+C 0x7C63 con el scroll, la x 8 menos; al salirse, se acaba
+C 0x7C74 con 0xE436 = 4: un disparo del tipo 6 en el hueco de 0xE480
+C 0x7C81 en (y + 8, x) alineado a 8, la cifra de la y + 0x20 y 0x10 x 8
+C 0x7C9C y el sonido 0x07
+C 0x7C9F la y 6 menos (al pasar de 0, se acaba)
+C 0x7CA5 la y 6 menos
+C 0x7CAE la cifra alta de la y: el dibujo
+C 0x7CB3 cada 4 cuadros la x 8 menos y el largo IY+0A + 1 (o + 2)
+C 0x7CB6 cada 4 cuadros:
+C 0x7CC6 la x 8 menos (si no esta en 0) y el largo + 2
+C 0x7CD6 con 0xE436 = 1: un disparo del tipo 5 en 0xE470 desde (y, x + 0x10)
+C 0x7CF5 dibujo 0x1F, 0x10 x 0x10 y el sonido 0x05
+C 0x7D07 la x 8 mas (al salirse, se acaba); cada 4 cuadros crece IY+0A
+C 0x7D12 cada 4 cuadros:
+C 0x7D22 la y 8 menos (si no esta en 0) y el largo + 2
+C 0x7D28 el largo IY+0A + B
+C 0x7D2F sin pasar del borde: (y / 8 + largo) no llega a 0x17
+C 0x7D3D lo que se pase, fuera del largo
+C 0x7D47 con 0xE430 = 1 en 0xE470; con mas, en 0xE470 o 0xE480
+C 0x7D63 con 0xE436 = 4, o si el de 0xE480 esta libre
+C 0x7D77 un disparo del tipo 1 en (y + 8, x + 8) y el de su personaje (tabla de detras)
+C 0x7DA1 la x 0x0C mas (al salirse, se acaba)
+C 0x7DAD 0xE435 = 1
+C 0x7DB1 0xE435 = 0
+C 0x7DB7 sin 0xE435 y con el hueco de 0xE480: un disparo del tipo 2
+C 0x7DCC dibujo 0x18, color 5, 8 x 2 y el sonido 0x03
+C 0x7DDE en diagonal: la y 6 menos y la x 6 mas
+C 0x7DF5 con 0xE432: un disparo del tipo 4 en 0xE470 que se queda con IX (su ficha)
+C 0x7DFC IY+00 = 4 e IY+01 = 0
+C 0x7E01 en (y + 8, x + 0x10) alineado a 8
+C 0x7E11 IY+08/09 = la ficha que lo dispara (IX)
+C 0x7E1B dibujo 0x0F (0x1C si 0xE432 no es 1) y el sonido 0x04
+C 0x7E2F el disparo se acaba
+C 0x7E34 segun IY+01: 0 sigue a su ficha (IY+08/09), 1 p01:7E89, mas p01:7E98
+C 0x7E3F IX = la ficha que lo disparo (IY+08/09)
+C 0x7E48 su posicion: (y + 8, x + 0x10); si la x pasa de 0xF8, se acaba
+C 0x7E5A HL = IY+06
+C 0x7E5E las 4 cuentas de IY+06: cada una sube y la de detras baja; al acabar, el paso siguiente
+C 0x7E60 la cuenta sube y la de al lado baja
+C 0x7E65 hasta 4 veces
+C 0x7E6D el largo IY+0A no pasa del borde derecho
+C 0x7E73 HL = 0 - 8 x largo - x
+C 0x7E79 lo que se pasa, en columnas
+C 0x7E80 fuera del largo
+C 0x7E89 la x 0x20 mas; con el largo a 0 se acaba
+C 0x7E98 la x 0x20 mas y el largo 5 menos
+C 0x7EA9 la x 0x20 mas
+C 0x7EB2 con 0xE436 = 8, BC = 0x5005; si no 0x1C0A
+C 0x7EBF E = 0 con 0xE433 = 1, 1 si no
+C 0x7EC8 dentro de la pantalla y con su hueco de 0xE4D0 libre: un disparo del tipo 3
+C 0x7ED4 su hueco de 0xE4D0 (E' / 2)
+C 0x7EE1 IY+00 = 3 e IY+01 = E
+C 0x7EE5 en (y + 8, x + 8)
+C 0x7EEB dibujo B, color C; IY+08 = 1 con 0xE436 = 8
+C 0x7EFD IY+08 = A
+C 0x7F01 8 x 2
+C 0x7F07 con IY+09 distinto de 0, p01:7FB7
+C 0x7F0E mira el escenario debajo, a la derecha y en diagonal (p01:7FB0)
+C 0x7F3F alineado a 8 y p01:7F85
+C 0x7F50 dibujo 0x1C; DE = 0x100 (0x80 con el bit 0 de IY+01)
+C 0x7F62 baja: la y + 4 (6 con el bit 0)
+C 0x7F7C hasta y = 0xA8
+C 0x7F85 el dibujo 0x1C o 0x20 cada 2 cuadros
+C 0x7F9E avanza: la x + 4 (6 con el bit 0); al salirse, se acaba
+C 0x7FB0 C = 0xE330 y p02:82C3
+C 0x7FB7 en diagonal: la y y la x 6 mas
+C 0x7FD0 Z si la ficha esta dentro (y < 0xA6, x < 0xD9) y su hueco (HL + E') esta libre
+C 0x7FDE HL + E': el hueco de esta ficha
+C 0x7FE6 IY+03 = la y + D y IY+05 = la x + E
+C 0x7FED IY+05 = la x de IX + E
+C 0x7FF5 el byte de detras: los bits 1-2 de la y + D
+C 0x7FF8 los bits 1-2 de la y + D, en el byte siguiente
 # --- fin de lo escrito a mano ---
 # --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
 D 0x6095 0x60A3 tabla_6095  7 destinos del despachador p00:408F (call en p01:6092, el indice en A): B077, B274, B3FE, B74C, B932, BBE7, BE16; lo leen p01:6092 (14 bytes)
@@ -528,6 +753,10 @@ C 0x6DE7 byte_de_hl: A = el byte HL + A
 C 0x6E3C lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x6EBD lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x6ECF hl_mas_a: HL = HL + A
+C 0x6EEA lee el tipo de la ficha (0: libre)
+C 0x6F2B guarda la x de la ficha
+C 0x6F3E el tipo de la ficha (0: libre) = 0x00
+C 0x6F5E lee la x de la ficha
 C 0x6F72 lee la cuenta de cuadros del juego
 C 0x6F80 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x6F87 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
@@ -541,37 +770,242 @@ C 0x7132 lee la cuenta de cuadros del juego
 C 0x7145 lee la posicion del scroll (16 bits)
 C 0x7152 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x7177 hl_mas_a: HL = HL + A
+C 0x71AE el ancho de la ficha en caracteres = 0x04
+C 0x71B2 el alto de la ficha en caracteres = 0x03
+C 0x71B6 una cuenta de cuadros de la ficha = 0x30
+C 0x71BE lee la variante de la ficha (0xF011 al crearla)
+C 0x71C3 el dibujo de la ficha (p00:5BB0) = 0x02
+C 0x71CE lee el paso de la ficha
+C 0x71D4 baja una cuenta de cuadros de la ficha
+C 0x71D8 una cuenta de cuadros de la ficha = 0x30
+C 0x71DC sube el dibujo de la ficha (p00:5BB0)
+C 0x71E7 guarda el paso de la ficha
+C 0x71F0 una cuenta de cuadros de la ficha = 0x30
+C 0x71F4 baja el dibujo de la ficha (p00:5BB0)
+C 0x720C lee la variante de la ficha (0xF011 al crearla)
+C 0x7219 le suma la y de la ficha
+C 0x722A guarda una cuenta de cuadros de la ficha
+C 0x722D guarda otra cuenta de la ficha
+C 0x7230 guarda el ancho de la ficha en caracteres
+C 0x7233 guarda el alto de la ficha en caracteres
+C 0x7240 guarda el dibujo de la ficha (p00:5BB0)
+C 0x7247 lee el tipo de la ficha (0: libre)
+C 0x725C le suma otra cuenta de la ficha
+C 0x725F guarda una cuenta de cuadros de la ficha
+C 0x7269 lee una cuenta de cuadros de la ficha
+C 0x7275 el paso de la ficha = 0x02
+C 0x7286 otra cuenta de la ficha = 0x10
+C 0x7294 lee la variante de la ficha (0xF011 al crearla)
 C 0x7297 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x72A6 guarda la y de la ficha
+C 0x72AC le suma otra cuenta de la ficha
+C 0x72AF guarda el alto de la ficha en caracteres
+C 0x72B7 guarda la x de la ficha
+C 0x72BD le suma otra cuenta de la ficha
+C 0x72C0 guarda el ancho de la ficha en caracteres
+C 0x72C8 otra cuenta de la ficha = 0x02
+C 0x72CC baja el paso de la ficha
 C 0x72CF sonido_10: pide el sonido 0x10
+C 0x72D7 guarda una cuenta de cuadros de la ficha
+C 0x72DC lee la variante de la ficha (0xF011 al crearla)
 C 0x72DF despacha: salta a la entrada A de la tabla que va detras del call
+C 0x72EF guarda la y de la ficha
+C 0x72F7 guarda el alto de la ficha en caracteres
+C 0x7300 guarda la x de la ficha
+C 0x7308 guarda el ancho de la ficha en caracteres
+C 0x7319 lee la variante de la ficha (0xF011 al crearla)
 C 0x731C despacha: salta a la entrada A de la tabla que va detras del call
+C 0x732A lee la x de la ficha
+C 0x733E lee la x de la ficha
+C 0x7341 lee el alto de la ficha en caracteres
+C 0x7350 lee la x de la ficha
+C 0x7353 lee el ancho de la ficha en caracteres
+C 0x736E lee la y de la ficha
+C 0x7371 lee el alto de la ficha en caracteres
+C 0x7374 lee la x de la ficha
+C 0x738A lee la y de la ficha
+C 0x739D el ancho de la ficha en caracteres = 0x08
+C 0x73A1 el alto de la ficha en caracteres = 0x01
+C 0x73A5 el dibujo de la ficha (p00:5BB0) = 0x0C
+C 0x73A9 lee la variante de la ficha (0xF011 al crearla)
+C 0x73AE el dibujo de la ficha (p00:5BB0) = 0x0E
 C 0x73B8 sonido_14: pide el sonido 0x14
+C 0x73CC baja una cuenta de cuadros de la ficha
+C 0x73D0 una cuenta de cuadros de la ficha = 0x04
+C 0x73D4 lee la y de la ficha
+C 0x73D9 guarda la y de la ficha
+C 0x73DC sube el alto de la ficha en caracteres
+C 0x73DF lee el alto de la ficha en caracteres
+C 0x73E9 sube el paso de la ficha
+C 0x73EC una cuenta de cuadros de la ficha = 0x11
+C 0x73F5 una cuenta de cuadros de la ficha = 0x04
+C 0x73F9 baja el dibujo de la ficha (p00:5BB0)
+C 0x73FC sube el alto de la ficha en caracteres
+C 0x73FF lee el alto de la ficha en caracteres
+C 0x7410 baja una cuenta de cuadros de la ficha
+C 0x7413 lee una cuenta de cuadros de la ficha
+C 0x7423 compara con la x de la ficha
+C 0x742D lee la variante de la ficha (0xF011 al crearla)
+C 0x7437 lee el alto de la ficha en caracteres
+C 0x743E le suma la y de la ficha
+C 0x744D una cuenta de cuadros de la ficha = 0x04
+C 0x7451 sube el paso de la ficha
+C 0x7454 el dibujo de la ficha (p00:5BB0) = 0x07
+C 0x7458 lee la variante de la ficha (0xF011 al crearla)
+C 0x745D el dibujo de la ficha (p00:5BB0) = 0x0E
+C 0x7468 baja una cuenta de cuadros de la ficha
+C 0x746C una cuenta de cuadros de la ficha = 0x04
+C 0x7470 lee la y de la ficha
+C 0x7475 guarda la y de la ficha
+C 0x7478 baja el alto de la ficha en caracteres
+C 0x747B lee el alto de la ficha en caracteres
 C 0x7484 sonido_14: pide el sonido 0x14
+C 0x748B una cuenta de cuadros de la ficha = 0x04
+C 0x748F sube el dibujo de la ficha (p00:5BB0)
+C 0x7492 baja el alto de la ficha en caracteres
+C 0x7495 lee el alto de la ficha en caracteres
+C 0x74A2 lee la variante de la ficha (0xF011 al crearla)
+C 0x74AC lee el dibujo de la ficha (p00:5BB0)
+C 0x74B0 guarda el dibujo de la ficha (p00:5BB0)
+C 0x74BB el ancho de la ficha en caracteres = 0x03
+C 0x74BF el alto de la ficha en caracteres = 0x03
+C 0x74C3 el dibujo de la ficha (p00:5BB0) = 0x0F
+C 0x74CB una cuenta de cuadros de la ficha = 0x20
 C 0x74D2 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
+C 0x74E8 lee el dibujo de la ficha (p00:5BB0)
 C 0x74F0 hl_mas_a: HL = HL + A
 C 0x7501 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x751D lee la cuenta de cuadros del juego
+C 0x7528 guarda el dibujo de la ficha (p00:5BB0)
+C 0x7530 el dibujo de la ficha (p00:5BB0) = 0x0F
+C 0x7534 sube el paso de la ficha
+C 0x753C una cuenta de cuadros de la ficha = 0x08
+C 0x7540 sube el dibujo de la ficha (p00:5BB0)
+C 0x7543 lee el dibujo de la ficha (p00:5BB0)
+C 0x754C una cuenta de cuadros de la ficha = 0x10
+C 0x7550 otra cuenta de la ficha = 0x40
+C 0x7561 lee el dibujo de la ficha (p00:5BB0)
+C 0x7566 guarda el dibujo de la ficha (p00:5BB0)
+C 0x7570 baja otra cuenta de la ficha
+C 0x7574 otra cuenta de la ficha = 0x02
+C 0x7578 lee la x de la ficha
+C 0x757C guarda la x de la ficha
+C 0x7584 lee el paso de la ficha
+C 0x758E otra cuenta de la ficha = 0x20
 C 0x759B apunta a las 8 fichas de 0x10 bytes que se pintan en el escenario
+C 0x75B6 sube el paso de la ficha
+C 0x75B9 otra cuenta de la ficha = 0x06
+C 0x75C1 baja otra cuenta de la ficha
+C 0x75C5 otra cuenta de la ficha = 0x06
+C 0x75C9 sube el paso de la ficha
+C 0x75D0 lee el paso de la ficha
+C 0x75D6 el paso de la ficha = 0x06
+C 0x75DA otra cuenta de la ficha = 0x20
+C 0x75E6 lee la y de la ficha
+C 0x75EC lee la x de la ficha
+C 0x760C baja otra cuenta de la ficha
+C 0x7610 sube el paso de la ficha
+C 0x7613 otra cuenta de la ficha = 0x04
+C 0x761C el alto de la ficha en caracteres = 0x02
+C 0x7620 el ancho de la ficha en caracteres = 0x01
+C 0x7632 guarda una cuenta de cuadros de la ficha
+C 0x764A lee la y de la ficha
+C 0x7655 guarda la y de la ficha
+C 0x7658 lee el alto de la ficha en caracteres
+C 0x765C guarda el alto de la ficha en caracteres
+C 0x7673 el dibujo de la ficha (p00:5BB0) = 0x04
+C 0x7677 el alto de la ficha en caracteres = 0x02
+C 0x767B el ancho de la ficha en caracteres = 0x04
+C 0x7683 una cuenta de cuadros de la ficha = 0x06
+C 0x769D lee el dibujo de la ficha (p00:5BB0)
+C 0x76A2 guarda el dibujo de la ficha (p00:5BB0)
+C 0x76AB guarda otra cuenta de la ficha
+C 0x76B5 el alto de la ficha en caracteres = 0x01
+C 0x76B9 lee la variante de la ficha (0xF011 al crearla)
 C 0x76BF byte_de_hl: A = el byte HL + A
+C 0x76C2 guarda el dibujo de la ficha (p00:5BB0)
+C 0x76C8 guarda una cuenta de cuadros de la ficha
+C 0x76EA lee la variante de la ficha (0xF011 al crearla)
+C 0x76FA guarda una cuenta de cuadros de la ficha
+C 0x7714 guarda la x de la ficha
+C 0x771D sube el alto de la ficha en caracteres
+C 0x7723 guarda la y de la ficha
+C 0x7732 le suma la y de la ficha
+C 0x7749 lee la y de la ficha
+C 0x774E guarda la y de la ficha
 C 0x775F despacha: salta a la entrada A de la tabla que va detras del call
+C 0x7777 guarda una cuenta de cuadros de la ficha
+C 0x777A lee la variante de la ficha (0xF011 al crearla)
+C 0x7794 guarda la x de la ficha
+C 0x77A8 lee la variante de la ficha (0xF011 al crearla)
 C 0x77AB palabra_de_hl: DE = la palabra HL + 2 x A
+C 0x77AE sube otra cuenta de la ficha
+C 0x77B1 lee otra cuenta de la ficha
+C 0x77B9 guarda el dibujo de la ficha (p00:5BB0)
 C 0x77ED lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
-C 0x78F5 sonido_4B: pide el sonido 0x4B
-C 0x790B lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
+C 0x77FA sube el paso de la ficha
+C 0x7816 baja el paso de la ficha
+C 0x7836 guarda otra cuenta de la ficha
+C 0x7839 guarda la variante de la ficha (0xF011 al crearla)
+C 0x7840 el dibujo de la ficha (p00:5BB0) = 0x19
+C 0x784C el alto de la ficha en caracteres = 0x0D
+C 0x7850 el paso de la ficha = 0x80
+C 0x78A3 sube el paso de la ficha
+C 0x78AC guarda el tipo de la ficha (0: libre)
+C 0x78BA guarda la variante de la ficha (0xF011 al crearla)
+C 0x78C1 sube el paso de la ficha
+C 0x78D8 lee la y de la ficha
+C 0x78DD lee la x de la ficha
+C 0x78FD guarda la variante de la ficha (0xF011 al crearla)
+C 0x7903 lee el paso de la ficha
+C 0x7908 guarda el paso de la ficha
+C 0x791D mira el bit 0 de la variante de la ficha (0xF011 al crearla)
+C 0x7921 lee la y de la ficha
+C 0x7932 guarda la y de la ficha
+C 0x793B guarda la variante de la ficha (0xF011 al crearla)
 C 0x7965 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
+C 0x796F una cuenta de cuadros de la ficha = 0x08
+C 0x7973 lee la x de la ficha
+C 0x7981 le suma la y de la ficha
+C 0x798D guarda el paso de la ficha
+C 0x7993 lee el paso de la ficha
+C 0x799A guarda el paso de la ficha
+C 0x79A0 guarda una cuenta de cuadros de la ficha
+C 0x79A8 el ancho de la ficha en caracteres = 0x04
+C 0x79AC el alto de la ficha en caracteres = 0x02
+C 0x79B4 el dibujo de la ficha (p00:5BB0) = 0x1D
+C 0x79C4 compara con la x de la ficha
+C 0x79C8 sube el paso de la ficha
+C 0x79D4 lee la y de la ficha
+C 0x79D9 guarda la y de la ficha
 C 0x79E9 sonido_4C: pide el sonido 0x4C
+C 0x79F0 el ancho de la ficha en caracteres = 0x04
+C 0x79F4 el alto de la ficha en caracteres = 0x04
+C 0x79F8 el dibujo de la ficha (p00:5BB0) = 0x1E
 C 0x7A05 byte_de_hl: A = el byte HL + A
+C 0x7A0B guarda una cuenta de cuadros de la ficha
+C 0x7A21 lee el paso de la ficha
 C 0x7A24 despacha: salta a la entrada A de la tabla que va detras del call
-C 0x7A4E sonido_4D: pide el sonido 0x4D
+C 0x7A33 lee una cuenta de cuadros de la ficha
+C 0x7A39 lee la y de la ficha
+C 0x7A46 lee la y de la ficha
+C 0x7A4A guarda la y de la ficha
+C 0x7A51 sube el paso de la ficha
+C 0x7A68 guarda otra cuenta de la ficha
+C 0x7A70 lee una cuenta de cuadros de la ficha
+C 0x7A76 lee la y de la ficha
+C 0x7A8C el paso de la ficha = 0x00
 C 0x7B10 despacha: salta a la entrada A de la tabla que va detras del call
-C 0x7B43 lee los mandos recien pulsados
+C 0x7B3A guarda los cuadros con el boton 1 pulsado (a 0x0F dispara otra vez)
 C 0x7B4A lee los mandos (el joystick 1 y las filas 4 y 8 del teclado)
-C 0x7C1E apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
-C 0x7C9C sonido_07: pide el sonido 0x07
+C 0x7B51 apunta a los cuadros con el boton 1 pulsado (a 0x0F dispara otra vez)
+C 0x7B5C apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+C 0x7BAF apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0x7D04 sonido_05: pide el sonido 0x05
+C 0x7D4A apunta a los disparos del jugador (9 fichas de 0x10, IY)
+C 0x7D5B apunta a los disparos del jugador (9 fichas de 0x10, IY)
 C 0x7D91 lee el personaje (de 0 a 4; se elige en p01:64C7)
 C 0x7D94 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x7DDB sonido_03: pide el sonido 0x03
 C 0x7E2C sonido_04: pide el sonido 0x04
-C 0x7F85 lee la cuenta de cuadros del juego
 # --- fin de las anotaciones de anota.py ---

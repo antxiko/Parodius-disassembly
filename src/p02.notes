@@ -57,25 +57,35 @@ F 0x9FFC 16
 # --- fin de los bloques de bloques.py ---
 
 # --- ANOTACIONES AUTOMATICAS (seccion que reescribe tools/anota.py; no editar a mano) ---
+C 0x8002 apunta a los disparos del jugador (9 fichas de 0x10, IY)
+C 0x8049 apunta a los disparos del jugador (9 fichas de 0x10, IY)
 C 0x8064 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x80AE apunta a los disparos del jugador (9 fichas de 0x10, IY)
 C 0x80C9 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x8113 apunta a los disparos del jugador (9 fichas de 0x10, IY)
 C 0x812B despacha: salta a la entrada A de la tabla que va detras del call
+C 0x8178 apunta a los disparos del jugador (9 fichas de 0x10, IY)
+C 0x8194 apunta a los disparos del jugador (9 fichas de 0x10, IY)
 C 0x81AC despacha: salta a la entrada A de la tabla que va detras del call
 C 0x81E1 sonido_27: pide el sonido 0x27
 C 0x8204 sonido_27: pide el sonido 0x27
 C 0x828E de_mas_a: DE = DE + A
 C 0x82B4 de_mas_a: DE = DE + A
+C 0x82EB lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0x8326 lee la fase (de 1 a 9)
 C 0x833B sonido_2C: pide el sonido 0x2C
 C 0x8340 lee la fase (de 1 a 9)
 C 0x834B lee la posicion del scroll (16 bits)
+C 0x83A8 lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0x83FE sonido_06: pide el sonido 0x06
 C 0x8457 de_mas_a: DE = DE + A
 C 0x8461 de_mas_a: DE = DE + A
 C 0x848B lee la fase (de 1 a 9)
 C 0x8491 lee la posicion del scroll (16 bits)
+C 0x84A4 apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0x84BA lee el personaje (de 0 a 4; se elige en p01:64C7)
 C 0x84BE hl_mas_a: HL = HL + A
+C 0x84F6 lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0x84FB lee los mandos (el joystick 1 y las filas 4 y 8 del teclado)
 C 0x853E lee la fase (de 1 a 9)
 C 0x8546 lee la posicion del scroll (16 bits)
@@ -86,19 +96,33 @@ C 0x858B sonido_09: pide el sonido 0x09
 C 0x85A4 sonido_09: pide el sonido 0x09
 C 0x85BE sonido_09: pide el sonido 0x09
 C 0x85C8 lee los mandos (el joystick 1 y las filas 4 y 8 del teclado)
+C 0x85D2 lee la segunda ficha que dispara como el jugador
+C 0x85E7 lee la tercera ficha que dispara como el jugador
 C 0x8603 hl_mas_a: HL = HL + A
+C 0x8613 apunta a la segunda ficha que dispara como el jugador
+C 0x861A apunta a la tercera ficha que dispara como el jugador
+C 0x8651 lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0x8659 lee la cuenta de cuadros del juego
 C 0x866D lee el personaje (de 0 a 4; se elige en p01:64C7)
 C 0x8681 hl_mas_a: HL = HL + A
+C 0x86A1 apunta a la segunda ficha que dispara como el jugador
+C 0x86A8 apunta a la tercera ficha que dispara como el jugador
 C 0x86CA apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
+C 0x86DA lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0x86E1 lee el personaje (de 0 a 4; se elige en p01:64C7)
+C 0x86FE apunta a la segunda ficha que dispara como el jugador
+C 0x8704 apunta a la tercera ficha que dispara como el jugador
 C 0x8718 lee la cuenta de cuadros del juego
+C 0x8732 apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+C 0x873E guarda la segunda ficha que dispara como el jugador
+C 0x8741 guarda la tercera ficha que dispara como el jugador
 C 0x8752 lee el personaje (de 0 a 4; se elige en p01:64C7)
 C 0x8762 orden_80: la orden 0x80 al motor (p04:619D)
 C 0x8765 sonido_0A: pide el sonido 0x0A
 C 0x8768 lee la fase (de 1 a 9)
 C 0x876C despacha: salta a la entrada A de la tabla que va detras del call
 C 0x87BF byte_de_hl: A = el byte HL + A
+C 0x8937 lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0x894D apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0x8991 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x8A2F lee la cuenta de cuadros del juego
@@ -115,6 +139,9 @@ C 0x8CFA menos_de: DE = -DE
 C 0x8DC2 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0x8DFF hl_mas_a: HL = HL + A
 C 0x8E06 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+C 0x8E0D mira el bit 0 de las marcas (bit 7: se ve; bit 0: va al escenario)
+C 0x8E19 lee la x
+C 0x8E21 lee la y
 C 0x8E3B de_mas_a: DE = DE + A
 C 0x8E50 apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
 C 0x8E7C apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)

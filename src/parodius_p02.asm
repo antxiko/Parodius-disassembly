@@ -32,7 +32,7 @@ l8945h:	equ 0x08945
 L_8000:
 	djnz $-19		;8000
 L_8002:
-	ld hl,0e470h		;8002
+	ld hl,0e470h		;8002   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
 	exx			;8005
 	ld bc,00906h		;8006
 L_8009:
@@ -88,7 +88,7 @@ L_8043:
 	jr z,L_8034		;8046
 	ret			;8048
 L_8049:
-	ld ix,0e470h		;8049
+	ld ix,0e470h		;8049   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
 	ld de,0ec00h		;804d
 	ld b,006h		;8050
 L_8052:
@@ -153,7 +153,7 @@ L_809E:
 	ld (ix+00fh),h		;80aa
 	ret			;80ad
 L_80AE:
-	ld ix,0e470h		;80ae
+	ld ix,0e470h		;80ae   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
 	ld de,0ec00h		;80b2
 	ld b,006h		;80b5
 L_80B7:
@@ -220,7 +220,7 @@ L_8106:
 	ex de,hl			;8111
 	ret			;8112
 L_8113:
-	ld ix,0e470h		;8113
+	ld ix,0e470h		;8113   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
 	ld b,009h		;8117
 L_8119:
 	push bc			;8119
@@ -285,7 +285,7 @@ L_816F:
 L_8174:
 	ld a,(0e330h)		;8174
 	ld c,a			;8177
-	ld iy,0e470h		;8178
+	ld iy,0e470h		;8178   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
 	ld b,009h		;817c
 L_817E:
 	push bc			;817e
@@ -300,7 +300,7 @@ L_817E:
 L_8190:
 	ld a,(0e330h)		;8190
 	ld c,a			;8193
-	ld iy,0e470h		;8194
+	ld iy,0e470h		;8194   ; apunta a los disparos del jugador (9 fichas de 0x10, IY)
 	ld b,009h		;8198
 L_819A:
 	push bc			;819a
@@ -496,7 +496,7 @@ L_82E7:
 	ccf			;82e9
 	ret			;82ea
 L_82EB:
-	ld a,(0e400h)		;82eb
+	ld a,(0e400h)		;82eb   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	dec a			;82ee
 	ret m			;82ef
 	ld a,(0e330h)		;82f0
@@ -613,7 +613,7 @@ L_8387:
 	jr L_83B8		;83a3
 L_83A5:
 	call 04537h		;83a5
-	ld a,(0e400h)		;83a8
+	ld a,(0e400h)		;83a8   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	dec a			;83ab
 	jp p,L_83B1		;83ac
 	ld e,0e0h		;83af
@@ -771,7 +771,7 @@ L_849E:
 	ret			;84a0
 L_84A1:
 	ld hl,084d4h		;84a1
-	ld de,0e400h		;84a4
+	ld de,0e400h		;84a4   ; apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	ld bc,00010h		;84a7
 	ldir		;84aa
 	ld hl,084e4h		;84ac
@@ -809,7 +809,7 @@ L_84EA:
 	call L_864A		;84f0
 	jp L_86C0		;84f3
 L_84F6:
-	ld a,(0e400h)		;84f6
+	ld a,(0e400h)		;84f6   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	dec a			;84f9
 	ret m			;84fa
 	ld a,(0e209h)		;84fb   ; lee los mandos (el joystick 1 y las filas 4 y 8 del teclado)
@@ -933,7 +933,7 @@ L_85C8:
 	ret z			;85cd
 	ld hl,0e40eh		;85ce
 	inc (hl)			;85d1
-	ld a,(0e410h)		;85d2
+	ld a,(0e410h)		;85d2   ; lee la segunda ficha que dispara como el jugador
 	and a			;85d5
 	ret z			;85d6
 	ld hl,0e440h		;85d7
@@ -944,7 +944,7 @@ L_85C8:
 	inc hl			;85e4
 	inc hl			;85e5
 	ld (hl),b			;85e6
-	ld a,(0e420h)		;85e7
+	ld a,(0e420h)		;85e7   ; lee la tercera ficha que dispara como el jugador
 	and a			;85ea
 	ret z			;85eb
 	ld hl,0e450h		;85ec
@@ -973,11 +973,11 @@ L_85FD:
 	ret			;860f
 L_8610:
 	call 04537h		;8610
-	ld hl,0e410h		;8613
+	ld hl,0e410h		;8613   ; apunta a la segunda ficha que dispara como el jugador
 	ld a,(hl)			;8616
 	and a			;8617
 	jr z,L_862F		;8618
-	ld hl,0e420h		;861a
+	ld hl,0e420h		;861a   ; apunta a la tercera ficha que dispara como el jugador
 	ld a,(hl)			;861d
 	and a			;861e
 	ret nz			;861f
@@ -1016,7 +1016,7 @@ L_864A:
 	jr $+80		;864d
 L_864F:
 	ld c,000h		;864f
-	ld a,(0e400h)		;8651
+	ld a,(0e400h)		;8651   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	and a			;8654
 	ret z			;8655
 	jp m,L_8667		;8656
@@ -1069,9 +1069,9 @@ DATA_resto_8694:
 L_869D:
 	ld hl,0e40dh		;869d
 	inc (hl)			;86a0
-	ld ix,0e410h		;86a1
+	ld ix,0e410h		;86a1   ; apunta a la segunda ficha que dispara como el jugador
 	call L_86AC		;86a5
-	ld ix,0e420h		;86a8
+	ld ix,0e420h		;86a8   ; apunta a la tercera ficha que dispara como el jugador
 L_86AC:
 	ld a,(ix+000h)		;86ac
 	and a			;86af
@@ -1097,7 +1097,7 @@ L_86C5:
 	ld a,(0e436h)		;86d3
 	cp 005h		;86d6
 	jr z,L_86EE		;86d8
-	ld a,(0e400h)		;86da
+	ld a,(0e400h)		;86da   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	cp 002h		;86dd
 	jr nz,L_86EE		;86df
 	ld a,(0e24eh)		;86e1   ; lee el personaje (de 0 a 4; se elige en p01:64C7)
@@ -1124,9 +1124,9 @@ L_86EE:
 	ret			;86fa
 L_86FB:
 	ld hl,0eb08h		;86fb
-	ld de,0e410h		;86fe
+	ld de,0e410h		;86fe   ; apunta a la segunda ficha que dispara como el jugador
 	call L_8707		;8701
-	ld de,0e420h		;8704
+	ld de,0e420h		;8704   ; apunta a la tercera ficha que dispara como el jugador
 L_8707:
 	ld a,(de)			;8707
 	and a			;8708
@@ -1161,15 +1161,15 @@ L_872D:
 	ld a,(0e229h)		;872d
 	and a			;8730
 	ret nz			;8731
-	ld hl,0e400h		;8732
+	ld hl,0e400h		;8732   ; apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	ld a,(hl)			;8735
 	and a			;8736
 	ret m			;8737
 	ld (hl),0ffh		;8738
 	xor a			;873a
 	ld (0e407h),a		;873b
-	ld (0e410h),a		;873e
-	ld (0e420h),a		;8741
+	ld (0e410h),a		;873e   ; guarda la segunda ficha que dispara como el jugador
+	ld (0e420h),a		;8741   ; guarda la tercera ficha que dispara como el jugador
 	ld (0e40bh),a		;8744
 	ld (0e40ah),a		;8747
 	ld (0e274h),a		;874a
@@ -1444,7 +1444,7 @@ L_8932:
 	ld a,(0e342h)		;8932
 	and a			;8935
 	ret z			;8936
-	ld a,(0e400h)		;8937
+	ld a,(0e400h)		;8937   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	and a			;893a
 	ret m			;893b
 	xor a			;893c
@@ -2065,16 +2065,16 @@ L_8E06:
 	ld b,00ch		;8e0a
 L_8E0C:
 	push bc			;8e0c
-	bit 0,(ix+00bh)		;8e0d
+	bit 0,(ix+00bh)		;8e0d   ; mira el bit 0 de las marcas (bit 7: se ve; bit 0: va al escenario)
 	jr z,L_8E41		;8e11
 	ld a,(ix+000h)		;8e13
 	and a			;8e16
 	jr z,L_8E41		;8e17
-	ld a,(ix+006h)		;8e19
+	ld a,(ix+006h)		;8e19   ; lee la x
 	ld h,a			;8e1c
 	cp 0f8h		;8e1d
 	jr nc,L_8E41		;8e1f
-	ld l,(ix+004h)		;8e21
+	ld l,(ix+004h)		;8e21   ; lee la y
 	call 05168h		;8e24
 	ex de,hl			;8e27
 	ld bc,00202h		;8e28
