@@ -18,251 +18,531 @@ C 0xA0DD la velocidad de la tabla 0xA0F8 segun la y / 16
 C 0xA108 los dibujos 0xF8/0xFC cada 8 cuadros
 C 0xA11A sin la marca 1 de IX+10, sin acelerar, quieto y la aceleracion en y 0x80
 C 0xA12B paso 0: cada 8 cuadros el dibujo + 4 hasta 0xF4; luego acelera en y
+C 0xA12E en el paso 1, nada
+C 0xA130 cada 8 cuadros (IX+02)
 C 0xA14C hacia el jugador, con la y movida al azar
+C 0xA14F la y del jugador movida al azar (p03:A16C)
+C 0xA152 HL = (y, x) del jugador
 C 0xA157 la rapidez 0xA0 + 3 x dificultad
+C 0xA15F la velocidad hacia ese punto (p02:8C8F)
 C 0xA162 con 0xE22C, IX+0D = 1
 C 0xA16C A +- (azar & 0x9C) x 2, sin pasarse de 0 a 0xFF
 C 0xA16D D = (azar & 0x9C) x 2
 C 0xA175 con el bit 7 del azar, A - D (A + D si se pasa de 0)
 C 0xA17C sin el, A + D (A - D si se pasa de 0xFF)
 C 0xA181 con IX+0F a 0: la mitad de las veces (R) se libera
+C 0xA18E IX+0E = 0
 C 0xA192 IX+28 = 0x30 y hacia el jugador con rapidez 0x30
+C 0xA19E la velocidad hacia el jugador (p02:8F4B)
+C 0xA1A8 IX+09/0A e IX+07/08 = esa velocidad (p02:8CDE)
 C 0xA1AB en la mitad izquierda IX+0F = 2
 C 0xA1B7 IX+2B = 3 vueltas, IX+29 = 8
 C 0xA1BF la velocidad en x -0x600 (-0x400 con dificultad menor de 6)
+C 0xA1CB con IX+0F = 2, al reves (p00:517C)
+C 0xA1D4 IX+2D = D; la velocidad en x DE y en y 0
 C 0xA1DD sin IX+0F, p03:A26A; si no, anima y segun su paso:
+C 0xA1E7 segun IX+01: 1 gira (p03:A223), 2 p03:A28D
 C 0xA1F1 paso 0: al acabar IX+29, el paso 1 y el sentido de giro segun la y
 C 0xA207 IX+2A = el sentido de giro (+1 por encima de y = 0x58, -1 por debajo); IX+02 = 2
 C 0xA20E con IX+0F = 1, desde la direccion 8; si no, desde la 0 y el giro al reves
 C 0xA223 paso 1: gira de 1 en 1 (IX+2C, 16 posiciones)
 C 0xA231 cada 2 cuadros la direccion + IX+2A (de 0 a 15)
+C 0xA235 la direccion IX+2C + IX+2A
 C 0xA23D al llegar a B (8 con IX+0F = 1, 0 si no), la vuelta esta dada (p03:A24B)
 C 0xA240 la velocidad de la direccion IX+2C (p03:A29B)
+C 0xA243 B = 4: la rapidez
+C 0xA245 la velocidad de la direccion (p03:A29B)
+C 0xA248 a IX+09/0A e IX+07/08 (p02:8CDE)
 C 0xA24B dada la vuelta: otra vez recto y una vuelta menos (IX+2B)
+C 0xA24E la velocidad en x = IX+2D x 0x100, en y 0
+C 0xA256 IX+01 = 0 (recto) e IX+29 = 8
 C 0xA261 sin vueltas: el paso 2 y hacia el jugador con rapidez 0xC0
+C 0xA265 rapidez 0xC0
 C 0xA26A sin IX+0F: espera IX+0E y va hacia el jugador
+C 0xA26C su paso
+C 0xA27A rapidez 0xA0
 C 0xA27F mientras, cada IX+28 cuadros vuelve a mirar
+C 0xA284 IX+28 - 1; a 0, otra vez hacia el jugador (p03:A192)
 C 0xA28B cada 4 cuadros el dibujo xor 4
+C 0xA290 cada B + 1 cuadros
 C 0xA29B HL y DE = las dos componentes de la direccion A (tablas de 0xA2BA y 0xA2C2) x B
+C 0xA2A6 x B (sumando)
 C 0xA2E2 al crearlo: la animacion a 0; con IX+0F = 1, p03:A36F
 C 0xA2F0 acelera en y y en x (0x80; en y al reves por debajo de 0x40)
 C 0xA308 la velocidad en x: -(0x200 + azar)
 C 0xA31C guardada en IX+25/26
 C 0xA32C paso 1 no hace nada; si va hacia la izquierda, la x - (1 a 4) al azar
+C 0xA33A B = 1 a 4 al azar
+C 0xA346 al salirse por la izquierda, se libera
 C 0xA34C al llegar a x = 0x0C, p03:A36F
 C 0xA350 la aceleracion hacia IX+25/26
+C 0xA353 HL = IX+25/26
+C 0xA359 DE = la velocidad en x (p02:8CC1)
+C 0xA35C en positivo
+C 0xA361 al pasar de IX+25/26:
+C 0xA36C a la aceleracion en x (p02:8D0B): al reves
 C 0xA36F sin acelerar, el paso siguiente y hacia el jugador
+C 0xA373 el paso siguiente
+C 0xA37C HL = IX+25/26 (p02:9E33)
 C 0xA382 rapidez 0x60 + 2 x dificultad
 C 0xA38B la velocidad de la direccion IX+0F con rapidez 0x90 + 2 x dificultad
+C 0xA38D 0xE8D3 = 1
+C 0xA390 D = 1
 C 0xA39E del 0 al 5 hacia un lado, del 6 en adelante hacia el otro
 C 0xA3A2 del 0 al 5: 0xE8D9 = 0x28 - 8 x A y 0xE8D2 = 1
 C 0xA3AE del 6 en adelante: 0xE8D9 = 8 x (A - 6) + 8 y 0xE8D2 = 0
 C 0xA3B7 con p02:8F53 (la direccion en 0xE8D9)
+C 0xA3BB 0xE8D9 = C
+C 0xA3BE la direccion (p02:8F53)
+C 0xA3C5 la velocidad en x
+C 0xA3CC y en y
 C 0xA3CF sin moverse con su velocidad, -0x200 en y al azar, IX+02 de 0x20 a 0x3F
 C 0xA3E2 IX+0E = 0x60 + azar (0 a 0x1F)
 C 0xA3EC IX+02 = B + (R & C)
 C 0xA3F4 la mitad de las veces al reves
+C 0xA3FA IX+07/08 = DE (la velocidad en y)
 C 0xA3FD dispara (p03:A479) y su paso; vuelve por p03:A4A0
+C 0xA401 dispara (p03:A479)
+C 0xA404 su paso (IX+01)
 C 0xA412 paso 0: baja 8 cada dos cuadros hasta y = 0x50
+C 0xA415 cada dos cuadros
+C 0xA41F hasta y = 0x50
+C 0xA422 el paso siguiente
 C 0xA426 paso 1: a la derecha 8 cada dos cuadros hasta x = 0xF0
+C 0xA429 cada dos cuadros
+C 0xA433 hasta x = 0xF0
+C 0xA436 el paso siguiente, en marcha
 C 0xA43E paso 2: espera IX+02; entre 0x21 y 0x90 de y, si no, la velocidad en y al reves
+C 0xA441 a 0, quieto un rato
+C 0xA443 fuera de 0x21-0x90 en y, rebota (p02:8CF4)
 C 0xA44A una espera al azar de 0x20 a 0x3F y quieto
+C 0xA44D IX+02 = 0x20 + (R & 0x1F)
 C 0xA450 sin moverse con su velocidad y el paso siguiente
+C 0xA454 el paso siguiente
 C 0xA458 paso 3: al acabar la espera vuelve al 2 en marcha
+C 0xA460 IX+01 - 1
+C 0xA463 IX+02 = 0x20 + (R & 0x1F)
 C 0xA469 acarreo si sigue dentro: subiendo por debajo de 0x21, bajando por debajo de 0x90
+C 0xA470 subiendo (velocidad negativa): acarreo con y >= 0x21
+C 0xA476 bajando: acarreo con y < 0x90
 C 0xA479 del paso 2 en adelante, cada IX+0E cuadros:
+C 0xA47C del paso 2 en adelante
+C 0xA47F IX+0E baja
+C 0xA483 IX+0E otra vez (p03:A3E2)
 C 0xA486 una ficha del tipo 0x0D en (y - 0x10, x = 0xD0) y el sonido 0x10
+C 0xA48B E = (y - 0x10) & 0xF8
+C 0xA490 el tipo 0x0D de 0xE900 (p01:62DA)
 C 0xA4AC IX+02 = 0x0A e IX+10 = 1
 C 0xA4B5 el color; paso 1 p03:A4F5; paso 0 en la y de 0xE387
+C 0xA4B8 su paso (IX+01)
+C 0xA4BE paso 0: su y la de 0xE387
 C 0xA4C4 los dibujos de 0x80 a 0x90 de 4 en 4
-C 0xA4D2 al acabar IX+02, el paso 1 y la direccion hacia el jugador (0 arriba, 1 recto, 2 abajo)
+C 0xA4C9 hasta 0x90, luego otra vez 0x80
+C 0xA4D2 al acabar IX+02, el paso 1 y la direccion hacia el jugador (IX+0F: 0 mas abajo, 1 a menos de 0x18, 2 mas arriba)
+C 0xA4D6 el paso 1, IX+02 = 0xFF
+C 0xA4E3 B = 0 si el jugador esta mas abajo, 2 si mas arriba
+C 0xA4EB a menos de 0x18, B = 1
+C 0xA4F1 IX+0F = B
 C 0xA4F5 paso 1: la x 0x10 menos; al salirse se libera
+C 0xA4F8 x - 0x10
+C 0xA4FD al salirse, se libera
 C 0xA500 y la y y el dibujo de la tabla 0xA52D + 10 x direccion, por turno de 5
+C 0xA503 x 10
+C 0xA50E IX+02 + 1, de 0 a 4
+C 0xA520 la y + E
 C 0xA524 por debajo de 0xB0, se libera
+C 0xA526 por debajo de 0xB0, se libera
 C 0xA54B IX+1D = el color de p03:A552
 C 0xA552 el byte de 0xA55D + (cuadros & 15)
 C 0xA56D al crearlo: sin moverse solo, -0x400 en y al azar, IX+02 de 0x40 a 0x5F
 C 0xA580 IX+0E = 0x10 + azar (0 a 0x1F)
 C 0xA58A su paso (tabla de detras); vuelve por p03:A49C
+C 0xA58E su paso (IX+01)
 C 0xA5A0 paso 0: espera 0x10 y se para; mientras, dispara y rebota en y
+C 0xA5AF fuera de 0x21-0x90 en y, rebota (p02:8CF4)
 C 0xA5B6 paso 1: al acabar la espera, hacia la izquierda (-0x1000)
 C 0xA5BD sin velocidad en y, el paso siguiente y en marcha
 C 0xA5CB paso 2: al llegar a x = 0x10, hacia la derecha (0x1000)
 C 0xA5D6 paso 3: al llegar a x = 0xF0, vuelve al paso 2 parado
+C 0xA5DC IX+01 = 2
+C 0xA5E4 y como al crearlo
 C 0xA5F3 cada IX+0E cuadros: una ficha del tipo 0x1C en (y, x - 8) y el sonido 0x52
 C 0xA60D al crearlo: como p03:A56D
 C 0xA620 IX+0E = 0x50 + azar
 C 0xA62A dispara (p03:A65E) y su paso; vuelve por p03:A498
+C 0xA631 su paso (IX+01)
 C 0xA63F paso 0: espera 0x40 y se para
+C 0xA64B fuera de 0x21-0x90 en y, rebota (p02:8CF4)
 C 0xA652 paso 1: al acabar, otra vez en marcha
+C 0xA656 IX+01 - 1
 C 0xA65E del paso 2 en adelante, cada IX+0E cuadros: 4 fichas del tipo 0x0E en x = 0xE0
+C 0xA664 cada IX+0E cuadros
+C 0xA66B B = 0 a 3
+C 0xA66E en x = 0xE0 y su y
+C 0xA673 una ficha del tipo 0x0E de 0xE900 (p01:62DA)
+C 0xA679 las 4
 C 0xA67F y el sonido 0x10
 C 0xA682 los disparos del jugador contra los enemigos: los 12 de 0xE500, C = 0x10
+C 0xA686 B = 12 fichas, C = 0x10
 C 0xA68A solo los que se pueden tocar (bit 1 de IX+10)
+C 0xA68E las que no, la siguiente
 C 0xA690 contra cada disparo (IY)
+C 0xA697 los 9 disparos
 C 0xA699 cada disparo en uso (IY): acarreo si le da
+C 0xA6A0 le dio: la ficha siguiente
 C 0xA6A2 el siguiente (0x10 bytes)
 C 0xA6A6 la ficha siguiente (0x40 bytes)
+C 0xA6A9 0x40 bytes
 C 0xA6AF por encima: a menos de 0x10; por debajo, a menos del alto del disparo (IY+0D)
+C 0xA6B2 la y menos la del disparo
+C 0xA6B8 con el disparo mas abajo, a menos de C
+C 0xA6C0 con el disparo mas arriba, a menos de su alto (IY+0D)
 C 0xA6C4 por la izquierda: a menos de 0x10; por la derecha, del ancho (IY+0C)
+C 0xA6C7 la x menos la del disparo
+C 0xA6CD con el disparo a la derecha, a menos de C
+C 0xA6D4 a la izquierda, a menos de su ancho (IY+0C)
 C 0xA6D8 le da: acarreo
+C 0xA6DB acarreo: le dio
 C 0xA6DD los disparos de tipo 1 a 3 se acaban; los demas siguen
 C 0xA6E8 el tipo 0x26 va a p03:AABC; con el bit 4 de IX+10, solo se acaba el disparo
 C 0xA6F6 un golpe menos (IX+0D); los tipos 0x2A-0x2C suenan (0x0B) en cada golpe
+C 0xA6F9 sin golpes, p03:A706
 C 0xA706 sin golpes: los puntos (0x0001, o 0x0100 los tipos 0x2A-0x2C)
+C 0xA715 los puntos (p00:5053)
 C 0xA718 el tipo 0x12: p03:A73E; los 0x2A-0x2C: p03:A74F
 C 0xA725 a veces dispara al morir, el sonido de su clase, el grupo y una explosion (tipo 0x0F)
+C 0xA728 el sonido de su clase (p03:A78C)
+C 0xA72B su grupo (p03:A7AB)
+C 0xA72F se libera
+C 0xA733 una ficha del tipo 0x0F en su sitio
 C 0xA73E el tipo 0x12 deja un 0x15 con IX+2A
 C 0xA74F los 0x2A-0x2C: algo en su sitio (p03:A8CA) y el sonido 0x0C
+C 0xA752 la y - 8 (como poco 0)
+C 0xA758 la x, como mucho 0xE0
+C 0xA765 se libera
 C 0xA76B el disparo se acaba y el sonido 0x27
 C 0xA772 tras acabar la fase 6 y con la dificultad de 0x0C en adelante, una de cada 4 veces dispara al morir
+C 0xA783 dispara desde su sitio (p02:8EDC)
 C 0xA78C el sonido segun los bits 4-5 del primer byte de su plantilla (0x18, 0x19, 0x29 o 0x1A)
+C 0xA790 HL = 0x8D11 + 4 x tipo (su plantilla)
 C 0xA7AB del grupo: si era el ultimo, C + 1 (lo da el grupo entero)
 C 0xA7B3 C = 0; sin grupo (IX+15), nada
 C 0xA7B5 su grupo (IX+16) en 0xE390 (p01:6CBC); sin el, nada
 C 0xA7BC uno menos en su cuenta (el byte 3); al llegar a 0, el grupo se borra y C = 1
 C 0xA7C7 los disparos del jugador contra las fichas de 0xE900 (con 0xE340 a 0 o 2)
+C 0xA7CB solo con 0xE340 a 0 o 2
+C 0xA7D0 las 8 fichas de 0xE900 (0x10 bytes cada una)
+C 0xA7DA las que estan en uso
+C 0xA7E4 contra los 9 disparos (0x10 bytes cada uno)
 C 0xA7E6 cada disparo en uso (IY): acarreo si le da
+C 0xA7ED le dio: la ficha siguiente
 C 0xA7EF el siguiente (0x10 bytes)
+C 0xA7F3 la ficha siguiente
 C 0xA7FC con IX+0D negativo no se toca; 0: el rectangulo del ancho y alto de la ficha
+C 0xA801 con 0, el ancho y alto de la ficha (p03:A844)
 C 0xA803 si no, el rectangulo de la tabla 0xAD04 + 4 x IX+0D
+C 0xA80B la fila de la tabla, en 0xF000
 C 0xA80E la y + el desplazamiento contra la del disparo
+C 0xA811 la y + el primer byte, menos la del disparo
+C 0xA818 con el disparo mas abajo, a menos del tercer byte
+C 0xA821 fuera
+C 0xA822 con el disparo mas arriba, a menos de su alto (IY+0D)
 C 0xA826 y la x
 C 0xA82A la x + el segundo byte de la tabla (0xF000) contra la del disparo
+C 0xA82E menos la x del disparo
 C 0xA834 con el disparo a la derecha, a menos del cuarto byte: le da
+C 0xA83D con el disparo a la izquierda, a menos de su ancho (IY+0C): le da
 C 0xA844 con el ancho (IX+09) y el alto (IX+0A) de la ficha, en caracteres x 8
 C 0xA847 la y contra la del disparo
 C 0xA84D con el disparo mas abajo, a menos de su alto (IX+0A) x 8
+C 0xA850 C = el alto (IX+0A) x 8
 C 0xA85A dentro: la x
+C 0xA85E con el disparo mas arriba, a menos de su alto (IY+0D)
 C 0xA862 la x contra la del disparo
 C 0xA86B con el disparo a la derecha, a menos de su ancho (IX+09) x 8: le da
+C 0xA86D C = el ancho (IX+09) x 8
+C 0xA87B con el disparo a la izquierda, a menos de su ancho (IY+0C)
 C 0xA87F le da: acarreo
+C 0xA882 acarreo: le dio
 C 0xA884 el disparo de tipo 1 a 3 se acaba
+C 0xA887 los de tipo 4 en adelante siguen
 C 0xA88F un golpe menos (IX+08); al acabar: 0x0010 puntos y el sonido 0x1A
+C 0xA893 0x0010 puntos
 C 0xA89C la ficha se libera y deja algo en su sitio
+C 0xA89F E = su y, D = su x
+C 0xA8A5 HL = 0xF8F8 (no se usa: lo pisa la tabla de detras)
 C 0xA8A8 el desplazamiento de la tabla 0xAD14 + dibujo
+C 0xA8B7 la y + ese byte; la x igual (H = 0)
 C 0xA8BE sin pasar del borde derecho
+C 0xA8C2 de 0xE0 en adelante: 0xE0 si venia de la derecha (bit 7), 0 si no
 C 0xA8CA dentro de la pantalla, en el primero libre de los 4 objetos de 0xEB80
+C 0xA8CE y con y de 0xA8 en adelante, nada
+C 0xA8D2 los 4 objetos de 0xEB80 (8 bytes cada uno)
 C 0xA8D7 el primero libre de los 4 (8 bytes cada uno)
 C 0xA8E1 sin sitio: sin acarreo
 C 0xA8E3 tipo 5 - B, cuenta 4, y, x y 2: acarreo
 C 0xA8F1 el byte 6 = 2 y acarreo
 C 0xA8F5 el rectangulo del jugador segun el personaje (0xA916 + 4 x 0xE24E)
 C 0xA903 E, D = su esquina; C', B' = alto y ancho
+C 0xA904 E = la y del jugador + el byte 0
+C 0xA909 D = la x + el byte 1
+C 0xA90C C' = el byte 2 (el alto)
+C 0xA911 B' = el byte 3 (el ancho)
 C 0xA92A otro rectangulo del jugador (0xA946 + 4 x personaje): E, D y HL
+C 0xA938 E = la y del jugador + el byte 0
+C 0xA93E D = la x + el byte 1
+C 0xA941 HL = los bytes 2 y 3
 C 0xA95A los disparos de los enemigos contra el jugador
+C 0xA95D sin jugador, nada
+C 0xA95F su rectangulo (p03:A8F5)
+C 0xA966 los 9 disparos de 0xE800 (0x10 bytes cada uno)
 C 0xA970 si le da, el disparo se acaba y, salvo con el efecto 5, el jugador tocado
+C 0xA973 ninguno le da
+C 0xA97B con el efecto 5, nada mas
+C 0xA97E el jugador tocado (p03:AA5D)
 C 0xA981 cada disparo de 0xE800 en uso
+C 0xA984 libres o con el bit 7, el siguiente
 C 0xA98A dentro del rectangulo en y (C')
+C 0xA98D la y del disparo - E
+C 0xA991 a menos de C' por arriba o por abajo
 C 0xA996 y en x (B'): acarreo
+C 0xA99D y en x, a menos de B': acarreo
 C 0xA9A0 el siguiente
+C 0xA9A7 ninguno: sin acarreo
 C 0xA9A9 con barrera (0xE400 = 2) y sin el efecto 5:
+C 0xA9AC con el efecto 5, nada
+C 0xA9B2 sin barrera (0xE400 = 2), nada
 C 0xA9B5 la barrera, delante del jugador (x + 0x0C)
+C 0xA9B8 L = la y del jugador, H = su x + 0x0C
+C 0xA9C3 los 9 de 0xE800
 C 0xA9C8 cada disparo enemigo que entra en ella se acaba y le quita un golpe
 C 0xA9CB las que estan en uso y sin el bit 7
 C 0xA9D2 en y, de 2 por encima a 0x10 por debajo de la barrera (L)
 C 0xA9DC en x, de 2 a 0x0C a la derecha de la barrera (H)
+C 0xA9E6 el siguiente
+C 0xA9EB se acaba y la barrera, un golpe menos (p03:AA1F)
 C 0xA9F2 con barrera: los enemigos que la tocan (salvo los objetos 0x20-0x28 y 0x2A-0x2C) mueren
+C 0xA9F7 con el efecto 5, nada
+C 0xA9FD sin barrera, nada
+C 0xAA01 E = la y del jugador, D = su x + 0x0C
+C 0xAA08 el rectangulo: 0x10 en y, 0x10 a la izquierda y 0x0C a la derecha
+C 0xAA0E ninguno la toca
+C 0xAA0F los objetos (0x20-0x28) y los 0x2A-0x2C no mueren
+C 0xAA1C los demas, si (p03:A706)
 C 0xAA1F un golpe menos de la barrera; al acabar: sin barrera (0xE400 = 1)
+C 0xAA22 un golpe menos de la barrera
+C 0xAA24 sin golpes: 0xE401 y 0xE256 a 0 y el jugador normal (0xE400 = 1)
 C 0xAA2F el dibujo del personaje, la tabla de nombres y la barra
 C 0xAA38 el jugador contra los enemigos (los que llevan el bit 0 de IX+10)
+C 0xAA3B con 0xE400 = 0xFF, nada
+C 0xAA3D su rectangulo (p03:A92A) contra los enemigos
+C 0xAA43 ninguno lo toca
 C 0xAA44 los tipos 0x20-0x28 se recogen (p03:AAA2)
 C 0xAA4E los 0x2A-0x2C tocan al jugador sin morir; los demas mueren
+C 0xAA54 los demas mueren (p03:A706); con el efecto 5, el jugador no
 C 0xAA5D en partida (bit 6 de 0xE202), el jugador tocado
+C 0xAA60 solo en partida (bit 6 de 0xE202)
+C 0xAA63 el jugador tocado (p02:872D)
 C 0xAA66 el primer enemigo de 0xE500 dentro del rectangulo (C, L en y; C, H en x)
+C 0xAA6A B = 12 fichas, C = 0x10
+C 0xAA6E DE' = 0x40 bytes por ficha
+C 0xAA7B la y menos la del jugador
+C 0xAA7F por encima, a menos de C
+C 0xAA88 por debajo, a menos de L
 C 0xAA8B la x: a menos de C por la izquierda o de H por la derecha (acarreo)
 C 0xAA9A la siguiente (0x40 bytes); ninguna, sin acarreo
 C 0xAAA2 lo que se recoge: la rutina de su tipo (0x20 en adelante)
+C 0xAAA5 su tipo - 0x20 (tabla de detras)
 C 0xAABC el tipo 0x26 deja otro del tipo 0x20 + IX+0C en su sitio
+C 0xAABF el tipo nuevo, 0x20 + IX+0C, en su sitio (p02:8B20) y esta se libera (p02:8AB2)
 C 0xAACF tipo 0x20: 5 puntos, el sonido 0x22 y la casilla siguiente de la barra (p01:6600)
+C 0xAAD2 5 puntos
 C 0xAADE 0xE274 = 1 y 5 puntos
+C 0xAAE3 se libera
 C 0xAAEC 5 puntos, el sonido 0x06 y el efecto 8 (p03:AC87)
+C 0xAAF5 el sonido 0x06
 C 0xAAFD se queda en pantalla (tipo 0x27), puntos de la tabla de 0xAB67 y el sonido 0x4F
 C 0xAB03 el dibujo 0xC0 + 4 x 0xE336 y el color 0x0B
+C 0xAB06 dibujo 0xC0 + 4 x 0xE336
+C 0xAB0D color 0x0B
+C 0xAB11 y el sonido 0x4F
 C 0xAB14 5 puntos, el sonido 0x08 y el efecto 5
+C 0xAB1D el sonido 0x08
 C 0xAB25 se queda (tipo 0x27) con el dibujo 0xC0 y una vida mas
+C 0xAB28 dibujo 0xC0 y color 9
+C 0xAB30 una vida mas (p00:50DB)
 C 0xAB33 pasa al tipo 0x27 (el tipo de antes en IX+28) quieto 0x0A cuadros
+C 0xAB36 el tipo de antes en IX+28; ahora el 0x27
+C 0xAB3D IX+29 = su y
+C 0xAB43 IX+0B = 0x80, IX+10 = 8 e IX+02 = 0x0A
 C 0xAB50 0xE336 + 1 (hasta 7) y los puntos de 0xAB69 que tocan
+C 0xAB53 los puntos de la palabra 0xAB67 + 2 x 0xE336 (p00:5053)
 C 0xAB5C 0xE336 + 1, como mucho 7
 C 0xAB77 los disparos del jugador contra el objeto de 0xE9E0
+C 0xAB7C con 0xE9E5 distinto de 0, nada
+C 0xAB85 los 9 disparos (0x10 bytes); B = 9, C = 0x10
 C 0xAB8B cada disparo en uso
+C 0xAB94 le dio
 C 0xAB99 ninguno le da: 0xE9EC = 0
 C 0xAB9E dentro de 0x10 en y y en x (o del alto y ancho del disparo)
+C 0xABA1 la y del objeto (0xE9E2) menos la del disparo
 C 0xABB2 y en x: con el disparo a la derecha, a menos de C; a la izquierda, a menos de su ancho (IY+0C)
+C 0xABB5 la x del objeto (0xE9E4) menos la del disparo
 C 0xABC6 le da; los disparos de tipo 4 a 7 siguen
+C 0xABC9 los disparos de tipo 4 a 7 siguen; los demas se acaban
+C 0xABD6 acarreo: le dio
 C 0xABD8 la primera vez (0xE9EC): el sonido 0x2A
-C 0xABE3 sube: 0xE9E8 + 0x3C0 (0x280 si iba hacia arriba), como mucho 0x800
-C 0xABFC y en x 0x180 (-0x180 por debajo de y = 0x60)
+C 0xABDC 0xE9EC = 1 (ya le dieron)
+C 0xABE3 su velocidad en x (0xE9E8, p01:6A72) + 0x3C0 (0x280 sin el bit 7), como mucho 0x800
+C 0xABFC y la de y (0xE9E6): 0x180; -0x180 de y = 0x60 en adelante
 C 0xAC0C 0xE9ED cuenta los disparos: cada 2, si no hay 0xE26E, su valor sube (de 8 a 1)
 C 0xAC27 su color: el byte 0x6A4B + valor
 C 0xAC32 el jugador contra el objeto de 0xE9E0
+C 0xAC35 sin jugador, nada
+C 0xAC3A sin el objeto, nada
+C 0xAC3C con 0xE9E5 distinto de 0, nada
 C 0xAC41 su rectangulo: (y + 4, x + 1)
 C 0xAC4C el objeto a menos de 0x10 por arriba u 8 por abajo
+C 0xAC4F la y del objeto menos E
 C 0xAC5E y de 0x10 por la izquierda o 0x0C por la derecha
+C 0xAC61 la x del objeto menos D
 C 0xAC70 lo coge: 0x30 puntos y el objeto desaparece
+C 0xAC73 0x30 puntos
+C 0xAC79 su valor; el objeto a 0
 C 0xAC7C el efecto del byte 0xACB3 + valor; con 0, p00:45C3 (los enemigos de la pantalla)
+C 0xAC84 el valor 1: p00:45C3
 C 0xAC87 0xE436 = el efecto nuevo; si el de antes era el 5, p03:ACFC
+C 0xAC8A C = el efecto de antes
 C 0xAC92 sin efecto, el sonido 0x08; con el, el 0x06
 C 0xAC9D y la rutina del efecto (tabla de detras)
+C 0xACA0 el efecto - 1 (tabla de detras): 1 al 8
 C 0xACBC la barra (p01:6542)
 C 0xACBF el reloj a 0x60 (en BCD) con 0x3C cuadros por paso
 C 0xACC1 0xE21F = 0x3C y 0xE220 = A; y la barra
 C 0xACCA el reloj a 0x30
 C 0xACCE el reloj a 5
+C 0xACD2 el efecto 4: el reloj a 0x60
 C 0xACD6 las rachas de 0xBCB5, el dibujo 0x0F y el color 4 del jugador
 C 0xACE3 el reloj a 0x20 (0x45 de la fase 7 en adelante)
+C 0xACF0 el 6: el reloj a 0x30
+C 0xACF4 el 7: a 0x30
+C 0xACF8 el 8: a 0x30
 C 0xACFC sin el efecto 5: la tabla de nombres del personaje y su dibujo
+C 0xACFF con el efecto 5, nada
+C 0xAD02 las rachas del personaje (p00:4511) y p02:84B7
 C 0xAD34 los disparos del jugador contra el jefe (0xE980)
 C 0xAD38 sin jefe, o caido (0xE345), nada
+C 0xAD41 con la ficha en uso
 C 0xAD47 C = 0: su punto (IX+13/14)
 C 0xAD52 el jefe 5 tiene otra ficha (0xE9A0); el 4 en el paso 3, otro punto (IX+15/16)
+C 0xAD5C el jefe 4, solo en su paso 3
 C 0xAD64 el otro punto (IX+15/16), con C = 1
 C 0xAD6A contra cada disparo
+C 0xAD6E B = 9 disparos
 C 0xAD70 cada disparo en uso contra el punto HL (p03:AD98)
+C 0xAD71 cada disparo en uso
 C 0xAD7C el siguiente (0x10 bytes)
+C 0xAD7F el siguiente
+C 0xAD89 la segunda ficha, si esta
+C 0xAD8E C = 0: su punto
 C 0xAD98 el rectangulo del punto: 0x10 x 0x10 (0x80 x 0x80 con C = 1)
 C 0xAD99 0xE3D9 = C y 0xE3D7 = el punto; BC = el rectangulo
+C 0xAD9C 0xE3D7 = el punto (y, x)
+C 0xAD9F BC = el rectangulo (p03:AE64)
 C 0xADA5 en y: con el disparo por debajo, a menos de C; por encima, a menos de su alto (IY+0D)
+C 0xADA6 la y + 1 menos la del disparo
 C 0xADB8 en x: con el disparo a la derecha, a menos de B; a la izquierda, a menos de su ancho (IY+0C)
+C 0xADB9 la x menos la del disparo
 C 0xADCB le da (C = 0): el disparo se acaba y un golpe menos (IX+12)
+C 0xADD1 el disparo se acaba
+C 0xADD5 un golpe menos; sin golpes, p03:AE15
 C 0xADDB el sonido del golpe y una ficha del tipo 0x0F donde le dio
+C 0xADDE E = la y del disparo, D = la x del punto
+C 0xADE5 lo que hace el jefe al recibir (p03:AE2F)
+C 0xADE8 una ficha del tipo 0x0F (p02:8B20)
 C 0xADEF con C = 1: IX+17 = 1 y el sonido 0x0B
+C 0xADF3 IX+17 = 1
+C 0xADFA E = la y del disparo, D = la x del otro punto
+C 0xAE00 D = la mayor de las dos x: la del punto o la del disparo
 C 0xAE0A el sonido 0x2E con el jefe 4, el 0x0B con los demas
 C 0xAE15 sin golpes: el jefe 5 marca IX+1E
+C 0xAE1C el jefe 5: IX+1E = 1 (cae en p03:B9E8)
 C 0xAE21 los demas caen: 0xE345 = 1, 0xE34F = 1 y 0x0100 puntos
+C 0xAE26 0xE34F = 1
+C 0xAE29 0x0100 puntos (p00:5053)
 C 0xAE2F lo que hace cada jefe al recibir: 1 se marca cada 8; 2 parpadea; 6 y 7 IX+17
 C 0xAE36 jefe 2: p03:AE5B
+C 0xAE3A el jefe 6: p03:AE46
 C 0xAE3E jefe 7 (y el 6, p03:AE46): IX+17 = 1
+C 0xAE41 IX+17 = 1
+C 0xAE46 IX+17 = 1
 C 0xAE4B jefe 1: sin 0xE22C = 1, cada 8 golpes el bit 7 de IX+00
+C 0xAE4E con 0xE22C = 1, nada
+C 0xAE50 con los golpes multiplo de 8
+C 0xAE56 el bit 7 de IX+00
 C 0xAE5B jefe 2: IX+1A = 1 e IX+1B = 0x10 (la pieza 2 parpadea, p03:B328)
+C 0xAE5F IX+1B = 0x10
 C 0xAE64 BC = el rectangulo
+C 0xAE67 con C = 0, 0x10 x 0x10
+C 0xAE6C con C = 1, 0x80 x 0x80
 C 0xAE70 sin enemigos en pantalla, 0xE343 baja
+C 0xAE73 con enemigos, nada
+C 0xAE74 0xE343 baja hasta 0 (Z al llegar)
 C 0xAE7C la y 8 menos cada 8 cuadros; Z al llegar a DE
 C 0xAE80 la y 8 mas
 C 0xAE82 cada 8 cuadros
+C 0xAE83 cada 8 cuadros (IX+02)
 C 0xAE8B la y (16 bits) 8 menos con C = 0, 8 mas con C = 1
+C 0xAE91 DE = -8 o +8 segun C
+C 0xAE9C la y (16 bits) + DE
+C 0xAEA3 Z si llega a DE
 C 0xAEA4 y contra DE: Z al llegar
 C 0xAEA8 la x +-8 (segun E) cada 8 cuadros; Z al llegar a C
 C 0xAEAC lo mismo cada cuadro
+C 0xAEAF cada A cuadros (IX+02)
 C 0xAEB3 IX+02 = A otra vez
 C 0xAEB6 la x 8 mas con el bit 0 de E, 8 menos sin el
+C 0xAEB9 B = +8 con el bit 0 de E, -8 sin el
+C 0xAEC1 la x + B; Z al llegar a C
 C 0xAEC7 0xE343/0xE344 (16 bits) baja; al llegar a 0, p03:AF52
+C 0xAECA 0xE343 (16 bits) - 1
+C 0xAED1 a 0: p03:AF52 y el paso siguiente
 C 0xAED4 0xE341 + 1: el paso del jefe
 C 0xAED9 al caer: cada IX+02 cuadros un objeto de 0xEB80 (p03:A8CA), IX+1B veces
+C 0xAEDD IX+1B - 1
+C 0xAEE2 DE = la palabra 0xAF11 + 2 x IX+1B: donde sale el objeto
+C 0xAEEB un objeto ahi (p03:AF7D)
 C 0xAEEE acabadas: en el jefe 5, solo si las dos fichas han caido
+C 0xAEF5 en el jefe 5, solo con las dos fichas libres
 C 0xAF01 el sonido 1 y se acaba: 0xE340, 0xE980 y 0xE34F a 0, 0xE342 = 1
+C 0xAF0B 0xE34F = 0
+C 0xAF0F 0xE342 = 1
 C 0xAF19 su punto: IX+13/14 = la posicion + DE y C
 C 0xAF22 en el jefe 4, ese punto pasa a ser el otro (IX+15/16) y el suyo, (y = 0x20, x = 0xA0)
+C 0xAF25 DE = 0xA020
 C 0xAF2F con la columna (0xE998) por debajo de 6, ese punto fuera
 C 0xAF37 fuera de la pantalla, el punto en 0xE0
+C 0xAF3A HL = la y (16 bits) + DE
 C 0xAF3D la y + DE; con el byte alto distinto de 0, fuera
 C 0xAF42 IX+13 = esa y, IX+14 = la x + C
+C 0xAF4D fuera: la y del punto en 0xE0
 C 0xAF52 se acaba el tiempo: 4 objetos de 0xEB80 y la ficha libre
+C 0xAF55 IX+1B = 4 objetos
+C 0xAF59 B = IX+00 y la ficha libre
 C 0xAF60 en el jefe 5, el sonido 0x29 si queda la otra ficha
+C 0xAF67 la otra ficha: 0xE980 si esta era la de la derecha (bit 7), 0xE9A0 si no
 C 0xAF7A si no, el sonido 0x0C
 C 0xAF7D IX+02 = 0x3C la ultima vez, 8 las demas; un objeto de 0xEB80 en su sitio + E
 C 0xAF87 IX+02 = la espera; el objeto en (y + E, x + D), si esta en la pantalla
+C 0xAF8D la y + E
+C 0xAF94 fuera de la pantalla, nada
+C 0xAF9B D = la x + D
+C 0xAF9D el objeto (p03:A8CA)
 C 0xAFA0 las piezas 2 y 3: la posicion + los 4 bytes de la tabla BC (en el jefe 2, la y al reves)
+C 0xAFA6 la pieza 2: la y + el byte 0 de BC (al reves en el jefe 2)
+C 0xAFC0 la pieza 3: la y + el byte 1
+C 0xAFDA la pieza 2: la x + el byte 2
+C 0xAFEC la pieza 3: la x + el byte 3
 C 0xB07B el jefe 1 (p01:6095 + 0xE340): su paso en 0xE341
 C 0xB091 paso 0: espera a que no haya enemigos y 0xE343 llegue a 0
 C 0xB095 sus graficos y su ficha de 0xB0CD (y = 0x30, x = 0xF8) con 0x3F golpes
@@ -270,62 +550,138 @@ C 0xB09D IX+1B = 4, sus piezas y el paso siguiente
 C 0xB0A7 sus graficos (p00:446B) y los 10 primeros bytes de la ficha de la tabla HL
 C 0xB0B6 golpes = A y su punto fuera (0xE0); en el jefe 4 tambien el otro
 C 0xB0D7 paso 1: entra hacia la izquierda, 8 cada 8 cuadros, hasta x = 0x80
+C 0xB0DB la x 8 menos cada 8 cuadros (p03:AEA8)
 C 0xB0DE IX+1E = 8 e IX+1C = 1
+C 0xB0E6 al llegar, el paso siguiente
 C 0xB0EC paso 2: cada 8 cuadros una ficha del tipo 0x12 en (y = 0x4C, x = 0x84), 8 veces
+C 0xB0F0 sus piezas
+C 0xB0F3 IX+1D = 0
+C 0xB0FA BC = 0x0100 y el tipo 0x12 (p02:8B20)
+C 0xB102 IX+1C = 8
+C 0xB106 IX+1E baja
 C 0xB10A acabadas: IX+19 e IX+1A a 0, IX+02 = 8, sus esperas y el paso siguiente
+C 0xB115 sus esperas (p03:B263 y p03:B1F9)
 C 0xB11E paso 3: se mueve, dispara y su punto en (y + 0x38, x)
+C 0xB121 su disparo (p03:B1B4)
+C 0xB124 sus piezas
 C 0xB134 al caer, 0xE343 = 0x0F y el paso siguiente
+C 0xB137 0xE343 = 0x000F (16 bits)
 C 0xB13D paso 4: IX+02 = 0x3C y los dibujos 2 y 7 en las piezas 2 y 3
+C 0xB141 IX+1C = 0
 C 0xB150 paso 5: parpadea hasta que no queden enemigos y acabe IX+02
+C 0xB153 parpadea (p03:B19A)
+C 0xB156 con enemigos (p00:4553), espera
+C 0xB15A IX+02 baja
 C 0xB161 sus piezas (tabla 0xB196); IX+15/16 = (y + 0x2C, x + 0x24), que lee p02:9D74
+C 0xB164 sus piezas (p03:AFA0)
 C 0xB177 salvo en el paso 5, la pieza 3: el dibujo 4 con IX+1B por debajo de 5, el 5 si no
+C 0xB17D IX+1B por debajo de 5: el 4
 C 0xB191 con menos de 0x18 golpes, el 7
 C 0xB19A cada 4 cuadros de IX+1C, los dibujos de las piezas 2 y 3 xor 1
+C 0xB19D cada 4 cuadros
 C 0xB1B4 con el efecto 3, quieto; si no, sube y baja (p03:B21A)
+C 0xB1B8 sube y baja
 C 0xB1BB IX+01 = 1: dispara (p03:B222)
 C 0xB1C9 con 0x18 golpes o mas, espera IX+1C; con menos, dispara seguido
 C 0xB1CD IX+01 + 1: 0x0C rafagas de 4 cuadros
+C 0xB1D0 IX+1E = 0x0C
+C 0xB1D4 IX+1C = 4
 C 0xB1D9 cada IX+1F cuadros IX+1B sube hasta 8 o baja hasta 1 (IX+1D el sentido)
+C 0xB1DD IX+1D: 0 baja, 1 sube
+C 0xB1E6 sube IX+1B; hasta 8
 C 0xB1E9 al llegar a 5 subiendo, el sonido 0x46 (con 0x18 golpes o mas)
+C 0xB1F0 baja IX+1B; hasta 1
 C 0xB1F6 en los extremos cambia de sentido
 C 0xB1F9 IX+1F = 0x10 + (azar & 0x1C)
+C 0xB1FC azar & 0x1C
 C 0xB204 IX+1D xor 1
+C 0xB207 xor 1
+C 0xB211 con 0x18 golpes o mas
+C 0xB218 A sin tocar
 C 0xB21A cada 8 cuadros la y 8 mas o menos, entre 0 y 0x40 (p03:B829)
+C 0xB21C HL = 0x40 (el tope en y)
 C 0xB222 cada 4 cuadros IX+1A + 1: la pieza 2 con el dibujo 2 en los impares, el 1 y un disparo en los pares
+C 0xB226 IX+1C = 4
 C 0xB229 IX+1A + 1; al cuarto, p03:B253
+C 0xB22D a la cuarta, p03:B253
+C 0xB234 impar: 2, par: 1
+C 0xB23F solo con el 1, el disparo
 C 0xB242 una ficha del tipo 0x11 en la pieza 2 y el sonido 0x0E
+C 0xB248 el tipo 0x11 (p02:8B20)
 C 0xB253 a la cuarta, el dibujo 3 y una rafaga menos (IX+1E)
+C 0xB25B IX+1E baja
 C 0xB25F sin rafagas, IX+01 = 0
 C 0xB263 IX+1C = 0x21 - 2 x dificultad
+C 0xB268 IX+1C = A
 C 0xB26F A = C - 2 x dificultad
+C 0xB270 C - 2 x dificultad
 C 0xB278 el jefe 2: su paso en 0xE341
 C 0xB284 paso 0: sus graficos y su ficha de 0xB29B (y = 0x58, x = 0x70) con 0x1F golpes
+C 0xB289 sus graficos y su ficha (p03:B0A7)
 C 0xB28C sus piezas, IX+02 = 0x10, sus disparos y la pieza 2 con el dibujo 0x0A; el paso siguiente
+C 0xB28F IX+02 = 0x10
+C 0xB292 sus disparos (p03:B351)
+C 0xB295 la pieza 2 con el dibujo 0x0A (p03:B341)
 C 0xB2A5 paso 1: se mueve, dispara y su punto en (y, x + 8)
+C 0xB2A8 sus piezas
+C 0xB2AB DE = 0, C = 8
 C 0xB2B3 con IX+1B que no sea multiplo de 4, o la pieza 1 con el dibujo 8, no se le puede dar
+C 0xB2BA o la pieza 1 en el dibujo 8
 C 0xB2CB sin caer, 0xE333 (0x258 de p02:8796) baja; al llegar a 0 se va
+C 0xB2CE 0xE333 - 1
 C 0xB2D5 la pieza 1 con el dibujo 8, IX+02 = 1, IX+1B = 1 y el paso siguiente
+C 0xB2DA IX+02 = 1 e IX+1B = 1
 C 0xB2E3 al caer: los dibujos 9 y 0x0A, 4 fichas del tipo 0x1A y el paso siguiente
+C 0xB2E8 IX+1B = 1
+C 0xB2F4 4 fichas del tipo 0x1A (p03:B3D4)
 C 0xB2FA paso 2: al acabar IX+02, se acaba (p03:AF04)
+C 0xB2FE se acaba (p03:AF04)
 C 0xB301 con el efecto 3, quieto; si no, sus disparos
+C 0xB305 sus disparos (p03:B34D)
 C 0xB308 IX+01 = 1: p03:B3AB
 C 0xB30F al acabar IX+02, IX+01 + 1, el dibujo de la pieza 1 + 1 e IX+19 = 8
+C 0xB313 IX+01 + 1
+C 0xB319 IX+19 = 8
 C 0xB31D IX+02 = 8
 C 0xB322 sus piezas (tabla 0xB349)
 C 0xB328 con IX+1A, IX+1B baja: el dibujo de la pieza 2 xor 1 cada 4; al acabar, IX+1A = 0
+C 0xB32D IX+1B baja; a 0, p03:B341
+C 0xB332 cada 4
 C 0xB341 IX+1A = 0 y la pieza 2 con el dibujo 0x0A
+C 0xB345 A = 0x0A
 C 0xB34D al acabar la rafaga (p03:B372), otra
 C 0xB351 la pieza 3 con el dibujo 0x30; IX+1E = 4 + (dificultad / 2 & 7) disparos
+C 0xB358 dificultad / 2 & 7, + 4
+C 0xB35D IX+1E = A
 C 0xB360 IX+1F = 8 + (azar & 0x38) - dificultad
+C 0xB363 azar & 0x38, + 8
+C 0xB36E IX+1F = A
 C 0xB372 cada IX+1F cuadros (luego cada 4) el dibujo de la pieza 3 xor 1
+C 0xB376 IX+1F = 4
 C 0xB382 con el dibujo 0x31, una ficha del tipo 0x1E en (y - 4, x + 0x10 o 0x18 al azar)
+C 0xB388 E = la y - 4
+C 0xB38E un bit del azar: B = 0x10 o 0x18
+C 0xB39B D = la x + B
+C 0xB39C el tipo 0x1E (p02:8B20)
 C 0xB3A7 y un disparo menos de la rafaga
 C 0xB3AB cada 8 cuadros una ficha del tipo 0x13 en su sitio, IX+19 veces
+C 0xB3AF IX+02 = 8
+C 0xB3B2 una ficha del tipo 0x13 (p03:B3C6)
+C 0xB3B5 IX+19 baja
 C 0xB3B9 acabadas: IX+01 = 0 y el dibujo de la pieza 1 - 1
+C 0xB3BA IX+01 = 0
 C 0xB3C0 IX+02 = 0x10
 C 0xB3C6 una ficha del tipo 0x13 en su sitio
+C 0xB3CC el tipo 0x13 (p02:8B20)
 C 0xB3D4 IX+02 = 0x87 y 4 fichas del tipo 0x1A: x de la tabla 0xB3FA, y = 0x40 o 0x38
+C 0xB3D6 IX+02 = 0x87
+C 0xB3D9 B = 4
+C 0xB3DC el byte 0xB3FA + B - 1
+C 0xB3E4 D = esa x
+C 0xB3E5 E = 0x40 o 0x38 segun el bit 1 de B - 1
 C 0xB3ED y el sonido 0x45
+C 0xB3EF C = 0 (p02:8B20)
+C 0xB3F5 las 4
 C 0xB402 el jefe 3: su paso en 0xE341
 C 0xB420 paso 0: sin letrero (IX+18 = 0xE998, p01:6176); espera a que no haya enemigos y 0xE343 llegue a 0
 C 0xB428 IX+17 = 0, sus graficos y su ficha de 0xB43D (y = 0x50, x = 0xF8) con 0x1F golpes
@@ -346,49 +702,100 @@ C 0xB4DA 1: p03:B4EE; 2: p03:B4FB; 0: el letrero 4 y a pelear (paso 5)
 C 0xB4E8 0xE343 = 0x1E y el paso siguiente
 C 0xB4EE el letrero 3, 0xE343 = 0x30 y el paso 0x0A
 C 0xB4FB el letrero 2, 0xE343 = 0x1E y el paso 8
+C 0xB4FF 0xE343 = 0x1E (16 bits)
+C 0xB507 0xE341 = A: salta a ese paso
 C 0xB50B y = 0x40
 C 0xB510 las 3 piezas de 0xE3A0 a 0 y la que lleva el jugador (0xEB78) fuera
+C 0xB511 el primer byte de cada una
 C 0xB519 0 en el primer byte de cada una (8 bytes)
+C 0xB51A 8 bytes
 C 0xB51D y el sprite 0xEB78 fuera (y = 0xE0)
 C 0xB523 paso 5: al acabar 0xE343, sin letrero, un movimiento, sin piezas y el paso siguiente
+C 0xB528 un movimiento nuevo (p03:B664)
+C 0xB52B sin piezas (p03:B510)
 C 0xB531 0xE343 baja; al llegar a 0, el letrero A
+C 0xB536 IX+18 = A
 C 0xB53A paso 6: sus otros graficos (p00:4456), sus disparos e IX+19 = 0
+C 0xB53D sus disparos (p03:B607)
+C 0xB540 IX+19 = 0
 C 0xB547 paso 7: se mueve, dispara y su punto en (y + 0x18 con la forma 2, + 8 con las otras; x)
+C 0xB54A sus piezas (p03:B5A9)
+C 0xB557 DE = 8 con las formas 0 y 1
 C 0xB55F al caer, el paso siguiente
 C 0xB562 paso 0x0A: al acabar 0xE343, el letrero 5 y el paso siguiente
+C 0xB568 al acabar, p03:B4E8
 C 0xB56B paso 0x0B: al acabar 0xE343, sin letrero, sin piezas y 0xE3B9 = 1 (la fase otra vez, p01:689E)
+C 0xB570 sin piezas
 C 0xB579 paso 8: al acabar 0xE343 cae (p03:AE21), sus 4 objetos, sin piezas y el paso siguiente
+C 0xB57E cae (p03:AE21)
+C 0xB581 sus 4 objetos (p03:AF52)
+C 0xB584 sin piezas y el paso siguiente
 C 0xB58A el resultado: sin pieza (0xE3B8 = 0), 1; con ella, el byte 0xB5A4 + 3 - pieza + forma
+C 0xB58D la pieza que lleva el jugador
+C 0xB593 HL + 3 - pieza
+C 0xB59A HL + forma
+C 0xB5A2 sin pieza: 1
 C 0xB5A9 las piezas 2 y 3 de la tabla 0xB5D3 + 4 x (el dibujo de la pieza 1 - 0x0C)
+C 0xB5AC menos 0x0C, x 4
+C 0xB5B6 BC = la fila de la tabla
 C 0xB5BB cada 4 cuadros, la pieza 3 con el dibujo siguiente de 0xB5DF (0x10, 0x11, 0x12, 0x11)
+C 0xB5C1 IX+17 + 1
 C 0xB5E3 se mueve; IX+01 = 1: p03:B5F8
+C 0xB5E6 su paso IX+01
 C 0xB5EC IX+01 = 0: IX+1C baja; si no llega a 0, IX+01 = 1
+C 0xB5F0 IX+01 = 1
 C 0xB5F3 IX+1C = 0x14
 C 0xB5F8 con el efecto 3, quieto; si no, cada 0x14 cuadros un disparo (p03:B618)
+C 0xB5FC IX+1C baja
+C 0xB603 un disparo; al acabar los 8, p03:B607
 C 0xB607 IX+1B = 8 disparos, IX+1C = la espera de p03:BCD7 (de 0x35) e IX+01 = 0
+C 0xB60B C = 0x35
+C 0xB613 IX+01 = 0
 C 0xB618 DE = la palabra 0xB65A + 2 x forma: E la y del primero, D cuantos
 C 0xB621 IX+19 = el siguiente (de 0 a D - 1); la y + E + 0x10 x IX+19
+C 0xB629 x 0x10
+C 0xB637 la y (16 bits) + A
 C 0xB63A dentro de la pantalla (por encima de 0xB0):
+C 0xB63E por encima de 0xB0
 C 0xB643 una ficha del tipo 7 de 0xE900 (p01:62E2) en (esa y, x - 8) y el sonido 0x0F
+C 0xB647 D = la x - 8
+C 0xB64A el tipo 7
 C 0xB656 un disparo menos
 C 0xB660 al acabar el movimiento (p03:B6E4), otro
 C 0xB664 tras ir hacia la izquierda (IX+1F = 3), hacia la derecha
+C 0xB66B hacia la derecha (p03:B6D9)
 C 0xB673 C = el borde en el que esta: 3 por la izquierda (x < 0x38), 4 por la derecha (x >= 0x90)
 C 0xB685 1 arriba (y = 0), 2 abajo (y >= 0x78), 0 en medio
 C 0xB698 B = el sentido al azar: 1 a 2 con IX+01 = 1, 1 a 4 si no
+C 0xB6A2 el azar
 C 0xB6A5 B = (azar & B) + 1
 C 0xB6A8 si es hacia el borde en el que esta, el contrario
+C 0xB6AC C igual a B: el contrario
 C 0xB6B4 IX+1F = el sentido (1 sube, 2 baja, 3 izquierda, 4 derecha) e IX+02 = 0xFF
+C 0xB6B7 IX+02 = 0xFF
 C 0xB6BB IX+1D = cuantos pasos de 8: 8 a 0x0B; 0x0A a 0x0D si esta en un lado (C = 3 o 4)
+C 0xB6C3 + (R & 3)
+C 0xB6CC IX+1A = B
 C 0xB6CF IX+1E = 0x40 + 2 x dificultad (su rapidez)
 C 0xB6D9 IX+1F = 4 (a la derecha), IX+02 = 0xFF y su rapidez
 C 0xB6E4 IX+02 + rapidez; al pasar de 0xFF, un paso de 8; acarreo al acabar los pasos
+C 0xB6E7 IX+02 + IX+1E
+C 0xB6EE IX+1D - 1; a 0, acarreo
+C 0xB6F3 IX+02 otra vez
 C 0xB6F6 segun el sentido:
 C 0xB704 4: la x + 8; al llegar a 0x90, acarreo
+C 0xB707 x + 8
 C 0xB712 3: la x - 8; por debajo de 0x38, acarreo
+C 0xB717 x - 8
 C 0xB71E 2: la y + 8 (16 bits); al llegar a 0x78, el sentido al reves
+C 0xB721 y + 8
+C 0xB72C hasta 0x78
+C 0xB72F la y (16 bits)
 C 0xB734 1: la y - 8; al llegar a 0, el sentido al reves
+C 0xB737 y - 8
+C 0xB73E al llegar a 0
 C 0xB741 IX+1F xor 3: de 1 a 2 y de 2 a 1
+C 0xB744 xor 3: sube <-> baja
 C 0xB74A acarreo
 C 0xB750 el jefe 4: su paso en 0xE341
 C 0xB762 paso 0: espera a que no haya enemigos y 0xE343 llegue a 0
@@ -402,28 +809,58 @@ C 0xB7D6 al acabar IX+02, la y + 8 e IX+01 + 1
 C 0xB7E5 IX+02 = 0x0D - IX+01 (como poco 1)
 C 0xB7F6 sube y baja (p03:B824); si le dan en el otro punto (IX+17), la pieza 2 con el dibujo 0x16
 C 0xB802 con el efecto 3, quieto; si no, cada 0x20 cuadros dispara
+C 0xB806 IX+1C baja
 C 0xB80A sus disparos, la pieza 2 con el dibujo 0x15 y 8 cuadros asi
+C 0xB811 IX+01 = 1, 8 cuadros
+C 0xB814 IX+1C = 0x20
 C 0xB819 IX+01 = 1: a los 8 cuadros, la pieza 2 con el dibujo 0x14
+C 0xB81C mientras, p03:B802
 C 0xB824 cada 2 cuadros 8 en el sentido de IX+19, entre 0 y 0x40 en y
 C 0xB829 F001 = el tope en y, F003 el de la x; cada A cuadros (IX+02), un paso
+C 0xB82C 0xF003 = DE
+C 0xB830 cada A cuadros (IX+02)
 C 0xB837 en el jefe 7, IX+1E = IX+19 + 1
+C 0xB83A en el jefe 7
 C 0xB845 0xF005 = 1 y el paso segun IX+19 (tabla de detras)
+C 0xB847 0xF005 = 1
 C 0xB858 0: la y + 8 hasta el tope (0xF001)
+C 0xB85B BC = el tope 0xF001
 C 0xB861 1: la y - 8 hasta 0
+C 0xB864 BC = 0
 C 0xB867 al llegar, el sentido al reves (IX+19 xor 1)
+C 0xB86D la y (16 bits) + DE
+C 0xB874 al llegar a BC (rst 20h)
+C 0xB879 IX+19 xor 1
 C 0xB881 A = 0
 C 0xB883 3: la x + 8 hasta el tope (0xF003)
+C 0xB886 BC = el tope 0xF003
 C 0xB88C 2: la x - 8 hasta 0 (0x40 en el jefe 7)
+C 0xB894 BC = 0x40 en el jefe 7
 C 0xB89C la x (16 bits) y, al llegar, el sentido al reves
+C 0xB8A2 la x (16 bits) + DE
+C 0xB8A9 al llegar a BC
 C 0xB8B0 con IX+17 (le han dado en el otro punto, p03:ADEF), la pieza 2 con el dibujo 0x16
+C 0xB8B5 IX+17 = 0
 C 0xB8BD IX+01 = 1 e IX+1A = 8 cuadros
 C 0xB8C6 B = 1 + (dificultad / 4 & 3) disparos
+C 0xB8C9 dificultad / 4 & 3
 C 0xB8CF cada uno, una ficha del tipo 0x14 en (y + 0x18 x B + 8 x (azar & 3), x + 8)
+C 0xB8D0 C = 0x18 x B
+C 0xB8DB y + C + 8 x (azar & 3)
+C 0xB8E9 x + 8
+C 0xB8EC BC = 0, el tipo 0x14 (p02:8B20)
+C 0xB8F5 los B
 C 0xB8F7 y el sonido 0x11
 C 0xB8FA sus piezas (tabla 0xB92E)
+C 0xB8FD sus piezas (p03:AFA0)
 C 0xB900 la pieza 3 con el dibujo 0x2D + golpes / 12 (0x2D, 0x2E o 0x2F)
+C 0xB905 C + 1 por cada 12 golpes
 C 0xB910 IX+1F = 0 a 2: el caracter de la columna (0x6201 + IX+1F, p01:61A6)
+C 0xB913 IX+1F = C - 0x2D
 C 0xB916 sin caer, la columna (IX+18 = 0xE998) de y / 8 caracteres; 0 por encima de la pantalla
+C 0xB91B por encima de la pantalla (y alta = 0xFF), 0
+C 0xB924 y / 8
+C 0xB92A IX+18 = 0xE998
 C 0xB932 el jefe 5, dos fichas (0xE980 a la izquierda y 0xE9A0 a la derecha): su paso en 0xE341
 C 0xB940 paso 0: espera a que no haya enemigos y 0xE343 llegue a 0
 C 0xB944 la ficha 1 de 0xB969 (y = -0x80, x = 8) con 0x20 golpes
@@ -438,99 +875,269 @@ C 0xB9C8 su punto en (y + 0x38, x + 0x30 en la 1, x en la 2)
 C 0xB9D8 sus piezas; con la pieza 1 en el dibujo 0x19 o 0x1A, no se le puede dar
 C 0xB9E8 sin golpes (IX+1E, p03:AE15) cae (p03:BB40)
 C 0xB9F5 si cae la de la derecha y queda la otra, esa pasa al movimiento 5 (0xE981) y 0xE343 = 0x1E
+C 0xBA00 la ficha 1: IX+02 = 8
+C 0xBA05 y el movimiento 5
+C 0xBA0C 0xE343 = 0x1E
 C 0xBA10 IX+01 = 7: sus objetos (p03:AED9)
+C 0xBA13 con IX+01 = 7
 C 0xBA19 dispara y su movimiento (tabla de detras)
+C 0xBA1C su movimiento (IX+01)
 C 0xBA30 0: sube y baja; al acabar IX+16, los dibujos 0x1A y 0x1E (0x19 y 0x1C en la 2) y el 1
+C 0xBA33 IX+16 baja
+C 0xBA37 su espera otra vez
+C 0xBA3A la de la izquierda: p03:BB00
+C 0xBA41 la de la derecha: los dibujos 0x19 y 0x1C
 C 0xBA47 IX+16 = 0x45 - 2 x dificultad (sola, 0x28 + (azar & 0x1C) - 2 x dificultad)
+C 0xBA4A sin la otra, C = 0x28 + (azar & 0x1C)
+C 0xBA56 menos 2 x dificultad (p03:B26C)
 C 0xBA5D 1: sube y baja hasta que la 2 este a la altura de la 1 (bit 5 de 0xE9A0)
+C 0xBA63 cada 8 cuadros un paso (p03:B826)
+C 0xBA68 sin la otra ficha, p03:BA99
 C 0xBA6D la 2 se acerca 8 a la y de la 1; con mas de 8 de diferencia, espera
+C 0xBA70 la y de la 2 menos la de la 1
+C 0xBA76 B = -8 (la 2 mas abajo) o +8
+C 0xBA7E a mas de 8, espera
+C 0xBA81 la y de la 2 + B
 C 0xBA88 y su sentido: hacia abajo en y = 0, hacia arriba de 0x40 en adelante
+C 0xBA91 su sentido (0xE9B9)
+C 0xBA97 bit 5 de 0xE9A0: a la misma altura
 C 0xBA99 IX+02 = 0x1E y el 2
 C 0xBAA0 2: al acabar IX+02, sin el bit 5 y el 3
+C 0xBAA4 sin el bit 5
 C 0xBAAF 3: se lanzan, 8 cada cuadro: la 1 hasta x = 0x40, la 2 hasta 0x80 (sola, hasta 8)
+C 0xBAB2 la 1: hasta x = 0x40, a la derecha (E = 1)
+C 0xBABC la 2: hasta 0x80 con la otra, hasta 8 sola
+C 0xBAC5 E = 0: a la izquierda
 C 0xBAC6 al llegar, el sonido 0x16 y el 4
 C 0xBACF 4: vuelven: la 1 hasta x = 8, la 2 hasta 0xB8
+C 0xBAD2 la 1: hasta x = 8, a la izquierda
+C 0xBADC la 2: hasta 0xB8, a la derecha
 C 0xBAE3 al llegar, IX+02 = 8, los dibujos de 0x18 y 0x20 (0x17 y 0x1B en la 2) y el 0
+C 0xBAE7 los dibujos 0x18 y 0x20
+C 0xBAF0 en la 2, 0x17 y 0x1B
 C 0xBAFB 5: al acabar 0xE343, los dibujos 0x1A y 0x1E y el 6
+C 0xBAFE 0xE343 baja
+C 0xBB00 los dibujos 0x1A y 0x1E
 C 0xBB09 IX+17 y el movimiento siguiente
+C 0xBB0C el movimiento siguiente (IX+01)
 C 0xBB10 6: hasta x = 0xB8, 8 cada 4 cuadros; al llegar, los dibujos 0x17 y 0x1B
+C 0xBB13 hasta x = 0xB8, a la derecha, cada 4 cuadros
 C 0xBB25 se queda como la de la derecha (bit 7) y el 0
+C 0xBB29 IX+01 = 0
 C 0xBB2E cada 8 cuadros un paso de 8 en y; al acabar IX+1F, otros
+C 0xBB30 cada 8 cuadros un paso (p03:B826)
+C 0xBB34 IX+1F - 1
 C 0xBB38 IX+1F = 5 a 0x0C pasos; IX+19 hacia abajo en y = 0, hacia arriba en 0x40, si no al reves
+C 0xBB3B DE = 0x40 (el tope), C = 5
 C 0xBB40 cae: si la otra ya no esta, el jefe cae (0xE345 = 1, 0xE34F = 1)
+C 0xBB43 con la otra ficha, solo esta
+C 0xBB4A 0xE34F = 1
 C 0xBB4D 0x30 puntos, IX+01 = 7 y sus objetos (p03:AF52)
+C 0xBB50 0x30 puntos (p00:5053)
+C 0xBB53 IX+01 = 7
 C 0xBB5A sus piezas (tabla 0xBB60)
 C 0xBB64 cada IX+17 cuadros, el dibujo de la pieza 2 xor 1
+C 0xBB67 al acabar
 C 0xBB70 IX+17 = 2 (4 en el movimiento 6)
+C 0xBB73 en el movimiento 6, 4
+C 0xBB7B IX+17 = A
 C 0xBB7F A = la otra ficha (0xE980 con el bit 6, 0xE9A0 sin el): Z si no esta
+C 0xBB82 con el bit 6 de IX+00 (la de la derecha), la otra es 0xE980
+C 0xBB8B A = su IX+00; Z si esta libre
 C 0xBB8E con el efecto 3, quieta; si no, cada 8 cuadros un disparo
+C 0xBB92 IX+1C baja
+C 0xBB96 IX+1C = 8
+C 0xBB9A un disparo (p03:BBB6); acabados, p03:BB9E
 C 0xBB9E acabados, IX+1B = 3 disparos (6 sola) e IX+1C = 0x40 - 2 x dificultad
+C 0xBBA1 con la otra, 3
+C 0xBBA7 IX+1B = A disparos
+C 0xBBB2 IX+1C = 0x40 - 2 x dificultad
 C 0xBBB6 una ficha del tipo 0x10 en (y + 0x10 + 0x10 x (azar & 3), x + 0x20) y el sonido 0x12
+C 0xBBB8 E = 0x10 + 0x10 x (azar & 3)
+C 0xBBCA HL = la y (16 bits) + E
 C 0xBBCE dentro de la pantalla
+C 0xBBD2 E = esa y
+C 0xBBD6 D = la x + 0x20
+C 0xBBD8 BC = 0 y el tipo 0x10 (p02:8B20)
 C 0xBBE3 un disparo menos
 C 0xBBEB el jefe 6: su paso en 0xE341
 C 0xBBFD paso 0: espera a que no haya enemigos y 0xE343 llegue a 0
 C 0xBC01 sus graficos y su ficha de 0xBC0F (y = -0x80, x = 0xA0) con 0x30 golpes; sus piezas
+C 0xBC06 sus graficos y su ficha (p03:B0A7)
+C 0xBC09 sus piezas
 C 0xBC19 paso 1: baja 8 cada 8 cuadros hasta y = 0
+C 0xBC1C la y 8 mas cada 8 cuadros (p03:AE80)
+C 0xBC22 sus piezas
 C 0xBC25 paso 2: IX+02 = 0x0A, IX+15 = 0 (su cuenta), IX+18 = 0x0C golpes y su espera
+C 0xBC29 IX+15 = 0
+C 0xBC2D IX+18 = 0x0C
+C 0xBC31 su espera (p03:BCCE)
 C 0xBC3A paso 3: se mueve y dispara; su punto en (y + 0x18, x)
+C 0xBC3D sus piezas
+C 0xBC40 DE = 0x18, C = 0
 C 0xBC48 solo con la pieza 3 en el dibujo 0x25 se le puede dar
+C 0xBC53 al caer, el paso siguiente (p03:B12F)
 C 0xBC56 cada 0x0C golpes, p03:BDD0; y segun IX+01:
+C 0xBC59 su movimiento (IX+01)
 C 0xBC65 0: se mueve y espera IX+1C
+C 0xBC68 IX+1C baja
 C 0xBC6C al acabar, 4 disparos (IX+1B) y el 1
+C 0xBC70 el movimiento siguiente
 C 0xBC73 IX+1C = 6
 C 0xBC78 1: se mueve; con el efecto 3, quieto; cada 6 cuadros la pieza 3 entre los dibujos 0x24 y 0x25
+C 0xBC7B con el efecto 3, quieto
+C 0xBC7F IX+1C baja; a 0, otra vez 6
 C 0xBC8E con el 0x25, una ficha del tipo 6 de 0xE900 (p01:62E2) en la pieza 3 (x - 8) y el sonido 0x1F
+C 0xBC97 x - 8 (si no se sale)
+C 0xBC9C el tipo 6
 C 0xBCA8 un disparo menos; acabados, su espera, IX+1A = 0x1E y el 2
+C 0xBCAC su espera
+C 0xBCAF IX+1A = 0x1E
 C 0xBCB6 2: se mueve
 C 0xBCB9 3 (quieto) y 2: al acabar IX+1A, IX+02 = 0x0A, los dibujos 0x22 y 0x25 y el 0
+C 0xBCBD IX+02 = 0x0A
+C 0xBCC9 IX+01 = 0
 C 0xBCCE IX+1C = la espera de p03:BCD7 (de 0x36)
+C 0xBCD0 la espera (p03:BCD7)
+C 0xBCD3 IX+1C = A
 C 0xBCD7 A = C - 5 x (dificultad / 2 & 7) - 4 x 0xE24A (como mucho 3)
+C 0xBCDA dificultad / 2 & 7
+C 0xBCDE 0xE24A (sube con cada fase 6 acabada), como mucho 3
 C 0xBCE7 A = 4 x (0xE24A + B) + B
 C 0xBCEF un paso de 8 cada 0x0A - (dificultad / 4 & 3) cuadros, entre 0 y 0x80 en y y 0 y 0xB8 en x
+C 0xBCF2 A = 0x0A - (dificultad / 4 & 3)
+C 0xBCFD HL = 0x80 (el tope en y), DE = 0xB8 (el tope en x)
 C 0xBD06 IX+15 + 1: de cada 0x40 cuadros, de 0x10 a 0x3F a por el jugador; en el 0x0F, un sentido al azar
+C 0xBD09 de 0x10 a 0x3F de cada 0x40, p03:BD57
 C 0xBD10 el sentido al azar (azar / 16 & 3)
+C 0xBD13 en el 0x0F (0x4F, 0x8F...)
 C 0xBD20 IX+19 = A; si va hacia el borde en el que esta, al reves
+C 0xBD23 la y contra los bordes (p03:BD3B)
 C 0xBD26 en x = 0 no va a la izquierda (2), en x = 0xB8 no va a la derecha (3)
+C 0xBD29 en x = 0, C = 2
+C 0xBD31 en x = 0xB8, C = 3
+C 0xBD3A en medio, nada
 C 0xBD3B en y = 0 no sube (1), en y = 0x80 no baja (0)
+C 0xBD3E en y = 0, C = 1
+C 0xBD44 en y = 0x80, C = 0
 C 0xBD4B IX+19 = C, xor 1 si es el del borde
+C 0xBD4E A = IX+19; si es C, xor 1
+C 0xBD53 IX+19 = A
 C 0xBD57 a por el jugador: en los bordes, p03:BD9D y p03:BDB3
+C 0xBD5A arriba (y = 0): A = 0, p03:BD9D
+C 0xBD5E abajo (y = 0x80): A = 1, p03:BD9D
+C 0xBD66 a la izquierda (x = 0x18): A = 3, p03:BDB3
+C 0xBD71 a la derecha (x = 0xB8): A = 2, p03:BDB3
 C 0xBD79 en medio: sube si el jugador esta mas arriba; baja si esta 0x30 o mas por debajo
+C 0xBD7C la y del jugador menos la suya
+C 0xBD86 0: baja
+C 0xBD89 1: sube
 C 0xBD8D si no, hacia su x: a la derecha si esta a la derecha, a la izquierda si no
+C 0xBD95 2: a la izquierda
+C 0xBD99 3: a la derecha
 C 0xBD9D arriba o abajo: se aparta del borde, salvo con el jugador a menos de 0x30 por debajo: entonces hacia su x
+C 0xBDA1 B = la y del jugador menos la suya
+C 0xBDA7 el jugador mas arriba: A
+C 0xBDAB a 0x30 o mas: A
+C 0xBDB1 si no, hacia su x
 C 0xBDB3 a un lado: se aparta, salvo con el jugador a menos de 0x30 a su derecha: entonces hacia su y
+C 0xBDB7 B = la x del jugador menos la suya
+C 0xBDBC el jugador a la izquierda: A
+C 0xBDC0 a 0x30 o mas: A
+C 0xBDC6 si no, hacia su y: baja si esta mas abajo, sube si no
 C 0xBDD0 cada golpe (IX+17, p03:AE2F) cuenta; a los 0x0C:
+C 0xBDD5 IX+17 = 0
+C 0xBDD9 IX+18 - 1
 C 0xBDDD los dibujos 0x23 y 0x24, su disparo, IX+01 = 3 e IX+1A = 0x24 cuadros quieto
+C 0xBDE9 su disparo (p03:BDF5)
+C 0xBDEC IX+01 = 3 e IX+1A = 0x24
 C 0xBDF5 una ficha del tipo 0x1D en (y + 0x28, x + 0x10) y el sonido 0x47
+C 0xBDFA E = la y + 0x28
+C 0xBE00 D = la x + 0x10
+C 0xBE01 el tipo 0x1D (p02:8B20)
 C 0xBE0C sus piezas (tabla 0xBE12)
 C 0xBE1A el jefe 7: su paso en 0xE341
 C 0xBE2C paso 0: espera a que no haya enemigos y 0xE343 llegue a 0
 C 0xBE30 sus graficos y su ficha de 0xBE41 (y = 0x20, x = 0xF8) con 0x40 golpes; sus piezas
+C 0xBE32 sus graficos y su ficha (p03:B0A7)
+C 0xBE38 IX+18 = 4
+C 0xBE3B sus piezas
 C 0xBE4B paso 1: entra hacia la izquierda, 8 cada 8 cuadros, hasta x = 0x78
+C 0xBE4F la x 8 menos cada 8 cuadros (p03:AEA8)
 C 0xBE58 paso 2: hacia abajo (IX+19 = 0), IX+02 = 2, IX+1C = 0x20 y su rafaga
+C 0xBE59 IX+19 = 0
+C 0xBE5C IX+1E = 0
+C 0xBE5F IX+02 = 2
+C 0xBE63 IX+1C = 0x20
+C 0xBE67 su rafaga (p03:BF6E)
 C 0xBE70 paso 3: se mueve y dispara; su punto en (y + 8, 0x18 o 0x28 segun hacia donde mira, x)
+C 0xBE73 sus piezas
+C 0xBE79 el dibujo de la pieza 1 - 0x26: hacia donde mira
+C 0xBE7B DE = la palabra 0xBE89 + 2 x A (0x08, 0x18 o 0x28)
+C 0xBE81 C = 0
+C 0xBE86 al caer, el paso siguiente
 C 0xBE8F su rafaga; si le dan, p03:BF50; y segun IX+01:
+C 0xBE95 su movimiento (IX+01)
 C 0xBEA1 0: sube y baja
 C 0xBEA4 con el efecto 3, quieto; al acabar IX+1C, mira al jugador, IX+1C = 7 y el 1
+C 0xBEA8 IX+1C baja
+C 0xBEAC IX+01 = 1
+C 0xBEB0 hacia donde mira (p03:BFB0)
+C 0xBEB3 IX+1C = 7
 C 0xBEB8 1: a los 7 cuadros, una ficha del tipo 8 de 0xE900 (p01:62E2) segun hacia donde mira
+C 0xBEBC DE = la palabra 0xBF13 + 2 x IX+15
 C 0xBEC6 en (y + E, x - D) de la tabla 0xBF13 y el sonido 0x20
+C 0xBEC9 E = la y + E
+C 0xBECE D = la x - D
+C 0xBED0 el tipo 8
 C 0xBEDC IX+1C = 0x20, IX+1A = 0x0F y el 2
+C 0xBEE0 IX+1A = 0x0F
 C 0xBEE7 2: al acabar IX+1A, IX+02 = 2 y la pieza 1 con el dibujo 0x27
+C 0xBEEB IX+02 = 2
 C 0xBEF3 la pieza 2 con el dibujo 0x29 y el 0
+C 0xBEF7 IX+01 = 0
 C 0xBEFC 3: sube y baja y espera IX+1A con la pieza 2 en el dibujo 0x2A
+C 0xBF02 si ha pasado al 1 (p03:BEA4)
+C 0xBF08 IX+1A baja; a 0, p03:BEF3
 C 0xBF0E si toca mirar al jugador, la pieza 2 con el dibujo 0x29
 C 0xBF19 sin rafaga (IX+1B = 0x0B): cada 2 cuadros 8 en y, entre 0 y 0x88
+C 0xBF1D con la rafaga en marcha, quieto
+C 0xBF23 cada 2 cuadros, entre 0 y 0x88
 C 0xBF2E IX+1F = C + (azar & 7) pasos
+C 0xBF31 azar & 7
 C 0xBF37 IX+19: hacia abajo en y = 0, hacia arriba en y = DE, si no al reves
+C 0xBF3D en y = 0, IX+19 = 0
+C 0xBF41 en y = DE, IX+19 = 1
+C 0xBF47 si no, al reves
 C 0xBF50 cada golpe (IX+17, p03:AE2F): la pieza 2 con el dibujo 0x2A, IX+01 = 3 e IX+1A = 8
+C 0xBF55 IX+17 = 0
+C 0xBF5D IX+01 = 3
+C 0xBF61 IX+1A = 8
 C 0xBF66 con el efecto 3, quieto; si no, la rafaga
+C 0xBF6A la rafaga (p03:BF7D); al acabar, otra
 C 0xBF6E IX+1B = 0x0B disparos e IX+16 = 0x38 - dificultad cuadros de espera
+C 0xBF75 0x38 - dificultad
 C 0xBF7D al acabar IX+16, cada 7 cuadros una ficha del tipo 0x29 en (y + 0x18, x + 0x20)
+C 0xBF81 IX+16 = 7
+C 0xBF85 D = 0x20, E = 0x18
+C 0xBF93 fuera de la pantalla, nada
+C 0xBF97 E = la y + 0x18
+C 0xBF9C D = la x + 0x20
 C 0xBF9F con B = 0x0B - IX+1B (de 0 a 0x0A)
+C 0xBFA7 el tipo 0x29 (p02:8B20)
 C 0xBFAC un disparo menos
 C 0xBFB0 hacia donde mira (IX+15): 0 si el jugador esta 0x10 o mas por encima de y + 0x10
+C 0xBFB1 0xF000 = 0
+C 0xBFB7 B = la y + 0x10
+C 0xBFBD la del jugador menos B
+C 0xBFC0 mas arriba: 0xF000 = 1 y la diferencia en positivo
 C 0xBFC6 1 a menos de 0x10, 2 por debajo; la pieza 1 con el dibujo 0x26 + IX+15
+C 0xBFCC 0 si estaba mas arriba, 2 si no
+C 0xBFD2 IX+15 = A
 C 0xBFDB sus piezas (tabla 0xBFF2); cada 4 cuadros, la pieza 3 entre los dibujos 0x2B y 0x2C
+C 0xBFDE sus piezas (p03:AFA0)
+C 0xBFE1 IX+18 baja
+C 0xBFED IX+18 = 4
 # --- fin de lo escrito a mano ---
 # --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
 D 0xA40A 0xA412 tabla_A40A  4 destinos del despachador p00:408F (call en p03:A407, el indice en A): A412, A426, A43E, A458; lo leen p03:A407 (8 bytes)
@@ -759,9 +1366,6 @@ C 0xAA72 mira el bit 0 de las marcas de movimiento (bit 2: con su velocidad; bit
 C 0xAA78 lee la y
 C 0xAAA7 despacha: salta a la entrada A de la tabla que va detras del call
 C 0xAAD8 sonido_22: pide el sonido 0x22
-C 0xAAF5 sonido_06: pide el sonido 0x06
-C 0xAB11 sonido_4F: pide el sonido 0x4F
-C 0xAB1D sonido_08: pide el sonido 0x08
 C 0xAB56 palabra_de_de: DE = la palabra DE + 2 x A
 C 0xAB81 apunta a los disparos del jugador (9 fichas de 0x10, IY)
 C 0xABE0 sonido_2A: pide el sonido 0x2A
@@ -781,10 +1385,13 @@ C 0xAD4C lee la x del punto donde se le da
 C 0xAD85 apunta a la otra ficha del jefe 5
 C 0xAD90 lee la y del punto donde se le da
 C 0xAD93 lee la x del punto donde se le da
+C 0xADE1 lee la x del punto donde se le da
 C 0xADF7 sonido_0B: pide el sonido 0x0B
 C 0xAE0F sonido_2E: pide el sonido 0x2E
 C 0xAE12 sonido_0B: pide el sonido 0x0B
 C 0xAE23 guarda 1 cuando el jefe ha caido
+C 0xAE9D guarda la y del jefe (16 bits; pieza 1)
+C 0xAEC2 guarda la x del jefe (16 bits; pieza 1)
 C 0xAEE8 palabra_de_hl: DE = la palabra HL + 2 x A
 C 0xAEF2 lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xAEF9 lee el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
@@ -792,14 +1399,25 @@ C 0xAEFC apunta a la otra ficha del jefe 5
 C 0xAF05 guarda el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xAF08 guarda el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
 C 0xAF1C lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+C 0xAF45 lee la x del jefe (16 bits; pieza 1)
+C 0xAF49 guarda la x del punto donde se le da
 C 0xAF69 apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
 C 0xAF6E apunta a la otra ficha del jefe 5
 C 0xAF75 sonido_29: pide el sonido 0x29
+C 0xAF8A lee la y del jefe (16 bits; pieza 1)
 C 0xAF91 hl_mas_a: HL = HL + A
+C 0xAF98 lee la x del jefe (16 bits; pieza 1)
 C 0xAFAB lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xAFB0 menos_de: DE = -DE
+C 0xAFB4 guarda la y de la pieza 2
+C 0xAFBA lee la y del jefe (16 bits; pieza 1)
 C 0xAFC5 lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0xAFCA menos_de: DE = -DE
+C 0xAFCE guarda la y de la pieza 3
+C 0xAFD4 lee la x del jefe (16 bits; pieza 1)
+C 0xAFE0 guarda la x de la pieza 2
+C 0xAFE6 lee la x del jefe (16 bits; pieza 1)
+C 0xAFF0 guarda la x de la pieza 3
 C 0xB077 apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
 C 0xB07E despacha: salta a la entrada A de la tabla que va detras del call
 C 0xB0AE apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
@@ -860,7 +1478,6 @@ C 0xB5CC byte_de_hl: A = el byte HL + A
 C 0xB5CF guarda el dibujo de la pieza 3
 C 0xB61E palabra_de_hl: DE = la palabra HL + 2 x A
 C 0xB631 lee la y del jefe (16 bits; pieza 1)
-C 0xB637 hl_mas_a: HL = HL + A
 C 0xB644 lee la x del jefe (16 bits; pieza 1)
 C 0xB651 sonido_0F: pide el sonido 0x0F
 C 0xB67C lee la x del jefe (16 bits; pieza 1)
@@ -923,15 +1540,9 @@ C 0xBC94 lee la x de la pieza 3
 C 0xBCA3 sonido_1F: pide el sonido 0x1F
 C 0xBCC1 el dibujo de la pieza 2 = 0x22
 C 0xBCC5 el dibujo de la pieza 3 = 0x25
-C 0xBCDE lee sube cada vez que se acaba la fase 6
-C 0xBCF2 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
-C 0xBD7C le resta la y del jefe (16 bits; pieza 1)
 C 0xBD90 compara con la x del jefe (16 bits; pieza 1)
 C 0xBD9E lee la y del jugador
-C 0xBDA1 le resta la y del jefe (16 bits; pieza 1)
 C 0xBDB4 lee la x del jugador
-C 0xBDB7 le resta la x del jefe (16 bits; pieza 1)
-C 0xBDC6 lee la y del jugador
 C 0xBDC9 compara con la y del jefe (16 bits; pieza 1)
 C 0xBDE1 el dibujo de la pieza 2 = 0x23
 C 0xBDE5 el dibujo de la pieza 3 = 0x24

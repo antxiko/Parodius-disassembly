@@ -363,7 +363,7 @@ CAMPOS_JEFE = {0x03: "la y del jefe (16 bits; pieza 1)", 0x05: "la x del jefe (1
                0x0E: "la y de la pieza 3", 0x10: "la x de la pieza 3",
                0x12: "los golpes que le quedan al jefe", 0x13: "la y del punto donde se le da",
                0x14: "la x del punto donde se le da"}
-IX_JEFE_POR_DEFECTO = {3: ((0xB077, 0xC000),)}
+IX_JEFE_POR_DEFECTO = {3: ((0xAD34, 0xAFF7), (0xB077, 0xC000))}
 
 FICHAS = ((CARGAS_CANAL, IX_CANAL_POR_DEFECTO, CAMPOS_CANAL),
           ((0xE900,), IX_E900_POR_DEFECTO, CAMPOS_E900),
