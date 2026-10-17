@@ -536,17 +536,11 @@ L 0x6A08 guarda_partitura IX+02/03 = HL + 1: por donde va la partitura
 L 0x6AAC acaba_canal el 0xFF de la partitura: apaga el canal
 L 0x6AE5 orden la orden 0xE0-0xFE de la partitura por la tabla de 0x6AFA
 L 0x6D4F orden_d la orden 0xD0-0xDF de la partitura: octava, 0xDE y 0xDF
-C 0x6000 inicia_sonido: pone el sonido a cero: canales, 0xE1E2 y el registro 7 del PSG
-C 0x6003 empieza_sonido: arranca el sonido A: cabecera de 0x6268 + 2 x A y una partitura por canal
-C 0x6006 sonido_cuadro: el sonido de un cuadro: el banco 10 si toca (0xE1F6) y los canales
 C 0x600B empieza_sonido: arranca el sonido A: cabecera de 0x6268 + 2 x A y una partitura por canal
 C 0x6026 guarda la copia del registro 7 del PSG
 C 0x606F guarda 1 si la musica va en el banco 10 (en 0xA000 en vez del 6)
 C 0x608E guarda 1 si la musica va en el banco 10 (en 0xA000 en vez del 6)
-C 0x6091 apunta a el sonido que se esta arrancando
-C 0x60AD apunta a la cabecera del sonido que se arranca (18 bytes)
 C 0x60B9 apunta a la cabecera del sonido que se arranca (18 bytes)
-C 0x60C5 carga_canal: si el sonido A no es menos prioritario, lo pone en el canal HL con su partitura
 C 0x60CC apunta a la cabecera del sonido que se arranca (18 bytes)
 C 0x60D8 carga_canal: si el sonido A no es menos prioritario, lo pone en el canal HL con su partitura
 C 0x60DF apunta a la cabecera del sonido que se arranca (18 bytes)
@@ -560,12 +554,6 @@ C 0x6124 carga_canal: si el sonido A no es menos prioritario, lo pone en el cana
 C 0x612B apunta a la cabecera del sonido que se arranca (18 bytes)
 C 0x6137 carga_canal: si el sonido A no es menos prioritario, lo pone en el canal HL con su partitura
 C 0x613E apunta a la cabecera del sonido que se arranca (18 bytes)
-C 0x614F apunta a el sonido que se esta arrancando
-C 0x618D apunta a el estado del sonido (bits)
-C 0x619D apunta a el estado del sonido (bits)
-C 0x61B7 apunta a el estado del sonido (bits)
-C 0x61C6 apunta a el estado del sonido (bits)
-C 0x6206 apunta a el estado del sonido (bits)
 C 0x621E el mapper: pone en 0x8000 el banco de A
 C 0x623B al SCC: el volumen del canal 1 del SCC
 C 0x623E al SCC: el volumen del canal 2 del SCC
@@ -573,12 +561,8 @@ C 0x6241 al SCC: el volumen del canal 3 del SCC
 C 0x6244 al SCC: el volumen del canal 4 del SCC
 C 0x6247 al SCC: el volumen del canal 5 del SCC
 C 0x624C el mapper: pone en 0x8000 el banco de A
-C 0x661A lee 1 si la musica va en el banco 10 (en 0xA000 en vez del 6)
 C 0x6622 el mapper: pone en 0xA000 el banco de A
-C 0x6625 lee la copia del registro 7 del PSG
 C 0x662B apunta a el estado del sonido (bits)
-C 0x6633 lee el estado del sonido (bits)
-C 0x663B lee el estado del sonido (bits)
 C 0x6645 guarda el bit del canal que se interpreta (1, 2, 4... 0x80)
 C 0x6648 apunta a los 8 canales de sonido (0x2D bytes cada uno)
 C 0x664C canal: un cuadro del canal IX si suena
@@ -596,78 +580,44 @@ C 0x668D guarda el bit del canal que se interpreta (1, 2, 4... 0x80)
 C 0x6694 canal: un cuadro del canal IX si suena
 C 0x6699 guarda el bit del canal que se interpreta (1, 2, 4... 0x80)
 C 0x66A0 canal: un cuadro del canal IX si suena
-C 0x66A7 lee el canal en marcha (su sonido)
 C 0x66AB canal_paso: baja la cuenta del canal y, si llega a 0, lee la partitura
 C 0x66B1 guarda el bit del canal que se interpreta (1, 2, 4... 0x80)
 C 0x66B8 canal: un cuadro del canal IX si suena
 C 0x66BD guarda el bit del canal que se interpreta (1, 2, 4... 0x80)
 C 0x66C4 canal: un cuadro del canal IX si suena
 C 0x66C9 guarda la copia del registro 7 del PSG
-C 0x66D0 baja la cuenta de la nota
-C 0x66D6 lee por donde va la partitura (bajo)
 C 0x66D9 lee por donde va la partitura (alto)
 C 0x66DF acaba_canal: el 0xFF de la partitura: apaga el canal
 C 0x66E6 orden: la orden 0xE0-0xFE de la partitura por la tabla de 0x6AFA
-C 0x66ED mira el bit 0 de el modo del canal (orden 0xFE)
 C 0x66F4 mira el bit 1 de el modo del canal (orden 0xFE)
 C 0x66FB lee el modo del canal (orden 0xFE)
-C 0x6708 lee el operando de la orden 0xE9
 C 0x6711 guarda la cuenta de la nota
-C 0x671B guarda_partitura: IX+02/03 = HL + 1: por donde va la partitura
-C 0x671E mira el bit 7 de el modo del canal (orden 0xFE)
-C 0x6731 lee la octava (ordenes 0xD0-0xD5)
-C 0x6741 lee el operando de la orden 0xEA
 C 0x6744 lee el estado del sonido (bits)
-C 0x674F IX+0D (bits 0-1 de las ordenes 0xE0-0xE3) = 0x02
-C 0x6757 IX+0D (bits 0-1 de las ordenes 0xE0-0xE3) = 0x00
-C 0x6769 lee IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
-C 0x6775 mira el bit 6 de IX+0E (marcas de las ordenes 0xEE-0xF7)
-C 0x677B mira el bit 5 de IX+0E (marcas de las ordenes 0xEE-0xF7)
-C 0x67AE lee el bit del canal que se interpreta (1, 2, 4... 0x80)
 C 0x67B5 mira el bit 2 de IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
 C 0x67C5 lee el estado del sonido (bits)
-C 0x67D3 mira el bit 7 de el modo del canal (orden 0xFE)
 C 0x67D8 guarda_partitura: IX+02/03 = HL + 1: por donde va la partitura
-C 0x67DB lee la duracion de la nota (orden 0xE0-0xE3)
 C 0x67DE guarda la cuenta de la nota
-C 0x67E2 pone a uno el bit 7 de el modo del canal (orden 0xFE)
-C 0x67F8 pone a uno el bit 1 de el modo del canal (orden 0xFE)
-C 0x67FF pone a cero el bit 1 de el modo del canal (orden 0xFE)
 C 0x6803 pone a cero el bit 7 de el modo del canal (orden 0xFE)
-C 0x6807 lee la duracion de la nota (orden 0xE0-0xE3)
 C 0x680A guarda la cuenta del guion de bateria
 C 0x680E guarda por donde va el guion de bateria (bajo)
 C 0x6811 guarda por donde va el guion de bateria (alto)
-C 0x6814 pone a uno el bit 0 de IX+0E (marcas de las ordenes 0xEE-0xF7)
-C 0x6819 mira el bit 2 de el modo del canal (orden 0xFE)
 C 0x6820 mira el bit 3 de el modo del canal (orden 0xFE)
 C 0x6827 mira el bit 4 de el modo del canal (orden 0xFE)
 C 0x682E lee la octava que eligen los guiones de bateria
 C 0x6843 lee la octava que eligen los guiones de bateria
 C 0x6858 lee la octava que eligen los guiones de bateria
-C 0x6870 pone a cero el bit 4 de IX+0E (marcas de las ordenes 0xEE-0xF7)
 C 0x6890 mira el bit 7 de IX+0E (marcas de las ordenes 0xEE-0xF7)
 C 0x6896 lee el operando de la orden 0xF7
-C 0x68A0 lee el bit del canal que se interpreta (1, 2, 4... 0x80)
 C 0x68A7 mira el bit 2 de IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
-C 0x68BE mira el bit 0 de IX+0E (marcas de las ordenes 0xEE-0xF7)
-C 0x68C5 mira el bit 2 de IX+0E (marcas de las ordenes 0xEE-0xF7)
-C 0x68D4 baja la cuenta del guion de bateria
 C 0x68D8 lee por donde va el guion de bateria (bajo)
 C 0x68DB lee por donde va el guion de bateria (alto)
-C 0x68E3 pone a uno el bit 7 de el modo del canal (orden 0xFE)
-C 0x68EB pone a cero el bit 0 de IX+0E (marcas de las ordenes 0xEE-0xF7)
 C 0x68F3 guarda IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
 C 0x68FD mira el bit 1 de IX+0E (marcas de las ordenes 0xEE-0xF7)
-C 0x6918 lee IX+0E (marcas de las ordenes 0xEE-0xF7)
 C 0x692B pone a uno el bit 4 de IX+0E (marcas de las ordenes 0xEE-0xF7)
-C 0x6960 lee el bit del canal que se interpreta (1, 2, 4... 0x80)
 C 0x6967 mira el bit 2 de IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
 C 0x69BF compara con la cuenta de la nota
-C 0x69F7 lee la cuenta de la nota
 C 0x6A09 guarda por donde va la partitura (bajo)
 C 0x6A0C guarda por donde va la partitura (alto)
-C 0x6A26 apunta a el estado del sonido (bits)
 C 0x6A40 acaba_canal: el 0xFF de la partitura: apaga el canal
 C 0x6A47 acaba_canal: el 0xFF de la partitura: apaga el canal
 C 0x6A4D apunta a los 8 canales de sonido (0x2D bytes cada uno)
@@ -678,23 +628,15 @@ C 0x6A62 acaba_canal: el 0xFF de la partitura: apaga el canal
 C 0x6A67 acaba_canal: el 0xFF de la partitura: apaga el canal
 C 0x6A6C acaba_canal: el 0xFF de la partitura: apaga el canal
 C 0x6A7A lee el bit del canal que se interpreta (1, 2, 4... 0x80)
-C 0x6A80 mira el bit 2 de IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
-C 0x6AA1 apunta a el estado del sonido (bits)
 C 0x6AAD guarda el canal en marcha (su sonido)
 C 0x6AB0 guarda la prioridad (y el operando de la orden 0xDE)
 C 0x6AB3 guarda la cuenta de la repeticion 0xFB
 C 0x6AB6 guarda la cuenta de la repeticion 0xFC
 C 0x6AC2 guarda IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
 C 0x6AC5 guarda IX+0E (marcas de las ordenes 0xEE-0xF7)
-C 0x6ACB lee el bit del canal que se interpreta (1, 2, 4... 0x80)
 C 0x6AE7 orden_d: la orden 0xD0-0xDF de la partitura: octava, 0xDE y 0xDF
-C 0x6B39 pone a cero el bit 6 de IX+0E (marcas de las ordenes 0xEE-0xF7)
 C 0x6B40 guarda IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
 C 0x6B46 guarda la duracion de la nota (orden 0xE0-0xE3)
-C 0x6B4F lee el bit del canal que se interpreta (1, 2, 4... 0x80)
-C 0x6B71 lee el bit del canal que se interpreta (1, 2, 4... 0x80)
-C 0x6B97 pone a cero el bit 3 de IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
-C 0x6BC6 pone a uno el bit 2 de IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
 C 0x6BD3 lee IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
 C 0x6BD8 guarda IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
 C 0x6BDF guarda el operando de la orden 0xE9

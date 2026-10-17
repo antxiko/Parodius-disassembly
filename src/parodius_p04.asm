@@ -15,11 +15,11 @@
 
 
 L_6000:
-	jp inicia_sonido		;6000   ; inicia_sonido: pone el sonido a cero: canales, 0xE1E2 y el registro 7 del PSG
+	jp inicia_sonido		;6000   ; las tres entradas del motor: 0x6000 lo pone a cero (p00:4E4F)
 L_6003:
-	jp empieza_sonido		;6003   ; empieza_sonido: arranca el sonido A: cabecera de 0x6268 + 2 x A y una partitura por canal
+	jp empieza_sonido		;6003   ; 0x6003 arranca el sonido A (p00:43CA)
 L_6006:
-	jp sonido_cuadro		;6006   ; sonido_cuadro: el sonido de un cuadro: el banco 10 si toca (0xE1F6) y los canales
+	jp sonido_cuadro		;6006   ; 0x6006 el cuadro del sonido (la interrupcion, p00:4053)
 inicia_sonido:		; pone el sonido a cero: canales, 0xE1E2 y el registro 7 del PSG
 	ld a,001h		;6009   ; arranca el sonido 1
 	call empieza_sonido		;600b   ; empieza_sonido: arranca el sonido A: cabecera de 0x6268 + 2 x A y una partitura por canal
@@ -89,7 +89,7 @@ L_608D:
 	xor a			;608d   ; 0xE1F6 = 0; los demas sonidos no lo tocan
 	ld (0e1f6h),a		;608e   ; guarda 1 si la musica va en el banco 10 (en 0xA000 en vez del 6)
 L_6091:
-	ld hl,0e1c3h		;6091   ; apunta a el sonido que se esta arrancando
+	ld hl,0e1c3h		;6091   ; 0xE1C3 = el sonido que se arranca
 	ld (hl),c			;6094
 	ld a,c			;6095
 	cp 042h		;6096   ; el 0x42 no se vuelve a arrancar si ya suena en el canal 3 (0xE05A)
@@ -108,7 +108,7 @@ L_60A0:
 	inc hl			;60aa
 	ld d,(hl)			;60ab
 	ex de,hl			;60ac
-	ld de,0e1c4h		;60ad   ; apunta a la cabecera del sonido que se arranca (18 bytes)
+	ld de,0e1c4h		;60ad   ; copia los 18 bytes de la cabecera a 0xE1C4
 	ld bc,00012h		;60b0
 	ldir		;60b3
 	ld ix,0e1c6h		;60b5   ; IX recorre las palabras de la cabecera: una partitura por canal
@@ -118,7 +118,7 @@ L_60A0:
 	inc hl			;60c0   ; A = la prioridad del sonido (segundo byte)
 	ld a,(hl)			;60c1
 	ld hl,0e001h		;60c2
-	call carga_canal		;60c5   ; carga_canal: si el sonido A no es menos prioritario, lo pone en el canal HL con su partitura
+	call carga_canal		;60c5   ; lo pone si gana en prioridad
 	inc ix		;60c8   ; la siguiente partitura
 	inc ix		;60ca
 L_60CC:
@@ -195,7 +195,7 @@ carga_canal:		; si el sonido A no es menos prioritario, lo pone en el canal HL c
 	ex de,hl			;614c
 	ld (de),a			;614d   ; la prioridad nueva en IX+01
 	dec de			;614e
-	ld hl,0e1c3h		;614f   ; apunta a el sonido que se esta arrancando
+	ld hl,0e1c3h		;614f   ; y el sonido en IX+00
 	ld a,(hl)			;6152
 	ld (de),a			;6153
 	inc de			;6154
@@ -227,7 +227,7 @@ DATA_resto_6169:
 
 
 L_618D:
-	ld hl,0e1c2h		;618d   ; apunta a el estado del sonido (bits)
+	ld hl,0e1c2h		;618d   ; la orden 0x85: bit 4 de 0xE1C2 puesto y bit 0 quitado
 	set 4,(hl)		;6190
 	res 0,(hl)		;6192
 	ld hl,0e1d8h		;6194   ; 0xE1D8 = 0 y 0xE1D9 = 9
@@ -236,7 +236,7 @@ L_618D:
 	ld (hl),009h		;619a
 	ret			;619c
 L_619D:
-	ld hl,0e1c2h		;619d   ; apunta a el estado del sonido (bits)
+	ld hl,0e1c2h		;619d   ; la orden 0x80: quita el bit 0 de 0xE1C2
 	res 0,(hl)		;61a0
 	jr L_61BE		;61a2   ; y pone 0xE1D8/0xE1D9 a 0
 L_61A4:
@@ -251,7 +251,7 @@ L_61AF:
 	inc hl			;61b4
 	ld (hl),00ah		;61b5
 L_61B7:
-	ld hl,0e1c2h		;61b7   ; apunta a el estado del sonido (bits)
+	ld hl,0e1c2h		;61b7   ; bit 0 de 0xE1C2 puesto y bit 4 quitado
 	set 0,(hl)		;61ba
 	res 4,(hl)		;61bc
 L_61BE:
@@ -262,7 +262,7 @@ L_61BE:
 	ld (hl),a			;61c4
 	ret			;61c5
 L_61C6:
-	ld hl,0e1c2h		;61c6   ; apunta a el estado del sonido (bits)
+	ld hl,0e1c2h		;61c6   ; la orden 0x87: quita el bit 1 de 0xE1C2 (deshace la 0x88)
 	res 1,(hl)		;61c9
 	bit 3,(hl)		;61cb   ; si estaba el bit 3, lo cambia por el bit 0
 	jr z,L_61D3		;61cd
@@ -298,7 +298,7 @@ L_61D3:
 	ld (hl),a			;6204
 	ret			;6205
 L_6206:
-	ld hl,0e1c2h		;6206   ; apunta a el estado del sonido (bits)
+	ld hl,0e1c2h		;6206   ; la orden 0x88: bit 1 de 0xE1C2 (el cuadro solo mueve los canales 3 y 4)
 	set 1,(hl)		;6209
 	bit 0,(hl)		;620b   ; si estaba el bit 0, lo cambia por el bit 3
 	jr z,L_6213		;620d
@@ -1065,21 +1065,21 @@ DATA_cabecera_56:
 
 
 sonido_cuadro:		; el sonido de un cuadro: el banco 10 si toca (0xE1F6) y los canales
-	ld a,(0e1f6h)		;661a   ; lee 1 si la musica va en el banco 10 (en 0xA000 en vez del 6)
+	ld a,(0e1f6h)		;661a   ; con 0xE1F6 a 1, el banco 10 en 0xA000 (la musica de ese banco)
 	or a			;661d
 	jr z,L_6625		;661e
 	ld a,00ah		;6620
 	ld (0b000h),a		;6622   ; el mapper: pone en 0xA000 el banco de A
 L_6625:
-	ld a,(0e1dah)		;6625   ; lee la copia del registro 7 del PSG
+	ld a,(0e1dah)		;6625   ; A = la copia del registro 7 del PSG
 	call L_6E31		;6628
 	ld hl,0e1c2h		;662b   ; apunta a el estado del sonido (bits)
 	bit 1,(hl)		;662e   ; con el bit 1 de 0xE1C2 (orden 0x88), solo los canales 3 y 4
 	jp nz,L_66AF		;6630
-	ld a,(0e1c2h)		;6633   ; lee el estado del sonido (bits)
+	ld a,(0e1c2h)		;6633   ; bit 0 de 0xE1C2: p04:6A10
 	bit 0,a		;6636
 	call nz,L_6A10		;6638
-	ld a,(0e1c2h)		;663b   ; lee el estado del sonido (bits)
+	ld a,(0e1c2h)		;663b   ; bit 4: p04:6A94
 	bit 4,a		;663e
 	call nz,L_6A94		;6640
 	ld a,001h		;6643   ; los ocho canales uno tras otro, con su bit en 0xE1DB
@@ -1117,7 +1117,7 @@ L_6625:
 	call L_6D6E		;66a3   ; y lo que queda del cuadro (p04:6D6E)
 	ret			;66a6
 canal:		; un cuadro del canal IX si suena
-	ld a,(ix+000h)		;66a7   ; lee el canal en marcha (su sonido)
+	ld a,(ix+000h)		;66a7   ; IX+00 a 0: el canal no suena
 	or a			;66aa
 	call nz,canal_paso		;66ab   ; canal_paso: baja la cuenta del canal y, si llega a 0, lee la partitura
 	ret			;66ae
@@ -1135,9 +1135,9 @@ L_66AF:
 	call L_6D6E		;66cc
 	ret			;66cf
 canal_paso:		; baja la cuenta del canal y, si llega a 0, lee la partitura
-	dec (ix+004h)		;66d0   ; baja la cuenta de la nota
+	dec (ix+004h)		;66d0   ; la nota sigue sonando mientras la cuenta no llegue a 0
 	jp nz,L_68BE		;66d3
-	ld l,(ix+002h)		;66d6   ; lee por donde va la partitura (bajo)
+	ld l,(ix+002h)		;66d6   ; HL = por donde va la partitura
 	ld h,(ix+003h)		;66d9   ; lee por donde va la partitura (alto)
 L_66DC:
 	ld a,(hl)			;66dc   ; 0xFF acaba el canal
@@ -1149,7 +1149,7 @@ L_66DC:
 	inc hl			;66e9
 	jp L_66DC		;66ea
 L_66ED:
-	bit 0,(ix+009h)		;66ed   ; mira el bit 0 de el modo del canal (orden 0xFE)
+	bit 0,(ix+009h)		;66ed   ; una nota: segun el modo (IX+09) va a p04:6704, p04:6769 o a la bateria
 	jp nz,L_6704		;66f1
 	bit 1,(ix+009h)		;66f4   ; mira el bit 1 de el modo del canal (orden 0xFE)
 	jp nz,L_6769		;66f8
@@ -1161,7 +1161,7 @@ L_6704:
 	ld a,(hl)			;6704   ; modo con el bit 0: la cifra baja es la duracion
 	and 00fh		;6705
 	ld b,a			;6707
-	ld a,(ix+014h)		;6708   ; lee el operando de la orden 0xE9
+	ld a,(ix+014h)		;6708   ; duracion = IX+14 x (cifra baja + 1)
 	jr z,L_6711		;670b
 	ld e,a			;670d
 L_670E:
@@ -1175,8 +1175,8 @@ L_6711:
 	rrca			;6718
 	rrca			;6719
 	rrca			;671a
-	call guarda_partitura		;671b   ; guarda_partitura: IX+02/03 = HL + 1: por donde va la partitura
-	bit 7,(ix+009h)		;671e   ; mira el bit 7 de el modo del canal (orden 0xFE)
+	call guarda_partitura		;671b   ; la partitura sigue en el byte siguiente
+	bit 7,(ix+009h)		;671e   ; en un guion de bateria (bit 7) no se toca el tono
 	ret nz			;6722
 	cp 00ch		;6723
 	jr nc,L_6757		;6725
@@ -1186,7 +1186,7 @@ L_6711:
 	add hl,de			;672d
 	ld l,(hl)			;672e
 	ld h,000h		;672f
-	ld a,(ix+016h)		;6731   ; lee la octava (ordenes 0xD0-0xD5)
+	ld a,(ix+016h)		;6731   ; doblado tantas veces como diga la octava (IX+16)
 	or a			;6734
 	jr z,L_673B		;6735
 	ld b,a			;6737
@@ -1196,16 +1196,16 @@ L_6738:
 L_673B:
 	ld (ix+010h),l		;673b   ; el periodo en IX+10/11
 	ld (ix+011h),h		;673e
-	ld e,(ix+015h)		;6741   ; lee el operando de la orden 0xEA
+	ld e,(ix+015h)		;6741   ; E = IX+15 (operando de la 0xEA), retocado por p04:6A70 si 0xE1C2 lleva el bit 0 o el 4; va a IX+12
 	ld a,(0e1c2h)		;6744   ; lee el estado del sonido (bits)
 	and 011h		;6747
 	call nz,L_6A70		;6749
 	ld (ix+012h),e		;674c
-	ld (ix+00dh),002h		;674f   ; IX+0D (bits 0-1 de las ordenes 0xE0-0xE3) = 0x02
+	ld (ix+00dh),002h		;674f   ; IX+0D = 2 y p04:686D
 	call L_686D		;6753
 	ret			;6756
 L_6757:
-	ld (ix+00dh),000h		;6757   ; IX+0D (bits 0-1 de las ordenes 0xE0-0xE3) = 0x00
+	ld (ix+00dh),000h		;6757   ; nota 12 o mas: IX+0D = 0
 	ret			;675b
 
 ; ----------------------------------------------------------------------
@@ -1222,15 +1222,15 @@ DATA_notas_psg:
 
 
 L_6769:
-	ld a,(ix+00dh)		;6769   ; lee IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
+	ld a,(ix+00dh)		;6769   ; modo con el bit 1: el largo de la nota depende de IX+0D & 3
 	and 003h		;676c
 	jr z,L_67D3		;676e   ; 0: no hay tono, solo la duracion (p04:67D3)
 	cp 001h		;6770   ; 1: la cifra baja de la nota va a B
 	jr z,L_67AA		;6772
 	ld a,(hl)			;6774   ; 2 o 3: segun IX+0E, la nota lleva un byte mas
-	bit 6,(ix+00eh)		;6775   ; mira el bit 6 de IX+0E (marcas de las ordenes 0xEE-0xF7)
+	bit 6,(ix+00eh)		;6775   ; con el bit 6 de IX+0E, el byte es el periodo bajo y se acaba
 	jr nz,L_6796		;6779
-	bit 5,(ix+00eh)		;677b   ; mira el bit 5 de IX+0E (marcas de las ordenes 0xEE-0xF7)
+	bit 5,(ix+00eh)		;677b   ; con el bit 5, la cifra alta a B y la baja al periodo alto
 	jr nz,L_679B		;677f
 	and 0f0h		;6781   ; sin ninguno: cifra alta a B, cifra baja al periodo alto
 	ld b,a			;6783
@@ -1266,7 +1266,7 @@ L_67AA:
 	and 00fh		;67ab
 	ld b,a			;67ad
 L_67AE:
-	ld a,(0e1dbh)		;67ae   ; lee el bit del canal que se interpreta (1, 2, 4... 0x80)
+	ld a,(0e1dbh)		;67ae   ; en los canales del PSG (bit < 8) con el bit 2 de IX+0D, B = 0x10
 	cp 008h		;67b1
 	jr nc,L_67BD		;67b3
 	bit 2,(ix+00dh)		;67b5   ; mira el bit 2 de IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
@@ -1284,14 +1284,14 @@ L_67C2:
 	ld (ix+012h),e		;67cd
 	call L_686D		;67d0   ; y p04:686D con el nuevo valor
 L_67D3:
-	bit 7,(ix+009h)		;67d3   ; mira el bit 7 de el modo del canal (orden 0xFE)
+	bit 7,(ix+009h)		;67d3   ; si no es un guion de bateria, guarda por donde va
 	ret nz			;67d7
 	call guarda_partitura		;67d8   ; guarda_partitura: IX+02/03 = HL + 1: por donde va la partitura
-	ld a,(ix+013h)		;67db   ; lee la duracion de la nota (orden 0xE0-0xE3)
+	ld a,(ix+013h)		;67db   ; la cuenta de la nota = IX+13 (la duracion de la orden 0xE0-0xE3)
 	ld (ix+004h),a		;67de   ; guarda la cuenta de la nota
 	ret			;67e1
 L_67E2:
-	set 7,(ix+009h)		;67e2   ; pone a uno el bit 7 de el modo del canal (orden 0xFE)
+	set 7,(ix+009h)		;67e2   ; bateria: el bit 7 de IX+09 marca que se lee un guion
 	call L_6704		;67e6   ; la duracion como en el modo 1 y A = la cifra alta
 	ld b,a			;67e9
 	call L_6819		;67ea   ; HL = la tabla de guiones de este modo y octava
@@ -1306,19 +1306,19 @@ L_67E2:
 	ex de,hl			;67f6
 	ld a,(hl)			;67f7
 L_67F8:
-	set 1,(ix+009h)		;67f8   ; pone a uno el bit 1 de el modo del canal (orden 0xFE)
+	set 1,(ix+009h)		;67f8   ; el guion se lee con el modo 2 (bit 1 de IX+09) por el mismo interprete
 	call L_66DC		;67fc
-	res 1,(ix+009h)		;67ff   ; pone a cero el bit 1 de el modo del canal (orden 0xFE)
+	res 1,(ix+009h)		;67ff   ; y se vuelve al modo de antes
 	res 7,(ix+009h)		;6803   ; pone a cero el bit 7 de el modo del canal (orden 0xFE)
-	ld a,(ix+013h)		;6807   ; lee la duracion de la nota (orden 0xE0-0xE3)
+	ld a,(ix+013h)		;6807   ; la cuenta del guion (IX+19) = IX+13
 	ld (ix+019h),a		;680a   ; guarda la cuenta del guion de bateria
 	inc hl			;680d   ; IX+17/18 = por donde va el guion
 	ld (ix+017h),l		;680e   ; guarda por donde va el guion de bateria (bajo)
 	ld (ix+018h),h		;6811   ; guarda por donde va el guion de bateria (alto)
-	set 0,(ix+00eh)		;6814   ; pone a uno el bit 0 de IX+0E (marcas de las ordenes 0xEE-0xF7)
+	set 0,(ix+00eh)		;6814   ; bit 0 de IX+0E: hay guion en marcha
 	ret			;6818
 L_6819:
-	bit 2,(ix+009h)		;6819   ; mira el bit 2 de el modo del canal (orden 0xFE)
+	bit 2,(ix+009h)		;6819   ; la tabla segun el bit de bateria del modo (2, 3 o 4) y la octava IX+2C (0 o 1)
 	jp nz,L_682E		;681d
 	bit 3,(ix+009h)		;6820   ; mira el bit 3 de el modo del canal (orden 0xFE)
 	jp nz,L_6843		;6824
@@ -1362,7 +1362,7 @@ L_6869:
 	ret			;686c
 L_686D:
 	call L_68F7		;686d   ; el periodo que sale, con la afinacion (p04:68F7)
-	res 4,(ix+00eh)		;6870   ; pone a cero el bit 4 de IX+0E (marcas de las ordenes 0xEE-0xF7)
+	res 4,(ix+00eh)		;6870   ; quita el bit 4 de IX+0E y los bits 3 y 5 de IX+0F
 	ld a,(ix+00fh)		;6874
 	and 0d7h		;6877
 	ld (ix+00fh),a		;6879
@@ -1380,7 +1380,7 @@ L_686D:
 	call m,L_68BC		;689a
 L_689D:
 	ld (ix+00ch),a		;689d   ; IX+0C = A
-	ld a,(0e1dbh)		;68a0   ; lee el bit del canal que se interpreta (1, 2, 4... 0x80)
+	ld a,(0e1dbh)		;68a0   ; en un canal del PSG con el bit 2 de IX+0D, se queda asi
 	cp 008h		;68a3
 	jr nc,L_68AC		;68a5
 	bit 2,(ix+00dh)		;68a7   ; mira el bit 2 de IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
@@ -1396,26 +1396,26 @@ L_68BC:
 	xor a			;68bc   ; A = 0 (la resta se paso de 0)
 	ret			;68bd
 L_68BE:
-	bit 0,(ix+00eh)		;68be   ; mira el bit 0 de IX+0E (marcas de las ordenes 0xEE-0xF7)
+	bit 0,(ix+00eh)		;68be   ; mientras suena la nota: el guion de bateria si lo hay
 	jp nz,L_68D4		;68c2
-	bit 2,(ix+00eh)		;68c5   ; mira el bit 2 de IX+0E (marcas de las ordenes 0xEE-0xF7)
+	bit 2,(ix+00eh)		;68c5   ; con el bit 2 de IX+0E, p04:6912
 	call nz,L_6912		;68c9
 	bit 0,(ix+00fh)		;68cc   ; con el bit 0 de IX+0F, p04:6960
 	call nz,L_6960		;68d0
 	ret			;68d3
 L_68D4:
-	dec (ix+019h)		;68d4   ; baja la cuenta del guion de bateria
+	dec (ix+019h)		;68d4   ; el guion: cuando su cuenta llega a 0, su siguiente nota
 	ret nz			;68d7
 	ld l,(ix+017h)		;68d8   ; lee por donde va el guion de bateria (bajo)
 	ld h,(ix+018h)		;68db   ; lee por donde va el guion de bateria (alto)
 	ld a,(hl)			;68de   ; 0xFF acaba el guion
 	cp 0ffh		;68df
 	jr z,L_68EB		;68e1
-	set 7,(ix+009h)		;68e3   ; pone a uno el bit 7 de el modo del canal (orden 0xFE)
+	set 7,(ix+009h)		;68e3   ; la siguiente nota del guion, otra vez con el bit 7
 	call L_67F8		;68e7
 	ret			;68ea
 L_68EB:
-	res 0,(ix+00eh)		;68eb   ; pone a cero el bit 0 de IX+0E (marcas de las ordenes 0xEE-0xF7)
+	res 0,(ix+00eh)		;68eb   ; fin del guion: IX+0C y IX+0D a 0
 	xor a			;68ef
 	ld (ix+00ch),a		;68f0
 	ld (ix+00dh),a		;68f3   ; guarda IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
@@ -1437,7 +1437,7 @@ L_690B:
 L_6912:
 	inc (ix+01eh)		;6912   ; IX+1E cuenta cuadros
 	ld a,(ix+01eh)		;6915
-	ld b,(ix+00eh)		;6918   ; lee IX+0E (marcas de las ordenes 0xEE-0xF7)
+	ld b,(ix+00eh)		;6918   ; con el bit 3 de IX+0E y sin el 4, espera IX+1A cuadros la primera vez
 	bit 4,b		;691b
 	jr nz,L_6931		;691d
 	bit 3,b		;691f
@@ -1476,7 +1476,7 @@ L_6955:
 	ld (ix+01eh),000h		;695b
 	ret			;695f
 L_6960:
-	ld a,(0e1dbh)		;6960   ; lee el bit del canal que se interpreta (1, 2, 4... 0x80)
+	ld a,(0e1dbh)		;6960   ; en un canal del PSG con el bit 2 de IX+0D no se toca
 	cp 008h		;6963
 	jr nc,L_696C		;6965
 	bit 2,(ix+00dh)		;6967   ; mira el bit 2 de IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
@@ -1551,7 +1551,7 @@ L_69ED:
 	set 5,(ix+00fh)		;69f2
 	ret			;69f6
 L_69F7:
-	ld a,(ix+004h)		;69f7   ; lee la cuenta de la nota
+	ld a,(ix+004h)		;69f7   ; bit 5: cuando quedan menos de IX+24 cuadros de nota, baja de 1 en 1
 	cp (ix+024h)		;69fa
 	ret nc			;69fd
 	ld a,e			;69fe
@@ -1585,7 +1585,7 @@ L_6A10:
 	ld a,(hl)			;6a23
 	cp c			;6a24
 	ret nz			;6a25
-	ld hl,0e1c2h		;6a26   ; apunta a el estado del sonido (bits)
+	ld hl,0e1c2h		;6a26   ; al ultimo paso: se acaba el fundido
 	res 0,(hl)		;6a29
 	xor a			;6a2b
 	ld hl,0e1d8h		;6a2c
@@ -1626,7 +1626,7 @@ L_6A70:
 	and 0f3h		;6a7d
 	ret z			;6a7f
 L_6A80:
-	bit 2,(ix+00dh)		;6a80   ; mira el bit 2 de IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
+	bit 2,(ix+00dh)		;6a80   ; con el bit 2 de IX+0D, E = 0
 	jr nz,L_6A91		;6a84
 	ld a,(0e1d9h)		;6a86   ; E = E - 0xE1D9, o 0 si se pasa
 	ld b,a			;6a89
@@ -1649,7 +1649,7 @@ L_6A94:
 	inc hl			;6a9e
 	dec (hl)			;6a9f
 	ret nz			;6aa0
-	ld hl,0e1c2h		;6aa1   ; apunta a el estado del sonido (bits)
+	ld hl,0e1c2h		;6aa1   ; al llegar a 0, se acaba (bit 4 de 0xE1C2 quitado)
 	res 4,(hl)		;6aa4
 	ld hl,0e1d8h		;6aa6
 	ld (hl),000h		;6aa9
@@ -1666,7 +1666,7 @@ acaba_canal:		; el 0xFF de la partitura: apaga el canal
 	ld (ix+00dh),a		;6ac2   ; guarda IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
 	ld (ix+00eh),a		;6ac5   ; guarda IX+0E (marcas de las ordenes 0xEE-0xF7)
 	ld (ix+00fh),a		;6ac8
-	ld a,(0e1dbh)		;6acb   ; lee el bit del canal que se interpreta (1, 2, 4... 0x80)
+	ld a,(0e1dbh)		;6acb   ; en los canales del PSG (bit < 8) se recogen las marcas de 0xE1DE
 	cp 008h		;6ace
 	ret nc			;6ad0
 	cp 004h		;6ad1   ; canal 3 (bit 2): quita el bit 1 de 0xE1DE y, si estaba el 3, lo cambia por el 2
@@ -1716,7 +1716,7 @@ DATA_ordenes:
 L_6B38:
 	pop hl			;6b38   ; ordenes 0xE0 y 0xE2: se descarta la vuelta (pop hl: HL vuelve a la orden)
 L_6B39:
-	res 6,(ix+00eh)		;6b39   ; pone a cero el bit 6 de IX+0E (marcas de las ordenes 0xEE-0xF7)
+	res 6,(ix+00eh)		;6b39   ; IX+0D = orden & 3 y quita el bit 6 de IX+0E
 	ld a,(hl)			;6b3d
 	and 003h		;6b3e
 	ld (ix+00dh),a		;6b40   ; guarda IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
@@ -1731,7 +1731,7 @@ L_6B39:
 	ret			;6b4d
 L_6B4E:
 	pop hl			;6b4e   ; ordenes 0xE1 y 0xE3: ademas marcan el ruido en 0xE1DE
-	ld a,(0e1dbh)		;6b4f   ; lee el bit del canal que se interpreta (1, 2, 4... 0x80)
+	ld a,(0e1dbh)		;6b4f   ; en el canal 3 del PSG (bit 4): bit 0 de 0xE1DE puesto y el 1 quitado
 	cp 004h		;6b52
 	ld a,(0e1deh)		;6b54
 	jr nz,L_6B62		;6b57
@@ -1750,7 +1750,7 @@ L_6B6B:
 	ld a,(hl)			;6b6d
 	and 01fh		;6b6e
 	ld b,a			;6b70
-	ld a,(0e1dbh)		;6b71   ; lee el bit del canal que se interpreta (1, 2, 4... 0x80)
+	ld a,(0e1dbh)		;6b71   ; en el canal 3 del PSG va a 0xE1DC (bit 0 de 0xE1DE)
 	cp 004h		;6b74
 	ld a,b			;6b76
 	jr nz,L_6B87		;6b77
@@ -1770,7 +1770,7 @@ L_6B87:
 L_6B95:
 	pop hl			;6b95   ; orden 0xE5 [forma][fino][grueso]: la envolvente del PSG
 	inc hl			;6b96
-	res 3,(ix+00dh)		;6b97   ; pone a cero el bit 3 de IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
+	res 3,(ix+00dh)		;6b97   ; quita el bit 3 de IX+0D
 	ld a,(hl)			;6b9b   ; 0xE1DF = la forma (registro 13) y bit 5 de 0xE1DE
 	ld (0e1dfh),a		;6b9c
 	ld de,0e1deh		;6b9f
@@ -1799,7 +1799,7 @@ L_6BBA:
 	ld a,(de)			;6bc2
 	set 7,a		;6bc3
 	ld (de),a			;6bc5
-	set 2,(ix+00dh)		;6bc6   ; pone a uno el bit 2 de IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
+	set 2,(ix+00dh)		;6bc6   ; y el bit 2 de IX+0D: el volumen lo lleva la envolvente
 	ret			;6bca
 L_6BCB:
 	pop hl			;6bcb   ; orden 0xE8: sin envolvente (bits 5-7 de 0xE1DE y 2-3 de IX+0D a 0)

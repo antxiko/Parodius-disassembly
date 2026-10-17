@@ -61,11 +61,15 @@ C 0x8064 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x80C9 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x812B despacha: salta a la entrada A de la tabla que va detras del call
 C 0x81AC despacha: salta a la entrada A de la tabla que va detras del call
+C 0x81E1 sonido_27: pide el sonido 0x27
+C 0x8204 sonido_27: pide el sonido 0x27
 C 0x828E de_mas_a: DE = DE + A
 C 0x82B4 de_mas_a: DE = DE + A
 C 0x8326 lee la fase (de 1 a 9)
+C 0x833B sonido_2C: pide el sonido 0x2C
 C 0x8340 lee la fase (de 1 a 9)
 C 0x834B lee la posicion del scroll (16 bits)
+C 0x83FE sonido_06: pide el sonido 0x06
 C 0x8457 de_mas_a: DE = DE + A
 C 0x8461 de_mas_a: DE = DE + A
 C 0x848B lee la fase (de 1 a 9)
@@ -74,13 +78,19 @@ C 0x84BA lee la escena (de 0 a 4)
 C 0x84BE hl_mas_a: HL = HL + A
 C 0x853E lee la fase (de 1 a 9)
 C 0x8546 lee la posicion del scroll (16 bits)
+C 0x855D sonido_09: pide el sonido 0x09
 C 0x8575 lee la fase (de 1 a 9)
 C 0x857C lee la posicion del scroll (16 bits)
+C 0x858B sonido_09: pide el sonido 0x09
+C 0x85A4 sonido_09: pide el sonido 0x09
+C 0x85BE sonido_09: pide el sonido 0x09
 C 0x8603 hl_mas_a: HL = HL + A
 C 0x866D lee la escena (de 0 a 4)
 C 0x8681 hl_mas_a: HL = HL + A
 C 0x86E1 lee la escena (de 0 a 4)
 C 0x8752 lee la escena (de 0 a 4)
+C 0x8762 orden_80: la orden 0x80 al motor (p04:619D)
+C 0x8765 sonido_0A: pide el sonido 0x0A
 C 0x8768 lee la fase (de 1 a 9)
 C 0x876C despacha: salta a la entrada A de la tabla que va detras del call
 C 0x87BF byte_de_hl: A = el byte HL + A
@@ -132,6 +142,8 @@ C 0x9E38 menos_de: DE = -DE
 C 0x9E43 menos_de: DE = -DE
 C 0x9E68 menos_hl: HL = -HL
 C 0x9E75 menos_de: DE = -DE
+C 0x9EAE sonido_15: pide el sonido 0x15
+C 0x9F36 sonido_1D: pide el sonido 0x1D
 C 0x9F55 menos_hl: HL = -HL
 C 0x9F7E menos_de: DE = -DE
 C 0x9F8F menos_de: DE = -DE

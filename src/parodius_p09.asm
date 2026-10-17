@@ -2001,7 +2001,7 @@ L_BD1D:
 	ld (ix+005h),a		;bd23
 L_BD26:
 	inc (ix+000h)		;bd26
-	call 042a6h		;bd29
+	call 042a6h		;bd29   ; sonido_1B: pide el sonido 0x1B
 L_BD2C:
 	ld (ix+001h),004h		;bd2c
 	inc (ix+006h)		;bd30
@@ -2239,7 +2239,7 @@ L_BED9:
 	ld (ix+002h),001h		;bee2
 	jr L_BE99		;bee6
 L_BEE8:
-	call 042abh		;bee8
+	call 042abh		;bee8   ; sonido_1C: pide el sonido 0x1C
 	ld (ix+002h),020h		;beeb
 	dec (ix+007h)		;beef
 	ld (ix+001h),000h		;bef2

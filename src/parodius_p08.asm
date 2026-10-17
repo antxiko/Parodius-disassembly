@@ -130,11 +130,11 @@ copias_e3f6:		; las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
 	xor a			;810a
 	ld (0f000h),a		;810b
 	ld ix,(0e3f6h)		;810e
-	call 048b7h		;8112   ; copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
+	call 048b7h		;8112   ; copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
 	ld hl,0f000h		;8115
 	inc (hl)			;8118
 	ld ix,(0e3f8h)		;8119
-	jp 048b7h		;811d   ; copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
+	jp 048b7h		;811d   ; copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
 rachas_8120:		; rachas de DE a la VRAM sin el 0x80 de otro destino
 	call 04f1ah		;8120   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 L_8123:
@@ -1292,7 +1292,7 @@ DATA_resto_9CC0:
 
 
 L_9D08:
-	call 0441dh		;9d08
+	call 0441dh		;9d08   ; en_p01_660f: con 1-2-3 llama a p01:660F y vuelve a 7-8-9
 	ld a,(0e303h)		;9d0b
 	call 0408fh		;9d0e   ; despacha: salta a la entrada A de la tabla que va detras del call
 
@@ -1327,7 +1327,7 @@ L_9D2E:
 	djnz L_9D2E		;9d31
 	ld hl,09d3eh		;9d33
 	call empieza_lista3		;9d36   ; empieza_lista3: 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
-	call 04391h		;9d39
+	call 04391h		;9d39   ; sonido_51: pide el sonido 0x51
 	jr L_9D1E		;9d3c
 
 ; ----------------------------------------------------------------------

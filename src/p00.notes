@@ -1,4 +1,242 @@
 
+
+# --- A MANO: comentarios escritos leyendo el codigo ---
+C 0x402E lee el estado del VDP (RDVDP): asi se da por atendida la interrupcion
+C 0x4031 un cuadro mas en la cuenta de 0xE216
+C 0x4038 el reloj de p00:4441: cada 0x3C cuadros resta 1 (BCD) a 0xE220
+C 0x403C 0xE214 a 1 mientras suena; si ya estaba, no se repite el sonido
+C 0x4046 los bancos 4-5-6 (sin tocar sus copias en 0xF0F1-3)
+C 0x4053 el cuadro del sonido (p04:6006)
+C 0x4056 acabado el sonido, 0xE214 = 0
+C 0x405B y vuelven los bancos que habia (sus copias en 0xF0F1-3)
+C 0x406D 0xE205 a 1 mientras corre el cuadro del juego, que asi no se pisa
+C 0x4075 con las interrupciones abiertas
+C 0x4076 el cuadro del juego: p00:4E8C y p00:4AD8
+C 0x4080 RDVDP otra vez y vuelve
+C 0x408F HL = la tabla que va detras del call (su vuelta)
+C 0x4090 la palabra A de la tabla
+C 0x4098 y salta a ella
+C 0x4099 el arranque: sin interrupciones, modo 1
+C 0x409C el gancho H.KEYI (0xFD9A) = jp interrupcion
+C 0x40A7 la pila debajo de 0xF0F0
+C 0x40AA el slot de este cartucho en 0xF0F5
+C 0x40AD y lo pone en 0x8000-0xBFFF (ENASLT con H = 0x80)
+C 0x40B2 los bancos 0-1-2-3 en las cuatro ventanas, con sus copias en 0xF0F0-3
+C 0x40CC p00:5620
+C 0x40CF la RAM de 0xE000 a 0xEFFF a 0
+C 0x40DC 0xE205 = 1 para que la interrupcion no corra el cuadro todavia
+C 0x40E4 el sonido y la VRAM
+C 0x40EA 0xE205 = 0: ya puede correr
+C 0x40EE y se queda aqui: todo lo hace la interrupcion
+C 0x40F1 RSLREG: el slot primario de la pagina 1 (bits 2-3)
+C 0x40FB y EXPTBL (0xFCC1 + slot): si esta expandido, el bit 7
+C 0x4104 el subslot de la pagina 1 en SLTTBL (0xFCC5 + slot), bits 2-3
+C 0x410C el slot entero, como lo pide ENASLT
+C 0x416D sale si 0xE400 lleva el bit 7, o si 0xE345 o 0xE34F no son 0
+C 0x417C 0xE302 cuenta hacia atras antes de volver a mirar
+C 0x4185 BC = la lista de la fase (0x41B6 + 2 x fase): fichas [posicion][sonido]
+C 0x4190 HL = el scroll
+C 0x4193 DE = la posicion de la ficha
+C 0x4199 compara el scroll con ella
+C 0x419A justo en la posicion: p00:41AF
+C 0x419C el scroll por debajo: el sonido de esa ficha
+C 0x419E por encima: la ficha siguiente
+C 0x41A1 A = el sonido de la ficha; si ya suena en el canal 5 del SCC (0xE13B), nada
+C 0x41A8 la orden 0x80 y el sonido
+C 0x41AF la orden 0x81 (fundido de salida) y 0xE302 = 0x3C cuadros de espera
+C 0x4441 con 0xE22A distinto de 0 el reloj no corre
+C 0x4446 0xE21F cuenta 0x3C cuadros
+C 0x444D y entonces 0xE220 baja 1 en BCD, hasta 0
+C 0x4456 con 11-12-13, el trio de graficos de 0x62F4
+C 0x4461 y la tabla de nombres de la fase (p00:46E7)
+C 0x4469 y borra 0xE500-0xE8FF
+C 0x446B con 0xE340 = 2 no carga nada
+C 0x4473 con 0xE340 = 3, antes p07:6006 con 7-8-9
+C 0x447D el trio de 0x62C4 + 6 x 0xE340
+C 0x4490 y, salvo con 0xE340 = 3, la tabla de nombres de la fase
+C 0x449D 0xE500-0xE8FF a 0 (0x400 bytes)
+C 0x44AB IX = la lista de caracteres (primera palabra)
+C 0x44B7 la segunda: copias con 0xF000 = 0
+C 0x44C7 la tercera: copias con 0xF000 = 1
+C 0x44D5 copia B filas de C bytes de HL a la VRAM DE (LDIRVM), una fila cada 0x20
+C 0x44E0 HL avanza C bytes y DE 0x20
+C 0x44EC HL = DE + 2 x A
+C 0x44F3 HL = HL + 2 x A
+C 0x44F8 DE = la palabra que hay en HL
+C 0x4501 con 11-12-13, las rachas de 0xBCB5 a la tabla de nombres (0x1800)
+C 0x4511 con 11-12-13, las rachas de la escena (0xB96D + 2 x 0xE24E) a 0x1800
+C 0x4526 y con 0xE400 = 2, p00:46C3
+C 0x452F BC = -BC
+C 0x4537 E = 0xE404 y D = 0xE406
+C 0x4540 el azar: A = R
+C 0x4544 o A = la cuenta de cuadros 0xE203
+C 0x4547 0xE331 = 0xE331 + 3 x A
+C 0x4553 NZ si hay algo en 0xE500 (12 fichas de 0x40 bytes) que no sea 0, 0x1F ni 0x0F
+C 0x456C o en 0xE800 (9 fichas de 0x10) un valor entre 1 y 0x7F
+C 0x457D Z: no queda nada
+C 0x457F DE = la tabla de la fase (DE + 2 x 0xE241)
+C 0x4587 + 3 x A: la ficha A de 3 bytes
+C 0x458E DE = su posicion y C = su dato
+C 0x4593 y la compara con el scroll (rst 20h)
+C 0x4598 0xE267 sube 0x100 (0x80 con 0xE22C) hasta 0x0F00 como mucho
+C 0x45B4 o sube C x 0x100 (la mitad con 0xE22C)
+C 0x45C3 recorre las 12 fichas de 0xE500 (IX, 0x40 bytes)
+C 0x45CE salta las de valor 0, 0x0F, 0x15 y de 0x20 a 0x28
+C 0x45E2 a las demas, p03:A706
+C 0x45ED y el sonido 0x25
+C 0x45F5 0xE382 cuenta de 0 a 7
+C 0x45FD al dar la vuelta, 0xE383 sube de 0 a 9
+C 0x4608 A = el byte 0x4617 + 0xE383
+C 0x460E y FILVRM llena con el 0x40 bytes de la VRAM desde 0x0D08
+C 0x4621 con el 9 en 0xA000, p00:56AD
+C 0x4627 con 11-12-13, los graficos de la escena (p00:4639)
+C 0x462D con el 9, los de p00:4642
+C 0x4633 y con 1-2-3, p00:5863
+C 0x4639 caracteres y rachas de la escena, tabla de nombres y filas
+C 0x4642 solo en las escenas 0 a 3
+C 0x4648 HL = la ficha 0xA488 + 4 x escena: dos punteros
+C 0x4650 las primeras rachas a los tres tercios desde 0x20D8
+C 0x465B las segundas desde 0x00D8
+C 0x4661 y las de 0xA53B + 2 x escena a la tabla de nombres desde 0x18E0
+C 0x4670 la tabla de nombres de la escena y las rachas de 0x86B7 (0x18C0)
+C 0x4676 lo mismo con 11-12-13
+C 0x467F las rachas de la escena (p00:469E) con 11-12-13
+C 0x4688 con 0xE436 = 5: las rachas de 0xBCB5 y la lista de la escena
+C 0x4697 con 0xE400 = 2, p00:46BA
+C 0x469E las rachas de 0xB96D + 2 x escena a la tabla de nombres
+C 0x46AD la lista de 0x8941 + 2 x escena: rachas a la tabla de nombres
+C 0x46BA la lista y las rachas de 0xBD2D + 2 x escena
+C 0x46C3 salvo con 0xE436 = 5
+C 0x46CC las rachas de 0xBD2D + 2 x escena a 0x1800
+C 0x46DE las rachas de 0x86B7 a la tabla de nombres desde 0x18C0
+C 0x46E7 la lista de 0x8613 + 2 x fase: rachas a la tabla de nombres
+C 0x46F4 y las copias de filas de 0x86B6
+C 0x46FB la lista de 0x85C1 + 2 x fase
+C 0x473F las filas de 0x471E, la lista de la fase (0x85C1) y las filas de 0x8682 + 2 x fase
+C 0x4755 cada ficha: [tipo][filas][de][a]; tipo 0 (o mas de 0x80) acaba
+C 0x475B tipo 1: p00:4769 (filas dadas la vuelta); otro: p00:47D9
+C 0x4762 la ficha siguiente
+C 0x4769 0xF010 = cuantas filas
+C 0x4771 0xF012 = 0x1800 + 8 x de: la fila de origen en la tabla de nombres
+C 0x4780 0xF014 = 0x1800 + 8 x a: la de destino
+C 0x478C lee la fila (0x20 bytes) a 0xE500 (LDIRMV)
+C 0x4798 le da la vuelta en 0xE520
+C 0x479B y la escribe en el destino
+C 0x47A7 las dos una fila mas abajo
+C 0x47B8 hasta acabar las filas
+C 0x47BF 0xE500-0xE50F al reves en 0xE520-0xE52F, y 0xE510-0xE51F en 0xE530-0xE53F
+C 0x47D2 B bytes de HL hacia atras desde DE
+C 0x47D9 otro tipo: HL = 0x1800 + 8 x de, DE = 0x1810 + 8 x a, C = filas
+C 0x47FA y p00:4FA4
+C 0x47FD los graficos de la fase y la lista comun de 0x6036
+C 0x4807 HL = la ficha de la escena: 0x65CB + 12 x 0xE24E
+C 0x4815 la primera rachas a los tres tercios desde 0x20B8 (y guardada en 0xF000)
+C 0x4824 la segunda desde 0x00B8
+C 0x4830 en las fases 7 a 9 ademas:
+C 0x4836 la primera otra vez en 0x2220, 0x2240, 0x2260 y 0x2280
+C 0x4860 y las otras cuatro en 0x0220, 0x0240, 0x0260 y 0x0280
+C 0x488E la lista de caracteres de la fase (0x5FFE + 2 x fase)
+C 0x489D las copias de 0x6010 + 2 x fase dadas la vuelta en horizontal
+C 0x48A7 y las de 0x6022 + 2 x fase en vertical
+C 0x48AE IX = la palabra DE + 2 x fase
+C 0x48B7 cada ficha: [de][a][marcas][cuantos]; un 0 acaba
+C 0x48BC con los bits 6-7 de las marcas distintos de 0, son ellos los cuantos y la ficha es de 3 bytes
+C 0x48C5 si no, el cuarto byte
+C 0x48E4 0xF001 = cuantos x 8 bytes
+C 0x48EC los lee de la VRAM: lo de 0x2000 a 0xE500 y lo de 0x0000 a 0xE700
+C 0x48EF con 0xF000 = 0 les da la vuelta en horizontal; si no, en vertical
+C 0x48FB y los escribe donde dice la ficha
+C 0x48FE cada ficha: [tercios][rachas a 0x2000][caracter][rachas a 0x0000]; un 0 acaba
+C 0x4903 bit 0: el tercio de abajo (0x1000)
+C 0x490A bit 1: el del medio (0x0800)
+C 0x4914 bit 2: el de arriba (0x0000)
+C 0x491E la ficha siguiente
+C 0x4925 HL = 8 x caracter + el tercio
+C 0x492F las rachas de IX+01 a 0x2000 + HL
+C 0x4941 y las de IX+04 a HL
+C 0x4953 en vertical: las 8 filas de cada caracter al reves, en 0xE500 y en 0xE700
+C 0x4959 con 0xE221 = 1, en 0xEC00 y 0xEC80
+C 0x497A B = cuantos caracteres
+C 0x4980 intercambia los 4 primeros bytes con los 4 ultimos
+C 0x4998 en horizontal: los bits de cada byte al reves (0xE500, o 0xEC00 con 0xE221)
+C 0x49AA rr / adc: el bit 0 pasa al 7
+C 0x49B7 escribe los caracteres en el destino: bit 3 de las marcas, el tercio de abajo
+C 0x49C1 bit 4, el del medio
+C 0x49CB bit 5, el de arriba
+C 0x49D3 HL = 8 x a + el tercio
+C 0x49DF lo de 0xE500 a 0x2000 + HL
+C 0x49F6 y lo de 0xE700 a HL
+C 0x4A11 lee de la VRAM: HL = 8 x de
+C 0x4A1E del tercio de las marcas: bit 2 el de arriba, bit 1 el del medio, si no el de abajo
+C 0x4A32 a 0xE500 (0xEC00 con 0xE221)
+C 0x4A46 y lo mismo con los de 0x0000 a 0xE700 (0xEC80)
+C 0x4A72 el trio de 0xB947 cuando el scroll llega a 0x100 en la fase 1
+C 0x4A7E y el de 0xB94D a 0x1D6 en la fase 6
+C 0x4A87 solo con 0xE320 distinto de 0
+C 0x4A93 con 11-12-13 y 0xE221 = 1 (en 0xEC00): el trio de HL
+C 0x4AA5 el trio de 0xB947 sin esperar
+C 0x4AAA el de 0xB94D
+C 0x4AAF IX = la lista de caracteres
+C 0x4ABA la de copias en horizontal
+C 0x4ACA y la de copias en vertical
+C 0x4AD8 el cuadro del juego: un cuadro mas en 0xE203
+C 0x4ADC BC = 0xE200/0xE201: el paso del juego por la tabla de 0x4AEC
+C 0x4AE3 con 0xE200 menor que 3, vuelve a p00:4DCE al acabar
+C 0x4AFE B = 0xE201: el subpaso, uno por cada djnz
+C 0x4B00 subpaso 0: cada dos cuadros p00:59B1; al acabar, 0xE201 = 0
+C 0x4B0C subpaso 1: 0xE204 cuenta cuadros y entonces p00:54A0
+C 0x4B1A subpaso 2: borra la tabla de nombres, p00:5677 y p00:597D
+C 0x4B28 p00:45F5 mientras 0xE204 cuente; al acabar, el paso siguiente
+C 0x4B35 los subpasos de la tabla de detras
+C 0x4B41 cuando p00:5026 da negativo, la entrada p07:6000 con 7-8-9
+C 0x4B50 la entrada p07:6003, hasta que 0xE222 vuelva a 0
+C 0x4B61 cuando p00:5026 da negativo, p00:4FD7 y p00:58FB
+C 0x4B6D p00:593D hasta que 0xE213 vuelva a 0
+C 0x4B75 0xE200 = A, 0xE204 = 0x20 cuadros y el subpaso a 0
+C 0x4B81 0xE204 = 0x20 y el subpaso siguiente
+C 0x4B86 0xE201 + 1
+C 0x4B9D el sonido 0x2F y 0xE21D, 0xE229 y 0xE22B a 0
+C 0x4BAB con un cartucho en la otra ranura (0xF0F4) y la fila 1 del teclado sin el bit 5 (SNSMAT), 0xE22B = 1
+C 0x4BBF 0xE204 = 0x50
+C 0x4BC3 mientras 0xE204 cuente, la lista de 0x4BDD + 2 x 0xE212
+C 0x4BD2 se pinta o se borra segun el bit 2 de la cuenta: parpadea
+C 0x4BE5 cuando p00:5026 da negativo: sin 0xE22B, el sonido 0x30 y p03:6375
+C 0x4BF8 con 0xE22B: lo quita y el subpaso 4
+C 0x4C02 p03:64A8; si da NZ:
+C 0x4C06 con el bit 5 de 0xE202 y 0xE21D a 0, 0xE21D = 1 y el subpaso 2
+C 0x4C20 si no, el fundido de salida, 0xE204 = 0x3C y el subpaso 6
+C 0x4C2E la lista de 0x68D6 a la VRAM y el subpaso siguiente
+C 0x4C37 con los bits 4-5 de 0xE208, el sonido 0x30, p03:6375 y el subpaso 3
+C 0x4C49 al acabar 0xE204, 0x80 bytes de 0x3B00 a 0xE0 (FILVRM) y p00:4FDF
+C 0x4C5E al acabar 0xE204 espera a que p00:5026 de negativo
+C 0x4C70 p00:5727 y 0xE213 = 1
+C 0x4C78 0xE204 = 0x20
+C 0x4C7D el paso siguiente (0xE200 + 1) y el subpaso 0
+C 0x4C86 cuando p00:5026 da negativo, p00:5686
+C 0x4C8D 0xE240 baja 1 en BCD
+C 0x4C98 0xE204 = 0x78 con el bit 5 de 0xE202, o 1 sin el
+C 0x4CA9 p03:6702; con 0xE215 a 0 espera a que 0xE213 vuelva a 0
+C 0x4CB9 con 0xE215: lo quita, 0xE200/0xE201 = 8/0 y 0xE204 = 0x78
+C 0x4CC9 con 0xE240 y 0xE280 distintos de 0:
+C 0x4CD5 intercambia los 0x40 bytes de 0xE240 con los de 0xE280 y cambia el bit 7 de 0xE202
+C 0x4CE7 de la fase 7 en adelante, la fase y el scroll de p00:4D01
+C 0x4CEF 0xE436 = 0, p03:69FB, p03:655C y p00:50EA
+C 0x4CFC y el paso 4
+C 0x4D01 la fase = el byte 0x4D16 + A
+C 0x4D0B y el scroll de la palabra 0x58E7 + 2 x fase
+C 0x4D19 el sonido 0x33 y 0xE204 = 0x20, el paso siguiente
+C 0x4D1F subpaso 0: p00:4D7F y cada dos cuadros la cuenta de 0xE204
+C 0x4D2E con 0xE24C, cinco bytes a 0 en 0xE23A (o 0xE235 con el bit 7 de 0xE202) y 0xE240 = 3
+C 0x4D4F con 0xE280 distinto de 0, p00:4CD5
+C 0x4D56 con 0xE24C a 0: quita el bit 6 de 0xE202 y el paso 0
+C 0x4D66 cuando p00:5026 da negativo: p00:5686, la lista de 0x69B7 y 0xE24C = 0
+C 0x4D77 p00:50EA y 0xE204 = 0xB4
+C 0x4D7F la fila 7 del teclado (SNSMAT): con el bit 1 a 0, 0xE24C = 1 y borra la lista de 0x69C3
+C 0x4D92 subpaso 1: al acabar 0xE204, borra la tabla de nombres y la entrada p07:6009
+C 0x4DA9 subpaso 2: la entrada p07:600C hasta que 0xE222 vuelva a 0
+C 0x4DB7 entonces borra la tabla de nombres, fase 1, p00:5828, p00:50EA, p00:57C8 y el paso 5
+C 0x4E2F con el bit 5 de 0xE202, la lista de 0x69AB (o 0x69B1 con el bit 7)
+# --- fin de lo escrito a mano ---
 # --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
 D 0x41B8 0x41CA tabla_41B6  9 punteros, uno por fase (p00:4188: 0x41B6 + 2 x fase): las listas que p00:4190 va comparando con el scroll 0xE243; lo leen p00:418B (18 bytes)
 F 0x41B8 w8
@@ -81,14 +319,104 @@ L 0x4148 bancos_7_8_9 pone los bancos 7-8-9 (y su copia en 0xF0F1-3)
 L 0x414D bancos_12_13 pone los bancos 12-13 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
 L 0x4161 banco_3_en_a000 pone el banco 3 en 0xA000 (y su copia en 0xF0F1-3)
 L 0x4167 banco_13_en_a000 pone el banco 13 en 0xA000 (y su copia en 0xF0F1-3)
+L 0x4224 sonido_01 pide el sonido 0x01
+L 0x4229 sonido_02 pide el sonido 0x02
+L 0x422E sonido_03 pide el sonido 0x03
+L 0x4233 sonido_04 pide el sonido 0x04
+L 0x4238 sonido_05 pide el sonido 0x05
+L 0x423D sonido_06 pide el sonido 0x06
+L 0x4242 sonido_07 pide el sonido 0x07
+L 0x4247 sonido_08 pide el sonido 0x08
+L 0x424C sonido_09 pide el sonido 0x09
+L 0x4251 sonido_0A pide el sonido 0x0A
+L 0x4256 sonido_0B pide el sonido 0x0B
+L 0x425B sonido_0C pide el sonido 0x0C
+L 0x4260 sonido_0D pide el sonido 0x0D
+L 0x4265 sonido_0E pide el sonido 0x0E
+L 0x426A sonido_0F pide el sonido 0x0F
+L 0x426F sonido_10 pide el sonido 0x10
+L 0x4274 sonido_11 pide el sonido 0x11
+L 0x4279 sonido_12 pide el sonido 0x12
+L 0x427E sonido_13 pide el sonido 0x13
+L 0x4283 sonido_14 pide el sonido 0x14
+L 0x4288 sonido_15 pide el sonido 0x15
+L 0x428D sonido_16 pide el sonido 0x16
+L 0x4292 sonido_17 pide el sonido 0x17
+L 0x4297 sonido_18 pide el sonido 0x18
+L 0x429C sonido_19 pide el sonido 0x19
+L 0x42A1 sonido_1A pide el sonido 0x1A
+L 0x42A6 sonido_1B pide el sonido 0x1B
+L 0x42AB sonido_1C pide el sonido 0x1C
+L 0x42B0 sonido_1D pide el sonido 0x1D
+L 0x42B5 sonido_1E pide el sonido 0x1E
+L 0x42BA sonido_1F pide el sonido 0x1F
+L 0x42BF sonido_20 pide el sonido 0x20
+L 0x42C4 sonido_21 pide el sonido 0x21
+L 0x42C9 sonido_22 pide el sonido 0x22
+L 0x42CE sonido_23 pide el sonido 0x23
+L 0x42D3 sonido_24 pide el sonido 0x24
+L 0x42D8 sonido_25 pide el sonido 0x25
+L 0x42DD sonido_26 pide el sonido 0x26
+L 0x42E2 sonido_27 pide el sonido 0x27
+L 0x42E7 sonido_28 pide el sonido 0x28
+L 0x42EC sonido_29 pide el sonido 0x29
+L 0x42F1 sonido_2A pide el sonido 0x2A
+L 0x42F6 sonido_2B pide el sonido 0x2B
+L 0x42FB sonido_2C pide el sonido 0x2C
+L 0x4300 sonido_2D pide el sonido 0x2D
+L 0x4305 sonido_2E pide el sonido 0x2E
+L 0x430A sonido_2F pide el sonido 0x2F
+L 0x430F sonido_30 pide el sonido 0x30
+L 0x4314 sonido_31 pide el sonido 0x31
+L 0x4319 sonido_32 pide el sonido 0x32
+L 0x431E sonido_33 pide el sonido 0x33
+L 0x4323 sonido_35 pide el sonido 0x35
+L 0x4328 orden_80 la orden 0x80 al motor (p04:619D)
+L 0x432D orden_81 la orden 0x81 al motor: fundido de salida (p04:61AF)
+L 0x4332 orden_82 la orden 0x82 al motor: fundido de salida (p04:61A4)
+L 0x4337 orden_87 la orden 0x87 al motor: devuelve los canales 3-4 (p04:61C6)
+L 0x433C orden_88 la orden 0x88 al motor: guarda los canales 3-4 y calla el SCC (p04:6206)
+L 0x4341 sonido_3E pide el sonido 0x3E
+L 0x4346 sonido_3F pide el sonido 0x3F
+L 0x434B sonido_40 pide el sonido 0x40
+L 0x4350 sonido_41 pide el sonido 0x41
+L 0x4355 sonido_42 pide el sonido 0x42
+L 0x435A sonido_43 pide el sonido 0x43
+L 0x435F sonido_44 pide el sonido 0x44
+L 0x4364 sonido_45 pide el sonido 0x45
+L 0x4369 sonido_46 pide el sonido 0x46
+L 0x436E sonido_47 pide el sonido 0x47
+L 0x4373 sonido_4B pide el sonido 0x4B
+L 0x4378 sonido_4C pide el sonido 0x4C
+L 0x437D sonido_4D pide el sonido 0x4D
+L 0x4382 sonido_4E pide el sonido 0x4E
+L 0x4387 sonido_4F pide el sonido 0x4F
+L 0x438C sonido_50 pide el sonido 0x50
+L 0x4391 sonido_51 pide el sonido 0x51
+L 0x4396 sonido_4A pide el sonido 0x4A
+L 0x439B sonido_52 pide el sonido 0x52
+L 0x43A0 sonido_53 pide el sonido 0x53
+L 0x43A5 sonido_54 pide el sonido 0x54
+L 0x43AA sonido_55 pide el sonido 0x55
+L 0x43AF sonido_56 pide el sonido 0x56
 L 0x43B4 pide_sonido pide el sonido A con los bancos 4-5-6 (p04:6003) y devuelve los de antes
+L 0x43E7 en_p09_bc00 con el 9 en 0xA000 llama a p09:BC00 y vuelve a 1-2-3
+L 0x43F0 en_p09_bdb7 con el 9 en 0xA000 llama a p09:BDB7 y vuelve a 1-2-3
+L 0x43F9 en_p09_bddb con el 9 en 0xA000 llama a p09:BDDB y vuelve a 1-2-3
+L 0x4402 en_p09_bdfd con el 9 en 0xA000 llama a p09:BDFD y vuelve a 1-2-3
+L 0x440B en_p09_be55 con el 9 en 0xA000 llama a p09:BE55 y vuelve a 1-2-3
+L 0x4414 en_p07_601b con 7-8-9 llama a la entrada p07:601B y vuelve a 1-2-3
+L 0x441D en_p01_660f con 1-2-3 llama a p01:660F y vuelve a 7-8-9
+L 0x4426 en_p07_601e con 7-8-9 llama a la entrada p07:601E y vuelve a 1-2-3
+L 0x442F en_p07_6015 con 7-8-9 llama a la entrada p07:6015 y vuelve a 1-2-3
+L 0x4438 en_p07_6018 con 7-8-9 llama a la entrada p07:6018 y vuelve a 1-2-3
 L 0x44AB trio_graficos los tres punteros de HL: lista de caracteres y dos de copias
 L 0x44EC palabra_de_de DE = la palabra DE + 2 x A
 L 0x44F3 palabra_de_hl DE = la palabra HL + 2 x A
 L 0x44FC byte_de_hl A = el byte HL + A
 L 0x4705 nombres_por_rachas la lista de HL: [n][rachas] a la tabla de nombres desde 0x1800 + 8 x n, hasta un 0
 L 0x4755 copia_filas la lista de IX: fichas de 4 bytes que copian filas de la tabla de nombres, hasta un tipo 0
-L 0x48B7 copias la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
+L 0x48B7 copias_volteadas la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
 L 0x48FE caracteres la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
 L 0x4AAF trio_graficos_hl los tres punteros de HL con 11-12-13: caracteres y dos de copias
 L 0x4E42 inicia_sonido_y_vram con los bancos 4-5-6 inicia el sonido (p04:6000), devuelve los de antes y borra los 16 KB de la VRAM (FILVRM)
@@ -107,34 +435,25 @@ L 0x522A pinta_mapa las columnas del mapa de la fase (p14:7FFE) que caen en el s
 L 0x55AC vecino_c0a llama al 0x8000 del cartucho de la otra ranura (0xF0F4) con BC = 0x010A y la cabecera PARO en 0xF000
 L 0x55D8 vecino_c0b llama al 0x8000 del cartucho de la otra ranura (0xF0F4) con C = 0x0B y la cabecera PARO en 0xF000
 L 0x5871 recorrido_fase copia el recorrido de la fase (p09:BB86 + 6 x fase) a 0xE321
-C 0x4031 lee la cuenta de interrupciones (16 bits)
 C 0x4035 guarda la cuenta de interrupciones (16 bits)
-C 0x403C apunta a 1 mientras suena el sonido en la interrupcion
 C 0x4048 el mapper: pone en 0x6000 el banco de A
 C 0x404C el mapper: pone en 0x8000 el banco de A
 C 0x4050 el mapper: pone en 0xA000 el banco de A
 C 0x4057 guarda 1 mientras suena el sonido en la interrupcion
-C 0x405B lee la copia del banco de 0x6000
 C 0x405E el mapper: pone en 0x6000 el banco de A
 C 0x4061 lee la copia del banco de 0x8000
 C 0x4064 el mapper: pone en 0x8000 el banco de A
 C 0x4067 lee la copia del banco de 0xA000
 C 0x406A el mapper: pone en 0xA000 el banco de A
-C 0x406D apunta a 1 mientras corre el cuadro del juego (la interrupcion no lo repite)
 C 0x407D guarda 1 mientras corre el cuadro del juego (la interrupcion no lo repite)
 C 0x4091 hl_mas_a: HL = HL + A
-C 0x40A7 la copia del banco de 0x4000 (0)
-C 0x40AA mira_slots: guarda en 0xF0F5 el slot de este cartucho (RSLREG y EXPTBL)
 C 0x40B3 apunta a la copia del banco de 0x4000 (0)
 C 0x40B6 el mapper: pone en 0x4000 el banco de A
 C 0x40BC el mapper: pone en 0x6000 el banco de A
 C 0x40C2 el mapper: pone en 0x8000 el banco de A
 C 0x40C9 el mapper: pone en 0xA000 el banco de A
-C 0x40CF apunta a los 8 canales de sonido (0x2D bytes cada uno)
 C 0x40DE guarda 1 mientras corre el cuadro del juego (la interrupcion no lo repite)
-C 0x40E4 inicia_sonido_y_vram: con los bancos 4-5-6 inicia el sonido (p04:6000), devuelve los de antes y borra los 16 KB de la VRAM (FILVRM)
 C 0x40EB guarda 1 mientras corre el cuadro del juego (la interrupcion no lo repite)
-C 0x410C guarda el slot de este cartucho
 C 0x4115 apunta a la copia del banco de 0x6000
 C 0x4118 el mapper: pone en 0x6000 el banco de A
 C 0x411E el mapper: pone en 0x8000 el banco de A
@@ -146,9 +465,7 @@ C 0x4151 el mapper: pone en 0x8000 el banco de A
 C 0x4154 guarda la copia del banco de 0x8000
 C 0x4158 el mapper: pone en 0xA000 el banco de A
 C 0x415B guarda la copia del banco de 0xA000
-C 0x4185 lee la fase (de 1 a 9)
 C 0x418B palabra_de_de: DE = la palabra DE + 2 x A
-C 0x4190 lee la posicion del scroll (16 bits)
 C 0x41AC pide_sonido: pide el sonido A con los bancos 4-5-6 (p04:6003) y devuelve los de antes
 C 0x4226 pide_sonido: pide el sonido A con los bancos 4-5-6 (p04:6003) y devuelve los de antes
 C 0x422B pide_sonido: pide el sonido A con los bancos 4-5-6 (p04:6003) y devuelve los de antes
@@ -263,20 +580,15 @@ C 0x4458 bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
 C 0x445E trio_graficos: los tres punteros de HL: lista de caracteres y dos de copias
 C 0x4464 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 C 0x4477 bancos_7_8_9: pone los bancos 7-8-9 (y su copia en 0xF0F1-3)
-C 0x447D bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
 C 0x448A hl_mas_a: HL = HL + A
 C 0x448D trio_graficos: los tres punteros de HL: lista de caracteres y dos de copias
 C 0x4498 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 C 0x44B3 caracteres: la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
-C 0x44C3 copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
-C 0x44D2 copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
 C 0x44E1 hl_mas_a: HL = HL + A
 C 0x44E6 de_mas_a: DE = DE + A
 C 0x44FC hl_mas_a: HL = HL + A
-C 0x4501 bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
 C 0x450A rachas: descomprime las rachas de DE en la VRAM HL
 C 0x450D bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
-C 0x4511 bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
 C 0x4514 lee la escena (de 0 a 4)
 C 0x451A palabra_de_de: DE = la palabra DE + 2 x A
 C 0x4520 rachas: descomprime las rachas de DE en la VRAM HL
@@ -284,42 +596,28 @@ C 0x4523 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 C 0x4580 lee la fase (de 1 a 9)
 C 0x4583 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x458A de_mas_a: DE = DE + A
-C 0x4593 lee la posicion del scroll (16 bits)
 C 0x460B byte_de_hl: A = el byte HL + A
-C 0x4621 banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
-C 0x4627 bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
-C 0x462D banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
-C 0x4633 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
-C 0x4642 lee la escena (de 0 a 4)
 C 0x464C palabra_de_de: DE = la palabra DE + 2 x A
 C 0x4653 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 C 0x465E rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
-C 0x4661 lee la escena (de 0 a 4)
 C 0x4667 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x466D rachas: descomprime las rachas de DE en la VRAM HL
-C 0x4676 bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
 C 0x467C bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
-C 0x467F bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
 C 0x4685 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 C 0x4692 bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
-C 0x469E lee la escena (de 0 a 4)
 C 0x46A4 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x46AA rachas: descomprime las rachas de DE en la VRAM HL
-C 0x46AD lee la escena (de 0 a 4)
 C 0x46B3 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x46B7 nombres_por_rachas: la lista de HL: [n][rachas] a la tabla de nombres desde 0x1800 + 8 x n, hasta un 0
 C 0x46C0 bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
 C 0x46C9 bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
-C 0x46CC lee la escena (de 0 a 4)
 C 0x46D2 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x46D8 rachas: descomprime las rachas de DE en la VRAM HL
 C 0x46DB bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 C 0x46E4 rachas: descomprime las rachas de DE en la VRAM HL
-C 0x46E7 lee la fase (de 1 a 9)
 C 0x46ED palabra_de_de: DE = la palabra DE + 2 x A
 C 0x46F1 nombres_por_rachas: la lista de HL: [n][rachas] a la tabla de nombres desde 0x1800 + 8 x n, hasta un 0
 C 0x46F8 copia_filas: la lista de IX: fichas de 4 bytes que copian filas de la tabla de nombres, hasta un tipo 0
-C 0x46FB lee la fase (de 1 a 9)
 C 0x4701 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x4718 rachas: descomprime las rachas de DE en la VRAM HL
 C 0x4743 copia_filas: la lista de IX: fichas de 4 bytes que copian filas de la tabla de nombres, hasta un tipo 0
@@ -327,11 +625,9 @@ C 0x474C lee la fase (de 1 a 9)
 C 0x474F palabra_de_de: DE = la palabra DE + 2 x A
 C 0x47A4 copia_a_vram: copia BC bytes de DE a la VRAM HL (LDIRVM)
 C 0x4804 caracteres: la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
-C 0x4807 lee la escena (de 0 a 4)
 C 0x4812 hl_mas_a: HL = HL + A
 C 0x4820 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 C 0x482C rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
-C 0x4830 lee la fase (de 1 a 9)
 C 0x483E rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 C 0x4848 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 C 0x4852 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
@@ -340,10 +636,8 @@ C 0x4868 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 C 0x4874 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 C 0x4880 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 C 0x488B rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
-C 0x488E lee la fase (de 1 a 9)
 C 0x4894 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x489A caracteres: la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
-C 0x48AE lee la fase (de 1 a 9)
 C 0x48B1 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x493B rachas: descomprime las rachas de DE en la VRAM HL
 C 0x494D rachas: descomprime las rachas de DE en la VRAM HL
@@ -352,12 +646,9 @@ C 0x49F3 copia_a_vram: copia BC bytes de DE a la VRAM HL (LDIRVM)
 C 0x4A0B copia_a_vram: copia BC bytes de DE a la VRAM HL (LDIRVM)
 C 0x4A78 lee la fase (de 1 a 9)
 C 0x4A8C lee la posicion del scroll (16 bits)
-C 0x4A93 bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
 C 0x4A9B trio_graficos_hl: los tres punteros de HL con 11-12-13: caracteres y dos de copias
 C 0x4AA2 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 C 0x4AB6 caracteres: la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
-C 0x4AC6 copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
-C 0x4AD5 copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
 C 0x4AE9 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x4B1D borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 C 0x4B36 despacha: salta a la entrada A de la tabla que va detras del call
@@ -370,12 +661,16 @@ C 0x4BAB lee el slot del cartucho vecino (0xFF si no hay)
 C 0x4BCF palabra_de_de: DE = la palabra DE + 2 x A
 C 0x4BD7 lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
 C 0x4BDA borra_lista: borra lo que pintaria la lista de DE (C = 0)
+C 0x4BEF sonido_30: pide el sonido 0x30
+C 0x4C20 orden_81: la orden 0x81 al motor: fundido de salida (p04:61AF)
 C 0x4C31 lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
+C 0x4C3D sonido_30: pide el sonido 0x30
 C 0x4CE7 lee la fase (de 1 a 9)
 C 0x4D04 hl_mas_a: HL = HL + A
 C 0x4D08 guarda la fase (de 1 a 9)
 C 0x4D0E palabra_de_hl: DE = la palabra HL + 2 x A
 C 0x4D11 guarda la posicion del scroll (16 bits)
+C 0x4D19 sonido_33: pide el sonido 0x33
 C 0x4D70 lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
 C 0x4D8F borra_lista: borra lo que pintaria la lista de DE (C = 0)
 C 0x4D9A borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
@@ -401,6 +696,7 @@ C 0x4F7F puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fi
 C 0x4FA9 de_mas_a: DE = DE + A
 C 0x500F guarda la escena (de 0 a 4)
 C 0x5020 guarda la escena (de 0 a 4)
+C 0x50E4 sonido_23: pide el sonido 0x23
 C 0x50ED lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
 C 0x50FC lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
 C 0x511E puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
@@ -431,6 +727,8 @@ C 0x5289 de_mas_a: DE = DE + A
 C 0x52AF lee la posicion del scroll (16 bits)
 C 0x52B7 hl_mas_a: HL = HL + A
 C 0x5302 lee la posicion del scroll (16 bits)
+C 0x5394 sonido_24: pide el sonido 0x24
+C 0x5399 sonido_43: pide el sonido 0x43
 C 0x539E despacha: salta a la entrada A de la tabla que va detras del call
 C 0x5469 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 C 0x546F banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
@@ -438,7 +736,6 @@ C 0x5475 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 C 0x5478 banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
 C 0x547E bancos_7_8_9: pone los bancos 7-8-9 (y su copia en 0xF0F1-3)
 C 0x5485 caracteres: la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
-C 0x5490 copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
 C 0x54A3 banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
 C 0x54B2 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 C 0x54B8 lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
@@ -448,6 +745,7 @@ C 0x54C1 lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro de
 C 0x54C4 banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
 C 0x54D3 bancos_7_8_9: pone los bancos 7-8-9 (y su copia en 0xF0F1-3)
 C 0x5509 lista_a_vram_aqui: la lista de DE en la VRAM HL (sin destino delante)
+C 0x550C en_p07_6018: con 7-8-9 llama a la entrada p07:6018 y vuelve a 1-2-3
 C 0x5512 lee el slot del cartucho vecino (0xFF si no hay)
 C 0x5532 vecino_c0a: llama al 0x8000 del cartucho de la otra ranura (0xF0F4) con BC = 0x010A y la cabecera PARO en 0xF000
 C 0x554D palabra_de_de: DE = la palabra DE + 2 x A
@@ -477,11 +775,13 @@ C 0x5708 banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
 C 0x5724 bancos_7_8_9: pone los bancos 7-8-9 (y su copia en 0xF0F1-3)
 C 0x578A vecino_c0b: llama al 0x8000 del cartucho de la otra ranura (0xF0F4) con C = 0x0B y la cabecera PARO en 0xF000
 C 0x5796 vecino_c0b: llama al 0x8000 del cartucho de la otra ranura (0xF0F4) con C = 0x0B y la cabecera PARO en 0xF000
+C 0x57AE en_p09_bdb7: con el 9 en 0xA000 llama a p09:BDB7 y vuelve a 1-2-3
 C 0x57BA vecino_c0b: llama al 0x8000 del cartucho de la otra ranura (0xF0F4) con C = 0x0B y la cabecera PARO en 0xF000
 C 0x57F2 lee la fase (de 1 a 9)
 C 0x5806 lee la posicion del scroll (16 bits)
 C 0x5811 lee la fase (de 1 a 9)
 C 0x581D lee la posicion del scroll (16 bits)
+C 0x5828 sonido_01: pide el sonido 0x01
 C 0x582B bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 C 0x584B lee la fase (de 1 a 9)
 C 0x5851 byte_de_hl: A = el byte HL + A
@@ -503,6 +803,7 @@ C 0x5955 banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
 C 0x5958 lee la fase (de 1 a 9)
 C 0x595E palabra_de_de: DE = la palabra DE + 2 x A
 C 0x5970 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
+C 0x597A sonido_01: pide el sonido 0x01
 C 0x597D bancos_14_15: pone los bancos 14-15 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
 C 0x5989 rachas_con_destino: [destino] y rachas de DE a la VRAM
 C 0x5996 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)

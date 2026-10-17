@@ -192,7 +192,9 @@ F 0xBC6D 16
 
 # --- ANOTACIONES AUTOMATICAS (seccion que reescribe tools/anota.py; no editar a mano) ---
 C 0xBC24 hl_mas_a: HL = HL + A
+C 0xBD29 sonido_1B: pide el sonido 0x1B
 C 0xBD9A hl_mas_a: HL = HL + A
 C 0xBE39 palabra_de_hl: DE = la palabra HL + 2 x A
 C 0xBE3C lee la posicion del scroll (16 bits)
+C 0xBEE8 sonido_1C: pide el sonido 0x1C
 # --- fin de las anotaciones de anota.py ---

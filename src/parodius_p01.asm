@@ -766,7 +766,7 @@ L_64D6:
 	ld (hl),a			;64d9
 	ld a,001h		;64da
 	ld (0e21ch),a		;64dc
-	call 0438ch		;64df
+	call 0438ch		;64df   ; sonido_50: pide el sonido 0x50
 	ret			;64e2
 L_64E3:
 	call L_6505		;64e3
@@ -777,7 +777,7 @@ L_64E3:
 	ld a,004h		;64ee
 L_64F0:
 	ld (hl),a			;64f0
-	jp 042e7h		;64f1
+	jp 042e7h		;64f1   ; sonido_28: pide el sonido 0x28
 L_64F4:
 	call L_6505		;64f4
 	ld hl,0e21eh		;64f7
@@ -788,7 +788,7 @@ L_64F4:
 	xor a			;6500
 L_6501:
 	ld (hl),a			;6501
-	jp 042e7h		;6502
+	jp 042e7h		;6502   ; sonido_28: pide el sonido 0x28
 L_6505:
 	call L_652D		;6505
 	call L_650F		;6508
@@ -943,7 +943,7 @@ L_65F8:
 	ld a,(0e274h)		;65f8
 	or a			;65fb
 	ret z			;65fc
-	call 04355h		;65fd
+	call 04355h		;65fd   ; sonido_42: pide el sonido 0x42
 L_6600:
 	ld hl,0e24dh		;6600
 	ld a,(hl)			;6603
@@ -1123,7 +1123,7 @@ L_66F3:
 L_6702:
 	ld a,(0e332h)		;6702
 	and a			;6705
-	jp nz,04414h		;6706
+	jp nz,04414h		;6706   ; en_p07_601b: con 7-8-9 llama a la entrada p07:601B y vuelve a 1-2-3
 	ld a,(0e3b9h)		;6709
 	dec a			;670c
 	jp z,L_689E		;670d
@@ -1156,12 +1156,12 @@ L_6702:
 	call L_6EDC		;675a
 	call L_62A2		;675d
 	call L_6FB8		;6760
-	call 043e7h		;6763
+	call 043e7h		;6763   ; en_p09_bc00: con el 9 en 0xA000 llama a p09:BC00 y vuelve a 1-2-3
 	call 09169h		;6766
 	call L_608D		;6769
 	call L_60A3		;676c
 	call 08174h		;676f
-	call 04426h		;6772
+	call 04426h		;6772   ; en_p07_601e: con 7-8-9 llama a la entrada p07:601E y vuelve a 1-2-3
 	call 0a682h		;6775
 	call 0a7c7h		;6778
 	call 0ad34h		;677b
@@ -1172,7 +1172,7 @@ L_6702:
 	call 0ac32h		;678a
 	call 0a95ah		;678d
 	call 0aa38h		;6790
-	call 043f0h		;6793
+	call 043f0h		;6793   ; en_p09_bdb7: con el 9 en 0xA000 llama a p09:BDB7 y vuelve a 1-2-3
 	call 05b63h		;6796
 	call 082ebh		;6799
 	call 08e77h		;679c
@@ -1188,7 +1188,7 @@ L_6702:
 	call L_7031		;67ba
 	call 08e06h		;67bd
 	call 05ae0h		;67c0
-	call 043f9h		;67c3
+	call 043f9h		;67c3   ; en_p09_bddb: con el 9 en 0xA000 llama a p09:BDDB y vuelve a 1-2-3
 	call L_6116		;67c6
 	ld a,(0e346h)		;67c9
 	or a			;67cc
@@ -1230,14 +1230,14 @@ L_67EC:
 	call 056a4h		;6818
 	call 050eah		;681b
 L_681E:
-	call 04337h		;681e
+	call 04337h		;681e   ; orden_87: la orden 0x87 al motor: devuelve los canales 3-4 (p04:61C6)
 	xor a			;6821
 	ret			;6822
 L_6823:
 	ld hl,03c00h		;6823
 	ld (0e305h),hl		;6826
-	call 0442fh		;6829
-	call 0433ch		;682c
+	call 0442fh		;6829   ; en_p07_6015: con 7-8-9 llama a la entrada p07:6015 y vuelve a 1-2-3
+	call 0433ch		;682c   ; orden_88: la orden 0x88 al motor: guarda los canales 3-4 y calla el SCC (p04:6206)
 	or 0ffh		;682f
 	ret			;6831
 L_6832:
@@ -1436,7 +1436,7 @@ L_69D9:
 	jr z,L_69EE		;69e6
 	dec a			;69e8
 	cp 004h		;69e9
-	call c,042ddh		;69eb
+	call c,042ddh		;69eb   ; sonido_26: pide el sonido 0x26
 L_69EE:
 	ld hl,03addh		;69ee
 	ld b,001h		;69f1
@@ -2696,7 +2696,7 @@ L_71C8:
 	ret nz			;71d7
 	ld (ix+00eh),030h		;71d8
 	inc (ix+007h)		;71dc
-	call 04292h		;71df
+	call 04292h		;71df   ; sonido_17: pide el sonido 0x17
 L_71E2:
 	ld a,(ix+001h)		;71e2
 	xor 001h		;71e5
@@ -2830,7 +2830,7 @@ L_72C4:
 	ret nz			;72c7
 	ld (ix+00fh),002h		;72c8
 	dec (ix+001h)		;72cc
-	jp 0426fh		;72cf
+	jp 0426fh		;72cf   ; sonido_10: pide el sonido 0x10
 L_72D2:
 	ld a,(ix+00eh)		;72d2
 	sub 002h		;72d5
@@ -2972,7 +2972,7 @@ L_7391:
 L_73B3:
 	ld a,(ix+006h)		;73b3
 	cp 0c8h		;73b6
-	jp z,04283h		;73b8
+	jp z,04283h		;73b8   ; sonido_14: pide el sonido 0x14
 	ret nc			;73bb
 	ld a,(ix+001h)		;73bc
 	dec a			;73bf
@@ -3067,7 +3067,7 @@ L_7462:
 	ret nz			;747f
 L_7480:
 	ld (ix+001h),000h		;7480
-	jp 04283h		;7484
+	jp 04283h		;7484   ; sonido_14: pide el sonido 0x14
 L_7487:
 	dec (ix+00eh)		;7487
 	ret nz			;748a
@@ -3686,7 +3686,7 @@ L_78ED:
 	call 08b20h		;78ef
 	pop bc			;78f2
 	djnz L_78CF		;78f3
-	call 04373h		;78f5
+	call 04373h		;78f5   ; sonido_4B: pide el sonido 0x4B
 	ld a,(ix+00bh)		;78f8
 	sub 010h		;78fb
 	ld (ix+00bh),a		;78fd
@@ -3813,7 +3813,7 @@ L_79CC:
 	ret nc			;79e2
 	dec (ix+00ah)		;79e3
 	call L_79C8		;79e6
-	jp 04378h		;79e9
+	jp 04378h		;79e9   ; sonido_4C: pide el sonido 0x4C
 L_79EC:
 	ld (ix+00dh),0ffh		;79ec
 	ld (ix+009h),004h		;79f0
@@ -3881,7 +3881,7 @@ L_7A46:
 	ld (ix+004h),a		;7a4a
 	ret			;7a4d
 L_7A4E:
-	call 0437dh		;7a4e
+	call 0437dh		;7a4e   ; sonido_4D: pide el sonido 0x4D
 L_7A51:
 	inc (ix+001h)		;7a51
 	ret			;7a54
@@ -4186,7 +4186,7 @@ L_7C74:
 	ld (hl),010h		;7c97
 	inc l			;7c99
 	ld (hl),008h		;7c9a
-	jp 04242h		;7c9c
+	jp 04242h		;7c9c   ; sonido_07: pide el sonido 0x07
 L_7C9F:
 	push iy		;7c9f
 	pop hl			;7ca1
@@ -4248,7 +4248,7 @@ L_7CD6:
 	ld (hl),010h		;7cff
 	inc l			;7d01
 	ld (hl),010h		;7d02
-	jp 04238h		;7d04
+	jp 04238h		;7d04   ; sonido_05: pide el sonido 0x05
 L_7D07:
 	ld a,(iy+005h)		;7d07
 	add a,008h		;7d0a
@@ -4371,7 +4371,7 @@ L_7DB7:
 	ld (hl),008h		;7dd6
 	inc l			;7dd8
 	ld (hl),002h		;7dd9
-	jp 0422eh		;7ddb
+	jp 0422eh		;7ddb   ; sonido_03: pide el sonido 0x03
 L_7DDE:
 	ld a,(iy+003h)		;7dde
 	sub 006h		;7de1
@@ -4416,7 +4416,7 @@ L_7E25:
 	ld (hl),000h		;7e27
 	inc l			;7e29
 	ld (hl),002h		;7e2a
-	jp 04233h		;7e2c
+	jp 04233h		;7e2c   ; sonido_04: pide el sonido 0x04
 L_7E2F:
 	ld (iy+000h),000h		;7e2f
 	ret			;7e33

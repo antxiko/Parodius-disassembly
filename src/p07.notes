@@ -110,6 +110,7 @@ F 0x7A9D 16
 # --- ANOTACIONES AUTOMATICAS (seccion que reescribe tools/anota.py; no editar a mano) ---
 C 0x600F empieza_lista3: 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
 C 0x6027 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
+C 0x602A sonido_31: pide el sonido 0x31
 C 0x603F guarda la cuenta de interrupciones (16 bits)
 C 0x6050 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x608B despacha: salta a la entrada A de la tabla que va detras del call
@@ -130,13 +131,14 @@ C 0x61CA rachas: descomprime las rachas de DE en la VRAM HL
 C 0x6240 hl_mas_a: HL = HL + A
 C 0x626A hl_mas_a: HL = HL + A
 C 0x6275 caracteres: la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
-C 0x6285 copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
-C 0x6294 copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
+C 0x6285 copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
+C 0x6294 copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
 C 0x629E palabra_de_de: DE = la palabra DE + 2 x A
 C 0x62A4 rachas: descomprime las rachas de DE en la VRAM HL
 C 0x62BC despacha: salta a la entrada A de la tabla que va detras del call
 C 0x62CE hl_mas_a: HL = HL + A
 C 0x7C37 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
+C 0x7C3A sonido_32: pide el sonido 0x32
 C 0x7C4F guarda la cuenta de interrupciones (16 bits)
 C 0x7C5B despacha: salta a la entrada A de la tabla que va detras del call
 C 0x7C6B despacha: salta a la entrada A de la tabla que va detras del call

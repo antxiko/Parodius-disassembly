@@ -101,6 +101,7 @@ F 0xBFF2 16
 # --- fin de los bloques de bloques.py ---
 
 # --- ANOTACIONES AUTOMATICAS (seccion que reescribe tools/anota.py; no editar a mano) ---
+C 0xA002 sonido_1E: pide el sonido 0x1E
 C 0xA019 menos_de: DE = -DE
 C 0xA029 menos_de: DE = -DE
 C 0xA035 byte_de_hl: A = el byte HL + A
@@ -117,47 +118,84 @@ C 0xA35E menos_de: DE = -DE
 C 0xA369 menos_de: DE = -DE
 C 0xA3F7 menos_de: DE = -DE
 C 0xA407 despacha: salta a la entrada A de la tabla que va detras del call
+C 0xA495 sonido_10: pide el sonido 0x10
 C 0xA50B de_mas_a: DE = DE + A
 C 0xA51A palabra_de_de: DE = la palabra DE + 2 x A
 C 0xA55A byte_de_hl: A = el byte HL + A
 C 0xA591 despacha: salta a la entrada A de la tabla que va detras del call
+C 0xA60A sonido_52: pide el sonido 0x52
 C 0xA634 despacha: salta a la entrada A de la tabla que va detras del call
+C 0xA67F sonido_10: pide el sonido 0x10
+C 0xA703 sonido_0B: pide el sonido 0x0B
+C 0xA768 sonido_0C: pide el sonido 0x0C
+C 0xA76F sonido_27: pide el sonido 0x27
+C 0xA79B sonido_18: pide el sonido 0x18
+C 0xA7A0 sonido_19: pide el sonido 0x19
+C 0xA7A5 sonido_29: pide el sonido 0x29
+C 0xA7A8 sonido_1A: pide el sonido 0x1A
 C 0xA808 hl_mas_a: HL = HL + A
+C 0xA899 sonido_1A: pide el sonido 0x1A
 C 0xA8AF hl_mas_a: HL = HL + A
 C 0xA8F5 lee la escena (de 0 a 4)
 C 0xA8FD hl_mas_a: HL = HL + A
 C 0xA92A lee la escena (de 0 a 4)
 C 0xA932 hl_mas_a: HL = HL + A
 C 0xAAA7 despacha: salta a la entrada A de la tabla que va detras del call
+C 0xAAD8 sonido_22: pide el sonido 0x22
+C 0xAAF5 sonido_06: pide el sonido 0x06
+C 0xAB11 sonido_4F: pide el sonido 0x4F
+C 0xAB1D sonido_08: pide el sonido 0x08
 C 0xAB56 palabra_de_de: DE = la palabra DE + 2 x A
+C 0xABE0 sonido_2A: pide el sonido 0x2A
 C 0xAC2A de_mas_a: DE = DE + A
 C 0xAC7F hl_mas_a: HL = HL + A
+C 0xAC96 sonido_08: pide el sonido 0x08
+C 0xAC9A sonido_06: pide el sonido 0x06
 C 0xACA1 despacha: salta a la entrada A de la tabla que va detras del call
 C 0xACE3 lee la fase (de 1 a 9)
+C 0xADF7 sonido_0B: pide el sonido 0x0B
+C 0xAE0F sonido_2E: pide el sonido 0x2E
+C 0xAE12 sonido_0B: pide el sonido 0x0B
 C 0xAEE8 palabra_de_hl: DE = la palabra HL + 2 x A
+C 0xAF01 sonido_01: pide el sonido 0x01
+C 0xAF75 sonido_29: pide el sonido 0x29
+C 0xAF7A sonido_0C: pide el sonido 0x0C
 C 0xAF91 hl_mas_a: HL = HL + A
 C 0xAFB0 menos_de: DE = -DE
 C 0xAFCA menos_de: DE = -DE
 C 0xB07E despacha: salta a la entrada A de la tabla que va detras del call
+C 0xB215 sonido_46: pide el sonido 0x46
+C 0xB250 sonido_0E: pide el sonido 0x0E
 C 0xB27B despacha: salta a la entrada A de la tabla que va detras del call
+C 0xB3A4 sonido_0D: pide el sonido 0x0D
 C 0xB3E1 byte_de_hl: A = el byte HL + A
+C 0xB3F7 sonido_45: pide el sonido 0x45
 C 0xB405 despacha: salta a la entrada A de la tabla que va detras del call
 C 0xB45B byte_de_hl: A = el byte HL + A
 C 0xB48C despacha: salta a la entrada A de la tabla que va detras del call
+C 0xB4AE sonido_13: pide el sonido 0x13
 C 0xB597 hl_mas_a: HL = HL + A
 C 0xB59D hl_mas_a: HL = HL + A
 C 0xB5B3 hl_mas_a: HL = HL + A
 C 0xB5CC byte_de_hl: A = el byte HL + A
 C 0xB61E palabra_de_hl: DE = la palabra HL + 2 x A
 C 0xB637 hl_mas_a: HL = HL + A
+C 0xB651 sonido_0F: pide el sonido 0x0F
 C 0xB753 despacha: salta a la entrada A de la tabla que va detras del call
+C 0xB7B8 sonido_2D: pide el sonido 0x2D
 C 0xB84D despacha: salta a la entrada A de la tabla que va detras del call
+C 0xB8F7 sonido_11: pide el sonido 0x11
 C 0xB935 despacha: salta a la entrada A de la tabla que va detras del call
 C 0xBA1F despacha: salta a la entrada A de la tabla que va detras del call
+C 0xBACA sonido_16: pide el sonido 0x16
 C 0xBBCB hl_mas_a: HL = HL + A
+C 0xBBE0 sonido_12: pide el sonido 0x12
 C 0xBBEE despacha: salta a la entrada A de la tabla que va detras del call
+C 0xBCA3 sonido_1F: pide el sonido 0x1F
+C 0xBE09 sonido_47: pide el sonido 0x47
 C 0xBE1D despacha: salta a la entrada A de la tabla que va detras del call
 C 0xBE7E palabra_de_hl: DE = la palabra HL + 2 x A
 C 0xBEC3 palabra_de_hl: DE = la palabra HL + 2 x A
+C 0xBED7 sonido_20: pide el sonido 0x20
 C 0xBF90 hl_mas_a: HL = HL + A
 # --- fin de las anotaciones de anota.py ---

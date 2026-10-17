@@ -345,7 +345,7 @@ L_81D0:
 	ld (iy+000h),000h		;81d7
 	call L_81E4		;81db
 	jp z,L_8326		;81de
-	jp 042e2h		;81e1
+	jp 042e2h		;81e1   ; sonido_27: pide el sonido 0x27
 L_81E4:
 	ld a,(0e340h)		;81e4
 	or a			;81e7
@@ -362,7 +362,7 @@ L_81EC:
 	ret nc			;81fc
 	ld (iy+000h),000h		;81fd
 	call L_81E4		;8201
-	jp nz,042e2h		;8204
+	jp nz,042e2h		;8204   ; sonido_27: pide el sonido 0x27
 L_8207:
 	ret			;8207
 L_8208:
@@ -548,7 +548,7 @@ L_8335:
 	ret nc			;8338
 	xor a			;8339
 	ld (de),a			;833a
-	call 042fbh		;833b
+	call 042fbh		;833b   ; sonido_2C: pide el sonido 0x2C
 	scf			;833e
 	ret			;833f
 L_8340:
@@ -670,7 +670,7 @@ L_83EF:
 	ld (0e3b8h),a		;83f6
 	ld a,081h		;83f9
 	ld (0e880h),a		;83fb
-	jp 0423dh		;83fe
+	jp 0423dh		;83fe   ; sonido_06: pide el sonido 0x06
 L_8401:
 	call L_848B		;8401
 	ret nz			;8404
@@ -866,7 +866,7 @@ L_8556:
 	add a,008h		;8557
 	cp 018h		;8559
 	jr c,L_8591		;855b
-	call 0424ch		;855d
+	call 0424ch		;855d   ; sonido_09: pide el sonido 0x09
 	ld hl,0a500h		;8560
 	jr L_8591		;8563
 L_8565:
@@ -892,7 +892,7 @@ L_8565:
 	pop de			;8589
 	ret nc			;858a
 L_858B:
-	call 0424ch		;858b
+	call 0424ch		;858b   ; sonido_09: pide el sonido 0x09
 	ld hl,00000h		;858e
 L_8591:
 	ld (0e403h),hl		;8591
@@ -907,7 +907,7 @@ L_8595:
 	ld a,b			;85a0
 	cp 007h		;85a1
 	ret nz			;85a3
-	call 0424ch		;85a4
+	call 0424ch		;85a4   ; sonido_09: pide el sonido 0x09
 	ld hl,0f000h		;85a7
 	jr L_85C4		;85aa
 L_85AC:
@@ -922,7 +922,7 @@ L_85AC:
 	ld a,h			;85b9
 	cp 0f0h		;85ba
 	jr c,L_85C4		;85bc
-	call 0424ch		;85be
+	call 0424ch		;85be   ; sonido_09: pide el sonido 0x09
 	ld hl,00000h		;85c1
 L_85C4:
 	ld (0e405h),hl		;85c4
@@ -1183,8 +1183,8 @@ L_872D:
 L_875C:
 	ld (0e300h),a		;875c
 	call L_866D		;875f
-	call 04328h		;8762
-	jp 04251h		;8765
+	call 04328h		;8762   ; orden_80: la orden 0x80 al motor (p04:619D)
+	jp 04251h		;8765   ; sonido_0A: pide el sonido 0x0A
 L_8768:
 	ld a,(0e241h)		;8768   ; lee la fase (de 1 a 9)
 	dec a			;876b
@@ -4198,7 +4198,7 @@ L_9E9B:
 	inc (ix+001h)		;9ea3
 	ld (ix+028h),006h		;9ea6
 	res 2,(ix+010h)		;9eaa
-	jp 04288h		;9eae
+	jp 04288h		;9eae   ; sonido_15: pide el sonido 0x15
 L_9EB1:
 	ld a,(ix+028h)		;9eb1
 	sub 002h		;9eb4
@@ -4262,7 +4262,7 @@ L_9F2A:
 	and 00fh		;9f31
 	cp 008h		;9f33
 	ret nz			;9f35
-	jp 042b0h		;9f36
+	jp 042b0h		;9f36   ; sonido_1D: pide el sonido 0x1D
 L_9F39:
 	ld a,(ix+004h)		;9f39
 	ld (ix+028h),a		;9f3c

@@ -42,7 +42,7 @@ L_6024:
 	jp L_61C4		;6024
 L_6027:
 	call 04f0dh		;6027   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
-	call 04314h		;602a
+	call 04314h		;602a   ; sonido_31: pide el sonido 0x31
 	xor a			;602d
 	ld (0e22ah),a		;602e
 	ld a,001h		;6031
@@ -412,7 +412,7 @@ L_6263:
 	push de			;6281
 	pop ix		;6282
 	push hl			;6284
-	call 048b7h		;6285   ; copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
+	call 048b7h		;6285   ; copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
 	pop hl			;6288
 	ld a,001h		;6289
 	ld (0f000h),a		;628b
@@ -421,7 +421,7 @@ L_6263:
 	ld d,(hl)			;6290
 	push de			;6291
 	pop ix		;6292
-	call 048b7h		;6294   ; copias: la lista de copias VRAM -> VRAM de IX (fichas de 4 o 3 bytes, hasta un 0)
+	call 048b7h		;6294   ; copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
 	ret			;6297
 L_6298:
 	ld a,(0e223h)		;6298
@@ -1276,7 +1276,7 @@ DATA_lista_7C15:
 
 L_7C37:
 	call 04f0dh		;7c37   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
-	call 04319h		;7c3a
+	call 04319h		;7c3a   ; sonido_32: pide el sonido 0x32
 	xor a			;7c3d
 	ld (0e22ah),a		;7c3e
 	ld a,002h		;7c41

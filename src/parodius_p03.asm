@@ -23,7 +23,7 @@ DATA_resto_A000:
 
 
 L_A002:
-	call 042b5h		;a002
+	call 042b5h		;a002   ; sonido_1E: pide el sonido 0x1E
 	call L_A02F		;a005
 	ld de,0fd00h		;a008
 	ld a,(ix+00fh)		;a00b
@@ -617,7 +617,7 @@ L_A479:
 	ld e,a			;a48f
 	ld a,00dh		;a490
 	call 062dah		;a492
-	jp 0426fh		;a495
+	jp 0426fh		;a495   ; sonido_10: pide el sonido 0x10
 
 ; ----------------------------------------------------------------------
 ; DATOS resto_A498: lo apuntan con el banco puesto p03:A62A (0xA498), p03:A58A
@@ -814,7 +814,7 @@ L_A5F3:
 	ld c,000h		;a603
 	ld a,01ch		;a605
 	call 08b20h		;a607
-	jp 0439bh		;a60a
+	jp 0439bh		;a60a   ; sonido_52: pide el sonido 0x52
 L_A60D:
 	res 2,(ix+010h)		;a60d
 	call 08cd9h		;a611
@@ -881,7 +881,7 @@ L_A66D:
 	ld a,b			;a67a
 	cp 004h		;a67b
 	jr c,L_A66D		;a67d
-	jp 0426fh		;a67f
+	jp 0426fh		;a67f   ; sonido_10: pide el sonido 0x10
 L_A682:
 	ld ix,0e500h		;a682
 	ld bc,00c10h		;a686
@@ -949,7 +949,7 @@ L_A6E8:
 	sub 02ah		;a6fe
 	cp 003h		;a700
 	ret nc			;a702
-	jp 04256h		;a703
+	jp 04256h		;a703   ; sonido_0B: pide el sonido 0x0B
 L_A706:
 	ld de,00001h		;a706
 	ld a,(ix+000h)		;a709
@@ -997,10 +997,10 @@ L_A761:
 	ld d,a			;a761
 	call L_A8CA		;a762
 	call 08ab2h		;a765
-	jp 0425bh		;a768
+	jp 0425bh		;a768   ; sonido_0C: pide el sonido 0x0C
 L_A76B:
 	ld (iy+000h),000h		;a76b
-	jp 042e2h		;a76f
+	jp 042e2h		;a76f   ; sonido_27: pide el sonido 0x27
 L_A772:
 	ld a,(0e24ah)		;a772
 	or a			;a775
@@ -1024,12 +1024,12 @@ L_A78C:
 	add hl,de			;a797
 	ld a,(hl)			;a798
 	and 030h		;a799
-	jp z,04297h		;a79b
+	jp z,04297h		;a79b   ; sonido_18: pide el sonido 0x18
 	sub 010h		;a79e
-	jp z,0429ch		;a7a0
+	jp z,0429ch		;a7a0   ; sonido_19: pide el sonido 0x19
 	sub 010h		;a7a3
-	jp z,042ech		;a7a5
-	jp 042a1h		;a7a8
+	jp z,042ech		;a7a5   ; sonido_29: pide el sonido 0x29
+	jp 042a1h		;a7a8   ; sonido_1A: pide el sonido 0x1A
 L_A7AB:
 	ld c,(ix+00ch)		;a7ab
 	ld a,(ix+015h)		;a7ae
@@ -1165,7 +1165,7 @@ L_A88F:
 	ret nz			;a892
 	ld de,00010h		;a893
 	call 05053h		;a896
-	call 042a1h		;a899
+	call 042a1h		;a899   ; sonido_1A: pide el sonido 0x1A
 	call 06f2fh		;a89c
 	ld e,(ix+004h)		;a89f
 	ld d,(ix+006h)		;a8a2
@@ -1512,7 +1512,7 @@ L_AACF:
 	call 08ab2h		;aacf
 	ld de,00005h		;aad2
 	call 05053h		;aad5
-	call 042c9h		;aad8
+	call 042c9h		;aad8   ; sonido_22: pide el sonido 0x22
 	jp 06600h		;aadb
 L_AADE:
 	ld a,001h		;aade
@@ -1524,7 +1524,7 @@ L_AAEC:
 	call 08ab2h		;aaec
 	ld de,00005h		;aaef
 	call 05053h		;aaf2
-	call 0423dh		;aaf5
+	call 0423dh		;aaf5   ; sonido_06: pide el sonido 0x06
 	ld a,008h		;aaf8
 	jp L_AC87		;aafa
 L_AAFD:
@@ -1536,12 +1536,12 @@ L_AAFD:
 	add a,0c0h		;ab08
 	ld (ix+01ch),a		;ab0a
 	ld (ix+01dh),00bh		;ab0d
-	jp 04387h		;ab11
+	jp 04387h		;ab11   ; sonido_4F: pide el sonido 0x4F
 L_AB14:
 	call 08ab2h		;ab14
 	ld de,00005h		;ab17
 	call 05053h		;ab1a
-	call 04247h		;ab1d
+	call 04247h		;ab1d   ; sonido_08: pide el sonido 0x08
 	ld a,005h		;ab20
 	jp L_AC87		;ab22
 L_AB25:
@@ -1648,7 +1648,7 @@ L_ABD8:
 	ld (hl),001h		;abdc
 	and a			;abde
 	ret nz			;abdf
-	call 042f1h		;abe0
+	call 042f1h		;abe0   ; sonido_2A: pide el sonido 0x2A
 	ld hl,(0e9e8h)		;abe3
 	bit 7,h		;abe6
 	ld de,003c0h		;abe8
@@ -1749,9 +1749,9 @@ L_AC87:
 	call z,L_ACFC		;ac8f
 	ld a,(0e436h)		;ac92
 	push af			;ac95
-	call z,04247h		;ac96
+	call z,04247h		;ac96   ; sonido_08: pide el sonido 0x08
 	pop af			;ac99
-	call nz,0423dh		;ac9a
+	call nz,0423dh		;ac9a   ; sonido_06: pide el sonido 0x06
 	ld a,(0e436h)		;ac9d
 	dec a			;aca0
 	call 0408fh		;aca1   ; despacha: salta a la entrada A de la tabla que va detras del call
@@ -1938,7 +1938,7 @@ L_ADE4:
 L_ADEF:
 	ld (iy+000h),000h		;adef
 	ld (ix+017h),001h		;adf3
-	call 04256h		;adf7
+	call 04256h		;adf7   ; sonido_0B: pide el sonido 0x0B
 	ld e,(iy+003h)		;adfa
 	ld a,(ix+016h)		;adfd
 	cp (iy+005h)		;ae00
@@ -1948,8 +1948,8 @@ L_ADEF:
 L_AE0A:
 	ld a,(0e340h)		;ae0a
 	cp 004h		;ae0d
-	jp z,04305h		;ae0f
-	jp 04256h		;ae12
+	jp z,04305h		;ae0f   ; sonido_2E: pide el sonido 0x2E
+	jp 04256h		;ae12   ; sonido_0B: pide el sonido 0x0B
 L_AE15:
 	ld a,(0e340h)		;ae15
 	cp 005h		;ae18
@@ -2082,7 +2082,7 @@ L_AEEE:
 	or (hl)			;aeff
 	ret nz			;af00
 L_AF01:
-	call 04224h		;af01
+	call 04224h		;af01   ; sonido_01: pide el sonido 0x01
 L_AF04:
 	xor a			;af04
 	ld (0e340h),a		;af05
@@ -2150,10 +2150,10 @@ L_AF71:
 	ld a,(hl)			;af71
 	and a			;af72
 	jr z,L_AF7A		;af73
-	call 042ech		;af75
+	call 042ech		;af75   ; sonido_29: pide el sonido 0x29
 	jr L_AF7D		;af78
 L_AF7A:
-	call 0425bh		;af7a
+	call 0425bh		;af7a   ; sonido_0C: pide el sonido 0x0C
 L_AF7D:
 	ld a,(ix+01bh)		;af7d
 	dec a			;af80
@@ -2459,7 +2459,7 @@ L_B20D:
 	ld a,(ix+012h)		;b20e
 	cp 018h		;b211
 	jr c,L_B218		;b213
-	call 04369h		;b215
+	call 04369h		;b215   ; sonido_46: pide el sonido 0x46
 L_B218:
 	pop af			;b218
 	ret			;b219
@@ -2489,7 +2489,7 @@ L_B23C:
 	ld a,011h		;b248
 	ld bc,00000h		;b24a
 	call 08b20h		;b24d
-	jp 04265h		;b250
+	jp 04265h		;b250   ; sonido_0E: pide el sonido 0x0E
 L_B253:
 	ld (ix+01ah),000h		;b253
 	ld (ix+008h),003h		;b257
@@ -2684,7 +2684,7 @@ L_B397:
 	ld a,01eh		;b39c
 	ld bc,00000h		;b39e
 	call 08b20h		;b3a1
-	call 04260h		;b3a4
+	call 04260h		;b3a4   ; sonido_0D: pide el sonido 0x0D
 	dec (ix+01eh)		;b3a7
 	ret			;b3aa
 L_B3AB:
@@ -2728,7 +2728,7 @@ L_B3ED:
 	call 08b20h		;b3f1
 	pop bc			;b3f4
 	djnz L_B3DB		;b3f5
-	jp 04364h		;b3f7
+	jp 04364h		;b3f7   ; sonido_45: pide el sonido 0x45
 
 ; ----------------------------------------------------------------------
 ; DATOS resto_B3FA: lo apuntan con el banco puesto p03:B3DE (0xB3FA); el
@@ -2853,7 +2853,7 @@ L_B4A1:
 	jp L_B5A9		;b4a8
 L_B4AB:
 	call L_B49F		;b4ab
-	call 0427eh		;b4ae
+	call 0427eh		;b4ae   ; sonido_13: pide el sonido 0x13
 	ld a,(ix+015h)		;b4b1
 	add a,00ch		;b4b4
 	ld (ix+007h),a		;b4b6
@@ -3085,7 +3085,7 @@ L_B629:
 	ld a,007h		;b64a
 	push ix		;b64c
 	call 062e2h		;b64e
-	call 0426ah		;b651
+	call 0426ah		;b651   ; sonido_0F: pide el sonido 0x0F
 	pop ix		;b654
 L_B656:
 	dec (ix+01bh)		;b656
@@ -3303,7 +3303,7 @@ L_B7AD:
 	ld (ix+001h),a		;b7ae
 	ld (ix+008h),015h		;b7b1
 	call L_B7E5		;b7b5
-	call 04300h		;b7b8
+	call 04300h		;b7b8   ; sonido_2D: pide el sonido 0x2D
 	jp L_AED4		;b7bb
 L_B7BE:
 	call L_B7D6		;b7be
@@ -3479,7 +3479,7 @@ L_B8CF:
 	call 08b20h		;b8f1
 	pop bc			;b8f4
 	djnz L_B8CF		;b8f5
-	jp 04274h		;b8f7
+	jp 04274h		;b8f7   ; sonido_11: pide el sonido 0x11
 L_B8FA:
 	ld bc,0b92eh		;b8fa
 	call L_AFA0		;b8fd
@@ -3733,7 +3733,7 @@ L_BAC5:
 L_BAC6:
 	call L_AEAC		;bac6
 	ret nz			;bac9
-	call 0428dh		;baca
+	call 0428dh		;baca   ; sonido_16: pide el sonido 0x16
 	jr L_BB0C		;bacd
 L_BACF:
 	call L_BB64		;bacf
@@ -3888,7 +3888,7 @@ L_BBB6:
 	ld bc,00000h		;bbd8
 	ld a,010h		;bbdb
 	call 08b20h		;bbdd
-	call 04279h		;bbe0
+	call 04279h		;bbe0   ; sonido_12: pide el sonido 0x12
 L_BBE3:
 	dec (ix+01bh)		;bbe3
 	ret			;bbe6
@@ -3994,7 +3994,7 @@ L_BC78:
 	ld a,006h		;bc9c
 	push ix		;bc9e
 	call 062e2h		;bca0
-	call 042bah		;bca3
+	call 042bah		;bca3   ; sonido_1F: pide el sonido 0x1F
 	pop ix		;bca6
 L_BCA8:
 	dec (ix+01bh)		;bca8
@@ -4183,7 +4183,7 @@ L_BDF5:
 	ld a,01dh		;be01
 	ld bc,00000h		;be03
 	call 08b20h		;be06
-	jp 0436eh		;be09
+	jp 0436eh		;be09   ; sonido_47: pide el sonido 0x47
 L_BE0C:
 	ld bc,0be12h		;be0c
 	jp L_AFA0		;be0f
@@ -4317,7 +4317,7 @@ L_BEB8:
 	ld a,008h		;bed0
 	push ix		;bed2
 	call 062e2h		;bed4
-	call 042bfh		;bed7
+	call 042bfh		;bed7   ; sonido_20: pide el sonido 0x20
 	pop ix		;beda
 	ld (ix+01ch),020h		;bedc
 	ld (ix+01ah),00fh		;bee0
