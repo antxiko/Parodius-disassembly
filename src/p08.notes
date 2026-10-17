@@ -107,7 +107,7 @@ C 0x9B65 lee la cuenta de interrupciones (16 bits)
 C 0x9B80 hl_mas_a: HL = HL + A
 C 0x9B83 lee la cuenta de cuadros del juego
 C 0x9BAE apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
-C 0x9BED lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+C 0x9BED lee el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
 C 0x9C0D hl_mas_a: HL = HL + A
 C 0x9C28 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x9C3F despacha: salta a la entrada A de la tabla que va detras del call
@@ -119,7 +119,7 @@ C 0x9D39 sonido_51: pide el sonido 0x51
 C 0x9D51 lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 C 0x9D68 guarda la fase (de 1 a 9)
 C 0x9D71 guarda la posicion del scroll (16 bits)
-C 0x9D77 lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+C 0x9D77 lee el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
 C 0x9D7C lee la fase (de 1 a 9)
 C 0x9D86 hl_mas_a: HL = HL + A
 C 0x9D90 byte_de_hl: A = el byte HL + A

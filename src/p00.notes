@@ -830,6 +830,7 @@ C 0x4151 el mapper: pone en 0x8000 el banco de A
 C 0x4154 guarda la copia del banco de 0x8000
 C 0x4158 el mapper: pone en 0xA000 el banco de A
 C 0x415B guarda la copia del banco de 0xA000
+C 0x4172 lee 1 cuando el jefe ha caido
 C 0x418B palabra_de_de: DE = la palabra DE + 2 x A
 C 0x41AC pide_sonido: pide el sonido A con los bancos 4-5-6 (p04:6003) y devuelve los de antes
 C 0x4226 pide_sonido: pide el sonido A con los bancos 4-5-6 (p04:6003) y devuelve los de antes
@@ -945,7 +946,7 @@ C 0x4458 bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
 C 0x445E trio_graficos: los tres punteros de HL: lista de caracteres y dos de copias
 C 0x4464 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 C 0x4477 bancos_7_8_9: pone los bancos 7-8-9 (y su copia en 0xF0F1-3)
-C 0x4480 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+C 0x4480 lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0x448A hl_mas_a: HL = HL + A
 C 0x448D trio_graficos: los tres punteros de HL: lista de caracteres y dos de copias
 C 0x4498 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
@@ -1188,11 +1189,11 @@ C 0x5796 vecino_c0b: llama al 0x8000 del cartucho de la otra ranura (0xF0F4) con
 C 0x57AE en_p09_bdb7: con el 9 en 0xA000 llama a p09:BDB7 y vuelve a 1-2-3
 C 0x57CB lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 C 0x57D6 lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
-C 0x57E1 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
-C 0x57EB lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+C 0x57E1 lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+C 0x57EB lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0x57F2 lee la fase (de 1 a 9)
 C 0x5806 lee la posicion del scroll (16 bits)
-C 0x5817 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+C 0x5817 lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0x581D lee la posicion del scroll (16 bits)
 C 0x582B bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 C 0x5836 guarda la cuenta de cuadros del juego

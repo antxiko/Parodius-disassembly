@@ -568,7 +568,7 @@ L_8340:
 	ldir		;835c
 	xor a			;835e   ; 0xE3B8 y 0xE9E0 a 0
 	ld (0e3b8h),a		;835f
-	ld (0e9e0h),a		;8362
+	ld (0e9e0h),a		;8362   ; guarda el objeto que cambia al dispararle: su valor (1 a 8; 0 no hay)
 	ret			;8365
 
 ; ----------------------------------------------------------------------
@@ -613,7 +613,7 @@ L_8387:
 	jr L_83B8		;83a3
 L_83A5:
 	call 04537h		;83a5   ; la posicion del jugador (y, x + 0x10); sin jugador, y = 0xE0
-	ld a,(0e400h)		;83a8   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+	ld a,(0e400h)		;83a8   ; lee el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
 	dec a			;83ab
 	jp p,L_83B1		;83ac
 	ld e,0e0h		;83af
@@ -771,7 +771,7 @@ L_849E:
 	ret			;84a0
 L_84A1:
 	ld hl,084d4h		;84a1   ; la ficha del jugador al empezar: 0x10 bytes de 0x84D4 en 0xE400 y 6 de 0x84E4 en 0xE430
-	ld de,0e400h		;84a4   ; apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+	ld de,0e400h		;84a4   ; apunta a el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
 	ld bc,00010h		;84a7
 	ldir		;84aa
 	ld hl,084e4h		;84ac
@@ -1016,7 +1016,7 @@ L_864A:
 	jr $+80		;864d
 L_864F:
 	ld c,000h		;864f   ; con el jugador vivo, el dibujo y el color cambian cada 8 cuadros
-	ld a,(0e400h)		;8651   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+	ld a,(0e400h)		;8651   ; lee el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
 	and a			;8654
 	ret z			;8655
 	jp m,L_8667		;8656
@@ -1097,7 +1097,7 @@ L_86C5:
 	ld a,(0e436h)		;86d3   ; con 0xE400 = 2 (y 0xE436 distinto de 5), otro mas abajo: x + 8 (+4 con el personaje 4)
 	cp 005h		;86d6
 	jr z,L_86EE		;86d8
-	ld a,(0e400h)		;86da   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+	ld a,(0e400h)		;86da   ; lee el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
 	cp 002h		;86dd
 	jr nz,L_86EE		;86df
 	ld a,(0e24eh)		;86e1   ; lee el personaje (de 0 a 4; se elige en p01:64C7)
@@ -1161,7 +1161,7 @@ L_872D:
 	ld a,(0e229h)		;872d   ; el jugador tocado (salvo con 0xE229): 0xE400 = 0xFF
 	and a			;8730
 	ret nz			;8731
-	ld hl,0e400h		;8732   ; apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+	ld hl,0e400h		;8732   ; apunta a el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
 	ld a,(hl)			;8735
 	and a			;8736
 	ret m			;8737
@@ -1222,10 +1222,10 @@ L_8787:
 	ld l,002h		;879c
 L_879E:
 	xor a			;879e   ; 0xE345 y 0xE342 a 0, 0xE340 = L, 0xE34D = 1 y 0xE343 = 8
-	ld (0e345h),a		;879f
+	ld (0e345h),a		;879f   ; guarda 1 cuando el jefe ha caido
 	ld (0e342h),a		;87a2
 	ld h,a			;87a5
-	ld (0e340h),hl		;87a6   ; guarda lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n) y el byte siguiente (16 bits)
+	ld (0e340h),hl		;87a6   ; guarda el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n) y el byte siguiente (16 bits)
 	ld a,001h		;87a9
 	ld (0e34dh),a		;87ab
 	ld a,008h		;87ae
@@ -1245,7 +1245,7 @@ L_87C6:
 	ret z			;87ca
 	xor a			;87cb
 	ld (0e327h),a		;87cc   ; guarda 1 cuando el scroll llega a 0xE325 (el final de la fase)
-	ld (0e345h),a		;87cf
+	ld (0e345h),a		;87cf   ; guarda 1 cuando el jefe ha caido
 	ld hl,0017fh		;87d2
 	ld (0e325h),hl		;87d5
 	jp L_8874		;87d8
@@ -1444,7 +1444,7 @@ L_8932:
 	ld a,(0e342h)		;8932   ; el ultimo paso: cuando 0xE342 vuelve a 1 y el jugador sigue vivo
 	and a			;8935
 	ret z			;8936
-	ld a,(0e400h)		;8937   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+	ld a,(0e400h)		;8937   ; lee el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
 	and a			;893a
 	ret m			;893b
 	xor a			;893c   ; 0xE342 = 0 y 0xE21B = 1: la fase acabada
@@ -3972,7 +3972,7 @@ L_9CB5:
 	ret nc			;9cce
 	ld (ix+001h),005h		;9ccf   ; se suelta (paso 5) hacia el jugador con rapidez 0xB0 + 2 x dificultad
 	res 4,(ix+010h)		;9cd3   ; pone a cero el bit 4 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
-	ld hl,0e980h		;9cd7
+	ld hl,0e980h		;9cd7   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
 	res 7,(hl)		;9cda
 	ld a,(0e268h)		;9cdc   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	add a,a			;9cdf
@@ -4091,8 +4091,8 @@ L_9DC0:
 	ld a,(0e268h)		;9dc0   ; IX+0D + dificultad / 2 & 7
 	rra			;9dc3
 	and 007h		;9dc4
-	add a,(ix+00dh)		;9dc6
-	ld (ix+00dh),a		;9dc9
+	add a,(ix+00dh)		;9dc6   ; le suma los golpes que le quedan (p03:A6F6)
+	ld (ix+00dh),a		;9dc9   ; guarda los golpes que le quedan (p03:A6F6)
 	ld a,(0e404h)		;9dcc   ; hacia el jugador con rapidez 0x30 + 4 x dificultad
 	ld h,a			;9dcf
 	ld a,(0e406h)		;9dd0   ; lee la x del jugador

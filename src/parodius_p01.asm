@@ -134,13 +134,13 @@ L_60A3:
 L_60B1:
 	ld hl,061fbh		;60b1   ; las piezas de 0xE980 por la lista de 0x61FB, con sus bytes en 0xE987
 	ld de,0e987h		;60b4
-	ld a,(0e980h)		;60b7
+	ld a,(0e980h)		;60b7   ; lee el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
 	and a			;60ba
 	call nz,L_60CF		;60bb
 	ld a,(0e340h)		;60be   ; con 0xE340 = 5, tambien las de 0xE9A0 por la lista de 0x61FE
 	cp 005h		;60c1
 	ret nz			;60c3
-	ld a,(0e9a0h)		;60c4
+	ld a,(0e9a0h)		;60c4   ; lee la otra ficha del jefe 5
 	and a			;60c7
 	ret z			;60c8
 	ld hl,061feh		;60c9
@@ -160,7 +160,7 @@ L_60DA:
 	inc hl			;60de
 	ld d,000h		;60df
 	push hl			;60e1
-	ld hl,0e980h		;60e2
+	ld hl,0e980h		;60e2   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
 	add hl,de			;60e5
 	call 04136h		;60e6   ; con el 9 en 0xA000
 	bit 0,c		;60e9   ; C con el bit 0 pinta (p01:60FD); sin el, borra (p01:6136)
@@ -198,10 +198,10 @@ L_6116:
 	ret z			;6119
 	call L_61C8		;611a
 	ret z			;611d
-	ld a,(0e340h)		;611e   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+	ld a,(0e340h)		;611e   ; lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 004h		;6121
 	call z,L_61B2		;6123   ; con 0xE340 = 4 p01:61B2; con 3 p01:6198
-	ld a,(0e340h)		;6126   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+	ld a,(0e340h)		;6126   ; lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 003h		;6129
 	call z,L_6198		;612b
 	ld c,000h		;612e   ; y borra las piezas (C = 0) y p00:52FE
@@ -316,7 +316,7 @@ L_61CE:
 	ret z			;61d2
 	cp 005h		;61d3
 	jr z,L_61DC		;61d5
-	ld a,(0e980h)		;61d7
+	ld a,(0e980h)		;61d7   ; lee el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
 	and a			;61da
 	ret			;61db
 L_61DC:
@@ -325,7 +325,7 @@ L_61DC:
 L_61DE:
 	call L_61CE		;61de   ; con piezas y 0xE340 = 3, p01:6176
 	ret z			;61e1
-	ld a,(0e340h)		;61e2   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+	ld a,(0e340h)		;61e2   ; lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 003h		;61e5
 	call z,L_6176		;61e7
 	ret			;61ea
@@ -1308,7 +1308,7 @@ L_689E:
 	ld (0e243h),hl		;68a4   ; guarda la posicion del scroll (16 bits)
 	ld a,l			;68a7
 	ld (0e3b9h),a		;68a8
-	ld (0e340h),a		;68ab   ; guarda lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+	ld (0e340h),a		;68ab   ; guarda el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	jp 05828h		;68ae
 L_68B1:
 	ld hl,0eb28h		;68b1   ; los sprites 10 a 31 fuera (0xE0) y 0x2C0 bytes de la tabla de nombres a 0
@@ -1464,7 +1464,7 @@ L_6A18:
 	ret nz			;6a1c
 	push de			;6a1d
 	ld hl,06a3dh		;6a1e
-	ld de,0e9e0h		;6a21
+	ld de,0e9e0h		;6a21   ; apunta a el objeto que cambia al dispararle: su valor (1 a 8; 0 no hay)
 	ld bc,0000fh		;6a24
 	ldir		;6a27
 	pop de			;6a29
@@ -1475,7 +1475,7 @@ L_6A18:
 	ld a,(0e26eh)		;6a32   ; con 0xE26E distinto de 0, 0xE9E0 = 0xE26E y p03:AC27
 	and a			;6a35
 	ret z			;6a36
-	ld (0e9e0h),a		;6a37
+	ld (0e9e0h),a		;6a37   ; guarda el objeto que cambia al dispararle: su valor (1 a 8; 0 no hay)
 	jp 0ac27h		;6a3a
 
 ; ----------------------------------------------------------------------
@@ -1520,7 +1520,7 @@ L_6A7D:
 	ret p			;6a86
 L_6A87:
 	xor a			;6a87   ; 0xE9E0 = 0: libre
-	ld (0e9e0h),a		;6a88
+	ld (0e9e0h),a		;6a88   ; guarda el objeto que cambia al dispararle: su valor (1 a 8; 0 no hay)
 	ret			;6a8b
 L_6A8C:
 	ld hl,(0e9e6h)		;6a8c   ; 0xE9E6 se acerca a 0 de 8 en 8
@@ -4011,7 +4011,7 @@ L_7B3E:
 	ret c			;7b58
 L_7B59:
 	call L_7B39		;7b59   ; las tres fichas que disparan: 0xE400, 0xE410 y 0xE420
-	ld ix,0e400h		;7b5c   ; apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+	ld ix,0e400h		;7b5c   ; apunta a el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
 	exx			;7b60
 	ld de,00300h		;7b61   ; E' = 0, 0x20, 0x40: su sitio en la tabla de disparos
 L_7B64:
@@ -4058,7 +4058,7 @@ L_7BA5:
 L_7BAC:
 	push ix		;7bac   ; el jugador (0xE400) con 0xE436 = 2: p01:7BCC
 	pop hl			;7bae
-	ld de,0e400h		;7baf   ; apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+	ld de,0e400h		;7baf   ; apunta a el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
 	rst 20h			;7bb2
 	jr nz,L_7BBC		;7bb3
 	ld a,(0e436h)		;7bb5   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220

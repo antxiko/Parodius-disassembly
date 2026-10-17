@@ -235,7 +235,7 @@ L_416D:
 	ld a,(0e400h)		;416d   ; sale si 0xE400 lleva el bit 7, o si 0xE345 o 0xE34F no son 0
 	and a			;4170
 	ret m			;4171
-	ld a,(0e345h)		;4172
+	ld a,(0e345h)		;4172   ; lee 1 cuando el jefe ha caido
 	and a			;4175
 	ret nz			;4176
 	ld a,(0e34fh)		;4177
@@ -724,7 +724,7 @@ L_446B:
 	call 06006h		;447a
 L_447D:
 	call bancos_11_12_13		;447d   ; el trio de 0x62C4 + 6 x 0xE340
-	ld a,(0e340h)		;4480   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+	ld a,(0e340h)		;4480   ; lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	ld hl,062c4h		;4483
 	add a,a			;4486
 	ld b,a			;4487
@@ -3537,11 +3537,11 @@ L_57D3:
 	cp 005h		;57d9
 	call z,L_4501		;57db
 	call L_4621		;57de
-	ld a,(0e340h)		;57e1   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+	ld a,(0e340h)		;57e1   ; lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	and a			;57e4
 	call nz,L_446B		;57e5
 	call L_5811		;57e8
-	ld a,(0e340h)		;57eb   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+	ld a,(0e340h)		;57eb   ; lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 003h		;57ee
 	jr z,L_57F8		;57f0
 	ld a,(0e241h)		;57f2   ; lee la fase (de 1 a 9)
@@ -3565,7 +3565,7 @@ L_5811:
 	ld a,(0e241h)		;5811   ; en la fase 6, el de 0xB94D si ya paso de 0x1D6
 	cp 006h		;5814
 	ret nz			;5816
-	ld a,(0e340h)		;5817   ; lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+	ld a,(0e340h)		;5817   ; lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 007h		;581a
 	ret z			;581c
 	ld hl,(0e243h)		;581d   ; lee la posicion del scroll (16 bits)
