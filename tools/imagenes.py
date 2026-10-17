@@ -32,6 +32,10 @@ PARTIDAS = {
     "fase4": 'como partida1 con -bp "0x4FFB:0xE241:4" (y fase5 ... fase9)',
     "jefe5": 'la fase 4 con -fijo "0xE229:1 0xE3E8:0" (sin el suceso del final, sale el jefe 5)',
     "final": 'la fase 6 con -fijo "0xE229:1 0xE992:1"',
+    "armas0": 'tools/lanza_armas.ps1: intocable, disparando, y cada casilla encendida a mano '
+              '(0xE24D) y pedida con la M: 2 a los 20 s, 3 a los 26, 4 a los 32, 5 a los 38 y 41, 7 a los 46, '
+              '6 a los 52; -cuadros "18 60" (armas1-4: los otros personajes)',
+    "clip2": 'la fase 2 desde el principio, -cuadros "26 40" (y clip3 ... clip9)',
     "fin": '-pokes "25:0xE200:8 25:0xE201:0 25:0xE204:1" -escrituras 1 -cuadros "25 150" '
            '(el paso 8 a mano: el final, p07:7C37)',
 }
@@ -56,6 +60,10 @@ def repite_png(dir_, seg, salida, escala=2):
 
 
 PRESENTACION = [26, 39, 48, 57, 68, 78, 88, 98, 107.5]
+# Las armas: (nombre, desde, hasta) en las partidas armas0-4 (la casilla se
+# pide medio segundo antes; las de antes siguen puestas)
+ARMAS = [("misil", 20.7, 24.7), ("doble", 26.7, 30.7), ("laser", 32.7, 36.7),
+         ("opcion", 41.7, 45.7), ("barrera", 46.7, 50.7), ("interrogacion", 52.7, 56.7)]
 FINAL = [32, 36, 38, 42, 46, 50, 52, 56, 60, 64, 84, 100, 114, 132, 140]
 # jefe: (partida, volcados cuyas piezas casan con el escenario)
 JEFES = {1: ("partida1", ["f1_j%02d" % k for k in range(4, 36, 2)]),
@@ -143,6 +151,17 @@ def todas(salida, solo=None):
         if quiere(n):
             if not enemigos.explosion(dir_, f, sale(n)):
                 hechas.pop()
+    for p in range(5):
+        for nom, t0, t1 in ARMAS:
+            n = "arma_%d_%s.gif" % (p, nom)
+            if quiere(n):
+                vdp.gif(d("armas%d" % p), t0, t1, sale(n), 4, 1)
+    for f in range(2, 10):
+        n = "clip_fase%d.gif" % f
+        if quiere(n) and os.path.exists(os.path.join(d("clip%d" % f), "cuadros.bin")):
+            vdp.gif(d("clip%d" % f), 30, 36, sale(n), 4, 1)
+    if quiere("clip_fase1.gif"):
+        vdp.gif(d("armas0"), 18.2, 24.2, sale("clip_fase1.gif"), 4, 1)
     if quiere("letreros.png"):
         letreros(sale("letreros.png"))
     for k, t in enumerate(FINAL, 1):
