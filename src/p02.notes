@@ -90,6 +90,7 @@ C 0x8603 hl_mas_a: HL = HL + A
 C 0x8659 lee la cuenta de cuadros del juego
 C 0x866D lee la escena (de 0 a 4)
 C 0x8681 hl_mas_a: HL = HL + A
+C 0x86CA apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 C 0x86E1 lee la escena (de 0 a 4)
 C 0x8718 lee la cuenta de cuadros del juego
 C 0x8752 lee la escena (de 0 a 4)
@@ -98,9 +99,11 @@ C 0x8765 sonido_0A: pide el sonido 0x0A
 C 0x8768 lee la fase (de 1 a 9)
 C 0x876C despacha: salta a la entrada A de la tabla que va detras del call
 C 0x87BF byte_de_hl: A = el byte HL + A
+C 0x894D apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0x8991 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x8A2F lee la cuenta de cuadros del juego
 C 0x8B0B byte_de_hl: A = el byte HL + A
+C 0x8B38 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0x8B9F de_mas_a: DE = DE + A
 C 0x8BCD de_mas_a: DE = DE + A
 C 0x8BE8 despacha: salta a la entrada A de la tabla que va detras del call
@@ -108,12 +111,18 @@ C 0x8C51 hl_mas_a: HL = HL + A
 C 0x8C54 lee la cuenta de cuadros del juego
 C 0x8CEA menos_de: DE = -DE
 C 0x8CFA menos_de: DE = -DE
+C 0x8DC2 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0x8DFF hl_mas_a: HL = HL + A
+C 0x8E06 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0x8E3B de_mas_a: DE = DE + A
+C 0x8E50 apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
+C 0x8E7C apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
+C 0x8EFE apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
 C 0x8F91 menos_de: DE = -DE
 C 0x8FA3 menos_de: DE = -DE
 C 0x8FED hl_mas_a: HL = HL + A
 C 0x918B byte_de_hl: A = el byte HL + A
+C 0x91BC apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0x91E2 byte_de_hl: A = el byte HL + A
 C 0x9232 lee la fase (de 1 a 9)
 C 0x92F5 lee la fase (de 1 a 9)

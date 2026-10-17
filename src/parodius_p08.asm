@@ -267,19 +267,19 @@ L_81F7:
 	add hl,hl			;8208
 	add hl,de			;8209
 	push hl			;820a
-	ld de,0e500h		;820b
+	ld de,0e500h		;820b   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 	push bc			;820e
 	call 00059h		;820f   ; BIOS LDIRMV - Block transfers to memory from VRAM
 	pop bc			;8212
 	push bc			;8213
 	call L_8220		;8214
 	pop bc			;8217
-	ld hl,0e500h		;8218
+	ld hl,0e500h		;8218   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 	pop de			;821b
 	call 0005ch		;821c   ; BIOS LDIRVM - Block transfers to VRAM from memory
 	ret			;821f
 L_8220:
-	ld hl,0e500h		;8220
+	ld hl,0e500h		;8220   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 	ld a,(0e3f3h)		;8223
 	ld e,a			;8226
 	ld a,(0e3f1h)		;8227
@@ -938,14 +938,14 @@ L_9A6B:
 	call L_9A77		;9a73
 	ret			;9a76
 L_9A77:
-	ld hl,0eb00h		;9a77
+	ld hl,0eb00h		;9a77   ; apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 	ld b,080h		;9a7a
 L_9A7C:
 	ld (hl),0e0h		;9a7c
 	inc hl			;9a7e
 	djnz L_9A7C		;9a7f
 	ld hl,09a8dh		;9a81
-	ld de,0eb00h		;9a84
+	ld de,0eb00h		;9a84   ; apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 	ld bc,00058h		;9a87
 	ldir		;9a8a
 	ret			;9a8c
@@ -1087,7 +1087,7 @@ L_9B8F:
 	ld de,0eb50h		;9ba6
 	ld b,001h		;9ba9
 	call L_9BBA		;9bab
-	ld hl,0eb00h		;9bae
+	ld hl,0eb00h		;9bae   ; apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 	ld de,03b00h		;9bb1
 	ld bc,00080h		;9bb4
 	jp 0005ch		;9bb7   ; BIOS LDIRVM - Block transfers to VRAM from memory

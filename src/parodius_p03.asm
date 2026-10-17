@@ -883,7 +883,7 @@ L_A66D:
 	jr c,L_A66D		;a67d
 	jp 0426fh		;a67f   ; sonido_10: pide el sonido 0x10
 L_A682:
-	ld ix,0e500h		;a682
+	ld ix,0e500h		;a682   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 	ld bc,00c10h		;a686
 L_A689:
 	push bc			;a689
@@ -1057,7 +1057,7 @@ L_A7C7:
 	ret nz			;a7cf
 L_A7D0:
 	ld b,008h		;a7d0
-	ld ix,0e900h		;a7d2
+	ld ix,0e900h		;a7d2   ; apunta a las 8 fichas de 0x10 bytes que se pintan en el escenario
 L_A7D6:
 	push bc			;a7d6
 	ld a,(ix+000h)		;a7d7
@@ -1304,7 +1304,7 @@ L_A95A:
 	dec a			;a95d
 	ret m			;a95e
 	call L_A8F5		;a95f
-	ld ix,0e800h		;a962
+	ld ix,0e800h		;a962   ; apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
 	ld l,009h		;a966
 	ld bc,00202h		;a968
 	exx			;a96b
@@ -1359,7 +1359,7 @@ L_A9A9:
 	ld a,(0e406h)		;a9b9
 	add a,00ch		;a9bc
 	ld h,a			;a9be
-	ld ix,0e800h		;a9bf
+	ld ix,0e800h		;a9bf   ; apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
 	ld de,00010h		;a9c3
 	ld b,009h		;a9c6
 L_A9C8:
@@ -1443,7 +1443,7 @@ L_AA5D:
 	ret z			;aa62
 	jp 0872dh		;aa63
 L_AA66:
-	ld ix,0e500h		;aa66
+	ld ix,0e500h		;aa66   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 	ld bc,00c10h		;aa6a
 	exx			;aa6d
 	ld de,00040h		;aa6e

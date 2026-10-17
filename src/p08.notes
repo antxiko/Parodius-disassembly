@@ -86,7 +86,12 @@ C 0x816B lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 C 0x8177 lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
 C 0x81B4 lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
 C 0x81F3 guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
+C 0x820B apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+C 0x8218 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+C 0x8220 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0x9A63 guarda el principio del recorrido del mapa (16 bits)
+C 0x9A77 apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
+C 0x9A84 apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 C 0x9AEB rachas: descomprime las rachas de DE en la VRAM HL
 C 0x9AF4 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x9B3E guarda el principio del recorrido del mapa (16 bits)
@@ -96,6 +101,7 @@ C 0x9B62 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x9B65 lee la cuenta de interrupciones (16 bits)
 C 0x9B80 hl_mas_a: HL = HL + A
 C 0x9B83 lee la cuenta de cuadros del juego
+C 0x9BAE apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 C 0x9C0D hl_mas_a: HL = HL + A
 C 0x9C28 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x9C3F despacha: salta a la entrada A de la tabla que va detras del call

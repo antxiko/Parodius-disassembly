@@ -492,7 +492,7 @@ L_62E2:
 	ld a,b			;62e5
 	ld (0f011h),a		;62e6
 	ld (0f012h),de		;62e9
-	ld hl,0e900h		;62ed
+	ld hl,0e900h		;62ed   ; apunta a las 8 fichas de 0x10 bytes que se pintan en el escenario
 	ld de,00010h		;62f0
 	xor a			;62f3
 	ld b,008h		;62f4
@@ -970,7 +970,7 @@ L_660F:
 	ld d,020h		;6626
 L_6628:
 	ld a,e			;6628
-	ld hl,0eb00h		;6629
+	ld hl,0eb00h		;6629   ; apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 	add a,l			;662c
 	ld l,a			;662d
 	ld b,004h		;662e
@@ -985,7 +985,7 @@ L_6630:
 	jr nz,L_6628		;663c
 	ret			;663e
 L_663F:
-	ld hl,0eb00h		;663f
+	ld hl,0eb00h		;663f   ; apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 	ld b,080h		;6642
 L_6644:
 	outi		;6644
@@ -1008,7 +1008,7 @@ L_664A:
 	ld hl,03800h		;6666
 	call 04f1ah		;6669   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 	exx			;666c
-	ld hl,0ed00h		;666d
+	ld hl,0ed00h		;666d   ; apunta a el escenario en la RAM: 0x16 filas de 0x20 caracteres
 	ld b,000h		;6670
 	call L_667A		;6672
 	call L_667A		;6675
@@ -1029,7 +1029,7 @@ L_668A:
 	ld hl,03800h		;668a
 	call 04f1ah		;668d   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 	exx			;6690
-	ld hl,0ed00h		;6691
+	ld hl,0ed00h		;6691   ; apunta a el escenario en la RAM: 0x16 filas de 0x20 caracteres
 	ld b,000h		;6694
 L_6696:
 	outi		;6696
@@ -2264,7 +2264,7 @@ L_6EDC:
 	ld a,(0e241h)		;6edc   ; lee la fase (de 1 a 9)
 	cp 006h		;6edf
 	call z,L_6F6C		;6ee1
-	ld ix,0e900h		;6ee4
+	ld ix,0e900h		;6ee4   ; apunta a las 8 fichas de 0x10 bytes que se pintan en el escenario
 	ld b,008h		;6ee8
 L_6EEA:
 	ld a,(ix+000h)		;6eea
@@ -3220,7 +3220,7 @@ L_7593:
 	call L_755B		;7593
 	call L_75DF		;7596
 	ld b,004h		;7599
-	ld hl,0e900h		;759b
+	ld hl,0e900h		;759b   ; apunta a las 8 fichas de 0x10 bytes que se pintan en el escenario
 L_759E:
 	ld a,(hl)			;759e
 	or a			;759f
@@ -4121,7 +4121,7 @@ L_7C03:
 	call L_7FB0		;7c19
 	jr nc,L_7C4C		;7c1c
 L_7C1E:
-	ld ix,0e500h		;7c1e
+	ld ix,0e500h		;7c1e   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 	ld b,00ch		;7c22
 L_7C24:
 	push bc			;7c24

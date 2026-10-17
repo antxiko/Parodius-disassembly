@@ -1091,7 +1091,7 @@ L_86C5:
 	call 04537h		;86c5
 	ld c,e			;86c8
 	ld b,d			;86c9
-	ld hl,0eb00h		;86ca
+	ld hl,0eb00h		;86ca   ; apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 	ld de,0e407h		;86cd
 	call L_86EE		;86d0
 	ld a,(0e436h)		;86d3
@@ -1468,7 +1468,7 @@ DATA_por_A_8946:
 
 
 L_894D:
-	ld ix,0e500h		;894d
+	ld ix,0e500h		;894d   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 	ld b,00ch		;8951
 L_8953:
 	push bc			;8953
@@ -1705,7 +1705,7 @@ L_8B28:
 	ld (hl),b			;8b33
 	xor a			;8b34
 	ld (0e8c5h),a		;8b35
-	ld hl,0e500h		;8b38
+	ld hl,0e500h		;8b38   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 	ld b,00ch		;8b3b
 	ld de,00040h		;8b3d
 	xor a			;8b40
@@ -2020,7 +2020,7 @@ DATA_fichas_8D12:
 
 
 L_8DC2:
-	ld ix,0e500h		;8dc2
+	ld ix,0e500h		;8dc2   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 	ld b,00ch		;8dc6
 L_8DC8:
 	push bc			;8dc8
@@ -2061,7 +2061,7 @@ L_8DF6:
 	djnz L_8DF6		;8e03
 	ret			;8e05
 L_8E06:
-	ld ix,0e500h		;8e06
+	ld ix,0e500h		;8e06   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 	ld b,00ch		;8e0a
 L_8E0C:
 	push bc			;8e0c
@@ -2103,7 +2103,7 @@ L_8E4A:
 	ld a,(0e436h)		;8e4a
 	cp 003h		;8e4d
 	ret z			;8e4f
-	ld ix,0e800h		;8e50
+	ld ix,0e800h		;8e50   ; apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
 	ld b,009h		;8e54
 L_8E56:
 	ld a,(ix+000h)		;8e56
@@ -2126,7 +2126,7 @@ L_8E77:
 	ld a,(0e340h)		;8e77
 	and a			;8e7a
 	ret nz			;8e7b
-	ld ix,0e800h		;8e7c
+	ld ix,0e800h		;8e7c   ; apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
 	ld b,009h		;8e80
 L_8E82:
 	ld a,(ix+000h)		;8e82
@@ -2199,7 +2199,7 @@ L_8EEC:
 	and a			;8efc
 	ret nz			;8efd
 L_8EFE:
-	ld hl,0e800h		;8efe
+	ld hl,0e800h		;8efe   ; apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
 	ld b,009h		;8f01
 L_8F03:
 	ld a,(hl)			;8f03
@@ -2503,7 +2503,7 @@ L_91AB:
 	ld (0e342h),a		;91b8
 	ret			;91bb
 L_91BC:
-	ld hl,0e500h		;91bc
+	ld hl,0e500h		;91bc   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 	ld de,00040h		;91bf
 	ld b,00ch		;91c2
 	xor a			;91c4

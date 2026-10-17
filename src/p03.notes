@@ -130,6 +130,7 @@ C 0xA591 despacha: salta a la entrada A de la tabla que va detras del call
 C 0xA60A sonido_52: pide el sonido 0x52
 C 0xA634 despacha: salta a la entrada A de la tabla que va detras del call
 C 0xA67F sonido_10: pide el sonido 0x10
+C 0xA682 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0xA703 sonido_0B: pide el sonido 0x0B
 C 0xA768 sonido_0C: pide el sonido 0x0C
 C 0xA76F sonido_27: pide el sonido 0x27
@@ -138,6 +139,7 @@ C 0xA79B sonido_18: pide el sonido 0x18
 C 0xA7A0 sonido_19: pide el sonido 0x19
 C 0xA7A5 sonido_29: pide el sonido 0x29
 C 0xA7A8 sonido_1A: pide el sonido 0x1A
+C 0xA7D2 apunta a las 8 fichas de 0x10 bytes que se pintan en el escenario
 C 0xA808 hl_mas_a: HL = HL + A
 C 0xA899 sonido_1A: pide el sonido 0x1A
 C 0xA8AF hl_mas_a: HL = HL + A
@@ -145,7 +147,10 @@ C 0xA8F5 lee la escena (de 0 a 4)
 C 0xA8FD hl_mas_a: HL = HL + A
 C 0xA92A lee la escena (de 0 a 4)
 C 0xA932 hl_mas_a: HL = HL + A
+C 0xA962 apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
+C 0xA9BF apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
 C 0xAA5D lee las marcas de la partida: bit 7 el segundo jugador, bit 5 partida de dos
+C 0xAA66 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0xAAA7 despacha: salta a la entrada A de la tabla que va detras del call
 C 0xAAD8 sonido_22: pide el sonido 0x22
 C 0xAAF5 sonido_06: pide el sonido 0x06

@@ -2072,7 +2072,7 @@ L_BD9F:
 	jr z,L_BDB5		;bda1
 	ld de,00008h		;bda3
 	add hl,de			;bda6
-	ld de,0eb00h		;bda7
+	ld de,0eb00h		;bda7   ; apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 	call 00020h		;bdaa   ; BIOS DCOMPR - Compares HL with DE
 	jr nz,L_BDB2		;bdad
 	ld hl,0ea00h		;bdaf
