@@ -1,11 +1,185 @@
 
 # --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
+D 0xA000 0xA068 dibujos_A000  0x68 bytes que p00:5708 copia a la VRAM (0x2008, 0x2808 y 0x3008) con LDIRVM; p00:56BE copia los 0x50 primeros a 0x3190; lo leen p00:570B, p00:56BE (104 bytes)
+F 0xA000 8
+D 0xA068 0xA1E8 letras_A068  23 caracteres de 8 bytes (p00:56D7: 0xA068 + 8 x n, n de las listas de p00:56E7 y 56EB, que llegan al 22); se solapan 3 bloques: (dibujos_A070 A070-A148) (ventana_A140 A140-A1E8); lo leen p00:56D7, p00:571B, p00:54A6, p00:54C7 (384 bytes)
+F 0xA068 8
+D 0xA488 0xA48C escena9_A488  2 punteros de la escena 0 (0xE24E): rachas a los tres tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x escena); lo leen p00:464C (4 bytes)
+F 0xA488 w2
+D 0xA48C 0xA490 escena9_A48C  2 punteros de la escena 1 (0xE24E): rachas a los tres tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x escena); lo leen p00:464C (4 bytes)
+F 0xA48C w2
+D 0xA490 0xA494 escena9_A490  2 punteros de la escena 2 (0xE24E): rachas a los tres tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x escena); lo leen p00:464C (4 bytes)
+F 0xA490 w2
+D 0xA494 0xA498 escena9_A494  2 punteros de la escena 3 (0xE24E): rachas a los tres tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x escena); lo leen p00:464C (4 bytes)
+F 0xA494 w2
+D 0xA498 0xA4AF rachas_A498  rachas (p00:4F7F) a los tres tercios desde 0x20D8 (p00:4F4E), escena 0; lo leen p00:4653 (23 bytes)
+D 0xA4AF 0xA4C6 rachas_A4AF  rachas (p00:4F7F) a los tres tercios desde 0x20D8 (p00:4F4E), escena 1; lo leen p00:4653 (23 bytes)
+D 0xA4C6 0xA4DD rachas_A4C6  rachas (p00:4F7F) a los tres tercios desde 0x20D8 (p00:4F4E), escena 2; lo leen p00:4653 (23 bytes)
+D 0xA4DD 0xA4F4 rachas_A4DD  rachas (p00:4F7F) a los tres tercios desde 0x20D8 (p00:4F4E), escena 3; lo leen p00:4653 (23 bytes)
+D 0xA4F4 0xA505 rachas_A4F4  rachas (p00:4F7F) a los tres tercios desde 0x00D8 (p00:4F4E), escena 0; lo leen p00:4653 (17 bytes)
+D 0xA505 0xA519 rachas_A505  rachas (p00:4F7F) a los tres tercios desde 0x00D8 (p00:4F4E), escena 1; lo leen p00:4653 (20 bytes)
+D 0xA519 0xA52A rachas_A519  rachas (p00:4F7F) a los tres tercios desde 0x00D8 (p00:4F4E), escena 2; lo leen p00:4653 (17 bytes)
+D 0xA52A 0xA53B rachas_A52A  rachas (p00:4F7F) a los tres tercios desde 0x00D8 (p00:4F4E), escena 3; lo leen p00:4653 (17 bytes)
+D 0xA53B 0xA543 tabla_A53B  4 punteros, uno por escena (0xE24E de 0 a 3): rachas a la tabla de nombres desde 0x18E0 (p00:4664); lo leen p00:4667 (8 bytes)
+F 0xA53B w8
+D 0xA543 0xA56A rachas_A543  rachas (p00:4F7F) a la tabla de nombres desde 0x18E0, escena 0; lo leen p00:466D (39 bytes)
+D 0xA56A 0xA589 rachas_A56A  rachas (p00:4F7F) a la tabla de nombres desde 0x18E0, escena 1; lo leen p00:466D (31 bytes)
+D 0xA589 0xA5B6 rachas_A589  rachas (p00:4F7F) a la tabla de nombres desde 0x18E0, escena 2; lo leen p00:466D (45 bytes)
+D 0xA5B6 0xA5DE rachas_A5B6  rachas (p00:4F7F) a la tabla de nombres desde 0x18E0, escena 3; lo leen p00:466D (40 bytes)
+D 0xA95F 0xA969 tabla_A95D  5 punteros, de la fase 1 a la 5 (0xE241; p00:595B: 0xA95D + 2 x fase); la palabra 0 es 0xFFFF y la que seria la de la fase 6 ya es el principio de la lista de la 1; lo leen p00:595E (10 bytes)
+F 0xA95F w8
+D 0xA969 0xAA4C parejas_A969  parejas [cuenta][valor] de la fase 1 que p00:5951 lee una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (227 bytes)
+F 0xA969 2
+D 0xAA4C 0xAB7F parejas_AA4C  parejas [cuenta][valor] de la fase 2 que p00:5951 lee una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (307 bytes)
+F 0xAA4C 2
+D 0xAB7F 0xAC98 parejas_AB7F  parejas [cuenta][valor] de la fase 3 que p00:5951 lee una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (281 bytes)
+F 0xAB7F 2
+D 0xAC98 0xADCB parejas_AC98  parejas [cuenta][valor] de la fase 4 que p00:5951 lee una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (307 bytes)
+F 0xAC98 2
+D 0xADCB 0xAF42 parejas_ADCB  parejas [cuenta][valor] de la fase 5 que p00:5951 lee una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (375 bytes)
+F 0xADCB 2
+D 0xAF42 0xAF62 tabla_AF42  16 punteros a sprites de 64 bytes (p01:65B3: 0xAF42 + 2 x A; p01:65BA los copia con outi a 0x31E0, 8 x 8 bytes); lo leen p01:65B6 (32 bytes)
+F 0xAF42 w8
+D 0xAF62 0xAFA2 sprite_AF62  sprite 0: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xAF62 16
+D 0xAFA2 0xAFE2 sprite_AFA2  sprite 1: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xAFA2 16
+D 0xAFE2 0xB022 sprite_AFE2  sprite 2: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xAFE2 16
+D 0xB022 0xB062 sprite_B022  sprite 3: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xB022 16
+D 0xB062 0xB0A2 sprite_B062  sprite 4: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xB062 16
+D 0xB0A2 0xB0E2 sprite_B0A2  sprite 5: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xB0A2 16
+D 0xB0E2 0xB122 sprite_B0E2  sprite 6: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xB0E2 16
+D 0xB122 0xB162 sprite_B122  sprite 7: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xB122 16
+D 0xB162 0xB1A2 sprite_B162  sprite 8: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xB162 16
+D 0xB1A2 0xB1E2 sprite_B1A2  sprite 9: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xB1A2 16
+D 0xB1E2 0xB222 sprite_B1E2  sprite 10: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xB1E2 16
+D 0xB222 0xB262 sprite_B222  sprite 11: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xB222 16
+D 0xB262 0xB2A2 sprite_B262  sprite 12: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xB262 16
+D 0xB2A2 0xB2E2 sprite_B2A2  sprite 13: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xB2A2 16
+D 0xB2E2 0xB322 sprite_B2E2  sprite 14: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xB2E2 16
+D 0xB322 0xB362 sprite_B322  sprite 15: 64 bytes (cuatro de 16 x 16) que p01:65BE copia a la tabla de dibujos de sprites desde 0x31E0; lo leen p01:65BE (64 bytes)
+F 0xB322 16
+D 0xB362 0xB3C6 tabla_B362  50 punteros (p01:6107: 0xB362 + 2 x A) a fichas que p01:610E empieza a leer por dos bytes; lo leen p01:610A (100 bytes)
+F 0xB362 w8
+D 0xB3C6 0xB44C ficha_B3C6  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (134 bytes)
+F 0xB3C6 16
+D 0xB44C 0xB45E ficha_B44C  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (18 bytes)
+F 0xB44C 16
+D 0xB45E 0xB470 ficha_B45E  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (18 bytes)
+F 0xB45E 16
+D 0xB470 0xB482 ficha_B470  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (18 bytes)
+F 0xB470 16
+D 0xB482 0xB4A2 ficha_B482  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (32 bytes)
+F 0xB482 16
+D 0xB4A2 0xB4C2 ficha_B4A2  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (32 bytes)
+F 0xB4A2 16
+D 0xB4C2 0xB4E2 ficha_B4C2  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (32 bytes)
+F 0xB4C2 16
+D 0xB4E2 0xB502 ficha_B4E2  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (32 bytes)
+F 0xB4E2 16
+D 0xB502 0xB527 ficha_B502  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (37 bytes)
+F 0xB502 16
+D 0xB527 0xB54C ficha_B527  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (37 bytes)
+F 0xB527 16
+D 0xB54C 0xB550 ficha_B54C  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (4 bytes)
+F 0xB54C 16
+D 0xB550 0xB554 ficha_B550  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (4 bytes)
+F 0xB550 16
+D 0xB554 0xB579 ficha_B554  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (37 bytes)
+F 0xB554 16
+D 0xB579 0xB5B3 ficha_B579  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (58 bytes)
+F 0xB579 16
+D 0xB5B3 0xB60D ficha_B5B3  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (90 bytes)
+F 0xB5B3 16
+D 0xB60D 0xB632 ficha_B60D  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (37 bytes)
+F 0xB60D 16
+D 0xB632 0xB638 ficha_B632  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (6 bytes)
+F 0xB632 16
+D 0xB638 0xB642 ficha_B638  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (10 bytes)
+F 0xB638 16
+D 0xB642 0xB650 ficha_B642  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (14 bytes)
+F 0xB642 16
+D 0xB650 0xB6FA ficha_B650  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (170 bytes)
+F 0xB650 16
+D 0xB6FA 0xB720 ficha_B6FA  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (38 bytes)
+F 0xB6FA 16
+D 0xB720 0xB746 ficha_B720  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (38 bytes)
+F 0xB720 16
+D 0xB746 0xB76C ficha_B746  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (38 bytes)
+F 0xB746 16
+D 0xB76C 0xB7D6 ficha_B76C  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (106 bytes)
+F 0xB76C 16
+D 0xB7D6 0xB840 ficha_B7D6  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (106 bytes)
+F 0xB7D6 16
+D 0xB840 0xB8AA ficha_B840  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (106 bytes)
+F 0xB840 16
+D 0xB8AA 0xB914 ficha_B8AA  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (106 bytes)
+F 0xB8AA 16
+D 0xB914 0xB91E ficha_B914  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (10 bytes)
+F 0xB914 16
+D 0xB91E 0xB928 ficha_B91E  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (10 bytes)
+F 0xB91E 16
+D 0xB928 0xB932 ficha_B928  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (10 bytes)
+F 0xB928 16
+D 0xB932 0xB93C ficha_B932  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (10 bytes)
+F 0xB932 16
+D 0xB93C 0xB946 ficha_B93C  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (10 bytes)
+F 0xB93C 16
+D 0xB946 0xB950 ficha_B946  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (10 bytes)
+F 0xB946 16
+D 0xB950 0xB9A3 ficha_B950  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (83 bytes)
+F 0xB950 16
+D 0xB9A3 0xB9BD ficha_B9A3  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (26 bytes)
+F 0xB9A3 16
+D 0xB9BD 0xB9D7 ficha_B9BD  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (26 bytes)
+F 0xB9BD 16
+D 0xB9D7 0xB9E1 ficha_B9D7  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (10 bytes)
+F 0xB9D7 16
+D 0xB9E1 0xB9EB ficha_B9E1  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (10 bytes)
+F 0xB9E1 16
+D 0xB9EB 0xBA0D ficha_B9EB  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (34 bytes)
+F 0xB9EB 16
+D 0xBA0D 0xBA2F ficha_BA0D  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (34 bytes)
+F 0xBA0D 16
+D 0xBA2F 0xBA51 ficha_BA2F  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (34 bytes)
+F 0xBA2F 16
+D 0xBA51 0xBAB3 ficha_BA51  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (98 bytes)
+F 0xBA51 16
+D 0xBAB3 0xBB15 ficha_BAB3  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (98 bytes)
+F 0xBAB3 16
+D 0xBB15 0xBB3B ficha_BB15  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (38 bytes)
+F 0xBB15 16
+D 0xBB3B 0xBB61 ficha_BB3B  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (38 bytes)
+F 0xBB3B 16
+D 0xBB61 0xBB64 ficha_BB61  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (3 bytes)
+F 0xBB61 16
+D 0xBB64 0xBB67 ficha_BB64  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (3 bytes)
+F 0xBB64 16
+D 0xBB67 0xBB6A ficha_BB67  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (3 bytes)
+F 0xBB67 16
+D 0xBB6A 0xBB7B ficha_BB6A  ficha de la tabla 0xB362 (p01:610E lee los dos primeros bytes); el tamano es hasta la siguiente ficha, no sale de recorrerla; lo leen p01:610E (17 bytes)
+F 0xBB6A 16
 D 0xBB8C 0xBBC2 recorridos  6 bytes por fase (0xE241 de 1 a 9): donde empieza y donde acaba el mapa (palabras que p00:5885 copia a 0xE321 y 0xE323) y otra palabra que va a 0xE325 (p00:587F: 0xBB86 + 6 x fase); lo leen p00:5882 (54 bytes)
 F 0xBB8C 6
 D 0xBEF8 0xC000 relleno_ff  264 bytes a 0xFF hasta el final del banco: relleno; lo leen nadie (264 bytes)
 F 0xBEF8 16
-D 0xA000 0xBB8C resto_A000  lo apuntan con el banco puesto p00:56BE (0xA000), p00:570B (0xA000), p00:56D7 (0xA068), p00:571B (0xA070), p00:54A6 (0xA140), p00:54C7 (0xA140); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:56BE, p00:570B, p00:56D7, p00:571B, p00:54A6, p00:54C7 (7052 bytes)
-F 0xA000 16
+D 0xA5DE 0xA95F resto_A5DE  lo apuntan con el banco puesto p00:595B (0xA95D); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:595B (897 bytes)
+F 0xA5DE 16
+D 0xBB7B 0xBB8C resto_BB7B  lo apuntan con el banco puesto p00:587F (0xBB86); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:587F (17 bytes)
+F 0xBB7B 16
 D 0xBC6D 0xBCBD resto_BC6D  lo apuntan con el banco puesto p09:BC21 (0xBC6D); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p09:BC21 (80 bytes)
 F 0xBC6D 16
 # --- fin de los bloques de bloques.py ---

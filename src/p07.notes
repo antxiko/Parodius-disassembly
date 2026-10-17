@@ -10,9 +10,68 @@ D 0x60FE 0x6102 tabla_60FE  2 destinos del despachador p00:408F (call en p07:60F
 F 0x60FE w2
 D 0x6153 0x615B tabla_6153  4 destinos del despachador p00:408F (call en p07:6150, el indice en A): 615B, 616A, 6171, 617B; lo leen p07:6150 (8 bytes)
 F 0x6153 w4
+D 0x6190 0x619C tiempos_6190  6 palabras, una por 0xE223 (de 0 a 5; p07:6185: 0x6190 + 2 x 0xE223): el tiempo con el que se compara el contador 0xE216 (rst 20h); lo leen p07:6185 (12 bytes)
+F 0x6190 w6
+D 0x62A7 0x62B1 tabla_62A7  5 punteros, uno por 0xE223 (de 0 a 4; p07:629B: 0x62A7 + 2 x 0xE223): rachas a 0x3800; lo leen p07:629E (10 bytes)
+F 0x62A7 w8
 D 0x62BF 0x62C5 tabla_62BF  3 destinos del despachador p00:408F (call en p07:62BC, el indice en A): 62C5, 62C6, 62E4; lo leen p07:62BC (6 bytes)
 F 0x62BF w3
-D 0x6FB5 0x7032 rachas_6FB5  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p07:60B6 (125 bytes)
+D 0x6317 0x631D trio_6317  tres punteros de 0xE223 = 1 (p07:6263: 0x6311 + 6 x 0xE223): lista de caracteres y dos de copias; lo leen p07:626A (6 bytes)
+F 0x6317 w6
+D 0x631D 0x6323 trio_631D  tres punteros de 0xE223 = 2 (p07:6263: 0x6311 + 6 x 0xE223): lista de caracteres y dos de copias; lo leen p07:626A (6 bytes)
+F 0x631D w6
+D 0x6323 0x6329 trio_6323  tres punteros de 0xE223 = 3 (p07:6263: 0x6311 + 6 x 0xE223): lista de caracteres y dos de copias; lo leen p07:626A (6 bytes)
+F 0x6323 w6
+D 0x6329 0x632F trio_6329  tres punteros de 0xE223 = 4 (p07:6263: 0x6311 + 6 x 0xE223): lista de caracteres y dos de copias; lo leen p07:626A (6 bytes)
+F 0x6329 w6
+D 0x632F 0x6335 trio_632F  tres punteros de 0xE223 = 0 (p07:6263: 0x632F + 6 x 0xE223, con 0xE222 = 2): lista de caracteres y dos de copias; lo leen p07:626A (6 bytes)
+F 0x632F w6
+D 0x6335 0x633B trio_6335  tres punteros de 0xE223 = 1 (p07:6263: 0x632F + 6 x 0xE223, con 0xE222 = 2): lista de caracteres y dos de copias; lo leen p07:626A (6 bytes)
+F 0x6335 w6
+D 0x633B 0x6341 trio_633B  tres punteros de 0xE223 = 2 (p07:6263: 0x632F + 6 x 0xE223, con 0xE222 = 2): lista de caracteres y dos de copias; lo leen p07:626A (6 bytes)
+F 0x633B w6
+D 0x6341 0x6347 trio_6341  tres punteros de 0xE223 = 3 (p07:6263: 0x632F + 6 x 0xE223, con 0xE222 = 2): lista de caracteres y dos de copias; lo leen p07:626A (6 bytes)
+F 0x6341 w6
+D 0x6347 0x634D trio_6347  tres punteros de 0xE223 = 4 (p07:6263: 0x632F + 6 x 0xE223, con 0xE222 = 2): lista de caracteres y dos de copias; lo leen p07:626A (6 bytes)
+F 0x6347 w6
+D 0x634D 0x6353 trio_634D  tres punteros de 0xE223 = 5 (p07:6263: 0x632F + 6 x 0xE223, con 0xE222 = 2): lista de caracteres y dos de copias; lo leen p07:626A (6 bytes)
+F 0x634D w6
+D 0x6353 0x636C caracteres_6353  lista de caracteres (p07:6275 -> p00:48FE) del trio 0x6317; lo leen p07:6275 (25 bytes)
+D 0x636C 0x6379 caracteres_636C  lista de caracteres (p07:6275 -> p00:48FE) del trio 0x631D; lo leen p07:6275 (13 bytes)
+D 0x6379 0x6380 caracteres_6379  lista de caracteres (p07:6275 -> p00:48FE) del trio 0x6323; lo leen p07:6275 (7 bytes)
+D 0x6380 0x6389 copias_6380  lista de copias (p07:6285/6294 -> p00:48B7) del trio 0x6317; lo leen p07:6285 (9 bytes)
+D 0x6389 0x6392 copias_6389  lista de copias (p07:6285/6294 -> p00:48B7) del trio 0x631D; lo leen p07:6285 (9 bytes)
+D 0x6392 0x6393 copias_6392  lista de copias (p07:6285/6294 -> p00:48B7) del trio 0x6323; lo leen p07:6285 (1 bytes)
+D 0x6393 0x6398 copias_6393  lista de copias (p07:6285/6294 -> p00:48B7) del trio 0x6317; lo leen p07:6285 (5 bytes)
+D 0x6398 0x639D copias_6398  lista de copias (p07:6285/6294 -> p00:48B7) del trio 0x631D; lo leen p07:6285 (5 bytes)
+D 0x639D 0x639E copias_639D  lista de copias (p07:6285/6294 -> p00:48B7) del trio 0x6323; lo leen p07:6285 (1 bytes)
+D 0x639E 0x63BD caracteres_639E  lista de caracteres (p07:6275 -> p00:48FE) del trio 0x632F; lo leen p07:6275 (31 bytes)
+D 0x63BD 0x63BE caracteres_63BD  lista de caracteres (p07:6275 -> p00:48FE) del trio 0x6335; lo leen p07:6275 (1 bytes)
+D 0x63BE 0x63CB copias_63BE  lista de copias (p07:6285/6294 -> p00:48B7) del trio 0x632F; lo leen p07:6285 (13 bytes)
+D 0x63CB 0x63CC copias_63CB  lista de copias (p07:6285/6294 -> p00:48B7) del trio 0x6335; lo leen p07:6285 (1 bytes)
+D 0x63CC 0x63D1 copias_63CC  lista de copias (p07:6285/6294 -> p00:48B7) del trio 0x632F; lo leen p07:6285 (5 bytes)
+D 0x63D1 0x63D2 copias_63D1  lista de copias (p07:6285/6294 -> p00:48B7) del trio 0x6335; lo leen p07:6285 (1 bytes)
+D 0x63D2 0x63F3 rachas_63D2  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 1, ficha 0 de la lista de caracteres 0x6353 (p00:4925); lo leen p07:6275 (33 bytes)
+D 0x63F3 0x6408 rachas_63F3  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 11, ficha 1 de la lista de caracteres 0x6353 (p00:4925); lo leen p07:6275 (21 bytes)
+D 0x6408 0x650D rachas_6408  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 17, ficha 2 de la lista de caracteres 0x6353 (p00:4925); lo leen p07:6275 (261 bytes)
+D 0x650D 0x651C rachas_650D  rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde el 1, ficha 0 de la lista de caracteres 0x6353 (p00:4925); lo leen p07:6275 (15 bytes)
+D 0x651C 0x6526 rachas_651C  rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde el 11, ficha 1 de la lista de caracteres 0x6353 (p00:4925); lo leen p07:6275 (10 bytes)
+D 0x6526 0x656C rachas_6526  rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde el 17, ficha 2 de la lista de caracteres 0x6353 (p00:4925); lo leen p07:6275 (70 bytes)
+D 0x656C 0x6674 rachas_656C  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 53, ficha 3 de la lista de caracteres 0x6353 (p00:4925); lo leen p07:6275 (264 bytes)
+D 0x6674 0x6730 rachas_6674  rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde el 53, ficha 3 de la lista de caracteres 0x6353 (p00:4925); lo leen p07:6275 (188 bytes)
+D 0x6730 0x69BD rachas_6730  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 1, ficha 0 de la lista de caracteres 0x636C (p00:4925); lo leen p07:6275 (653 bytes)
+D 0x69BD 0x69CF rachas_69BD  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 107, ficha 1 de la lista de caracteres 0x636C (p00:4925); lo leen p07:6275 (18 bytes)
+D 0x69CF 0x6AAE rachas_69CF  rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde el 1, ficha 0 de la lista de caracteres 0x636C (p00:4925); lo leen p07:6275 (223 bytes)
+D 0x6AAE 0x6AB1 rachas_6AAE  rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde el 107, ficha 1 de la lista de caracteres 0x636C (p00:4925); lo leen p07:6275 (3 bytes)
+D 0x6AB1 0x6D46 rachas_6AB1  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 111, ficha 0 de la lista de caracteres 0x6379 (p00:4925); lo leen p07:6275 (661 bytes)
+D 0x6D46 0x6E9B rachas_6D46  rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde el 111, ficha 0 de la lista de caracteres 0x6379 (p00:4925); lo leen p07:6275 (341 bytes)
+D 0x6E9B 0x6F77 rachas_6E9B  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 104, ficha 4 de la lista de caracteres 0x639E (p00:4925); lo leen p07:6275 (220 bytes)
+D 0x6F77 0x6FB5 rachas_6F77  rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde el 104, ficha 4 de la lista de caracteres 0x639E (p00:4925); lo leen p07:6275 (62 bytes)
+D 0x6FB5 0x7032 rachas_6FB5  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p07:60B6, p07:62A4 (125 bytes)
+D 0x7032 0x70DA rachas_7032  rachas (p00:4F7F) a 0x3800 de 0xE223 = 1 (p07:62A4); lo leen p07:62A4 (168 bytes)
+D 0x70DA 0x71DC rachas_70DA  rachas (p00:4F7F) a 0x3800 de 0xE223 = 2 (p07:62A4); lo leen p07:62A4 (258 bytes)
+D 0x71DC 0x7329 rachas_71DC  rachas (p00:4F7F) a 0x3800 de 0xE223 = 3 (p07:62A4); lo leen p07:62A4 (333 bytes)
+D 0x7329 0x73FF rachas_7329  rachas (p00:4F7F) a 0x3800 de 0xE223 = 4 (p07:62A4); lo leen p07:62A4 (214 bytes)
 D 0x73FF 0x7526 rachas_73FF  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p08:9AEB (295 bytes)
 D 0x7526 0x7A9D rachas_7526  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); se solapan 2 bloques: (rachas3_7526 7526-7A9D); lo leen p07:611C, p07:61A2, p07:61CA, p07:7C7E, p07:7DC9, p07:609F, p07:61B6 (1399 bytes)
 D 0x7C0B 0x7C15 lista_7C0B  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p07:7DE4 (10 bytes)
@@ -31,25 +90,19 @@ D 0x7D8C 0x7D90 tabla_7D8C  2 destinos del despachador p00:408F (call en p07:7D8
 F 0x7D8C w2
 D 0x7DB5 0x7DBD tabla_7DB5  4 destinos del despachador p00:408F (call en p07:7DB2, el indice en A): 7DBD, 7DEF, 7E03, 7E0A; lo leen p07:7DB2 (8 bytes)
 F 0x7DB5 w4
+D 0x7E27 0x7E33 tiempos_7E27  6 palabras, una por 0xE223 (de 0 a 5; p07:7E1C: 0x7E27 + 2 x 0xE223): el tiempo con el que se compara el contador 0xE216 (rst 20h); lo leen p07:7E1C (12 bytes)
+F 0x7E27 w6
+D 0x7E54 0x7E58 relleno_7E54  4 bytes, uno por 0xE309 (de 0 a 3; p07:7E41: 0x7E54 + 0xE309): el valor con el que FILVRM llena 0x120 bytes desde 0x0808; lo leen p07:7E47 (4 bytes)
+F 0x7E54 4
 D 0x7E76 0x7E80 tabla_7E76  5 destinos del despachador p00:408F (call en p07:7E73, el indice en A): 7E80, 7EAE, 7EBD, 7EC4, 7ED5; lo leen p07:7E73 (10 bytes)
 F 0x7E76 w5
+D 0x7EE7 0x7EFB tabla_7EE7  10 punteros, uno por 0xE312 (p07:7E9D: 0x7EE7 + 2 x 0xE312): rachas a 0x3800; lo leen p07:7EA0 (20 bytes)
+F 0x7EE7 w8
 D 0x7EFB 0x7F50 rachas_7EFB  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p07:7C95 (85 bytes)
 D 0x7F50 0x7F51 rachas_7F50  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p07:7CCE (1 bytes)
 D 0x7F51 0x7FA8 rachas_7F51  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p07:7D0B (87 bytes)
 D 0x7FA8 0x7FF6 rachas_7FA8  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p07:7D73 (78 bytes)
 D 0x7FF6 0x8000 rachas_7FF6  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba) (sigue en el banco 8, en 0x8000); lo leen p07:7D9C (10 bytes)
-D 0x6190 0x619C resto_6190  lo apuntan con el banco puesto p07:6185 (0x6190); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:6185 (12 bytes)
-F 0x6190 16
-D 0x62A7 0x62B1 resto_62A7  lo apuntan con el banco puesto p07:629B (0x62A7); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:629B (10 bytes)
-F 0x62A7 16
-D 0x6317 0x6578 resto_6317  lo apuntan con el banco puesto p07:6260 (0x632F); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:6260 (609 bytes)
-F 0x6317 16
 D 0x7A9D 0x7C0B resto_7A9D  lo apuntan con el banco puesto p07:62C9 (0x7A9D); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:62C9 (366 bytes)
 F 0x7A9D 16
-D 0x7E27 0x7E33 resto_7E27  lo apuntan con el banco puesto p07:7E1C (0x7E27); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:7E1C (12 bytes)
-F 0x7E27 16
-D 0x7E54 0x7E58 resto_7E54  lo apuntan con el banco puesto p07:7E41 (0x7E54); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:7E41 (4 bytes)
-F 0x7E54 16
-D 0x7EE7 0x7EFB resto_7EE7  lo apuntan con el banco puesto p07:7E9D (0x7EE7); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:7E9D (20 bytes)
-F 0x7EE7 16
 # --- fin de los bloques de bloques.py ---

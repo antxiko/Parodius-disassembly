@@ -333,199 +333,1284 @@ DATA_rachas_d_B094:
 	defb 000h,000h	; b1f4
 
 ; ----------------------------------------------------------------------
-; DATOS resto_B1F6: lo apuntan con el banco puesto p00:5A67 (0xB234), p00:5A88
-;   (0xB23C), p00:5BB3 (0xB3ED), p00:5CC5 (0xB3ED), p00:5F03 (0xB72F),
-;   p00:5F61 (0xB7C3); el tamano es lo que hay hasta lo siguiente, no sale de
-;   recorrerlo; lo leen p00:5A67, p00:5A88, p00:5BB3, p00:5CC5, p00:5F03,
-;   p00:5F61 (2971 bytes)
-;   0xb1f6..0xbd91  (2971 bytes)
-DATA_resto_B1F6:
+; DATOS sin identificar  0xb1f6..0xb234  (62 bytes)
+DATA_B1F6:
 	defb 07fh,090h,029h,090h,07fh,090h,029h,090h,020h,090h,020h,060h,068h,0e0h,018h,090h	; b1f6  ..)...). . `h...
 	defb 020h,060h,070h,0e0h,07fh,060h,029h,060h,07fh,060h,029h,060h,000h,07fh,090h,029h	; b206   `p..`)`.`)`...)
 	defb 090h,000h,07fh,090h,029h,090h,000h,020h,090h,020h,060h,068h,0e0h,000h,018h,090h	; b216  ....).. . `h....
-	defb 020h,060h,070h,0e0h,000h,07fh,060h,029h,060h,000h,07fh,060h,029h,060h,000h,000h	; b226   `p...`)`..`)`..
-	defb 000h,000h,001h,002h,002h,000h,000h,000h,050h,0b2h,050h,0b2h,050h,0b2h,050h,0b2h	; b236  ........P.P.P.P.
-	defb 019h,0b3h,092h,0b3h,050h,0b2h,050h,0b2h,050h,0b2h,014h,053h,007h,031h,00fh,07fh	; b246  ....P.P.P..S.1..
-	defb 03ch,0feh,0f0h,08ch,07eh,053h,00fh,041h,051h,071h,0f7h,071h,051h,041h,041h,044h	; b256  <...~S.AQq.qQAAD
-	defb 007h,000h,000h,000h,000h,000h,000h,000h,000h,045h,007h,000h,000h,028h,010h,028h	; b266  .........E...(.(
-	defb 000h,000h,000h,046h,007h,010h,010h,038h,0feh,038h,010h,010h,000h,053h,007h,07fh	; b276  ...F...8.8...S..
-	defb 03ch,0feh,0f0h,08ch,07eh,031h,00fh,053h,00fh,071h,0f7h,071h,051h,041h,041h,041h	; b286  <...~1.S.q.qQAAA
-	defb 051h,044h,007h,000h,000h,028h,010h,028h,000h,000h,000h,045h,007h,010h,010h,038h	; b296  QD...(.(...E...8
-	defb 0feh,038h,010h,010h,000h,046h,007h,000h,000h,028h,010h,028h,000h,000h,000h,053h	; b2a6  .8...F...(.(...S
-	defb 007h,0feh,0f0h,08ch,07eh,031h,00fh,07fh,03ch,053h,00fh,071h,051h,041h,041h,041h	; b2b6  ....~1..<S.qQAAA
-	defb 051h,071h,0f7h,044h,007h,010h,010h,038h,0feh,038h,010h,010h,000h,045h,007h,000h	; b2c6  Qq.D...8.8...E..
-	defb 000h,028h,010h,028h,000h,000h,000h,046h,007h,000h,000h,000h,000h,000h,000h,000h	; b2d6  .(.(...F........
-	defb 000h,053h,007h,08ch,07eh,031h,00fh,07fh,03ch,0feh,0f0h,053h,00fh,041h,041h,041h	; b2e6  .S..~1..<..S.AAA
-	defb 051h,071h,0f7h,071h,051h,044h,007h,000h,000h,028h,010h,028h,000h,000h,000h,045h	; b2f6  Qq.qQD...(.(...E
-	defb 007h,000h,000h,000h,000h,000h,000h,000h,000h,046h,007h,000h,000h,028h,010h,028h	; b306  .........F...(.(
-	defb 000h,000h,000h,00ch,052h,004h,000h,000h,000h,000h,028h,06ch,05ah,02ch,05ah,001h	; b316  ....R.....(lZ,Z.
-	defb 034h,05ah,036h,014h,000h,000h,000h,000h,057h,007h,000h,000h,010h,000h,010h,008h	; b326  4Z6.....W.......
-	defb 00ch,004h,05ah,004h,000h,000h,014h,015h,095h,095h,04ah,034h,052h,001h,02ch,052h	; b336  ..Z.......J4R.,R
-	defb 0a9h,0a9h,0a8h,028h,000h,000h,056h,007h,005h,00ah,002h,00eh,01eh,01ch,018h,000h	; b346  ...(..V.........
-	defb 052h,004h,000h,000h,028h,0a8h,0a9h,0a9h,052h,02ch,05ah,001h,034h,04ah,095h,095h	; b356  R...(...R,Z.4J..
-	defb 015h,014h,000h,000h,057h,007h,000h,000h,000h,000h,004h,000h,008h,010h,05ah,004h	; b366  ....W.........Z.
-	defb 000h,000h,000h,000h,014h,036h,05ah,034h,052h,001h,02ch,05ah,06ch,028h,000h,000h	; b376  .....6Z4R.,Zl(..
-	defb 000h,000h,056h,007h,014h,004h,008h,018h,038h,038h,038h,010h,009h,04dh,007h,03ch	; b386  ..V.....888..M.<
-	defb 05eh,05ah,03eh,02ch,018h,000h,000h,04fh,007h,034h,04ah,0b4h,0d6h,05ah,05ah,034h	; b396  ^Z>,...O.4J..ZZ4
-	defb 000h,04dh,007h,000h,000h,000h,038h,068h,074h,05ch,038h,04eh,007h,03ch,05eh,05ah	; b3a6  .M....8ht\8N.<^Z
-	defb 03eh,02ch,018h,000h,000h,04dh,007h,034h,04ah,0b4h,0d6h,05ah,05ah,034h,000h,04eh	; b3b6  >,...M.4J..ZZ4.N
-	defb 007h,000h,000h,000h,038h,068h,074h,05ch,038h,04fh,007h,03ch,05eh,05ah,03eh,02ch	; b3c6  ....8ht\8O.<^Z>,
-	defb 018h,000h,000h,04eh,007h,034h,04ah,0b4h,0d6h,05ah,05ah,034h,000h,04fh,007h,000h	; b3d6  ...N.4J..ZZ4.O..
-	defb 000h,000h,038h,068h,074h,05ch,038h,037h,0b4h,043h,0b4h,04fh,0b4h,05bh,0b4h,057h	; b3e6  ..8ht\87.C.O.[.W
-	defb 0b6h,05fh,0b6h,067h,0b4h,097h,0b4h,09fh,0b4h,0a7h,0b4h,0afh,0b4h,0b7h,0b4h,0bfh	; b3f6  ._.g............
-	defb 0b4h,0c7h,0b4h,0f7h,0b4h,027h,0b5h,033h,0b5h,03ch,0b5h,045h,0b5h,04eh,0b5h,02dh	; b406  .....'.3.<.E.N.-
-	defb 0b5h,057h,0b5h,097h,0b5h,0d7h,0b5h,017h,0b6h,067h,0b6h,0fbh,0b6h,0e9h,0b6h,0eah	; b416  .W.......g......
-	defb 0b6h,007h,0b7h,00fh,0b7h,01fh,0b7h,0ebh,0b6h,0ech,0b6h,0f8h,0b6h,0f9h,0b6h,0fah	; b426  ................
-	defb 0b6h,0c5h,0c6h,0cfh,0ceh,0c3h,0c4h,0c9h,0cch,0c1h,0c2h,0cbh,0cah,0c5h,0c6h,0cfh	; b436  ................
-	defb 0ceh,0c3h,0c4h,0c9h,0cch,0c7h,0c8h,0d1h,0d0h,0b0h,0b1h,0bah,0b9h,0b2h,0b3h,0b8h	; b446  ................
-	defb 0bbh,0b4h,0b5h,0beh,0bdh,0b6h,0b7h,0c0h,0bfh,0b2h,0b3h,0b8h,0bbh,0b4h,0b5h,0beh	; b456  ................
-	defb 0bdh,000h,0b7h,0bdh,0dbh,0dah,0d7h,0d6h,0d5h,000h,000h,0d0h,0d1h,0ceh,0cfh,0deh	; b466  ................
-	defb 0d4h,000h,000h,0e1h,0e2h,0e3h,0cch,0ddh,0e0h,000h,000h,0c7h,0c4h,0c5h,0c6h,0bbh	; b476  ................
-	defb 0bch,000h,0c2h,0c3h,0c8h,0c9h,0b2h,0b0h,0b1h,000h,0beh,0bfh,0c0h,0c1h,0b8h,0b9h	; b486  ................
-	defb 0bah,000h,000h,0dch,0d9h,0d8h,0d7h,0d6h,0d5h,000h,000h,0d2h,0d3h,0d1h,0cfh,0deh	; b496  ................
-	defb 0d4h,0b5h,0b6h,0cah,0cbh,0dfh,0cch,0ddh,0e0h,0b3h,0b4h,0cdh,0c4h,0c5h,0c6h,0bbh	; b4a6  ................
-	defb 0bch,000h,0c2h,0c3h,0c8h,0c9h,0b2h,0b0h,0b1h,000h,0beh,0bfh,0c0h,0c1h,0b8h,0b9h	; b4b6  ................
-	defb 0bah,000h,08ah,08bh,08ch,08dh,084h,085h,086h,000h,08eh,08fh,094h,095h,07eh,07ch	; b4c6  ..............~|
-	defb 07dh,000h,000h,093h,090h,091h,092h,087h,088h,000h,000h,0adh,0aeh,0afh,098h,0a9h	; b4d6  }...............
-	defb 0ach,000h,000h,09ch,09dh,09ah,09bh,0aah,0a0h,000h,083h,089h,0a7h,0a6h,0a3h,0a2h	; b4e6  ................
-	defb 0a1h,000h,08ah,08bh,08ch,08dh,084h,085h,086h,000h,08eh,08fh,094h,095h,07eh,07ch	; b4f6  ..............~|
-	defb 07dh,07fh,080h,099h,090h,091h,092h,087h,088h,081h,082h,096h,097h,0abh,098h,0a9h	; b506  }...............
-	defb 0ach,000h,000h,09eh,09fh,09ah,09bh,0aah,0a0h,000h,000h,0a8h,0a5h,0a4h,0a3h,0a2h	; b516  ................
-	defb 0a1h,000h,000h,000h,000h,04ah,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; b526  .....J..........
-	defb 000h,0b0h,000h,000h,000h,000h,000h,04bh,000h,047h,0b1h,04fh,000h,04ch,000h,048h	; b536  .......K.G.O.L.H
-	defb 0bbh,050h,0b5h,0b3h,0b6h,04dh,0b4h,04eh,051h,0bbh,049h,0b7h,0b8h,0b9h,0bch,0bah	; b546  .P...M.NQ.I.....
-	defb 0bdh,0e0h,0f4h,0f4h,0f4h,0f4h,0f4h,0f4h,0d2h,06dh,0eah,0ebh,0eeh,0eeh,0ddh,0dch	; b556  .........m......
-	defb 06bh,000h,0e3h,0e4h,0e6h,0d8h,0d6h,0d5h,000h,000h,0e2h,0f8h,0f3h,0fah,0f5h,0d4h	; b566  k...............
-	defb 000h,000h,0e2h,0f2h,0f6h,0f7h,0f9h,0d4h,000h,000h,0e1h,0efh,0e5h,0d7h,0f1h,0d3h	; b576  ................
-	defb 000h,000h,06ch,0fbh,0e7h,0d9h,0f0h,06ah,000h,000h,000h,069h,0e9h,0dbh,068h,000h	; b586  ..l....j...i..h.
-	defb 000h,0e0h,0f4h,0f4h,0f4h,0f4h,0f4h,0f4h,0d2h,06dh,0eah,0ebh,0eeh,0eeh,0ddh,0dch	; b596  .........m......
-	defb 06bh,000h,0e3h,0e4h,0e6h,0d8h,0d6h,0d5h,000h,000h,0e2h,0f8h,0f3h,0fah,0f5h,0d4h	; b5a6  k...............
-	defb 000h,000h,0e2h,0f2h,0ffh,0feh,0f9h,0d4h,000h,000h,0e1h,0efh,0fdh,0fch,0f1h,0d3h	; b5b6  ................
-	defb 000h,000h,06ch,0fbh,0e8h,0dah,0f0h,06ah,000h,000h,000h,069h,0e9h,0dbh,068h,000h	; b5c6  ..l....j...i..h.
-	defb 000h,000h,000h,061h,0b9h,09bh,060h,000h,000h,000h,064h,0cbh,0b7h,099h,0c0h,062h	; b5d6  ...a..`...d....b
-	defb 000h,000h,0b1h,0bfh,0b5h,097h,0c1h,093h,000h,000h,0b2h,0c2h,0c6h,0c7h,0c9h,094h	; b5e6  ................
-	defb 000h,000h,0b2h,0c8h,0c3h,0cah,0c5h,094h,000h,000h,0b3h,0b4h,0b6h,098h,096h,095h	; b5f6  ................
-	defb 000h,065h,0bah,0bbh,0beh,0beh,09dh,09ch,063h,0b0h,0c4h,0c4h,0c4h,0c4h,0c4h,0c4h	; b606  .e......c.......
-	defb 092h,000h,000h,061h,0b9h,09bh,060h,000h,000h,000h,064h,0cbh,0b8h,09ah,0c0h,062h	; b616  ...a..`...d....b
-	defb 000h,000h,0b1h,0bfh,0cdh,0cch,0c1h,093h,000h,000h,0b2h,0c2h,0cfh,0ceh,0c9h,094h	; b626  ................
-	defb 000h,000h,0b2h,0c8h,0c3h,0cah,0c5h,094h,000h,000h,0b3h,0b4h,0b6h,098h,096h,095h	; b636  ................
-	defb 000h,065h,0bah,0bbh,0beh,0beh,09dh,09ch,063h,0b0h,0c4h,0c4h,0c4h,0c4h,0c4h,0c4h	; b646  .e......c.......
-	defb 092h,05dh,059h,079h,000h,052h,053h,07fh,000h,05dh,059h,07ah,07bh,052h,053h,080h	; b656  .]Yy.RS..]Yz{RS.
-	defb 081h,000h,0a1h,000h,0a7h,0a8h,000h,000h,0a3h,000h,000h,000h,0a9h,000h,0aah,0abh	; b666  ................
-	defb 0ach,0adh,0aeh,000h,000h,000h,0afh,0b0h,0b1h,0b2h,0b3h,0b4h,0b5h,0b6h,000h,000h	; b676  ................
-	defb 0b7h,0b8h,0e2h,0e3h,0e4h,0e5h,0b9h,0bah,000h,0bbh,0e6h,0e7h,0e8h,0e9h,0bch,09dh	; b686  ................
-	defb 0bdh,0beh,0bfh,0c0h,0eah,0ebh,0ech,0edh,0eeh,09eh,09fh,0c1h,0c2h,0c3h,0efh,0f0h	; b696  ................
-	defb 0f1h,0f2h,0f3h,0c4h,0c5h,0f4h,0c6h,0c7h,0f5h,0f6h,0f7h,0f8h,0f9h,04ah,04bh,0c8h	; b6a6  .............JK.
-	defb 0c9h,000h,0fah,0fbh,0fch,0fdh,0feh,04ch,04dh,0cah,0cbh,000h,0cch,0cdh,0ffh,04eh	; b6b6  .......LM......N
-	defb 04fh,09ch,0ceh,0cfh,000h,000h,0d0h,0d1h,0d2h,0d3h,0d4h,0d5h,0d6h,0d7h,000h,000h	; b6c6  O...............
-	defb 000h,0d8h,0d9h,0dah,0dbh,0dch,0ddh,000h,000h,000h,0deh,000h,000h,0dfh,0e0h,000h	; b6d6  ................
-	defb 0e1h,000h,000h,0a2h,0a3h,0a0h,0a1h,0a2h,0a3h,0a0h,0a1h,0a2h,0a3h,0a0h,0a1h,0a2h	; b6e6  ................
-	defb 0a3h,0a0h,0a4h,0a5h,0a6h,0a7h,0a4h,0a5h,0a6h,0a7h,0a4h,0a5h,0a6h,0a7h,0a4h,0a5h	; b6f6  ................
-	defb 0a6h,0a0h,0a1h,0a5h,0a4h,0a2h,0a3h,0a7h,0a6h,0a8h,0a9h,0adh,0ach,0a8h,0a9h,0adh	; b706  ................
-	defb 0ach,0a8h,0a9h,0adh,0ach,0a8h,0a9h,0adh,0ach,000h,044h,045h,000h,000h,044h,045h	; b716  ..........DE..DE
-	defb 000h,000h,044h,045h,000h,000h,044h,045h,000h,061h,0b7h,065h,0b7h,069h,0b7h,06dh	; b726  ..DE..DE.a.e.i.m
-	defb 0b7h,071h,0b7h,075h,0b7h,079h,0b7h,07dh,0b7h,081h,0b7h,085h,0b7h,089h,0b7h,08dh	; b736  .q.u.y.}........
-	defb 0b7h,091h,0b7h,095h,0b7h,099h,0b7h,09dh,0b7h,0a1h,0b7h,0a5h,0b7h,0a9h,0b7h,0adh	; b746  ................
-	defb 0b7h,0b1h,0b7h,0b5h,0b7h,0b9h,0b7h,0bdh,0b7h,0c1h,0b7h,0a0h,0a1h,0a2h,0a3h,0a4h	; b756  ................
-	defb 0a5h,0a6h,0a7h,0a8h,0aeh,0a9h,0afh,0abh,0aah,0adh,0ach,0d2h,0d3h,0d8h,0d9h,0d4h	; b766  ................
-	defb 0d7h,0dah,0ddh,0d6h,0d5h,0dch,0dbh,0eah,0ebh,0e4h,0e5h,0ech,0efh,0e6h,0e9h,0eeh	; b776  ................
-	defb 0edh,0e8h,0e7h,0d2h,0d3h,0deh,0dfh,0d4h,0d7h,0e0h,0e3h,0d6h,0d5h,0e2h,0e1h,0f0h	; b786  ................
-	defb 0f1h,0e4h,0e5h,0f2h,0f5h,0e6h,0e9h,0f4h,0f3h,0e8h,0e7h,068h,069h,06ah,06bh,06ch	; b796  ...........hijkl
-	defb 06dh,06eh,06fh,0fah,0fbh,0fch,0fdh,017h,018h,019h,01ah,070h,071h,072h,073h,050h	; b7a6  mno........pqrsP
-	defb 051h,052h,053h,04ch,04dh,04eh,04fh,048h,049h,04ah,04bh,044h,045h,046h,047h,0d7h	; b7b6  QRSLMNOHIJKDEFG.
-	defb 0b7h,000h,0b8h,054h,0b8h,056h,0b8h,0aah,0b8h,0ach,0b8h,06eh,0b9h,0b8h,0b9h,0f9h	; b7c6  ...T.V.....n....
-	defb 0b9h,09ah,000h,012h,0a6h,000h,052h,0aah,000h,024h,0aeh,000h,052h,0c4h,000h,052h	; b7d6  ......R..$..R..R
-	defb 0c6h,000h,064h,0ceh,000h,0cch,0eah,000h,062h,0ech,000h,062h,02eh,001h,064h,032h	; b7e6  ..d.....b..b..d2
-	defb 001h,066h,042h,001h,012h,044h,001h,052h,0ffh,0ffh,054h,000h,022h,05ch,000h,012h	; b7f6  .fB..D.R..T."\..
-	defb 068h,000h,022h,086h,000h,047h,09eh,000h,062h,0aah,000h,06ch,0bbh,000h,044h,0cbh	; b806  h."..G..b..l..D.
-	defb 000h,04eh,0d1h,000h,064h,0f2h,000h,062h,0f4h,000h,052h,007h,001h,0ceh,00ch,001h	; b816  .N..d..b..R.....
-	defb 052h,01ah,001h,026h,02dh,001h,04eh,03ah,001h,062h,046h,001h,062h,04eh,001h,052h	; b826  R..&-.N:.bF.bN.R
-	defb 064h,001h,02ah,068h,001h,06ah,077h,001h,048h,092h,001h,047h,096h,001h,02fh,0a6h	; b836  d.*h.jw.H..G../.
-	defb 001h,00ch,0b7h,001h,003h,0b8h,001h,06ah,0c4h,001h,062h,0c8h,001h,064h,0ffh,0ffh	; b846  .......j..b..d..
-	defb 048h,000h,021h,056h,000h,013h,05ah,000h,053h,074h,000h,029h,07ah,000h,069h,0c2h	; b856  H.!V..Z.St.)z.i.
-	defb 000h,061h,0cah,000h,00eh,0dah,000h,061h,0dch,000h,053h,0e8h,000h,053h,0fah,000h	; b866  .a.....a..S..S..
-	defb 061h,0fch,000h,028h,00ch,001h,061h,00eh,001h,013h,022h,001h,0e8h,038h,001h,021h	; b876  a..(..a..."..8.!
-	defb 03ch,001h,053h,040h,001h,061h,042h,001h,068h,04ah,001h,053h,050h,001h,061h,05ah	; b886  <.S@.aB.hJ.SP.aZ
-	defb 001h,061h,05ch,001h,02ch,064h,001h,053h,068h,001h,021h,070h,001h,061h,072h,001h	; b896  .a\.,d.Sh.!p.ar.
-	defb 013h,074h,001h,053h,0ffh,0ffh,049h,000h,046h,052h,000h,0e4h,054h,000h,00eh,058h	; b8a6  .t.S..I.FR..T..X
-	defb 000h,04eh,059h,000h,024h,05ah,000h,00eh,068h,000h,052h,06ah,000h,022h,06ch,000h	; b8b6  .NY.$Z..h.Rj."l.
-	defb 052h,070h,000h,062h,074h,000h,062h,07ch,000h,022h,08ah,000h,050h,08ch,000h,050h	; b8c6  Rp.bt.b|."..P..P
-	defb 096h,000h,050h,098h,000h,064h,09ah,000h,064h,0aah,000h,050h,0ach,000h,0d0h,0beh	; b8d6  ..P..d..d..P....
-	defb 000h,024h,0c2h,000h,026h,0c2h,000h,04eh,0cah,000h,04eh,0d0h,000h,026h,0d2h,000h	; b8e6  .$..&..N..N..&..
-	defb 066h,0d8h,000h,04eh,0dah,000h,00eh,0e0h,000h,052h,0e4h,000h,088h,0ech,000h,092h	; b8f6  f..N.....R......
-	defb 0ech,000h,022h,0eeh,000h,0a2h,0f0h,000h,012h,00ah,001h,062h,00ch,001h,062h,018h	; b906  .."........b..b.
-	defb 001h,012h,01ch,001h,0d2h,024h,001h,010h,026h,001h,028h,02ch,001h,048h,02eh,001h	; b916  .....$..&.(,.H..
-	defb 0e4h,036h,001h,02ah,03ch,001h,064h,03ch,001h,046h,042h,001h,010h,04ah,001h,024h	; b926  .6.*<.d<.FB..J.$
-	defb 04ch,001h,064h,04eh,001h,0d2h,054h,001h,050h,056h,001h,010h,066h,001h,04eh,06eh	; b936  L.dN..T.PV..f.Nn
-	defb 001h,04eh,074h,001h,04eh,076h,001h,04eh,07ch,001h,04eh,086h,001h,026h,08eh,001h	; b946  .Nt.Nv.N|.N..&..
-	defb 04eh,096h,001h,066h,0a1h,001h,012h,0a2h,001h,0ach,0a2h,001h,088h,0a4h,001h,022h	; b956  N..f..........."
-	defb 0a6h,001h,092h,0aah,001h,024h,0ffh,0ffh,02ah,000h,052h,02ah,000h,061h,02ch,000h	; b966  .....$..*.R*.a,.
-	defb 061h,02ch,000h,052h,02eh,000h,052h,02eh,000h,069h,030h,000h,069h,038h,000h,04dh	; b976  a,.R..R..i0.i8.M
-	defb 038h,000h,070h,03ah,000h,070h,048h,000h,08dh,082h,000h,069h,084h,000h,06ah,086h	; b986  8.p:.pH....i..j.
-	defb 000h,06ah,088h,000h,06ch,08ah,000h,06ch,0c6h,000h,049h,0c8h,000h,043h,0c8h,000h	; b996  .j..l..l..I..C..
-	defb 066h,0cah,000h,066h,018h,001h,066h,01ah,001h,065h,01ch,001h,053h,01eh,001h,053h	; b9a6  f..f..f..e..S..S
-	defb 0ffh,0ffh,02ah,000h,06fh,02ah,000h,051h,02ah,000h,074h,02ch,000h,074h,02eh,000h	; b9b6  ..*.o*.Q*.t,.t..
-	defb 074h,030h,000h,074h,032h,000h,073h,048h,000h,06eh,04ah,000h,06eh,064h,000h,06dh	; b9c6  t0.t2.sH.nJ.nd.m
-	defb 066h,000h,06dh,068h,000h,06dh,078h,000h,04ah,07eh,000h,050h,0a7h,000h,074h,0a9h	; b9d6  f.mh.mx.J~.P..t.
-	defb 000h,074h,024h,001h,04eh,024h,001h,06ch,024h,001h,065h,026h,001h,04fh,026h,001h	; b9e6  .t$.N$.l$.e&.O&.
-	defb 06bh,0ffh,0ffh,028h,000h,049h,02ah,000h,049h,02ch,000h,049h,02eh,000h,061h,030h	; b9f6  k..(.I*.I,.I..a0
-	defb 000h,062h,030h,000h,048h,034h,000h,046h,034h,000h,063h,036h,000h,046h,036h,000h	; ba06  .b0.H4.F4.c6.F6.
-	defb 063h,048h,000h,045h,04ah,000h,045h,04ch,000h,044h,04eh,000h,044h,070h,000h,046h	; ba16  cH.EJ.EL.DN.Dp.F
-	defb 070h,000h,070h,0ech,000h,046h,0ech,000h,069h,0eeh,000h,046h,0eeh,000h,06ah,0f0h	; ba26  p.p..F..i..F..j.
-	defb 000h,045h,0f0h,000h,069h,0f2h,000h,045h,0f2h,000h,068h,0bch,001h,049h,0beh,001h	; ba36  .E..i..E..h..I..
-	defb 049h,0c0h,001h,049h,0c2h,001h,049h,0ffh,0ffh,061h,0bah,072h,0bah,098h,0bah,086h	; ba46  I..I..I..a.r....
-	defb 0bbh,0c7h,0bah,02ch,0bbh,086h,0bbh,086h,0bbh,086h,0bbh,0b0h,080h,021h,0bch,008h	; ba56  ...,.........!..
-	defb 001h,0d8h,088h,021h,0f0h,008h,001h,028h,009h,001h,0ffh,0ffh,068h,080h,021h,074h	; ba66  ...!...(....h.!t
-	defb 008h,001h,074h,080h,021h,0a0h,008h,001h,0b4h,060h,021h,0c4h,080h,021h,0d0h,080h	; ba76  ..t.!....`!..!..
-	defb 021h,0e4h,080h,021h,00ch,009h,001h,030h,009h,001h,038h,081h,021h,0c6h,089h,021h	; ba86  !..!...0..8.!..!
-	defb 0ffh,0ffh,088h,010h,003h,094h,098h,023h,0ach,098h,023h,0b0h,010h,003h,0c4h,048h	; ba96  .......#..#....H
-	defb 023h,0d4h,060h,003h,0e8h,020h,003h,0e8h,090h,023h,0f0h,048h,023h,0f0h,060h,003h	; baa6  #.`.. ...#.H#.`.
-	defb 044h,061h,003h,054h,021h,003h,054h,089h,023h,064h,049h,023h,068h,061h,003h,0ffh	; bab6  Da.T!.T.#dI#ha..
-	defb 0ffh,075h,098h,029h,078h,060h,065h,07ch,010h,009h,088h,060h,065h,091h,098h,029h	; bac6  .u.)x`e|...`e..)
-	defb 098h,060h,065h,099h,010h,009h,0a8h,060h,025h,0abh,010h,009h,0b0h,010h,045h,0b4h	; bad6  .`e....`%.....E.
-	defb 098h,029h,0b8h,060h,025h,0c5h,010h,009h,0c8h,010h,005h,0c8h,098h,029h,0d1h,098h	; bae6  .).`%........)..
-	defb 029h,015h,011h,009h,01ch,099h,029h,021h,011h,009h,038h,011h,009h,041h,099h,029h	; baf6  ).....)!..8..A.)
-	defb 048h,061h,025h,049h,011h,009h,050h,011h,045h,058h,061h,025h,05ch,011h,009h,060h	; bb06  Ha%I..P.EXa%\..`
-	defb 011h,045h,064h,099h,029h,06bh,011h,009h,080h,011h,045h,088h,061h,065h,090h,011h	; bb16  .Ed.)k....E.ae..
-	defb 005h,098h,061h,025h,0ffh,0ffh,074h,088h,021h,084h,040h,06ch,088h,020h,001h,090h	; bb26  ..a%..t.!.@l. ..
-	defb 060h,04ch,09ch,088h,021h,0aah,020h,081h,0bch,088h,0a1h,00ch,089h,021h,010h,011h	; bb36  `L..!. ......!..
-	defb 00bh,014h,011h,00bh,018h,011h,001h,028h,069h,06ch,030h,029h,06ch,038h,069h,00ch	; bb46  .......(il0)l8i.
-	defb 044h,021h,00bh,048h,089h,021h,050h,021h,00bh,054h,021h,00bh,058h,021h,00bh,05ch	; bb56  D!.H.!P!.T!.X!.\
-	defb 021h,00bh,060h,059h,06ch,068h,039h,00ch,070h,059h,04ch,078h,039h,00ch,080h,039h	; bb66  !.`Ylh9.pYLx9..9
-	defb 06ch,088h,059h,06ch,090h,059h,04ch,098h,059h,04ch,09ch,031h,00bh,0d6h,031h,00ah	; bb76  l.Yl.YL.YL.1..1.
-	defb 0ffh,0ffh,09ah,0bbh,0a6h,0bbh,0b6h,0bbh,0c4h,0bbh,0d2h,0bbh,0e0h,0bbh,0f0h,0bbh	; bb86  ................
-	defb 0f0h,0bbh,0f0h,0bbh,000h,000h,000h,000h,020h,020h,010h,020h,020h,012h,000h,000h	; bb96  ........  .  ...
+	defb 020h,060h,070h,0e0h,000h,07fh,060h,029h,060h,000h,07fh,060h,029h,060h	; b226   `p...`)`..`)`
+
+; ----------------------------------------------------------------------
+; DATOS por_fase_B234: un byte por fase (p00:5A67: 0xB234 + fase, con A =
+;   0xE241): el tope de 0xE383; las fases 8 y 9 leerian ya los dos primeros
+;   bytes de la tabla de detras; el 0 no lo lee nadie; lo leen p00:5A6A (8
+;   bytes)
+;   0xb234..0xb23c  (8 bytes)
+DATA_por_fase_B234:
+	defb 000h,000h,000h,000h,001h,002h,002h,000h	; b234  ........
+
+; ----------------------------------------------------------------------
+; DATOS resto_B23C: lo apuntan con el banco puesto p00:5A88 (0xB23C); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p00:5A88 (2 bytes)
+;   0xb23c..0xb23e  (2 bytes)
+DATA_resto_B23C:
+	defb 000h,000h	; b23c
+
+; ----------------------------------------------------------------------
+; DATOS tabla_B23C: 9 punteros, uno por fase (p00:5A88: 0xB23C + 2 x fase); lo
+;   leen p00:5A8B (18 bytes)
+;   0xb23e..0xb250  (18 bytes)
+DATA_tabla_B23C:
+	defw 0b250h,0b250h,0b250h,0b250h,0b319h,0b392h,0b250h,0b250h	; b23e
+	defw 0b250h	; b24e  -> DATA_ficha_B250
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B250: ficha que p00:5A8F lee empezando por la cuenta (comparada
+;   con 0xE382 + 1) (entradas 1, 2, 3, 4, 7, 8, 9 de la tabla 0xB23C); el
+;   tamano es hasta lo que apunta la entrada siguiente, no sale de recorrerlo;
+;   lo leen p00:5A8F (201 bytes)
+;   0xb250..0xb319  (201 bytes)
+DATA_ficha_B250:
+	defb 014h,053h,007h,031h,00fh,07fh,03ch,0feh,0f0h,08ch,07eh,053h,00fh,041h,051h,071h	; b250  .S.1..<...~S.AQq
+	defb 0f7h,071h,051h,041h,041h,044h,007h,000h,000h,000h,000h,000h,000h,000h,000h,045h	; b260  .qQAAD.........E
+	defb 007h,000h,000h,028h,010h,028h,000h,000h,000h,046h,007h,010h,010h,038h,0feh,038h	; b270  ...(.(...F...8.8
+	defb 010h,010h,000h,053h,007h,07fh,03ch,0feh,0f0h,08ch,07eh,031h,00fh,053h,00fh,071h	; b280  ...S..<...~1.S.q
+	defb 0f7h,071h,051h,041h,041h,041h,051h,044h,007h,000h,000h,028h,010h,028h,000h,000h	; b290  .qQAAAQD...(.(..
+	defb 000h,045h,007h,010h,010h,038h,0feh,038h,010h,010h,000h,046h,007h,000h,000h,028h	; b2a0  .E...8.8...F...(
+	defb 010h,028h,000h,000h,000h,053h,007h,0feh,0f0h,08ch,07eh,031h,00fh,07fh,03ch,053h	; b2b0  .(...S....~1..<S
+	defb 00fh,071h,051h,041h,041h,041h,051h,071h,0f7h,044h,007h,010h,010h,038h,0feh,038h	; b2c0  .qQAAAQq.D...8.8
+	defb 010h,010h,000h,045h,007h,000h,000h,028h,010h,028h,000h,000h,000h,046h,007h,000h	; b2d0  ...E...(.(...F..
+	defb 000h,000h,000h,000h,000h,000h,000h,053h,007h,08ch,07eh,031h,00fh,07fh,03ch,0feh	; b2e0  .......S..~1..<.
+	defb 0f0h,053h,00fh,041h,041h,041h,051h,071h,0f7h,071h,051h,044h,007h,000h,000h,028h	; b2f0  .S.AAAQq.qQD...(
+	defb 010h,028h,000h,000h,000h,045h,007h,000h,000h,000h,000h,000h,000h,000h,000h,046h	; b300  .(...E.........F
+	defb 007h,000h,000h,028h,010h,028h,000h,000h,000h	; b310  ...(.(...
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B319: ficha que p00:5A8F lee empezando por la cuenta (comparada
+;   con 0xE382 + 1) (entrada 5 de la tabla 0xB23C); el tamano es hasta lo que
+;   apunta la entrada siguiente, no sale de recorrerlo; lo leen p00:5A8F (121
+;   bytes)
+;   0xb319..0xb392  (121 bytes)
+DATA_ficha_B319:
+	defb 00ch,052h,004h,000h,000h,000h,000h,028h,06ch,05ah,02ch,05ah,001h,034h,05ah,036h	; b319  .R.....(lZ,Z.4Z6
+	defb 014h,000h,000h,000h,000h,057h,007h,000h,000h,010h,000h,010h,008h,00ch,004h,05ah	; b329  .....W.........Z
+	defb 004h,000h,000h,014h,015h,095h,095h,04ah,034h,052h,001h,02ch,052h,0a9h,0a9h,0a8h	; b339  .......J4R.,R...
+	defb 028h,000h,000h,056h,007h,005h,00ah,002h,00eh,01eh,01ch,018h,000h,052h,004h,000h	; b349  (..V.........R..
+	defb 000h,028h,0a8h,0a9h,0a9h,052h,02ch,05ah,001h,034h,04ah,095h,095h,015h,014h,000h	; b359  .(...R,Z.4J.....
+	defb 000h,057h,007h,000h,000h,000h,000h,004h,000h,008h,010h,05ah,004h,000h,000h,000h	; b369  .W.........Z....
+	defb 000h,014h,036h,05ah,034h,052h,001h,02ch,05ah,06ch,028h,000h,000h,000h,000h,056h	; b379  ..6Z4R.,Zl(....V
+	defb 007h,014h,004h,008h,018h,038h,038h,038h,010h	; b389  .....888.
+
+; ----------------------------------------------------------------------
+; DATOS sin identificar  0xb392..0xb3ed  (91 bytes)
+DATA_B392:
+	defb 009h,04dh,007h,03ch,05eh,05ah,03eh,02ch,018h,000h,000h,04fh,007h,034h,04ah,0b4h	; b392  .M.<^Z>,...O.4J.
+	defb 0d6h,05ah,05ah,034h,000h,04dh,007h,000h,000h,000h,038h,068h,074h,05ch,038h,04eh	; b3a2  .ZZ4.M....8ht\8N
+	defb 007h,03ch,05eh,05ah,03eh,02ch,018h,000h,000h,04dh,007h,034h,04ah,0b4h,0d6h,05ah	; b3b2  .<^Z>,...M.4J..Z
+	defb 05ah,034h,000h,04eh,007h,000h,000h,000h,038h,068h,074h,05ch,038h,04fh,007h,03ch	; b3c2  Z4.N....8ht\8O.<
+	defb 05eh,05ah,03eh,02ch,018h,000h,000h,04eh,007h,034h,04ah,0b4h,0d6h,05ah,05ah,034h	; b3d2  ^Z>,...N.4J..ZZ4
+	defb 000h,04fh,007h,000h,000h,000h,038h,068h,074h,05ch,038h	; b3e2  .O....8ht\8
+
+; ----------------------------------------------------------------------
+; DATOS tabla_B3ED: 37 punteros (p00:5BB3/5CC5: 0xB3ED + 2 x A, con A = IX+07
+;   o el byte de la lista); lo leen p00:5BB6 (74 bytes)
+;   0xb3ed..0xb437  (74 bytes)
+DATA_tabla_B3ED:
+	defw 0b437h,0b443h,0b44fh,0b45bh,0b657h,0b65fh,0b467h,0b497h	; b3ed
+	defw 0b49fh,0b4a7h,0b4afh,0b4b7h,0b4bfh,0b4c7h,0b4f7h,0b527h	; b3fd
+	defw 0b533h,0b53ch,0b545h,0b54eh,0b52dh,0b557h,0b597h,0b5d7h	; b40d
+	defw 0b617h,0b667h,0b6fbh,0b6e9h,0b6eah,0b707h,0b70fh,0b71fh	; b41d
+	defw 0b6ebh,0b6ech,0b6f8h,0b6f9h,0b6fah	; b42d
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B437: ficha que p00:5BB9 lee con IX (entrada 0 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (12 bytes)
+;   0xb437..0xb443  (12 bytes)
+DATA_ficha_B437:
+	defb 0c5h,0c6h,0cfh,0ceh,0c3h,0c4h,0c9h,0cch,0c1h,0c2h,0cbh,0cah	; b437  ............
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B443: ficha que p00:5BB9 lee con IX (entrada 1 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (12 bytes)
+;   0xb443..0xb44f  (12 bytes)
+DATA_ficha_B443:
+	defb 0c5h,0c6h,0cfh,0ceh,0c3h,0c4h,0c9h,0cch,0c7h,0c8h,0d1h,0d0h	; b443  ............
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B44F: ficha que p00:5BB9 lee con IX (entrada 2 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (12 bytes)
+;   0xb44f..0xb45b  (12 bytes)
+DATA_ficha_B44F:
+	defb 0b0h,0b1h,0bah,0b9h,0b2h,0b3h,0b8h,0bbh,0b4h,0b5h,0beh,0bdh	; b44f  ............
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B45B: ficha que p00:5BB9 lee con IX (entrada 3 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (12 bytes)
+;   0xb45b..0xb467  (12 bytes)
+DATA_ficha_B45B:
+	defb 0b6h,0b7h,0c0h,0bfh,0b2h,0b3h,0b8h,0bbh,0b4h,0b5h,0beh,0bdh	; b45b  ............
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B467: ficha que p00:5BB9 lee con IX (entrada 6 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (48 bytes)
+;   0xb467..0xb497  (48 bytes)
+DATA_ficha_B467:
+	defb 000h,0b7h,0bdh,0dbh,0dah,0d7h,0d6h,0d5h,000h,000h,0d0h,0d1h,0ceh,0cfh,0deh,0d4h	; b467  ................
+	defb 000h,000h,0e1h,0e2h,0e3h,0cch,0ddh,0e0h,000h,000h,0c7h,0c4h,0c5h,0c6h,0bbh,0bch	; b477  ................
+	defb 000h,0c2h,0c3h,0c8h,0c9h,0b2h,0b0h,0b1h,000h,0beh,0bfh,0c0h,0c1h,0b8h,0b9h,0bah	; b487  ................
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B497: ficha que p00:5BB9 lee con IX (entrada 7 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (8 bytes)
+;   0xb497..0xb49f  (8 bytes)
+DATA_ficha_B497:
+	defb 000h,000h,0dch,0d9h,0d8h,0d7h,0d6h,0d5h	; b497  ........
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B49F: ficha que p00:5BB9 lee con IX (entrada 8 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (8 bytes)
+;   0xb49f..0xb4a7  (8 bytes)
+DATA_ficha_B49F:
+	defb 000h,000h,0d2h,0d3h,0d1h,0cfh,0deh,0d4h	; b49f  ........
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B4A7: ficha que p00:5BB9 lee con IX (entrada 9 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (8 bytes)
+;   0xb4a7..0xb4af  (8 bytes)
+DATA_ficha_B4A7:
+	defb 0b5h,0b6h,0cah,0cbh,0dfh,0cch,0ddh,0e0h	; b4a7  ........
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B4AF: ficha que p00:5BB9 lee con IX (entrada 10 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (8 bytes)
+;   0xb4af..0xb4b7  (8 bytes)
+DATA_ficha_B4AF:
+	defb 0b3h,0b4h,0cdh,0c4h,0c5h,0c6h,0bbh,0bch	; b4af  ........
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B4B7: ficha que p00:5BB9 lee con IX (entrada 11 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (8 bytes)
+;   0xb4b7..0xb4bf  (8 bytes)
+DATA_ficha_B4B7:
+	defb 000h,0c2h,0c3h,0c8h,0c9h,0b2h,0b0h,0b1h	; b4b7  ........
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B4BF: ficha que p00:5BB9 lee con IX (entrada 12 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (8 bytes)
+;   0xb4bf..0xb4c7  (8 bytes)
+DATA_ficha_B4BF:
+	defb 000h,0beh,0bfh,0c0h,0c1h,0b8h,0b9h,0bah	; b4bf  ........
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B4C7: ficha que p00:5BB9 lee con IX (entrada 13 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (48 bytes)
+;   0xb4c7..0xb4f7  (48 bytes)
+DATA_ficha_B4C7:
+	defb 000h,08ah,08bh,08ch,08dh,084h,085h,086h,000h,08eh,08fh,094h,095h,07eh,07ch,07dh	; b4c7  .............~|}
+	defb 000h,000h,093h,090h,091h,092h,087h,088h,000h,000h,0adh,0aeh,0afh,098h,0a9h,0ach	; b4d7  ................
+	defb 000h,000h,09ch,09dh,09ah,09bh,0aah,0a0h,000h,083h,089h,0a7h,0a6h,0a3h,0a2h,0a1h	; b4e7  ................
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B4F7: ficha que p00:5BB9 lee con IX (entrada 14 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (48 bytes)
+;   0xb4f7..0xb527  (48 bytes)
+DATA_ficha_B4F7:
+	defb 000h,08ah,08bh,08ch,08dh,084h,085h,086h,000h,08eh,08fh,094h,095h,07eh,07ch,07dh	; b4f7  .............~|}
+	defb 07fh,080h,099h,090h,091h,092h,087h,088h,081h,082h,096h,097h,0abh,098h,0a9h,0ach	; b507  ................
+	defb 000h,000h,09eh,09fh,09ah,09bh,0aah,0a0h,000h,000h,0a8h,0a5h,0a4h,0a3h,0a2h,0a1h	; b517  ................
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B527: ficha que p00:5BB9 lee con IX (entrada 15 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (6 bytes)
+;   0xb527..0xb52d  (6 bytes)
+DATA_ficha_B527:
+	defb 000h,000h,000h,000h,04ah,000h	; b527
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B52D: ficha que p00:5BB9 lee con IX (entrada 20 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (6 bytes)
+;   0xb52d..0xb533  (6 bytes)
+DATA_ficha_B52D:
+	defb 000h,000h,000h,000h,000h,000h	; b52d
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B533: ficha que p00:5BB9 lee con IX (entrada 16 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (9 bytes)
+;   0xb533..0xb53c  (9 bytes)
+DATA_ficha_B533:
+	defb 000h,000h,000h,000h,0b0h,000h,000h,000h,000h	; b533  .........
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B53C: ficha que p00:5BB9 lee con IX (entrada 17 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (9 bytes)
+;   0xb53c..0xb545  (9 bytes)
+DATA_ficha_B53C:
+	defb 000h,04bh,000h,047h,0b1h,04fh,000h,04ch,000h	; b53c  .K.G.O.L.
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B545: ficha que p00:5BB9 lee con IX (entrada 18 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (9 bytes)
+;   0xb545..0xb54e  (9 bytes)
+DATA_ficha_B545:
+	defb 048h,0bbh,050h,0b5h,0b3h,0b6h,04dh,0b4h,04eh	; b545  H.P...M.N
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B54E: ficha que p00:5BB9 lee con IX (entrada 19 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (9 bytes)
+;   0xb54e..0xb557  (9 bytes)
+DATA_ficha_B54E:
+	defb 051h,0bbh,049h,0b7h,0b8h,0b9h,0bch,0bah,0bdh	; b54e  Q.I......
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B557: ficha que p00:5BB9 lee con IX (entrada 21 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (64 bytes)
+;   0xb557..0xb597  (64 bytes)
+DATA_ficha_B557:
+	defb 0e0h,0f4h,0f4h,0f4h,0f4h,0f4h,0f4h,0d2h,06dh,0eah,0ebh,0eeh,0eeh,0ddh,0dch,06bh	; b557  ........m......k
+	defb 000h,0e3h,0e4h,0e6h,0d8h,0d6h,0d5h,000h,000h,0e2h,0f8h,0f3h,0fah,0f5h,0d4h,000h	; b567  ................
+	defb 000h,0e2h,0f2h,0f6h,0f7h,0f9h,0d4h,000h,000h,0e1h,0efh,0e5h,0d7h,0f1h,0d3h,000h	; b577  ................
+	defb 000h,06ch,0fbh,0e7h,0d9h,0f0h,06ah,000h,000h,000h,069h,0e9h,0dbh,068h,000h,000h	; b587  .l....j...i..h..
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B597: ficha que p00:5BB9 lee con IX (entrada 22 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (64 bytes)
+;   0xb597..0xb5d7  (64 bytes)
+DATA_ficha_B597:
+	defb 0e0h,0f4h,0f4h,0f4h,0f4h,0f4h,0f4h,0d2h,06dh,0eah,0ebh,0eeh,0eeh,0ddh,0dch,06bh	; b597  ........m......k
+	defb 000h,0e3h,0e4h,0e6h,0d8h,0d6h,0d5h,000h,000h,0e2h,0f8h,0f3h,0fah,0f5h,0d4h,000h	; b5a7  ................
+	defb 000h,0e2h,0f2h,0ffh,0feh,0f9h,0d4h,000h,000h,0e1h,0efh,0fdh,0fch,0f1h,0d3h,000h	; b5b7  ................
+	defb 000h,06ch,0fbh,0e8h,0dah,0f0h,06ah,000h,000h,000h,069h,0e9h,0dbh,068h,000h,000h	; b5c7  .l....j...i..h..
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B5D7: ficha que p00:5BB9 lee con IX (entrada 23 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (64 bytes)
+;   0xb5d7..0xb617  (64 bytes)
+DATA_ficha_B5D7:
+	defb 000h,000h,061h,0b9h,09bh,060h,000h,000h,000h,064h,0cbh,0b7h,099h,0c0h,062h,000h	; b5d7  ..a..`...d....b.
+	defb 000h,0b1h,0bfh,0b5h,097h,0c1h,093h,000h,000h,0b2h,0c2h,0c6h,0c7h,0c9h,094h,000h	; b5e7  ................
+	defb 000h,0b2h,0c8h,0c3h,0cah,0c5h,094h,000h,000h,0b3h,0b4h,0b6h,098h,096h,095h,000h	; b5f7  ................
+	defb 065h,0bah,0bbh,0beh,0beh,09dh,09ch,063h,0b0h,0c4h,0c4h,0c4h,0c4h,0c4h,0c4h,092h	; b607  e......c........
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B617: ficha que p00:5BB9 lee con IX (entrada 24 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (64 bytes)
+;   0xb617..0xb657  (64 bytes)
+DATA_ficha_B617:
+	defb 000h,000h,061h,0b9h,09bh,060h,000h,000h,000h,064h,0cbh,0b8h,09ah,0c0h,062h,000h	; b617  ..a..`...d....b.
+	defb 000h,0b1h,0bfh,0cdh,0cch,0c1h,093h,000h,000h,0b2h,0c2h,0cfh,0ceh,0c9h,094h,000h	; b627  ................
+	defb 000h,0b2h,0c8h,0c3h,0cah,0c5h,094h,000h,000h,0b3h,0b4h,0b6h,098h,096h,095h,000h	; b637  ................
+	defb 065h,0bah,0bbh,0beh,0beh,09dh,09ch,063h,0b0h,0c4h,0c4h,0c4h,0c4h,0c4h,0c4h,092h	; b647  e......c........
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B657: ficha que p00:5BB9 lee con IX (entrada 4 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (8 bytes)
+;   0xb657..0xb65f  (8 bytes)
+DATA_ficha_B657:
+	defb 05dh,059h,079h,000h,052h,053h,07fh,000h	; b657  ]Yy.RS..
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B65F: ficha que p00:5BB9 lee con IX (entrada 5 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (8 bytes)
+;   0xb65f..0xb667  (8 bytes)
+DATA_ficha_B65F:
+	defb 05dh,059h,07ah,07bh,052h,053h,080h,081h	; b65f  ]Yz{RS..
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B667: ficha que p00:5BB9 lee con IX (entrada 25 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (130 bytes)
+;   0xb667..0xb6e9  (130 bytes)
+DATA_ficha_B667:
+	defb 000h,0a1h,000h,0a7h,0a8h,000h,000h,0a3h,000h,000h,000h,0a9h,000h,0aah,0abh,0ach	; b667  ................
+	defb 0adh,0aeh,000h,000h,000h,0afh,0b0h,0b1h,0b2h,0b3h,0b4h,0b5h,0b6h,000h,000h,0b7h	; b677  ................
+	defb 0b8h,0e2h,0e3h,0e4h,0e5h,0b9h,0bah,000h,0bbh,0e6h,0e7h,0e8h,0e9h,0bch,09dh,0bdh	; b687  ................
+	defb 0beh,0bfh,0c0h,0eah,0ebh,0ech,0edh,0eeh,09eh,09fh,0c1h,0c2h,0c3h,0efh,0f0h,0f1h	; b697  ................
+	defb 0f2h,0f3h,0c4h,0c5h,0f4h,0c6h,0c7h,0f5h,0f6h,0f7h,0f8h,0f9h,04ah,04bh,0c8h,0c9h	; b6a7  ............JK..
+	defb 000h,0fah,0fbh,0fch,0fdh,0feh,04ch,04dh,0cah,0cbh,000h,0cch,0cdh,0ffh,04eh,04fh	; b6b7  ......LM......NO
+	defb 09ch,0ceh,0cfh,000h,000h,0d0h,0d1h,0d2h,0d3h,0d4h,0d5h,0d6h,0d7h,000h,000h,000h	; b6c7  ................
+	defb 0d8h,0d9h,0dah,0dbh,0dch,0ddh,000h,000h,000h,0deh,000h,000h,0dfh,0e0h,000h,0e1h	; b6d7  ................
+	defb 000h,000h	; b6e7
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B6E9: ficha que p00:5BB9 lee con IX (entrada 27 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (1 bytes)
+;   0xb6e9..0xb6ea  (1 bytes)
+DATA_ficha_B6E9:
+	defb 0a2h	; b6e9
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B6EA: ficha que p00:5BB9 lee con IX (entrada 28 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (1 bytes)
+;   0xb6ea..0xb6eb  (1 bytes)
+DATA_ficha_B6EA:
+	defb 0a3h	; b6ea
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B6EB: ficha que p00:5BB9 lee con IX (entrada 32 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (1 bytes)
+;   0xb6eb..0xb6ec  (1 bytes)
+DATA_ficha_B6EB:
+	defb 0a0h	; b6eb
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B6EC: ficha que p00:5BB9 lee con IX (entrada 33 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (12 bytes)
+;   0xb6ec..0xb6f8  (12 bytes)
+DATA_ficha_B6EC:
+	defb 0a1h,0a2h,0a3h,0a0h,0a1h,0a2h,0a3h,0a0h,0a1h,0a2h,0a3h,0a0h	; b6ec  ............
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B6F8: ficha que p00:5BB9 lee con IX (entrada 34 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (1 bytes)
+;   0xb6f8..0xb6f9  (1 bytes)
+DATA_ficha_B6F8:
+	defb 0a4h	; b6f8
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B6F9: ficha que p00:5BB9 lee con IX (entrada 35 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (1 bytes)
+;   0xb6f9..0xb6fa  (1 bytes)
+DATA_ficha_B6F9:
+	defb 0a5h	; b6f9
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B6FA: ficha que p00:5BB9 lee con IX (entrada 36 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (1 bytes)
+;   0xb6fa..0xb6fb  (1 bytes)
+DATA_ficha_B6FA:
+	defb 0a6h	; b6fa
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B6FB: ficha que p00:5BB9 lee con IX (entrada 26 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (12 bytes)
+;   0xb6fb..0xb707  (12 bytes)
+DATA_ficha_B6FB:
+	defb 0a7h,0a4h,0a5h,0a6h,0a7h,0a4h,0a5h,0a6h,0a7h,0a4h,0a5h,0a6h	; b6fb  ............
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B707: ficha que p00:5BB9 lee con IX (entrada 29 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (8 bytes)
+;   0xb707..0xb70f  (8 bytes)
+DATA_ficha_B707:
+	defb 0a0h,0a1h,0a5h,0a4h,0a2h,0a3h,0a7h,0a6h	; b707  ........
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B70F: ficha que p00:5BB9 lee con IX (entrada 30 de la tabla
+;   0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de
+;   recorrerlo; lo leen p00:5BB9 (16 bytes)
+;   0xb70f..0xb71f  (16 bytes)
+DATA_ficha_B70F:
+	defb 0a8h,0a9h,0adh,0ach,0a8h,0a9h,0adh,0ach,0a8h,0a9h,0adh,0ach,0a8h,0a9h,0adh,0ach	; b70f  ................
+
+; ----------------------------------------------------------------------
+; DATOS sin identificar  0xb71f..0xb72f  (16 bytes)
+DATA_B71F:
+	defb 000h,044h,045h,000h,000h,044h,045h,000h,000h,044h,045h,000h,000h,044h,045h,000h	; b71f  .DE..DE..DE..DE.
+
+; ----------------------------------------------------------------------
+; DATOS tabla_B72F: 25 punteros (p00:5F03: 0xB72F + 2 x IX+1C); lo leen
+;   p00:5F09 (50 bytes)
+;   0xb72f..0xb761  (50 bytes)
+DATA_tabla_B72F:
+	defw 0b761h,0b765h,0b769h,0b76dh,0b771h,0b775h,0b779h,0b77dh	; b72f
+	defw 0b781h,0b785h,0b789h,0b78dh,0b791h,0b795h,0b799h,0b79dh	; b73f
+	defw 0b7a1h,0b7a5h,0b7a9h,0b7adh,0b7b1h,0b7b5h,0b7b9h,0b7bdh	; b74f
+	defw 0b7c1h	; b75f  -> DATA_resto_B7C1
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B761: ficha que p00:5F0C lee con BC = 0x0202 (entrada 0 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb761..0xb765  (4 bytes)
+DATA_ficha_B761:
+	defb 0a0h,0a1h,0a2h,0a3h	; b761
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B765: ficha que p00:5F0C lee con BC = 0x0202 (entrada 1 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb765..0xb769  (4 bytes)
+DATA_ficha_B765:
+	defb 0a4h,0a5h,0a6h,0a7h	; b765
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B769: ficha que p00:5F0C lee con BC = 0x0202 (entrada 2 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb769..0xb76d  (4 bytes)
+DATA_ficha_B769:
+	defb 0a8h,0aeh,0a9h,0afh	; b769
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B76D: ficha que p00:5F0C lee con BC = 0x0202 (entrada 3 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb76d..0xb771  (4 bytes)
+DATA_ficha_B76D:
+	defb 0abh,0aah,0adh,0ach	; b76d
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B771: ficha que p00:5F0C lee con BC = 0x0202 (entrada 4 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb771..0xb775  (4 bytes)
+DATA_ficha_B771:
+	defb 0d2h,0d3h,0d8h,0d9h	; b771
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B775: ficha que p00:5F0C lee con BC = 0x0202 (entrada 5 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb775..0xb779  (4 bytes)
+DATA_ficha_B775:
+	defb 0d4h,0d7h,0dah,0ddh	; b775
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B779: ficha que p00:5F0C lee con BC = 0x0202 (entrada 6 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb779..0xb77d  (4 bytes)
+DATA_ficha_B779:
+	defb 0d6h,0d5h,0dch,0dbh	; b779
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B77D: ficha que p00:5F0C lee con BC = 0x0202 (entrada 7 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb77d..0xb781  (4 bytes)
+DATA_ficha_B77D:
+	defb 0eah,0ebh,0e4h,0e5h	; b77d
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B781: ficha que p00:5F0C lee con BC = 0x0202 (entrada 8 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb781..0xb785  (4 bytes)
+DATA_ficha_B781:
+	defb 0ech,0efh,0e6h,0e9h	; b781
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B785: ficha que p00:5F0C lee con BC = 0x0202 (entrada 9 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb785..0xb789  (4 bytes)
+DATA_ficha_B785:
+	defb 0eeh,0edh,0e8h,0e7h	; b785
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B789: ficha que p00:5F0C lee con BC = 0x0202 (entrada 10 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb789..0xb78d  (4 bytes)
+DATA_ficha_B789:
+	defb 0d2h,0d3h,0deh,0dfh	; b789
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B78D: ficha que p00:5F0C lee con BC = 0x0202 (entrada 11 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb78d..0xb791  (4 bytes)
+DATA_ficha_B78D:
+	defb 0d4h,0d7h,0e0h,0e3h	; b78d
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B791: ficha que p00:5F0C lee con BC = 0x0202 (entrada 12 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb791..0xb795  (4 bytes)
+DATA_ficha_B791:
+	defb 0d6h,0d5h,0e2h,0e1h	; b791
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B795: ficha que p00:5F0C lee con BC = 0x0202 (entrada 13 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb795..0xb799  (4 bytes)
+DATA_ficha_B795:
+	defb 0f0h,0f1h,0e4h,0e5h	; b795
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B799: ficha que p00:5F0C lee con BC = 0x0202 (entrada 14 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb799..0xb79d  (4 bytes)
+DATA_ficha_B799:
+	defb 0f2h,0f5h,0e6h,0e9h	; b799
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B79D: ficha que p00:5F0C lee con BC = 0x0202 (entrada 15 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb79d..0xb7a1  (4 bytes)
+DATA_ficha_B79D:
+	defb 0f4h,0f3h,0e8h,0e7h	; b79d
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B7A1: ficha que p00:5F0C lee con BC = 0x0202 (entrada 16 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb7a1..0xb7a5  (4 bytes)
+DATA_ficha_B7A1:
+	defb 068h,069h,06ah,06bh	; b7a1
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B7A5: ficha que p00:5F0C lee con BC = 0x0202 (entrada 17 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb7a5..0xb7a9  (4 bytes)
+DATA_ficha_B7A5:
+	defb 06ch,06dh,06eh,06fh	; b7a5
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B7A9: ficha que p00:5F0C lee con BC = 0x0202 (entrada 18 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb7a9..0xb7ad  (4 bytes)
+DATA_ficha_B7A9:
+	defb 0fah,0fbh,0fch,0fdh	; b7a9
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B7AD: ficha que p00:5F0C lee con BC = 0x0202 (entrada 19 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb7ad..0xb7b1  (4 bytes)
+DATA_ficha_B7AD:
+	defb 017h,018h,019h,01ah	; b7ad
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B7B1: ficha que p00:5F0C lee con BC = 0x0202 (entrada 20 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb7b1..0xb7b5  (4 bytes)
+DATA_ficha_B7B1:
+	defb 070h,071h,072h,073h	; b7b1
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B7B5: ficha que p00:5F0C lee con BC = 0x0202 (entrada 21 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb7b5..0xb7b9  (4 bytes)
+DATA_ficha_B7B5:
+	defb 050h,051h,052h,053h	; b7b5
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B7B9: ficha que p00:5F0C lee con BC = 0x0202 (entrada 22 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb7b9..0xb7bd  (4 bytes)
+DATA_ficha_B7B9:
+	defb 04ch,04dh,04eh,04fh	; b7b9
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B7BD: ficha que p00:5F0C lee con BC = 0x0202 (entrada 23 de la
+;   tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no
+;   sale de recorrerlo; lo leen p00:5F0C (4 bytes)
+;   0xb7bd..0xb7c1  (4 bytes)
+DATA_ficha_B7BD:
+	defb 048h,049h,04ah,04bh	; b7bd
+
+; ----------------------------------------------------------------------
+; DATOS resto_B7C1: lo apuntan con el banco puesto p00:5F61 (0xB7C3); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p00:5F61 (4 bytes)
+;   0xb7c1..0xb7c5  (4 bytes)
+DATA_resto_B7C1:
+	defb 044h,045h,046h,047h	; b7c1
+
+; ----------------------------------------------------------------------
+; DATOS tabla_B7C3: 9 punteros, uno por fase (p00:4583: 0xB7C3 + 2 x fase); lo
+;   leen p00:4583 (18 bytes)
+;   0xb7c5..0xb7d7  (18 bytes)
+DATA_tabla_B7C3:
+	defw 0b7d7h,0b800h,0b854h,0b856h,0b8aah,0b8ach,0b96eh,0b9b8h	; b7c5
+	defw 0b9f9h	; b7d5  -> DATA_resto_B9F9
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B7D7: fichas de 3 bytes [posicion lo hi][dato] que p00:458E lee
+;   una a una con el contador 0xE8E7 y compara con el scroll 0xE243 (entrada 1
+;   de la tabla 0xB7C3); el tamano es hasta lo que apunta la entrada
+;   siguiente, no sale de recorrerlo; lo leen p00:458E (41 bytes)
+;   0xb7d7..0xb800  (41 bytes)
+DATA_ficha_B7D7:
+	defb 09ah,000h,012h	; b7d7
+	defb 0a6h,000h,052h	; b7da
+	defb 0aah,000h,024h	; b7dd
+	defb 0aeh,000h,052h	; b7e0
+	defb 0c4h,000h,052h	; b7e3
+	defb 0c6h,000h,064h	; b7e6
+	defb 0ceh,000h,0cch	; b7e9
+	defb 0eah,000h,062h	; b7ec
+	defb 0ech,000h,062h	; b7ef
+	defb 02eh,001h,064h	; b7f2
+	defb 032h,001h,066h	; b7f5
+	defb 042h,001h,012h	; b7f8
+	defb 044h,001h,052h	; b7fb
+	defb 0ffh,0ffh	; b7fe
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B800: fichas de 3 bytes [posicion lo hi][dato] que p00:458E lee
+;   una a una con el contador 0xE8E7 y compara con el scroll 0xE243 (entrada 2
+;   de la tabla 0xB7C3); el tamano es hasta lo que apunta la entrada
+;   siguiente, no sale de recorrerlo; lo leen p00:458E (84 bytes)
+;   0xb800..0xb854  (84 bytes)
+DATA_ficha_B800:
+	defb 054h,000h,022h	; b800
+	defb 05ch,000h,012h	; b803
+	defb 068h,000h,022h	; b806
+	defb 086h,000h,047h	; b809
+	defb 09eh,000h,062h	; b80c
+	defb 0aah,000h,06ch	; b80f
+	defb 0bbh,000h,044h	; b812
+	defb 0cbh,000h,04eh	; b815
+	defb 0d1h,000h,064h	; b818
+	defb 0f2h,000h,062h	; b81b
+	defb 0f4h,000h,052h	; b81e
+	defb 007h,001h,0ceh	; b821
+	defb 00ch,001h,052h	; b824
+	defb 01ah,001h,026h	; b827
+	defb 02dh,001h,04eh	; b82a
+	defb 03ah,001h,062h	; b82d
+	defb 046h,001h,062h	; b830
+	defb 04eh,001h,052h	; b833
+	defb 064h,001h,02ah	; b836
+	defb 068h,001h,06ah	; b839
+	defb 077h,001h,048h	; b83c
+	defb 092h,001h,047h	; b83f
+	defb 096h,001h,02fh	; b842
+	defb 0a6h,001h,00ch	; b845
+	defb 0b7h,001h,003h	; b848
+	defb 0b8h,001h,06ah	; b84b
+	defb 0c4h,001h,062h	; b84e
+	defb 0c8h,001h,064h	; b851
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B854: fichas de 3 bytes [posicion lo hi][dato] que p00:458E lee
+;   una a una con el contador 0xE8E7 y compara con el scroll 0xE243 (entrada 3
+;   de la tabla 0xB7C3); el tamano es hasta lo que apunta la entrada
+;   siguiente, no sale de recorrerlo; lo leen p00:458E (2 bytes)
+;   0xb854..0xb856  (2 bytes)
+DATA_ficha_B854:
+	defb 0ffh,0ffh	; b854
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B856: fichas de 3 bytes [posicion lo hi][dato] que p00:458E lee
+;   una a una con el contador 0xE8E7 y compara con el scroll 0xE243 (entrada 4
+;   de la tabla 0xB7C3); el tamano es hasta lo que apunta la entrada
+;   siguiente, no sale de recorrerlo; lo leen p00:458E (84 bytes)
+;   0xb856..0xb8aa  (84 bytes)
+DATA_ficha_B856:
+	defb 048h,000h,021h	; b856
+	defb 056h,000h,013h	; b859
+	defb 05ah,000h,053h	; b85c
+	defb 074h,000h,029h	; b85f
+	defb 07ah,000h,069h	; b862
+	defb 0c2h,000h,061h	; b865
+	defb 0cah,000h,00eh	; b868
+	defb 0dah,000h,061h	; b86b
+	defb 0dch,000h,053h	; b86e
+	defb 0e8h,000h,053h	; b871
+	defb 0fah,000h,061h	; b874
+	defb 0fch,000h,028h	; b877
+	defb 00ch,001h,061h	; b87a
+	defb 00eh,001h,013h	; b87d
+	defb 022h,001h,0e8h	; b880
+	defb 038h,001h,021h	; b883
+	defb 03ch,001h,053h	; b886
+	defb 040h,001h,061h	; b889
+	defb 042h,001h,068h	; b88c
+	defb 04ah,001h,053h	; b88f
+	defb 050h,001h,061h	; b892
+	defb 05ah,001h,061h	; b895
+	defb 05ch,001h,02ch	; b898
+	defb 064h,001h,053h	; b89b
+	defb 068h,001h,021h	; b89e
+	defb 070h,001h,061h	; b8a1
+	defb 072h,001h,013h	; b8a4
+	defb 074h,001h,053h	; b8a7
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B8AA: fichas de 3 bytes [posicion lo hi][dato] que p00:458E lee
+;   una a una con el contador 0xE8E7 y compara con el scroll 0xE243 (entrada 5
+;   de la tabla 0xB7C3); el tamano es hasta lo que apunta la entrada
+;   siguiente, no sale de recorrerlo; lo leen p00:458E (2 bytes)
+;   0xb8aa..0xb8ac  (2 bytes)
+DATA_ficha_B8AA:
+	defb 0ffh,0ffh	; b8aa
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B8AC: fichas de 3 bytes [posicion lo hi][dato] que p00:458E lee
+;   una a una con el contador 0xE8E7 y compara con el scroll 0xE243 (entrada 6
+;   de la tabla 0xB7C3); el tamano es hasta lo que apunta la entrada
+;   siguiente, no sale de recorrerlo; lo leen p00:458E (194 bytes)
+;   0xb8ac..0xb96e  (194 bytes)
+DATA_ficha_B8AC:
+	defb 049h,000h,046h	; b8ac
+	defb 052h,000h,0e4h	; b8af
+	defb 054h,000h,00eh	; b8b2
+	defb 058h,000h,04eh	; b8b5
+	defb 059h,000h,024h	; b8b8
+	defb 05ah,000h,00eh	; b8bb
+	defb 068h,000h,052h	; b8be
+	defb 06ah,000h,022h	; b8c1
+	defb 06ch,000h,052h	; b8c4
+	defb 070h,000h,062h	; b8c7
+	defb 074h,000h,062h	; b8ca
+	defb 07ch,000h,022h	; b8cd
+	defb 08ah,000h,050h	; b8d0
+	defb 08ch,000h,050h	; b8d3
+	defb 096h,000h,050h	; b8d6
+	defb 098h,000h,064h	; b8d9
+	defb 09ah,000h,064h	; b8dc
+	defb 0aah,000h,050h	; b8df
+	defb 0ach,000h,0d0h	; b8e2
+	defb 0beh,000h,024h	; b8e5
+	defb 0c2h,000h,026h	; b8e8
+	defb 0c2h,000h,04eh	; b8eb
+	defb 0cah,000h,04eh	; b8ee
+	defb 0d0h,000h,026h	; b8f1
+	defb 0d2h,000h,066h	; b8f4
+	defb 0d8h,000h,04eh	; b8f7
+	defb 0dah,000h,00eh	; b8fa
+	defb 0e0h,000h,052h	; b8fd
+	defb 0e4h,000h,088h	; b900
+	defb 0ech,000h,092h	; b903
+	defb 0ech,000h,022h	; b906
+	defb 0eeh,000h,0a2h	; b909
+	defb 0f0h,000h,012h	; b90c
+	defb 00ah,001h,062h	; b90f
+	defb 00ch,001h,062h	; b912
+	defb 018h,001h,012h	; b915
+	defb 01ch,001h,0d2h	; b918
+	defb 024h,001h,010h	; b91b
+	defb 026h,001h,028h	; b91e
+	defb 02ch,001h,048h	; b921
+	defb 02eh,001h,0e4h	; b924
+	defb 036h,001h,02ah	; b927
+	defb 03ch,001h,064h	; b92a
+	defb 03ch,001h,046h	; b92d
+	defb 042h,001h,010h	; b930
+	defb 04ah,001h,024h	; b933
+	defb 04ch,001h,064h	; b936
+	defb 04eh,001h,0d2h	; b939
+	defb 054h,001h,050h	; b93c
+	defb 056h,001h,010h	; b93f
+	defb 066h,001h,04eh	; b942
+	defb 06eh,001h,04eh	; b945
+	defb 074h,001h,04eh	; b948
+	defb 076h,001h,04eh	; b94b
+	defb 07ch,001h,04eh	; b94e
+	defb 086h,001h,026h	; b951
+	defb 08eh,001h,04eh	; b954
+	defb 096h,001h,066h	; b957
+	defb 0a1h,001h,012h	; b95a
+	defb 0a2h,001h,0ach	; b95d
+	defb 0a2h,001h,088h	; b960
+	defb 0a4h,001h,022h	; b963
+	defb 0a6h,001h,092h	; b966
+	defb 0aah,001h,024h	; b969
+	defb 0ffh,0ffh	; b96c
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B96E: fichas de 3 bytes [posicion lo hi][dato] que p00:458E lee
+;   una a una con el contador 0xE8E7 y compara con el scroll 0xE243 (entrada 7
+;   de la tabla 0xB7C3); el tamano es hasta lo que apunta la entrada
+;   siguiente, no sale de recorrerlo; lo leen p00:458E (74 bytes)
+;   0xb96e..0xb9b8  (74 bytes)
+DATA_ficha_B96E:
+	defb 02ah,000h,052h	; b96e
+	defb 02ah,000h,061h	; b971
+	defb 02ch,000h,061h	; b974
+	defb 02ch,000h,052h	; b977
+	defb 02eh,000h,052h	; b97a
+	defb 02eh,000h,069h	; b97d
+	defb 030h,000h,069h	; b980
+	defb 038h,000h,04dh	; b983
+	defb 038h,000h,070h	; b986
+	defb 03ah,000h,070h	; b989
+	defb 048h,000h,08dh	; b98c
+	defb 082h,000h,069h	; b98f
+	defb 084h,000h,06ah	; b992
+	defb 086h,000h,06ah	; b995
+	defb 088h,000h,06ch	; b998
+	defb 08ah,000h,06ch	; b99b
+	defb 0c6h,000h,049h	; b99e
+	defb 0c8h,000h,043h	; b9a1
+	defb 0c8h,000h,066h	; b9a4
+	defb 0cah,000h,066h	; b9a7
+	defb 018h,001h,066h	; b9aa
+	defb 01ah,001h,065h	; b9ad
+	defb 01ch,001h,053h	; b9b0
+	defb 01eh,001h,053h	; b9b3
+	defb 0ffh,0ffh	; b9b6
+
+; ----------------------------------------------------------------------
+; DATOS ficha_B9B8: fichas de 3 bytes [posicion lo hi][dato] que p00:458E lee
+;   una a una con el contador 0xE8E7 y compara con el scroll 0xE243 (entrada 8
+;   de la tabla 0xB7C3); el tamano es hasta lo que apunta la entrada
+;   siguiente, no sale de recorrerlo; lo leen p00:458E (65 bytes)
+;   0xb9b8..0xb9f9  (65 bytes)
+DATA_ficha_B9B8:
+	defb 02ah,000h,06fh	; b9b8
+	defb 02ah,000h,051h	; b9bb
+	defb 02ah,000h,074h	; b9be
+	defb 02ch,000h,074h	; b9c1
+	defb 02eh,000h,074h	; b9c4
+	defb 030h,000h,074h	; b9c7
+	defb 032h,000h,073h	; b9ca
+	defb 048h,000h,06eh	; b9cd
+	defb 04ah,000h,06eh	; b9d0
+	defb 064h,000h,06dh	; b9d3
+	defb 066h,000h,06dh	; b9d6
+	defb 068h,000h,06dh	; b9d9
+	defb 078h,000h,04ah	; b9dc
+	defb 07eh,000h,050h	; b9df
+	defb 0a7h,000h,074h	; b9e2
+	defb 0a9h,000h,074h	; b9e5
+	defb 024h,001h,04eh	; b9e8
+	defb 024h,001h,06ch	; b9eb
+	defb 024h,001h,065h	; b9ee
+	defb 026h,001h,04fh	; b9f1
+	defb 026h,001h,06bh	; b9f4
+	defb 0ffh,0ffh	; b9f7
+
+; ----------------------------------------------------------------------
+; DATOS resto_B9F9: lo apuntan con el banco puesto p01:6354 (0xBA4D); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:6354 (86 bytes)
+;   0xb9f9..0xba4f  (86 bytes)
+DATA_resto_B9F9:
+	defb 028h,000h,049h,02ah,000h,049h,02ch,000h,049h,02eh,000h,061h,030h,000h,062h,030h	; b9f9  (.I*.I,.I..a0.b0
+	defb 000h,048h,034h,000h,046h,034h,000h,063h,036h,000h,046h,036h,000h,063h,048h,000h	; ba09  .H4.F4.c6.F6.cH.
+	defb 045h,04ah,000h,045h,04ch,000h,044h,04eh,000h,044h,070h,000h,046h,070h,000h,070h	; ba19  EJ.EL.DN.Dp.Fp.p
+	defb 0ech,000h,046h,0ech,000h,069h,0eeh,000h,046h,0eeh,000h,06ah,0f0h,000h,045h,0f0h	; ba29  ..F..i..F..j..E.
+	defb 000h,069h,0f2h,000h,045h,0f2h,000h,068h,0bch,001h,049h,0beh,001h,049h,0c0h,001h	; ba39  .i..E..h..I..I..
+	defb 049h,0c2h,001h,049h,0ffh,0ffh	; ba49
+
+; ----------------------------------------------------------------------
+; DATOS tabla_BA4D: 9 punteros, uno por fase (p01:6354: 0xBA4D + 2 x fase); lo
+;   leen p01:6357 (18 bytes)
+;   0xba4f..0xba61  (18 bytes)
+DATA_tabla_BA4D:
+	defw 0ba61h,0ba72h,0ba98h,0bb86h,0bac7h,0bb2ch,0bb86h,0bb86h	; ba4f
+	defw 0bb86h	; ba5f  -> DATA_resto_BB86
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BA61: fichas de 3 bytes que p01:6364 lee con 0xE350 x 3 (entrada
+;   1 de la tabla 0xBA4D); el tamano es hasta lo que apunta la entrada
+;   siguiente, no sale de recorrerlo; lo leen p01:6364 (17 bytes)
+;   0xba61..0xba72  (17 bytes)
+DATA_ficha_BA61:
+	defb 0b0h,080h,021h	; ba61
+	defb 0bch,008h,001h	; ba64
+	defb 0d8h,088h,021h	; ba67
+	defb 0f0h,008h,001h	; ba6a
+	defb 028h,009h,001h	; ba6d
+	defb 0ffh,0ffh	; ba70
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BA72: fichas de 3 bytes que p01:6364 lee con 0xE350 x 3 (entrada
+;   2 de la tabla 0xBA4D); el tamano es hasta lo que apunta la entrada
+;   siguiente, no sale de recorrerlo; lo leen p01:6364 (38 bytes)
+;   0xba72..0xba98  (38 bytes)
+DATA_ficha_BA72:
+	defb 068h,080h,021h	; ba72
+	defb 074h,008h,001h	; ba75
+	defb 074h,080h,021h	; ba78
+	defb 0a0h,008h,001h	; ba7b
+	defb 0b4h,060h,021h	; ba7e
+	defb 0c4h,080h,021h	; ba81
+	defb 0d0h,080h,021h	; ba84
+	defb 0e4h,080h,021h	; ba87
+	defb 00ch,009h,001h	; ba8a
+	defb 030h,009h,001h	; ba8d
+	defb 038h,081h,021h	; ba90
+	defb 0c6h,089h,021h	; ba93
+	defb 0ffh,0ffh	; ba96
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BA98: fichas de 3 bytes que p01:6364 lee con 0xE350 x 3 (entrada
+;   3 de la tabla 0xBA4D); el tamano es hasta lo que apunta la entrada
+;   siguiente, no sale de recorrerlo; lo leen p01:6364 (47 bytes)
+;   0xba98..0xbac7  (47 bytes)
+DATA_ficha_BA98:
+	defb 088h,010h,003h	; ba98
+	defb 094h,098h,023h	; ba9b
+	defb 0ach,098h,023h	; ba9e
+	defb 0b0h,010h,003h	; baa1
+	defb 0c4h,048h,023h	; baa4
+	defb 0d4h,060h,003h	; baa7
+	defb 0e8h,020h,003h	; baaa
+	defb 0e8h,090h,023h	; baad
+	defb 0f0h,048h,023h	; bab0
+	defb 0f0h,060h,003h	; bab3
+	defb 044h,061h,003h	; bab6
+	defb 054h,021h,003h	; bab9
+	defb 054h,089h,023h	; babc
+	defb 064h,049h,023h	; babf
+	defb 068h,061h,003h	; bac2
+	defb 0ffh,0ffh	; bac5
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BAC7: fichas de 3 bytes que p01:6364 lee con 0xE350 x 3 (entrada
+;   5 de la tabla 0xBA4D); el tamano es hasta lo que apunta la entrada
+;   siguiente, no sale de recorrerlo; lo leen p01:6364 (101 bytes)
+;   0xbac7..0xbb2c  (101 bytes)
+DATA_ficha_BAC7:
+	defb 075h,098h,029h	; bac7
+	defb 078h,060h,065h	; baca
+	defb 07ch,010h,009h	; bacd
+	defb 088h,060h,065h	; bad0
+	defb 091h,098h,029h	; bad3
+	defb 098h,060h,065h	; bad6
+	defb 099h,010h,009h	; bad9
+	defb 0a8h,060h,025h	; badc
+	defb 0abh,010h,009h	; badf
+	defb 0b0h,010h,045h	; bae2
+	defb 0b4h,098h,029h	; bae5
+	defb 0b8h,060h,025h	; bae8
+	defb 0c5h,010h,009h	; baeb
+	defb 0c8h,010h,005h	; baee
+	defb 0c8h,098h,029h	; baf1
+	defb 0d1h,098h,029h	; baf4
+	defb 015h,011h,009h	; baf7
+	defb 01ch,099h,029h	; bafa
+	defb 021h,011h,009h	; bafd
+	defb 038h,011h,009h	; bb00
+	defb 041h,099h,029h	; bb03
+	defb 048h,061h,025h	; bb06
+	defb 049h,011h,009h	; bb09
+	defb 050h,011h,045h	; bb0c
+	defb 058h,061h,025h	; bb0f
+	defb 05ch,011h,009h	; bb12
+	defb 060h,011h,045h	; bb15
+	defb 064h,099h,029h	; bb18
+	defb 06bh,011h,009h	; bb1b
+	defb 080h,011h,045h	; bb1e
+	defb 088h,061h,065h	; bb21
+	defb 090h,011h,005h	; bb24
+	defb 098h,061h,025h	; bb27
+	defb 0ffh,0ffh	; bb2a
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BB2C: fichas de 3 bytes que p01:6364 lee con 0xE350 x 3 (entrada
+;   6 de la tabla 0xBA4D); el tamano es hasta lo que apunta la entrada
+;   siguiente, no sale de recorrerlo; lo leen p01:6364 (90 bytes)
+;   0xbb2c..0xbb86  (90 bytes)
+DATA_ficha_BB2C:
+	defb 074h,088h,021h	; bb2c
+	defb 084h,040h,06ch	; bb2f
+	defb 088h,020h,001h	; bb32
+	defb 090h,060h,04ch	; bb35
+	defb 09ch,088h,021h	; bb38
+	defb 0aah,020h,081h	; bb3b
+	defb 0bch,088h,0a1h	; bb3e
+	defb 00ch,089h,021h	; bb41
+	defb 010h,011h,00bh	; bb44
+	defb 014h,011h,00bh	; bb47
+	defb 018h,011h,001h	; bb4a
+	defb 028h,069h,06ch	; bb4d
+	defb 030h,029h,06ch	; bb50
+	defb 038h,069h,00ch	; bb53
+	defb 044h,021h,00bh	; bb56
+	defb 048h,089h,021h	; bb59
+	defb 050h,021h,00bh	; bb5c
+	defb 054h,021h,00bh	; bb5f
+	defb 058h,021h,00bh	; bb62
+	defb 05ch,021h,00bh	; bb65
+	defb 060h,059h,06ch	; bb68
+	defb 068h,039h,00ch	; bb6b
+	defb 070h,059h,04ch	; bb6e
+	defb 078h,039h,00ch	; bb71
+	defb 080h,039h,06ch	; bb74
+	defb 088h,059h,06ch	; bb77
+	defb 090h,059h,04ch	; bb7a
+	defb 098h,059h,04ch	; bb7d
+	defb 09ch,031h,00bh	; bb80
+	defb 0d6h,031h,00ah	; bb83
+
+; ----------------------------------------------------------------------
+; DATOS resto_BB86: lo apuntan con el banco puesto p01:6B30 (0xBB86); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:6B30 (2 bytes)
+;   0xbb86..0xbb88  (2 bytes)
+DATA_resto_BB86:
+	defb 0ffh,0ffh	; bb86
+
+; ----------------------------------------------------------------------
+; DATOS tabla_BB86: 9 punteros, uno por fase (p01:6B30 -> 6B72: 0xBB86 + 2 x
+;   fase); lo leen p01:6B75 (18 bytes)
+;   0xbb88..0xbb9a  (18 bytes)
+DATA_tabla_BB86:
+	defw 0bb9ah,0bba6h,0bbb6h,0bbc4h,0bbd2h,0bbe0h,0bbf0h,0bbf0h	; bb88
+	defw 0bbf0h	; bb98
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BB9A: un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 /
+;   32) & 31) (entrada 1 de la tabla 0xBB86); el tamano es hasta lo que apunta
+;   la entrada siguiente, no sale de recorrerlo; lo leen p01:6B8A (12 bytes)
+;   0xbb9a..0xbba6  (12 bytes)
+DATA_ficha_BB9A:
+	defb 000h,000h,000h,000h,020h,020h,010h,020h,020h,012h,000h,000h	; bb9a  ....  .  ...
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BBA6: un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 /
+;   32) & 31) (entrada 2 de la tabla 0xBB86); el tamano es hasta lo que apunta
+;   la entrada siguiente, no sale de recorrerlo; lo leen p01:6B8A (16 bytes)
+;   0xbba6..0xbbb6  (16 bytes)
+DATA_ficha_BBA6:
 	defb 000h,000h,000h,012h,000h,040h,040h,040h,040h,040h,012h,000h,040h,040h,000h,000h	; bba6  .....@@@@@..@@..
-	defb 000h,000h,002h,012h,021h,012h,021h,021h,000h,012h,002h,021h,000h,000h,000h,000h	; bbb6  ....!.!!...!....
-	defb 000h,021h,001h,010h,010h,001h,021h,010h,000h,000h,000h,000h,000h,000h,060h,060h	; bbc6  .!....!.......``
-	defb 060h,060h,060h,060h,060h,060h,060h,060h,060h,000h,070h,070h,070h,000h,002h,010h	; bbd6  `````````.ppp...
-	defb 010h,001h,020h,000h,002h,001h,010h,001h,000h,000h,000h,000h,000h,000h,000h,000h	; bbe6  .. .............
-	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,012h,0bch,014h,0bch,03eh,0bch	; bbf6  ..............>.
-	defb 07ch,0bch,0deh,0bch,018h,0bdh,012h,0bch,012h,0bch,012h,0bch,0ffh,0ffh,0d0h,000h	; bc06  |...............
-	defb 009h,050h,0d6h,000h,009h,060h,0eah,000h,009h,040h,0eeh,000h,009h,090h,0fah,000h	; bc16  .P...`...@......
-	defb 009h,020h,004h,001h,009h,040h,01ah,001h,009h,090h,024h,001h,009h,050h,036h,001h	; bc26  . ...@....$..P6.
-	defb 009h,050h,03ah,001h,009h,050h,0ffh,0ffh,04fh,000h,056h,058h,057h,000h,016h,068h	; bc36  .P:..P..O.VXW..h
-	defb 05fh,000h,016h,058h,067h,000h,056h,068h,06fh,000h,056h,058h,077h,004h,016h,068h	; bc46  _..Xg.Vho.VXw..h
-	defb 07fh,004h,056h,068h,09fh,004h,016h,058h,014h,001h,056h,058h,01ah,001h,0d6h,068h	; bc56  ..Vh...X..VX...h
-	defb 01fh,001h,056h,058h,027h,005h,056h,068h,02fh,005h,056h,058h,037h,005h,056h,058h	; bc66  ..VX'.Vh/.VX7.VX
-	defb 03fh,005h,056h,068h,0ffh,0ffh,089h,000h,00bh,010h,092h,000h,04bh,048h,09dh,000h	; bc76  ?.Vh........KH..
-	defb 00bh,090h,0a4h,000h,04dh,090h,0ach,004h,00dh,050h,0b6h,004h,00dh,090h,0bbh,000h	; bc86  ....M....P......
-	defb 00dh,010h,0c3h,000h,04bh,048h,0d0h,000h,00ch,068h,0d8h,000h,04bh,010h,0deh,000h	; bc96  ....KH...h..K...
-	defb 00ch,048h,0e4h,000h,04ch,048h,0efh,000h,00bh,018h,0ebh,000h,04ch,090h,0edh,000h	; bca6  .H..LH......L...
-	defb 04bh,010h,027h,001h,04dh,010h,02fh,001h,04ch,090h,03ch,001h,00dh,050h,03eh,001h	; bcb6  K.'.M./.L.<..P>.
-	defb 04bh,040h,046h,001h,04dh,010h,047h,001h,04bh,050h,04ah,001h,04ch,090h,057h,001h	; bcc6  K@F.M.G.KPJ.L.W.
-	defb 00bh,010h,05bh,001h,04dh,080h,0ffh,0ffh,06ch,000h,057h,090h,074h,004h,057h,010h	; bcd6  ..[.M...l.W.t.W.
-	defb 086h,000h,017h,090h,096h,000h,017h,090h,09eh,004h,057h,010h,0aeh,004h,057h,010h	; bce6  ..........W...W.
-	defb 0b6h,000h,017h,090h,0cch,000h,057h,090h,0d0h,000h,017h,090h,01ch,005h,0d7h,010h	; bcf6  ......W.........
-	defb 01eh,001h,017h,090h,056h,001h,017h,090h,066h,001h,057h,090h,07eh,005h,017h,010h	; bd06  ....V...f.W.~...
-	defb 0ffh,0ffh,0ffh,0ffh,02ch,0bdh,038h,0bdh,048h,0bdh,056h,0bdh,063h,0bdh,071h,0bdh	; bd16  ....,.8.H.V.c.q.
-	defb 081h,0bdh,081h,0bdh,081h,0bdh,001h,001h,001h,004h,004h,007h,007h,004h,000h,007h	; bd26  ................
-	defb 004h,000h,001h,001h,007h,000h,007h,007h,007h,007h,007h,007h,007h,007h,007h,007h	; bd36  ................
-	defb 000h,000h,007h,007h,000h,007h,000h,000h,007h,000h,007h,007h,007h,007h,000h,000h	; bd46  ................
-	defb 001h,001h,007h,000h,000h,007h,000h,007h,007h,000h,007h,000h,000h,001h,001h,001h	; bd56  ................
-	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,007h,007h,007h,007h,000h	; bd66  ................
-	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bd76  ................
-	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bd86  ...........
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BBB6: un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 /
+;   32) & 31) (entrada 3 de la tabla 0xBB86); el tamano es hasta lo que apunta
+;   la entrada siguiente, no sale de recorrerlo; lo leen p01:6B8A (14 bytes)
+;   0xbbb6..0xbbc4  (14 bytes)
+DATA_ficha_BBB6:
+	defb 000h,000h,002h,012h,021h,012h,021h,021h,000h,012h,002h,021h,000h,000h	; bbb6  ....!.!!...!..
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BBC4: un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 /
+;   32) & 31) (entrada 4 de la tabla 0xBB86); el tamano es hasta lo que apunta
+;   la entrada siguiente, no sale de recorrerlo; lo leen p01:6B8A (14 bytes)
+;   0xbbc4..0xbbd2  (14 bytes)
+DATA_ficha_BBC4:
+	defb 000h,000h,000h,021h,001h,010h,010h,001h,021h,010h,000h,000h,000h,000h	; bbc4  ...!....!.....
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BBD2: un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 /
+;   32) & 31) (entrada 5 de la tabla 0xBB86); el tamano es hasta lo que apunta
+;   la entrada siguiente, no sale de recorrerlo; lo leen p01:6B8A (14 bytes)
+;   0xbbd2..0xbbe0  (14 bytes)
+DATA_ficha_BBD2:
+	defb 000h,000h,060h,060h,060h,060h,060h,060h,060h,060h,060h,060h,060h,000h	; bbd2  ..```````````.
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BBE0: un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 /
+;   32) & 31) (entrada 6 de la tabla 0xBB86); el tamano es hasta lo que apunta
+;   la entrada siguiente, no sale de recorrerlo; lo leen p01:6B8A (16 bytes)
+;   0xbbe0..0xbbf0  (16 bytes)
+DATA_ficha_BBE0:
+	defb 070h,070h,070h,000h,002h,010h,010h,001h,020h,000h,002h,001h,010h,001h,000h,000h	; bbe0  ppp..... .......
+
+; ----------------------------------------------------------------------
+; DATOS sin identificar  0xbbf0..0xbc00  (16 bytes)
+DATA_BBF0:
+	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bbf0  ................
+
+; ----------------------------------------------------------------------
+; DATOS tabla_BC00: 9 punteros, uno por fase (p01:6D1A: 0xBC00 + 2 x (fase -
+;   1)); lo leen p01:6D1E (18 bytes)
+;   0xbc00..0xbc12  (18 bytes)
+DATA_tabla_BC00:
+	defw 0bc12h,0bc14h,0bc3eh,0bc7ch,0bcdeh,0bd18h,0bc12h,0bc12h	; bc00
+	defw 0bc12h	; bc10  -> DATA_ficha_BC12
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BC12: fichas de 4 bytes que p01:6D28 lee con el contador 0xE8E5,
+;   hasta un 0xFF 0xFF (entradas 0, 6, 7, 8 de la tabla 0xBC00); lo leen
+;   p01:6D28 (2 bytes)
+;   0xbc12..0xbc14  (2 bytes)
+DATA_ficha_BC12:
+	defb 0ffh,0ffh	; bc12
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BC14: fichas de 4 bytes que p01:6D28 lee con el contador 0xE8E5,
+;   hasta un 0xFF 0xFF (entrada 1 de la tabla 0xBC00); lo leen p01:6D28 (42
+;   bytes)
+;   0xbc14..0xbc3e  (42 bytes)
+DATA_ficha_BC14:
+	defb 0d0h,000h,009h,050h	; bc14
+	defb 0d6h,000h,009h,060h	; bc18
+	defb 0eah,000h,009h,040h	; bc1c
+	defb 0eeh,000h,009h,090h	; bc20
+	defb 0fah,000h,009h,020h	; bc24
+	defb 004h,001h,009h,040h	; bc28
+	defb 01ah,001h,009h,090h	; bc2c
+	defb 024h,001h,009h,050h	; bc30
+	defb 036h,001h,009h,050h	; bc34
+	defb 03ah,001h,009h,050h	; bc38
+	defb 0ffh,0ffh	; bc3c
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BC3E: fichas de 4 bytes que p01:6D28 lee con el contador 0xE8E5,
+;   hasta un 0xFF 0xFF (entrada 2 de la tabla 0xBC00); lo leen p01:6D28 (62
+;   bytes)
+;   0xbc3e..0xbc7c  (62 bytes)
+DATA_ficha_BC3E:
+	defb 04fh,000h,056h,058h	; bc3e
+	defb 057h,000h,016h,068h	; bc42
+	defb 05fh,000h,016h,058h	; bc46
+	defb 067h,000h,056h,068h	; bc4a
+	defb 06fh,000h,056h,058h	; bc4e
+	defb 077h,004h,016h,068h	; bc52
+	defb 07fh,004h,056h,068h	; bc56
+	defb 09fh,004h,016h,058h	; bc5a
+	defb 014h,001h,056h,058h	; bc5e
+	defb 01ah,001h,0d6h,068h	; bc62
+	defb 01fh,001h,056h,058h	; bc66
+	defb 027h,005h,056h,068h	; bc6a
+	defb 02fh,005h,056h,058h	; bc6e
+	defb 037h,005h,056h,058h	; bc72
+	defb 03fh,005h,056h,068h	; bc76
+	defb 0ffh,0ffh	; bc7a
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BC7C: fichas de 4 bytes que p01:6D28 lee con el contador 0xE8E5,
+;   hasta un 0xFF 0xFF (entrada 3 de la tabla 0xBC00); lo leen p01:6D28 (98
+;   bytes)
+;   0xbc7c..0xbcde  (98 bytes)
+DATA_ficha_BC7C:
+	defb 089h,000h,00bh,010h	; bc7c
+	defb 092h,000h,04bh,048h	; bc80
+	defb 09dh,000h,00bh,090h	; bc84
+	defb 0a4h,000h,04dh,090h	; bc88
+	defb 0ach,004h,00dh,050h	; bc8c
+	defb 0b6h,004h,00dh,090h	; bc90
+	defb 0bbh,000h,00dh,010h	; bc94
+	defb 0c3h,000h,04bh,048h	; bc98
+	defb 0d0h,000h,00ch,068h	; bc9c
+	defb 0d8h,000h,04bh,010h	; bca0
+	defb 0deh,000h,00ch,048h	; bca4
+	defb 0e4h,000h,04ch,048h	; bca8
+	defb 0efh,000h,00bh,018h	; bcac
+	defb 0ebh,000h,04ch,090h	; bcb0
+	defb 0edh,000h,04bh,010h	; bcb4
+	defb 027h,001h,04dh,010h	; bcb8
+	defb 02fh,001h,04ch,090h	; bcbc
+	defb 03ch,001h,00dh,050h	; bcc0
+	defb 03eh,001h,04bh,040h	; bcc4
+	defb 046h,001h,04dh,010h	; bcc8
+	defb 047h,001h,04bh,050h	; bccc
+	defb 04ah,001h,04ch,090h	; bcd0
+	defb 057h,001h,00bh,010h	; bcd4
+	defb 05bh,001h,04dh,080h	; bcd8
+	defb 0ffh,0ffh	; bcdc
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BCDE: fichas de 4 bytes que p01:6D28 lee con el contador 0xE8E5,
+;   hasta un 0xFF 0xFF (entrada 4 de la tabla 0xBC00); lo leen p01:6D28 (58
+;   bytes)
+;   0xbcde..0xbd18  (58 bytes)
+DATA_ficha_BCDE:
+	defb 06ch,000h,057h,090h	; bcde
+	defb 074h,004h,057h,010h	; bce2
+	defb 086h,000h,017h,090h	; bce6
+	defb 096h,000h,017h,090h	; bcea
+	defb 09eh,004h,057h,010h	; bcee
+	defb 0aeh,004h,057h,010h	; bcf2
+	defb 0b6h,000h,017h,090h	; bcf6
+	defb 0cch,000h,057h,090h	; bcfa
+	defb 0d0h,000h,017h,090h	; bcfe
+	defb 01ch,005h,0d7h,010h	; bd02
+	defb 01eh,001h,017h,090h	; bd06
+	defb 056h,001h,017h,090h	; bd0a
+	defb 066h,001h,057h,090h	; bd0e
+	defb 07eh,005h,017h,010h	; bd12
+	defb 0ffh,0ffh	; bd16
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BD18: fichas de 4 bytes que p01:6D28 lee con el contador 0xE8E5,
+;   hasta un 0xFF 0xFF (entrada 5 de la tabla 0xBC00); lo leen p01:6D28 (2
+;   bytes)
+;   0xbd18..0xbd1a  (2 bytes)
+DATA_ficha_BD18:
+	defb 0ffh,0ffh	; bd18
+
+; ----------------------------------------------------------------------
+; DATOS tabla_BD18: 9 punteros, uno por fase (p01:6BF8 -> 6B72: 0xBD18 + 2 x
+;   fase); lo leen p01:6B75 (18 bytes)
+;   0xbd1a..0xbd2c  (18 bytes)
+DATA_tabla_BD18:
+	defw 0bd2ch,0bd38h,0bd48h,0bd56h,0bd63h,0bd71h,0bd81h,0bd81h	; bd1a
+	defw 0bd81h	; bd2a
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BD2C: un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 /
+;   32) & 31) (entrada 1 de la tabla 0xBD18); el tamano es hasta lo que apunta
+;   la entrada siguiente, no sale de recorrerlo; lo leen p01:6B8A (12 bytes)
+;   0xbd2c..0xbd38  (12 bytes)
+DATA_ficha_BD2C:
+	defb 001h,001h,001h,004h,004h,007h,007h,004h,000h,007h,004h,000h	; bd2c  ............
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BD38: un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 /
+;   32) & 31) (entrada 2 de la tabla 0xBD18); el tamano es hasta lo que apunta
+;   la entrada siguiente, no sale de recorrerlo; lo leen p01:6B8A (16 bytes)
+;   0xbd38..0xbd48  (16 bytes)
+DATA_ficha_BD38:
+	defb 001h,001h,007h,000h,007h,007h,007h,007h,007h,007h,007h,007h,007h,007h,000h,000h	; bd38  ................
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BD48: un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 /
+;   32) & 31) (entrada 3 de la tabla 0xBD18); el tamano es hasta lo que apunta
+;   la entrada siguiente, no sale de recorrerlo; lo leen p01:6B8A (14 bytes)
+;   0xbd48..0xbd56  (14 bytes)
+DATA_ficha_BD48:
+	defb 007h,007h,000h,007h,000h,000h,007h,000h,007h,007h,007h,007h,000h,000h	; bd48  ..............
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BD56: un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 /
+;   32) & 31) (entrada 4 de la tabla 0xBD18); el tamano es hasta lo que apunta
+;   la entrada siguiente, no sale de recorrerlo; lo leen p01:6B8A (13 bytes)
+;   0xbd56..0xbd63  (13 bytes)
+DATA_ficha_BD56:
+	defb 001h,001h,007h,000h,000h,007h,000h,007h,007h,000h,007h,000h,000h	; bd56  .............
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BD63: un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 /
+;   32) & 31) (entrada 5 de la tabla 0xBD18); el tamano es hasta lo que apunta
+;   la entrada siguiente, no sale de recorrerlo; lo leen p01:6B8A (14 bytes)
+;   0xbd63..0xbd71  (14 bytes)
+DATA_ficha_BD63:
+	defb 001h,001h,001h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bd63  ..............
+
+; ----------------------------------------------------------------------
+; DATOS ficha_BD71: un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 /
+;   32) & 31) (entrada 6 de la tabla 0xBD18); el tamano es hasta lo que apunta
+;   la entrada siguiente, no sale de recorrerlo; lo leen p01:6B8A (16 bytes)
+;   0xbd71..0xbd81  (16 bytes)
+DATA_ficha_BD71:
+	defb 007h,007h,007h,007h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bd71  ................
+
+; ----------------------------------------------------------------------
+; DATOS sin identificar  0xbd81..0xbd91  (16 bytes)
+DATA_BD81:
+	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bd81  ................
 
 ; ----------------------------------------------------------------------
 ; DATOS relleno_ff: 623 bytes a 0xFF hasta el final del banco: relleno; lo

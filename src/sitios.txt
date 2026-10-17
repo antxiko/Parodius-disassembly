@@ -1,0 +1,20 @@
+# Sitios con el reparto FORZADO.
+#
+#   'pNN 0xPC b6000 b8000 bA000  # por que'   en esa instruccion
+#   'entrada pNN 0xCALL k b6000 b8000 bA000'  la entrada k de la tabla del
+#                                             despachador de ese call
+#
+# El trazador junta en una instruccion todos los repartos con los que llega
+# a ella; aqui se dice cual hay DE VERDAD cuando eso no lo puede saber solo.
+#
+# p00:53F8 (entrada 4 del despachador de p00:539E) hace call 0x8610. El
+# trazador llegaba tambien con 7-8-9 y seguia p08:8610, que no es codigo:
+# p08:82C6-86F5 son las rachas de la lista de caracteres de p08:8281 (que
+# acaban justo donde empiezan las siguientes, p08:86F6). En p02:8610 si hay
+# codigo (call 4537 / ld hl,0E410h / ld a,(hl) / and a / jr z): corre con 1-2-3.
+p00 0x53F8 1 2 3  # call 0x8610 -> p02:8610, no p08
+#
+# p00:5461 (jp 0x6578, detras de p00:545E call p00:53F8) va a p01:6578, que es
+# codigo; el trazador llegaba tambien con 7-8-9 y listaba p07:6578, que son las
+# rachas de la ficha 06:656C/6674 de los trios de p07:6311/632F (graficos).
+p00 0x5461 1 2 3  # jp 0x6578 -> p01:6578, no p07

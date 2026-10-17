@@ -47,7 +47,6 @@
 0x62C5   # p07:62BC entrada 0 de la tabla de 0x62BF (call 0x408F en 0x62BC)
 0x62C6   # p07:62BC entrada 1 de la tabla de 0x62BF (call 0x408F en 0x62BC)
 0x62E4   # p07:62BC entrada 2 de la tabla de 0x62BF (call 0x408F en 0x62BC)
-0x6578   # p00:5461 jp
 0x7C6A   # p07:7C5B entrada 0 de la tabla de 0x7C5E (call 0x408F en 0x7C5B)
 0x7C72   # p07:7C6B entrada 0 de la tabla de 0x7C6E (call 0x408F en 0x7C6B)
 0x7CAB   # p07:7C6B entrada 1 de la tabla de 0x7C6E (call 0x408F en 0x7C6B)

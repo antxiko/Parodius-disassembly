@@ -283,12 +283,12 @@ L_6182:
 	ret			;618f
 
 ; ----------------------------------------------------------------------
-; DATOS resto_6190: lo apuntan con el banco puesto p07:6185 (0x6190); el
-;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
-;   p07:6185 (12 bytes)
+; DATOS tiempos_6190: 6 palabras, una por 0xE223 (de 0 a 5; p07:6185: 0x6190 +
+;   2 x 0xE223): el tiempo con el que se compara el contador 0xE216 (rst 20h);
+;   lo leen p07:6185 (12 bytes)
 ;   0x6190..0x619c  (12 bytes)
-DATA_resto_6190:
-	defb 0d0h,002h,0dch,005h,0f8h,007h,014h,00ah,008h,016h,070h,017h	; 6190  ..........p.
+DATA_tiempos_6190:
+	defw 002d0h,005dch,007f8h,00a14h,01608h,01770h	; 6190
 
 ; ======================================================================
 ; CODIGO 0x619c..0x62a7  (267 bytes)
@@ -438,12 +438,11 @@ L_6298:
 	jp 04f7fh		;62a4
 
 ; ----------------------------------------------------------------------
-; DATOS resto_62A7: lo apuntan con el banco puesto p07:629B (0x62A7); el
-;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
-;   p07:629B (10 bytes)
+; DATOS tabla_62A7: 5 punteros, uno por 0xE223 (de 0 a 4; p07:629B: 0x62A7 + 2
+;   x 0xE223): rachas a 0x3800; lo leen p07:629E (10 bytes)
 ;   0x62a7..0x62b1  (10 bytes)
-DATA_resto_62A7:
-	defb 0b5h,06fh,032h,070h,0dah,070h,0dch,071h,029h,073h	; 62a7  .o2p.p.q)s
+DATA_tabla_62A7:
+	defw 06fb5h,07032h,070dah,071dch,07329h	; 62a7
 
 ; ======================================================================
 ; CODIGO 0x62b1..0x62bf  (14 bytes)
@@ -517,293 +516,501 @@ L_6304:
 	ret			;6316
 
 ; ----------------------------------------------------------------------
-; DATOS resto_6317: lo apuntan con el banco puesto p07:6260 (0x632F); el
-;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
-;   p07:6260 (609 bytes)
-;   0x6317..0x6578  (609 bytes)
-DATA_resto_6317:
-	defb 053h,063h,080h,063h,093h,063h,06ch,063h,089h,063h,098h,063h,079h,063h,092h,063h	; 6317  Sc.c.clc.c.cyc.c
-	defb 09dh,063h,053h,063h,080h,063h,093h,063h,09eh,063h,0beh,063h,0cch,063h,0bdh,063h	; 6327  .cSc.c.c.c.c.c.c
-	defb 0cbh,063h,0d1h,063h,09eh,063h,0beh,063h,0cch,063h,09eh,063h,0beh,063h,0cch,063h	; 6337  .c.c.c.c.c.c.c.c
-	defb 09eh,063h,0beh,063h,0cch,063h,0bdh,063h,0cbh,063h,0d1h,063h,006h,0d2h,063h,001h	; 6347  .c.c.c.c.c.c..c.
-	defb 00dh,065h,006h,0f3h,063h,00bh,01ch,065h,006h,008h,064h,011h,026h,065h,006h,06ch	; 6357  .e..c..e..d.&e.l
-	defb 065h,035h,074h,066h,000h,006h,030h,067h,001h,0cfh,069h,006h,0bdh,069h,06bh,0aeh	; 6367  e5tf..0g..i..ik.
-	defb 06ah,000h,006h,0b1h,06ah,06fh,046h,06dh,000h,00bh,00eh,036h,003h,052h,05dh,036h	; 6377  j...joFm...6.R]6
-	defb 00bh,000h,061h,066h,036h,005h,06bh,06dh,036h,002h,000h,000h,001h,006h,036h,005h	; 6387  ..af6.km6.....6.
-	defb 000h,06bh,06dh,036h,002h,000h,000h,006h,0d2h,063h,001h,00dh,065h,006h,0f3h,063h	; 6397  .km6.....c..e..c
-	defb 00bh,01ch,065h,006h,008h,064h,011h,026h,065h,006h,06ch,065h,035h,074h,066h,006h	; 63a7  ..e..d.&e.le5tf.
-	defb 09bh,06eh,068h,077h,06fh,000h,000h,00bh,00eh,036h,003h,052h,05dh,036h,00bh,07dh	; 63b7  .nhwo....6.R]6.}
-	defb 087h,036h,001h,000h,000h,001h,006h,036h,005h,000h,000h,002h,000h,086h,080h,081h	; 63c7  .6.....6........
-	defb 041h,041h,021h,021h,003h,0c0h,005h,080h,002h,013h,085h,08bh,04bh,02fh,01fh,01fh	; 63d7  AA!!........K/..
-	defb 005h,0ffh,084h,020h,040h,080h,0d0h,003h,080h,005h,040h,000h,002h,0ffh,085h,0e0h	; 63e7  ... @.....@.....
-	defb 09fh,0e0h,0f0h,00fh,006h,0ffh,083h,0fch,0f8h,0f8h,004h,0ffh,081h,0fbh,003h,0f1h	; 63f7  ................
-	defb 000h,008h,0ffh,0a3h,0d5h,0aah,0d5h,0aah,0d5h,0eah,0d5h,0eah,0ffh,080h,040h,080h	; 6407  ..............@.
-	defb 040h,0a0h,040h,0a0h,0a8h,054h,0a8h,0d4h,0aah,0d4h,0aah,0d4h,0e8h,0f4h,0e8h,0f4h	; 6417  @.@..T..........
-	defb 0fah,0f4h,0fah,0f4h,0ffh,0f8h,008h,005h,018h,002h,0ffh,094h,07fh,0bfh,0c7h,0c3h	; 6427  ................
-	defb 0e1h,0e1h,0ffh,0ffh,0feh,0fdh,0fbh,0fbh,0f7h,0f7h,0ffh,01fh,0efh,0f7h,0f7h,0f3h	; 6437  ................
-	defb 003h,0f1h,081h,0f9h,004h,0f1h,084h,0fbh,0c0h,0cfh,0cfh,004h,08fh,082h,0dfh,003h	; 6447  ................
-	defb 005h,0ffh,0a3h,05fh,0fdh,0feh,0d5h,0eah,0d5h,0eah,0d5h,0aah,055h,0aah,040h,0a0h	; 6457  ..._........U.@.
-	defb 040h,0a0h,040h,0a0h,040h,080h,0eah,0d5h,0eah,0d5h,0eah,0d5h,0aah,0d5h,0fah,0f5h	; 6467  @.@.@...........
-	defb 0fah,0fdh,0fah,0fdh,0fah,0fdh,008h,020h,003h,00ch,002h,006h,002h,003h,099h,001h	; 6477  ....... ........
-	defb 0f0h,0f0h,0f8h,0f8h,0fch,0fch,0feh,0feh,0efh,0efh,05fh,05fh,03fh,03fh,07fh,07fh	; 6487  ..........__??..
-	defb 0e1h,0e1h,0e3h,0c3h,0c3h,087h,087h,007h,005h,0ffh,083h,00fh,030h,0c0h,005h,0ffh	; 6497  ............0...
-	defb 085h,00fh,0f3h,0fch,01ch,001h,006h,0ffh,094h,055h,0aah,0d5h,0eah,0f5h,0eah,0f5h	; 64a7  .........U......
-	defb 0fah,000h,080h,040h,0a0h,040h,0a0h,050h,0a0h,001h,01fh,078h,060h,004h,0c0h,090h	; 64b7  ...@.@.P...x`...
-	defb 0ffh,080h,0ffh,0dfh,0efh,037h,0d7h,0e3h,0ffh,0ffh,0f8h,0e7h,0dfh,0bfh,07fh,07fh	; 64c7  .....7..........
-	defb 003h,00fh,082h,087h,0c3h,003h,0e1h,002h,001h,002h,002h,004h,004h,084h,00fh,003h	; 64d7  ................
-	defb 081h,081h,004h,0c0h,0a0h,0f5h,0fah,0f5h,0fah,0f5h,0fah,0f5h,0fah,050h,0a0h,050h	; 64e7  .............P.P
-	defb 0a0h,050h,0a0h,050h,0a0h,0eah,0d5h,0eah,0d5h,0eah,0d5h,0eah,0d4h,0fah,0f4h,0fah	; 64f7  .P.P............
-	defb 0f4h,0fah,0f4h,0e8h,0f4h,000h,002h,0b0h,006h,0f0h,008h,0b9h,008h,0f0h,004h,090h	; 6507  ................
-	defb 004h,0f9h,008h,090h,000h,002h,090h,003h,098h,082h,086h,096h,011h,090h,000h,008h	; 6517  ................
-	defb 090h,008h,098h,081h,088h,007h,098h,008h,086h,008h,060h,082h,099h,090h,006h,0b9h	; 6527  ..........`.....
-	defb 01eh,090h,082h,080h,098h,006h,090h,082h,080h,098h,005h,090h,013h,098h,008h,086h	; 6537  ................
-	defb 008h,060h,008h,090h,008h,0b9h,01dh,090h,003h,0b9h,008h,090h,002h,0b9h,006h,090h	; 6547  .`..............
-	defb 010h,098h,008h,0b9h,083h,099h,0b9h,099h,015h,090h,008h,0b9h,008h,090h,010h,098h	; 6557  ................
-	defb 008h,086h,008h,060h,000h,00ch,0ffh,09ch,01fh,0c0h,0ffh,00fh,0ffh,0ffh,0feh,0e7h	; 6567  ...`............
-	defb 03fh	; 6577
-
-; ======================================================================
-; CODIGO 0x6578..0x65bb  (67 bytes)
-; ======================================================================
-
-
-L_6578:
-	call m,00000h		;6578   ; BIOS CHKRAM - Tests RAM and sets RAM slot for the system  [alias: STARTUP, RESET, BOOT]
-	rst 38h			;657b
-	rst 8			;657c
-	rlca			;657d
-	pop hl			;657e
-	call m,03f7fh		;657f
-	inc bc			;6582
-	rst 38h			;6583
-	rst 38h			;6584
-	call m,01be1h		;6585
-	and 018h		;6588
-	ret po			;658a
-	dec bc			;658b
-	rst 38h			;658c
-	adc a,h			;658d
-	ld a,c			;658e
-	adc a,0e3h		;658f
-	ret p			;6591
-	ret po			;6592
-	rst 38h			;6593
-	rst 38h			;6594
-	cp 0c7h		;6595
-	ld a,0e0h		;6597
-	rlca			;6599
-	dec b			;659a
-	rst 38h			;659b
-	add a,c			;659c
-	rra			;659d
-	inc bc			;659e
-	nop			;659f
-	inc b			;65a0
-	rst 38h			;65a1
-	add a,e			;65a2
-	cp d			;65a3
-	nop			;65a4
-	nop			;65a5
-	ld b,0ffh		;65a6
-	ld (bc),a			;65a8
-	xor d			;65a9
-	add a,d			;65aa
-	nop			;65ab
-	ret po			;65ac
-	rlca			;65ad
-	ret p			;65ae
-	inc b			;65af
-	rst 38h			;65b0
-	add a,(hl)			;65b1
-	nop			;65b2
-	xor d			;65b3
-	xor d			;65b4
-	rst 38h			;65b5
-	nop			;65b6
-	nop			;65b7
-	inc b			;65b8
-	jr $+6		;65b9
+; DATOS trio_6317: tres punteros de 0xE223 = 1 (p07:6263: 0x6311 + 6 x
+;   0xE223): lista de caracteres y dos de copias; lo leen p07:626A (6 bytes)
+;   0x6317..0x631d  (6 bytes)
+DATA_trio_6317:
+	defw 06353h,06380h,06393h	; 6317  -> DATA_caracteres_6353 DATA_copias_6380 DATA_copias_6393
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x65bb..0x65bf  (4 bytes)
-DATA_65BB:
-	defb 03ch,086h,018h,081h	; 65bb
-
-; ======================================================================
-; CODIGO 0x65bf..0x65c2  (3 bytes)
-; ======================================================================
-
-
-L_65BF:
-	jp 081e7h		;65bf
+; DATOS trio_631D: tres punteros de 0xE223 = 2 (p07:6263: 0x6311 + 6 x
+;   0xE223): lista de caracteres y dos de copias; lo leen p07:626A (6 bytes)
+;   0x631d..0x6323  (6 bytes)
+DATA_trio_631D:
+	defw 0636ch,06389h,06398h	; 631d  -> DATA_caracteres_636C DATA_copias_6389 DATA_copias_6398
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x65c2..0x6fb5  (2547 bytes)
-DATA_65C2:
-	defb 0ffh,005h,000h,08bh,080h,05fh,02fh,050h,0d8h,027h,003h,007h,09fh,0e7h,0ffh,005h	; 65c2  ....._/P.'......
-	defb 000h,0c7h,001h,0f8h,0e4h,01bh,0c9h,0c9h,080h,0c0h,0f3h,0cfh,0ffh,004h,040h,003h	; 65d2  ..............@.
-	defb 083h,010h,005h,001h,020h,001h,002h,002h,006h,006h,048h,086h,0e2h,020h,002h,040h	; 65e2  .... .....H.. .@
-	defb 000h,024h,070h,020h,008h,00ch,00ch,002h,044h,00eh,004h,010h,020h,060h,040h,006h	; 65f2  .$p ....D... `@.
-	defb 0cfh,0c6h,040h,080h,080h,036h,01ah,006h,003h,001h,001h,018h,09ah,001h,000h,006h	; 6602  ..@..6..........
-	defb 006h,081h,081h,0c2h,0cch,040h,040h,080h,080h,004h,000h,091h,030h,008h,005h,006h	; 6612  .....@@.....0...
-	defb 002h,005h,00fh,00fh,0d0h,0b0h,060h,0e0h,0c0h,0a0h,0f0h,0f0h,0e0h,007h,0f0h,081h	; 6622  ......`.........
-	defb 0e0h,00eh,0f0h,093h,0ffh,000h,000h,001h,002h,005h,005h,002h,001h,000h,0e0h,0f0h	; 6632  ................
-	defb 0a8h,0b4h,0b4h,0a8h,050h,0e0h,0e0h,003h,040h,002h,0e0h,081h,0f0h,006h,000h,08ah	; 6642  ....P...@.......
-	defb 0e0h,0f8h,0f8h,007h,007h,07fh,07fh,03fh,01fh,0ffh,004h,0f0h,094h,000h,0aah,0aah	; 6652  .......?........
-	defb 0ffh,0f8h,0feh,0f4h,0beh,09ah,04ch,0feh,0feh,03fh,03fh,01fh,00fh,0ffh,0aah,0aah	; 6662  ......L..??.....
-	defb 0ffh,000h,081h,098h,03eh,086h,081h,066h,00fh,086h,081h,099h,005h,010h,083h,0bah	; 6672  ....>..f........
-	defb 0a9h,0a9h,005h,081h,008h,061h,083h,0bah,0a9h,098h,004h,0f8h,002h,0e8h,003h,0f8h	; 6682  .....a..........
-	defb 002h,0e8h,085h,081h,085h,064h,065h,093h,006h,0b8h,08ah,085h,083h,098h,0c8h,084h	; 6692  .....de.........
-	defb 081h,081h,061h,061h,098h,006h,0a8h,08eh,087h,082h,0a8h,087h,085h,081h,081h,061h	; 66a2  ..aa...........a
-	defb 061h,091h,0d1h,0f1h,0d1h,0d1h,003h,091h,081h,0f1h,003h,091h,086h,061h,091h,0f1h	; 66b2  a............a..
-	defb 061h,061h,0d1h,003h,0f1h,003h,0d1h,084h,0f1h,0d1h,0d1h,061h,003h,0f1h,084h,061h	; 66c2  aa.........a...a
-	defb 091h,061h,061h,003h,0d1h,009h,061h,082h,0d1h,0f1h,004h,0d1h,005h,061h,009h,091h	; 66d2  .aa...a......a..
-	defb 003h,061h,083h,051h,041h,051h,005h,061h,084h,051h,041h,051h,091h,014h,081h,002h	; 66e2  .a.QAQ.a.QAQ....
-	defb 061h,081h,091h,003h,051h,096h,0a1h,0b1h,0f1h,0b1h,0a1h,041h,021h,051h,0a1h,0b1h	; 66f2  a...Q......A!Q..
-	defb 0f1h,0b1h,0a1h,041h,071h,051h,041h,041h,071h,051h,041h,0d9h,007h,0f8h,082h,0d8h	; 6702  ...AqQAAqQA.....
-	defb 087h,003h,081h,002h,061h,081h,099h,005h,061h,093h,0bah,0a9h,095h,071h,071h,0f7h	; 6712  ....a...a....qq.
-	defb 074h,074h,054h,041h,051h,041h,041h,051h,041h,010h,0bah,0a9h,090h,000h,004h,000h	; 6722  ttTAQAAQA.......
-	defb 084h,007h,00fh,03fh,07fh,007h,000h,081h,0e0h,006h,000h,082h,001h,00fh,006h,000h	; 6732  ...?............
-	defb 082h,0b7h,087h,006h,000h,082h,0fch,0ffh,003h,000h,085h,080h,0c0h,0e0h,0f0h,0f8h	; 6742  ................
-	defb 005h,000h,08ch,001h,003h,007h,000h,000h,0c0h,0f0h,0f8h,0fch,0feh,0feh,01bh,007h	; 6752  ................
-	defb 000h,085h,0f8h,0fch,0fch,0feh,0feh,003h,0ffh,002h,00fh,003h,01fh,003h,03fh,002h	; 6762  ..............?.
-	defb 0ffh,086h,07fh,03eh,03eh,01ch,000h,000h,003h,03fh,088h,01fh,01eh,00ch,000h,000h	; 6772  ...>>....?......
-	defb 0f0h,0c0h,080h,007h,000h,081h,00fh,003h,0ffh,082h,003h,03fh,016h,0ffh,002h,003h	; 6782  ...........?....
-	defb 002h,000h,081h,0f0h,003h,0ffh,081h,0f0h,007h,0ffh,082h,0e7h,0c3h,004h,0ffh,002h	; 6792  ................
-	defb 00fh,005h,000h,086h,080h,0f8h,0feh,0ffh,080h,0f8h,008h,0ffh,002h,00fh,081h,001h	; 67a2  ................
-	defb 004h,000h,087h,0f8h,0feh,0c0h,0f0h,0f8h,0fch,0fch,004h,0feh,08ah,01ch,07fh,01fh	; 67b2  ................
-	defb 007h,003h,07fh,001h,003h,003h,03fh,004h,000h,089h,003h,00fh,03fh,0ffh,003h,00fh	; 67c2  ......?.....?...
-	defb 01fh,03fh,03fh,003h,07fh,087h,038h,000h,0fch,000h,000h,001h,01fh,007h,0ffh,002h	; 67d2  .??...8.........
-	defb 0f8h,085h,0c0h,000h,000h,0cfh,000h,008h,0ffh,002h,0c0h,006h,000h,081h,0f0h,007h	; 67e2  ................
-	defb 0ffh,002h,03fh,004h,000h,081h,0fch,003h,0ffh,08ch,080h,0f0h,0fch,0ffh,080h,0c0h	; 67f2  ..?.............
-	defb 0e0h,0c0h,0feh,0f8h,000h,000h,003h,001h,003h,003h,002h,007h,004h,003h,003h,001h	; 6802  ................
-	defb 087h,000h,0ffh,07fh,03fh,01fh,007h,001h,004h,000h,081h,080h,003h,0c0h,002h,0e0h	; 6812  ....?...........
-	defb 003h,0c0h,002h,080h,003h,000h,082h,00fh,003h,006h,000h,08dh,0feh,0fch,0f8h,0f0h	; 6822  ................
-	defb 0e0h,0c0h,080h,000h,00fh,007h,003h,003h,001h,003h,000h,003h,0ffh,082h,0feh,0e0h	; 6832  ................
-	defb 003h,000h,082h,007h,001h,00bh,000h,083h,03eh,0ffh,0fch,003h,0f0h,003h,0e0h,00ah	; 6842  ........>.......
-	defb 0c0h,005h,000h,083h,0c0h,0e0h,0f0h,006h,003h,004h,007h,002h,00fh,088h,01fh,03fh	; 6852  ...............?
-	defb 03fh,07fh,000h,0c0h,0f0h,0fch,003h,0ffh,084h,03fh,0fch,03fh,00fh,003h,007h,002h	; 6862  ?........?.?....
-	defb 003h,085h,0f0h,0f8h,0f8h,0fch,0fch,003h,0feh,008h,0ffh,088h,000h,060h,0f8h,0fch	; 6872  .............`..
-	defb 0feh,0feh,0ffh,0ffh,007h,000h,081h,0c0h,008h,0ffh,004h,000h,004h,0ffh,002h,000h	; 6882  ................
-	defb 082h,001h,03fh,009h,0ffh,008h,000h,08bh,01fh,000h,000h,0e0h,01fh,0e0h,0f0h,00eh	; 6892  ..?.............
-	defb 0f8h,0f8h,001h,003h,007h,002h,006h,0c4h,002h,000h,000h,03fh,07fh,07fh,041h,041h	; 68a2  ...........?..AA
-	defb 063h,03eh,01ch,063h,063h,07fh,063h,063h,036h,01ch,000h,000h,0feh,0feh,00ch,018h	; 68b2  c>.cc.cc6.......
-	defb 00ch,0feh,0feh,000h,01ch,036h,063h,063h,07fh,063h,003h,080h,0c0h,0f0h,0f8h,0feh	; 68c2  .....6cc.c......
-	defb 00fh,03fh,0ffh,003h,007h,00fh,01fh,01fh,03fh,080h,080h,000h,000h,006h,01fh,070h	; 68d2  .?......?......p
-	defb 0f8h,0fch,0feh,000h,003h,007h,00fh,00fh,01fh,01fh,03fh,000h,003h,0e0h,094h,060h	; 68e2  ..........?....`
-	defb 040h,040h,000h,0f8h,0fch,0feh,0feh,07fh,03fh,03fh,01fh,0c0h,0c0h,0e0h,0f0h,0f8h	; 68f2  @@......??......
-	defb 0fch,07fh,01fh,003h,000h,002h,063h,08bh,036h,01ch,000h,07fh,07fh,030h,018h,030h	; 6902  ......c.6....0.0
-	defb 07fh,07fh,00fh,004h,000h,08dh,07fh,077h,063h,000h,000h,03fh,030h,030h,03eh,030h	; 6912  .......wc..?00>0
-	defb 0c0h,000h,041h,003h,049h,002h,07fh,002h,0c0h,085h,000h,063h,077h,07fh,00bh,003h	; 6922  ..A.I......cw...
-	defb 003h,004h,000h,084h,001h,00fh,03fh,07fh,004h,000h,082h,0f8h,007h,005h,000h,098h	; 6932  ......?.........
-	defb 03eh,0c1h,037h,0cdh,0f2h,0c0h,00fh,03fh,0ffh,080h,0e0h,0fch,0dfh,0fch,0f0h,0c0h	; 6942  >.7....?........
-	defb 000h,000h,01ch,03eh,0fah,0f8h,0ffh,03fh,005h,000h,082h,0f8h,0e0h,006h,000h,083h	; 6952  ...>...?........
-	defb 019h,006h,001h,005h,000h,0a8h,0dfh,0aah,055h,082h,070h,00fh,000h,000h,0fch,0ffh	; 6962  ........U.p.....
-	defb 0bfh,0eeh,055h,000h,0ffh,000h,02dh,0c3h,0fch,0ffh,02dh,056h,000h,0ffh,00fh,05fh	; 6972  ..U...-...-V..._
-	defb 007h,0ffh,0eah,050h,00fh,0f0h,0fah,0eah,0f4h,054h,088h,070h,080h,000h,008h,007h	; 6982  ...P.....T.p....
-	defb 003h,000h,085h,080h,0c0h,0e0h,0f0h,0fch,006h,000h,084h,0c0h,0f0h,000h,0f0h,006h	; 6992  ................
-	defb 0ffh,002h,000h,096h,01eh,07fh,0f9h,01fh,00fh,006h,01ch,03eh,063h,041h,041h,07fh	; 69a2  ...........>cAA.
-	defb 07fh,000h,067h,06eh,07ch,066h,063h,063h,07eh,000h,000h,090h,01ch,03eh,063h,041h	; 69b2  ..gn|fcc~....>cA
-	defb 041h,07fh,07fh,000h,067h,06eh,07ch,066h,063h,063h,07eh,000h,000h,076h,0e0h,002h	; 69c2  A...gn|fcc~..v..
-	defb 0feh,005h,0ffh,081h,0eeh,004h,000h,004h,0eeh,008h,0ffh,081h,0feh,007h,0e0h,002h	; 69d2  ................
-	defb 0feh,008h,0f0h,005h,0feh,00ah,0e0h,00bh,0feh,008h,0e0h,00ah,0feh,005h,0e0h,003h	; 69e2  ................
-	defb 0feh,009h,0e0h,00ah,0feh,081h,0e0h,00ch,0feh,005h,0e0h,00ah,0feh,005h,0e0h,00bh	; 69f2  ................
-	defb 0feh,009h,0e0h,008h,0feh,004h,0e0h,056h,090h,031h,096h,002h,090h,007h,096h,020h	; 6a02  .......V.1.....
-	defb 060h,020h,080h,005h,098h,003h,080h,08ah,096h,0a9h,096h,096h,0a9h,096h,096h,0a9h	; 6a12  ` ..............
-	defb 0e6h,0e6h,006h,0f6h,083h,060h,0a0h,0a0h,01ch,0a6h,081h,0a9h,005h,060h,009h,086h	; 6a22  .....`.......`..
-	defb 002h,098h,004h,060h,004h,086h,002h,090h,007h,060h,002h,0e6h,005h,0f6h,004h,096h	; 6a32  ...`.....`......
-	defb 004h,090h,006h,098h,002h,090h,003h,080h,00ch,0a8h,005h,080h,00ah,0a8h,002h,080h	; 6a42  ................
-	defb 004h,0a6h,002h,0a8h,003h,086h,003h,0a6h,004h,0a9h,006h,0f8h,002h,0d8h,005h,0f8h	; 6a52  ................
-	defb 003h,0fdh,004h,0f8h,085h,0fdh,0d0h,0f0h,0d0h,086h,003h,098h,002h,0f9h,002h,0d0h	; 6a62  ................
-	defb 005h,090h,084h,0f0h,0d0h,0d0h,098h,007h,090h,081h,080h,007h,090h,00bh,0d0h,005h	; 6a72  ................
-	defb 070h,082h,0d0h,0ddh,003h,0d0h,003h,070h,003h,0d0h,081h,0ddh,003h,0d0h,089h,070h	; 6a82  p......p.......p
-	defb 0fdh,0d0h,0d0h,0ddh,0d0h,0d0h,070h,070h,004h,0d0h,004h,070h,008h,090h,008h,060h	; 6a92  ......pp...p...`
-	defb 010h,080h,004h,0f0h,084h,0f7h,0f0h,0f0h,070h,010h,0a8h,000h,010h,0a8h,000h,085h	; 6aa2  ........p.......
-	defb 0a8h,0c0h,07ch,01ch,007h,003h,000h,08ah,0f9h,0f1h,0e2h,094h,080h,040h,081h,000h	; 6ab2  ..|..........@..
-	defb 0a6h,056h,003h,00ch,083h,038h,0e1h,087h,003h,010h,089h,0a0h,040h,080h,080h,000h	; 6ac2  .V...8......@...
-	defb 010h,010h,0e0h,080h,004h,000h,002h,001h,082h,002h,01ch,003h,000h,08eh,08fh,018h	; 6ad2  ................
-	defb 018h,070h,020h,020h,060h,0c0h,000h,013h,0ech,0b9h,0c7h,080h,003h,000h,084h,080h	; 6ae2  .p  `...........
-	defb 040h,040h,080h,004h,000h,084h,090h,082h,044h,038h,004h,000h,0b7h,0cah,0c9h,081h	; 6af2  @@......D8......
-	defb 089h,031h,0c2h,01ch,0e0h,03ch,0c0h,0c0h,080h,002h,01ch,0e0h,080h,040h,000h,024h	; 6b02  .1...<.......@.$
-	defb 080h,000h,024h,000h,002h,0d0h,080h,048h,080h,090h,000h,080h,000h,000h,020h,000h	; 6b12  ..$....H...... .
-	defb 090h,0c0h,0a0h,0c4h,080h,0c8h,040h,0a0h,040h,0a0h,048h,020h,0c0h,000h,002h,000h	; 6b22  ......@.@.H ....
-	defb 000h,040h,000h,022h,009h,000h,010h,0ffh,006h,000h,09ah,080h,0e0h,00fh,00fh,007h	; 6b32  .@."............
-	defb 003h,001h,001h,003h,007h,000h,01ch,032h,022h,039h,032h,00ch,0ffh,0fch,0e0h,000h	; 6b42  .......2"92.....
-	defb 000h,001h,003h,003h,007h,004h,000h,08ch,001h,003h,003h,007h,007h,00fh,01fh,01fh	; 6b52  ................
-	defb 03fh,03fh,07fh,07fh,003h,000h,004h,001h,005h,003h,004h,007h,003h,000h,085h,001h	; 6b62  ??..............
-	defb 003h,007h,00fh,01fh,006h,000h,096h,001h,007h,007h,00fh,00fh,01fh,03eh,07fh,0fah	; 6b72  .............>..
-	defb 0ech,007h,00fh,03fh,0e8h,0feh,0a0h,0eah,0b4h,048h,0a0h,000h,0c9h,007h,000h,081h	; 6b82  ...?.....H......
-	defb 0d0h,008h,000h,082h,060h,01eh,004h,000h,0eah,003h,00fh,01fh,01fh,00fh,007h,01fh	; 6b92  ....`...........
-	defb 03bh,0feh,0d8h,0fdh,070h,0dbh,0ech,050h,0a4h,059h,020h,080h,001h,01fh,01fh,0f0h	; 6ba2  ....p..P.Y .....
-	defb 0f8h,0f8h,078h,018h,000h,000h,004h,090h,040h,0a0h,042h,0a0h,0fch,0ffh,0ffh,09fh	; 6bb2  ..x.....@.B.....
-	defb 03fh,0ffh,0feh,0feh,0f0h,0c0h,080h,03fh,03eh,03eh,03ch,03ch,038h,018h,0b7h,047h	; 6bc2  ?......?>><<8..G
-	defb 007h,08fh,000h,000h,0c8h,07fh,07fh,03fh,07fh,0fch,0d2h,0e8h,0d4h,0f0h,0a8h,0dch	; 6bd2  .......?........
-	defb 0aah,0d0h,0a4h,0d9h,06ah,0b7h,06fh,0eah,0d0h,0c8h,080h,050h,080h,000h,040h,0eah	; 6be2  ....j.o....P..@.
-	defb 0edh,0d6h,0e8h,0feh,0ach,0feh,0feh,0f4h,0f2h,0a8h,0f0h,0a4h,0c0h,050h,080h,0a0h	; 6bf2  .............P..
-	defb 0c9h,0feh,080h,004h,0c0h,002h,000h,08bh,001h,003h,00fh,03fh,00fh,007h,0f6h,003h	; 6c02  ...........?....
-	defb 007h,00fh,00fh,003h,01fh,003h,0ffh,093h,0e0h,0f0h,0e8h,0b1h,0d4h,0e8h,042h,090h	; 6c12  ..............B.
-	defb 040h,000h,000h,040h,000h,0fbh,0dfh,00fh,01fh,03fh,03fh,003h,07fh,08fh,001h,007h	; 6c22  @..@.....??.....
-	defb 0feh,0f8h,0e0h,080h,001h,00fh,0f0h,0e4h,091h,044h,0feh,0ffh,0f5h,004h,000h,090h	; 6c32  .........D......
-	defb 007h,07ch,0f4h,0b0h,080h,07eh,07fh,07dh,0f7h,0feh,0fah,0f5h,0c4h,07eh,00dh,003h	; 6c42  .|...~.}.....~..
-	defb 004h,000h,084h,007h,003h,003h,001h,004h,000h,085h,00fh,07fh,080h,09fh,0f0h,003h	; 6c52  ................
-	defb 000h,084h,00fh,0ffh,07fh,0c0h,005h,000h,084h,006h,01ah,034h,028h,008h,000h,084h	; 6c62  ...........4(...
-	defb 001h,003h,007h,007h,003h,00fh,081h,007h,003h,001h,0a0h,0f0h,087h,01eh,03eh,07ch	; 6c72  ..............>|
-	defb 060h,0f8h,0d0h,0c4h,0c4h,088h,0fch,0feh,0bch,028h,0e8h,074h,0fah,070h,07eh,098h	; 6c82  `........(.t.p~.
-	defb 0c0h,0b0h,03eh,000h,000h,080h,0e0h,0a0h,0d0h,08ch,0c4h,005h,000h,085h,03eh,070h	; 6c92  ..>...........>p
-	defb 0d8h,000h,001h,004h,003h,09ah,001h,000h,03ch,07eh,016h,003h,07eh,03eh,07eh,03ch	; 6ca2  ........<~..~>~<
-	defb 0c3h,0e0h,074h,0b8h,0a1h,087h,078h,000h,018h,03ch,072h,0f2h,0e1h,0a3h,04ch,030h	; 6cb2  ..t...x..<r...L0
-	defb 005h,000h,083h,03eh,070h,0c0h,004h,000h,093h,03ch,072h,0f9h,059h,0f4h,0e0h,080h	; 6cc2  ...>p....<r.Y...
-	defb 0fch,0e0h,0f3h,0f8h,0c0h,0f8h,0f4h,0a0h,0d2h,080h,050h,080h,003h,000h,083h,010h	; 6cd2  ..........P.....
-	defb 038h,010h,003h,000h,086h,004h,002h,009h,026h,014h,008h,003h,000h,092h,071h,04ah	; 6ce2  8.......&.....qJ
-	defb 049h,048h,048h,070h,000h,0c0h,020h,020h,058h,080h,040h,000h,003h,007h,003h,001h	; 6cf2  IHHp..  X.@.....
-	defb 007h,000h,085h,002h,004h,00ch,00eh,006h,005h,000h,088h,07eh,089h,0d0h,00eh,00ch	; 6d02  ...........~....
-	defb 058h,0a1h,07eh,009h,000h,086h,080h,0c0h,0e0h,020h,040h,080h,005h,000h,081h,007h	; 6d12  X.~...... @.....
-	defb 004h,00fh,097h,006h,00dh,007h,0d0h,0e8h,062h,098h,041h,0f6h,08ch,003h,0a0h,0f0h	; 6d22  ........b.A.....
-	defb 0d0h,0d0h,0b0h,0d0h,090h,0a0h,00ch,01eh,01eh,00ch,006h,000h,086h,007h,00fh,01fh	; 6d32  ................
-	defb 03fh,03ch,064h,000h,083h,086h,098h,098h,056h,061h,003h,081h,002h,061h,086h,081h	; 6d42  ?<d.....Va...a..
-	defb 061h,051h,041h,041h,071h,003h,041h,081h,051h,020h,041h,018h,000h,006h,0f1h,002h	; 6d52  aQAAq.A.Q A.....
-	defb 0e1h,004h,0f1h,002h,091h,08ch,0f1h,091h,081h,091h,0f1h,091h,081h,081h,061h,011h	; 6d62  ..............a.
-	defb 081h,091h,041h,051h,084h,054h,051h,054h,051h,003h,041h,019h,071h,002h,051h,002h	; 6d72  ..AQ.TQTQ.A.q.Q.
-	defb 041h,004h,051h,082h,054h,051h,008h,054h,002h,0e4h,081h,0f1h,007h,0e1h,006h,041h	; 6d82  A.Q.TQ.T.......A
-	defb 003h,0e1h,003h,0f1h,081h,0feh,005h,0f5h,086h,0f4h,0f5h,0f4h,0f5h,0f4h,0f4h,004h	; 6d92  ................
-	defb 041h,004h,054h,083h,065h,051h,051h,01ah,054h,082h,051h,054h,003h,051h,00ah,041h	; 6da2  A.T.eQQ.T.QT.Q.A
-	defb 004h,064h,081h,084h,005h,064h,084h,065h,086h,098h,054h,007h,0f5h,004h,0e5h,002h	; 6db2  .d...d.e..T.....
-	defb 051h,002h,041h,081h,051h,009h,041h,007h,064h,002h,086h,087h,061h,081h,081h,091h	; 6dc2  Q.A.Q.A.d...a...
-	defb 051h,051h,075h,003h,054h,003h,041h,005h,071h,002h,051h,082h,041h,084h,006h,041h	; 6dd2  QQu.T.A.q.Q.A..A
-	defb 084h,051h,054h,051h,051h,005h,071h,003h,051h,005h,071h,002h,065h,002h,098h,004h	; 6de2  .QTQQ.q.Q.q.e...
-	defb 091h,083h,086h,081h,098h,006h,091h,083h,0f1h,091h,081h,004h,061h,006h,071h,081h	; 6df2  ............a.q.
-	defb 0e1h,005h,0f1h,002h,091h,002h,061h,006h,0f9h,08dh,098h,091h,086h,098h,098h,086h	; 6e02  ......a.........
-	defb 081h,081h,061h,086h,0f8h,0f9h,0f9h,004h,098h,081h,086h,005h,091h,083h,081h,061h	; 6e12  ..a............a
-	defb 061h,006h,0f1h,082h,0f6h,098h,004h,0f1h,006h,091h,002h,098h,002h,086h,002h,061h	; 6e22  a..............a
-	defb 083h,0f8h,098h,086h,005h,061h,088h,091h,0f1h,091h,091h,081h,081h,061h,061h,006h	; 6e32  .....a.......aa.
-	defb 0f1h,082h,0f6h,098h,005h,0f1h,08dh,091h,081h,061h,086h,098h,098h,086h,086h,061h	; 6e42  .........a.....a
-	defb 081h,081h,041h,051h,008h,041h,082h,0a1h,0f1h,01bh,0a1h,002h,071h,081h,0f1h,006h	; 6e52  ..AQ.A......q...
-	defb 0e1h,006h,0f1h,081h,071h,006h,0f1h,086h,0f7h,075h,075h,0e4h,0e1h,0e4h,00bh,0e1h	; 6e62  ....q....uu.....
-	defb 084h,041h,0e1h,041h,0e1h,007h,071h,084h,051h,071h,0f1h,051h,003h,0f1h,083h,0f5h	; 6e72  .A.A..q.Qq.Q....
-	defb 054h,0f5h,005h,0e4h,08bh,041h,051h,041h,041h,0e1h,051h,0e1h,041h,0b1h,0b1h,0a1h	; 6e82  T....AQAA.Q.A...
-	defb 008h,091h,002h,0f1h,083h,091h,0f8h,0f8h,000h,081h,001h,003h,003h,003h,007h,081h	; 6e92  ................
-	defb 00fh,003h,000h,086h,018h,03ch,03ch,018h,000h,030h,003h,070h,008h,0e0h,003h,070h	; 6ea2  .....<<..0.p...p
-	defb 081h,030h,003h,00fh,004h,01fh,08ah,03fh,002h,004h,00ch,00ch,01eh,01eh,09eh,073h	; 6eb2  .0.....?.......s
-	defb 080h,003h,0c0h,003h,0e0h,004h,0f0h,004h,0f8h,096h,0fch,000h,0c0h,0c0h,03fh,0ffh	; 6ec2  ..............?.
-	defb 004h,0fbh,000h,0c0h,0cch,00ch,0f3h,020h,0dfh,0ffh,0ffh,040h,0bfh,006h,006h,0f9h	; 6ed2  ....... ...@....
-	defb 009h,0ffh,002h,001h,082h,038h,080h,006h,000h,086h,018h,03ch,07eh,07eh,07fh,07fh	; 6ee2  .....8.....<~~..
-	defb 003h,0ffh,006h,0fdh,0b9h,0ddh,0dfh,0ddh,0ddh,0d9h,098h,088h,088h,0ffh,0f6h,0f5h	; 6ef2  ................
-	defb 0eeh,0f0h,0e6h,0e5h,0f6h,0f5h,0f1h,07fh,0b1h,015h,0d1h,07fh,0fbh,011h,01dh,0b0h	; 6f02  ................
-	defb 01ah,050h,01fh,058h,01ah,058h,0ffh,00fh,0afh,01fh,0afh,0afh,08fh,0bfh,0ffh,0ffh	; 6f12  .P.X.X..........
-	defb 0fbh,0fbh,0f7h,0afh,09fh,08fh,0fch,0f8h,0e0h,001h,007h,0ffh,000h,0c0h,005h,0ffh	; 6f22  ................
-	defb 0a7h,0fah,0bfh,07fh,0d5h,0aah,0d5h,0eah,0d5h,0eah,0f5h,0eah,0f5h,0fah,0f5h,0eah	; 6f32  ................
-	defb 0f5h,0eah,0d5h,0eah,040h,0a0h,050h,0a0h,050h,0a0h,050h,0a0h,0aah,0d5h,0eah,0d5h	; 6f42  ....@.P.P.P.....
-	defb 0eah,0d5h,0eah,0d5h,010h,003h,007h,04fh,003h,00fh,099h,027h,000h,0c4h,0e0h,0f0h	; 6f52  .......O...'....
-	defb 0f0h,0d0h,0d2h,0a0h,003h,000h,003h,000h,003h,000h,003h,001h,0c0h,000h,0c0h,000h	; 6f62  ................
-	defb 0c0h,000h,0c0h,080h,000h,081h,0b9h,02eh,0f9h,081h,097h,004h,0f9h,00ch,0e9h,003h	; 6f72  ................
-	defb 0f9h,002h,098h,082h,0f9h,098h,004h,0f9h,082h,098h,0f9h,003h,098h,084h,0f9h,098h	; 6f82  ................
-	defb 0f9h,0f9h,00ah,098h,00bh,0b9h,003h,0f9h,005h,0fbh,081h,0f7h,00dh,0feh,081h,0e9h	; 6f92  ................
-	defb 02eh,091h,022h,098h,008h,086h,00ah,0f1h,007h,0e1h,005h,0a1h,083h,091h,0a1h,0e1h	; 6fa2  ..".............
-	defb 007h,091h,000h	; 6fb2
+; DATOS trio_6323: tres punteros de 0xE223 = 3 (p07:6263: 0x6311 + 6 x
+;   0xE223): lista de caracteres y dos de copias; lo leen p07:626A (6 bytes)
+;   0x6323..0x6329  (6 bytes)
+DATA_trio_6323:
+	defw 06379h,06392h,0639dh	; 6323  -> DATA_caracteres_6379 DATA_copias_6392 DATA_copias_639D
+
+; ----------------------------------------------------------------------
+; DATOS trio_6329: tres punteros de 0xE223 = 4 (p07:6263: 0x6311 + 6 x
+;   0xE223): lista de caracteres y dos de copias; lo leen p07:626A (6 bytes)
+;   0x6329..0x632f  (6 bytes)
+DATA_trio_6329:
+	defw 06353h,06380h,06393h	; 6329  -> DATA_caracteres_6353 DATA_copias_6380 DATA_copias_6393
+
+; ----------------------------------------------------------------------
+; DATOS trio_632F: tres punteros de 0xE223 = 0 (p07:6263: 0x632F + 6 x 0xE223,
+;   con 0xE222 = 2): lista de caracteres y dos de copias; lo leen p07:626A (6
+;   bytes)
+;   0x632f..0x6335  (6 bytes)
+DATA_trio_632F:
+	defw 0639eh,063beh,063cch	; 632f  -> DATA_caracteres_639E DATA_copias_63BE DATA_copias_63CC
+
+; ----------------------------------------------------------------------
+; DATOS trio_6335: tres punteros de 0xE223 = 1 (p07:6263: 0x632F + 6 x 0xE223,
+;   con 0xE222 = 2): lista de caracteres y dos de copias; lo leen p07:626A (6
+;   bytes)
+;   0x6335..0x633b  (6 bytes)
+DATA_trio_6335:
+	defw 063bdh,063cbh,063d1h	; 6335  -> DATA_caracteres_63BD DATA_copias_63CB DATA_copias_63D1
+
+; ----------------------------------------------------------------------
+; DATOS trio_633B: tres punteros de 0xE223 = 2 (p07:6263: 0x632F + 6 x 0xE223,
+;   con 0xE222 = 2): lista de caracteres y dos de copias; lo leen p07:626A (6
+;   bytes)
+;   0x633b..0x6341  (6 bytes)
+DATA_trio_633B:
+	defw 0639eh,063beh,063cch	; 633b  -> DATA_caracteres_639E DATA_copias_63BE DATA_copias_63CC
+
+; ----------------------------------------------------------------------
+; DATOS trio_6341: tres punteros de 0xE223 = 3 (p07:6263: 0x632F + 6 x 0xE223,
+;   con 0xE222 = 2): lista de caracteres y dos de copias; lo leen p07:626A (6
+;   bytes)
+;   0x6341..0x6347  (6 bytes)
+DATA_trio_6341:
+	defw 0639eh,063beh,063cch	; 6341  -> DATA_caracteres_639E DATA_copias_63BE DATA_copias_63CC
+
+; ----------------------------------------------------------------------
+; DATOS trio_6347: tres punteros de 0xE223 = 4 (p07:6263: 0x632F + 6 x 0xE223,
+;   con 0xE222 = 2): lista de caracteres y dos de copias; lo leen p07:626A (6
+;   bytes)
+;   0x6347..0x634d  (6 bytes)
+DATA_trio_6347:
+	defw 0639eh,063beh,063cch	; 6347  -> DATA_caracteres_639E DATA_copias_63BE DATA_copias_63CC
+
+; ----------------------------------------------------------------------
+; DATOS trio_634D: tres punteros de 0xE223 = 5 (p07:6263: 0x632F + 6 x 0xE223,
+;   con 0xE222 = 2): lista de caracteres y dos de copias; lo leen p07:626A (6
+;   bytes)
+;   0x634d..0x6353  (6 bytes)
+DATA_trio_634D:
+	defw 063bdh,063cbh,063d1h	; 634d  -> DATA_caracteres_63BD DATA_copias_63CB DATA_copias_63D1
+
+; ----------------------------------------------------------------------
+; DATOS caracteres_6353: lista de caracteres (p07:6275 -> p00:48FE) del trio
+;   0x6317; lo leen p07:6275 (25 bytes)
+;   0x6353..0x636c  (25 bytes)
+DATA_caracteres_6353:
+	defb 006h,0d2h,063h,001h,00dh,065h,006h,0f3h,063h,00bh,01ch,065h,006h,008h,064h,011h	; 6353  ..c..e..c..e..d.
+	defb 026h,065h,006h,06ch,065h,035h,074h,066h,000h	; 6363  &e.le5tf.
+
+; ----------------------------------------------------------------------
+; DATOS caracteres_636C: lista de caracteres (p07:6275 -> p00:48FE) del trio
+;   0x631D; lo leen p07:6275 (13 bytes)
+;   0x636c..0x6379  (13 bytes)
+DATA_caracteres_636C:
+	defb 006h,030h,067h,001h,0cfh,069h,006h,0bdh,069h,06bh,0aeh,06ah,000h	; 636c  .0g..i..ik.j.
+
+; ----------------------------------------------------------------------
+; DATOS caracteres_6379: lista de caracteres (p07:6275 -> p00:48FE) del trio
+;   0x6323; lo leen p07:6275 (7 bytes)
+;   0x6379..0x6380  (7 bytes)
+DATA_caracteres_6379:
+	defb 006h,0b1h,06ah,06fh,046h,06dh,000h	; 6379
+
+; ----------------------------------------------------------------------
+; DATOS copias_6380: lista de copias (p07:6285/6294 -> p00:48B7) del trio
+;   0x6317; lo leen p07:6285 (9 bytes)
+;   0x6380..0x6389  (9 bytes)
+DATA_copias_6380:
+	defb 00bh,00eh,036h,003h,052h,05dh,036h,00bh,000h	; 6380  ..6.R]6..
+
+; ----------------------------------------------------------------------
+; DATOS copias_6389: lista de copias (p07:6285/6294 -> p00:48B7) del trio
+;   0x631D; lo leen p07:6285 (9 bytes)
+;   0x6389..0x6392  (9 bytes)
+DATA_copias_6389:
+	defb 061h,066h,036h,005h,06bh,06dh,036h,002h,000h	; 6389  af6.km6..
+
+; ----------------------------------------------------------------------
+; DATOS copias_6392: lista de copias (p07:6285/6294 -> p00:48B7) del trio
+;   0x6323; lo leen p07:6285 (1 bytes)
+;   0x6392..0x6393  (1 bytes)
+DATA_copias_6392:
+	defb 000h	; 6392
+
+; ----------------------------------------------------------------------
+; DATOS copias_6393: lista de copias (p07:6285/6294 -> p00:48B7) del trio
+;   0x6317; lo leen p07:6285 (5 bytes)
+;   0x6393..0x6398  (5 bytes)
+DATA_copias_6393:
+	defb 001h,006h,036h,005h,000h	; 6393
+
+; ----------------------------------------------------------------------
+; DATOS copias_6398: lista de copias (p07:6285/6294 -> p00:48B7) del trio
+;   0x631D; lo leen p07:6285 (5 bytes)
+;   0x6398..0x639d  (5 bytes)
+DATA_copias_6398:
+	defb 06bh,06dh,036h,002h,000h	; 6398
+
+; ----------------------------------------------------------------------
+; DATOS copias_639D: lista de copias (p07:6285/6294 -> p00:48B7) del trio
+;   0x6323; lo leen p07:6285 (1 bytes)
+;   0x639d..0x639e  (1 bytes)
+DATA_copias_639D:
+	defb 000h	; 639d
+
+; ----------------------------------------------------------------------
+; DATOS caracteres_639E: lista de caracteres (p07:6275 -> p00:48FE) del trio
+;   0x632F; lo leen p07:6275 (31 bytes)
+;   0x639e..0x63bd  (31 bytes)
+DATA_caracteres_639E:
+	defb 006h,0d2h,063h,001h,00dh,065h,006h,0f3h,063h,00bh,01ch,065h,006h,008h,064h,011h	; 639e  ..c..e..c..e..d.
+	defb 026h,065h,006h,06ch,065h,035h,074h,066h,006h,09bh,06eh,068h,077h,06fh,000h	; 63ae  &e.le5tf..nhwo.
+
+; ----------------------------------------------------------------------
+; DATOS caracteres_63BD: lista de caracteres (p07:6275 -> p00:48FE) del trio
+;   0x6335; lo leen p07:6275 (1 bytes)
+;   0x63bd..0x63be  (1 bytes)
+DATA_caracteres_63BD:
+	defb 000h	; 63bd
+
+; ----------------------------------------------------------------------
+; DATOS copias_63BE: lista de copias (p07:6285/6294 -> p00:48B7) del trio
+;   0x632F; lo leen p07:6285 (13 bytes)
+;   0x63be..0x63cb  (13 bytes)
+DATA_copias_63BE:
+	defb 00bh,00eh,036h,003h,052h,05dh,036h,00bh,07dh,087h,036h,001h,000h	; 63be  ..6.R]6.}.6..
+
+; ----------------------------------------------------------------------
+; DATOS copias_63CB: lista de copias (p07:6285/6294 -> p00:48B7) del trio
+;   0x6335; lo leen p07:6285 (1 bytes)
+;   0x63cb..0x63cc  (1 bytes)
+DATA_copias_63CB:
+	defb 000h	; 63cb
+
+; ----------------------------------------------------------------------
+; DATOS copias_63CC: lista de copias (p07:6285/6294 -> p00:48B7) del trio
+;   0x632F; lo leen p07:6285 (5 bytes)
+;   0x63cc..0x63d1  (5 bytes)
+DATA_copias_63CC:
+	defb 001h,006h,036h,005h,000h	; 63cc
+
+; ----------------------------------------------------------------------
+; DATOS copias_63D1: lista de copias (p07:6285/6294 -> p00:48B7) del trio
+;   0x6335; lo leen p07:6285 (1 bytes)
+;   0x63d1..0x63d2  (1 bytes)
+DATA_copias_63D1:
+	defb 000h	; 63d1
+
+; ----------------------------------------------------------------------
+; DATOS rachas_63D2: rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde
+;   el 1, ficha 0 de la lista de caracteres 0x6353 (p00:4925); lo leen
+;   p07:6275 (33 bytes)
+;   0x63d2..0x63f3  (33 bytes)
+DATA_rachas_63D2:
+	defb 002h,000h,086h,080h,081h,041h,041h,021h,021h,003h,0c0h,005h,080h,002h,013h,085h	; 63d2  .....AA!!.......
+	defb 08bh,04bh,02fh,01fh,01fh,005h,0ffh,084h,020h,040h,080h,0d0h,003h,080h,005h,040h	; 63e2  .K/..... @.....@
+	defb 000h	; 63f2
+
+; ----------------------------------------------------------------------
+; DATOS rachas_63F3: rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde
+;   el 11, ficha 1 de la lista de caracteres 0x6353 (p00:4925); lo leen
+;   p07:6275 (21 bytes)
+;   0x63f3..0x6408  (21 bytes)
+DATA_rachas_63F3:
+	defb 002h,0ffh,085h,0e0h,09fh,0e0h,0f0h,00fh,006h,0ffh,083h,0fch,0f8h,0f8h,004h,0ffh	; 63f3  ................
+	defb 081h,0fbh,003h,0f1h,000h	; 6403
+
+; ----------------------------------------------------------------------
+; DATOS rachas_6408: rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde
+;   el 17, ficha 2 de la lista de caracteres 0x6353 (p00:4925); lo leen
+;   p07:6275 (261 bytes)
+;   0x6408..0x650d  (261 bytes)
+DATA_rachas_6408:
+	defb 008h,0ffh,0a3h,0d5h,0aah,0d5h,0aah,0d5h,0eah,0d5h,0eah,0ffh,080h,040h,080h,040h	; 6408  .............@.@
+	defb 0a0h,040h,0a0h,0a8h,054h,0a8h,0d4h,0aah,0d4h,0aah,0d4h,0e8h,0f4h,0e8h,0f4h,0fah	; 6418  .@..T...........
+	defb 0f4h,0fah,0f4h,0ffh,0f8h,008h,005h,018h,002h,0ffh,094h,07fh,0bfh,0c7h,0c3h,0e1h	; 6428  ................
+	defb 0e1h,0ffh,0ffh,0feh,0fdh,0fbh,0fbh,0f7h,0f7h,0ffh,01fh,0efh,0f7h,0f7h,0f3h,003h	; 6438  ................
+	defb 0f1h,081h,0f9h,004h,0f1h,084h,0fbh,0c0h,0cfh,0cfh,004h,08fh,082h,0dfh,003h,005h	; 6448  ................
+	defb 0ffh,0a3h,05fh,0fdh,0feh,0d5h,0eah,0d5h,0eah,0d5h,0aah,055h,0aah,040h,0a0h,040h	; 6458  .._........U.@.@
+	defb 0a0h,040h,0a0h,040h,080h,0eah,0d5h,0eah,0d5h,0eah,0d5h,0aah,0d5h,0fah,0f5h,0fah	; 6468  .@.@............
+	defb 0fdh,0fah,0fdh,0fah,0fdh,008h,020h,003h,00ch,002h,006h,002h,003h,099h,001h,0f0h	; 6478  ...... .........
+	defb 0f0h,0f8h,0f8h,0fch,0fch,0feh,0feh,0efh,0efh,05fh,05fh,03fh,03fh,07fh,07fh,0e1h	; 6488  .........__??...
+	defb 0e1h,0e3h,0c3h,0c3h,087h,087h,007h,005h,0ffh,083h,00fh,030h,0c0h,005h,0ffh,085h	; 6498  ...........0....
+	defb 00fh,0f3h,0fch,01ch,001h,006h,0ffh,094h,055h,0aah,0d5h,0eah,0f5h,0eah,0f5h,0fah	; 64a8  ........U.......
+	defb 000h,080h,040h,0a0h,040h,0a0h,050h,0a0h,001h,01fh,078h,060h,004h,0c0h,090h,0ffh	; 64b8  ..@.@.P...x`....
+	defb 080h,0ffh,0dfh,0efh,037h,0d7h,0e3h,0ffh,0ffh,0f8h,0e7h,0dfh,0bfh,07fh,07fh,003h	; 64c8  ....7...........
+	defb 00fh,082h,087h,0c3h,003h,0e1h,002h,001h,002h,002h,004h,004h,084h,00fh,003h,081h	; 64d8  ................
+	defb 081h,004h,0c0h,0a0h,0f5h,0fah,0f5h,0fah,0f5h,0fah,0f5h,0fah,050h,0a0h,050h,0a0h	; 64e8  ............P.P.
+	defb 050h,0a0h,050h,0a0h,0eah,0d5h,0eah,0d5h,0eah,0d5h,0eah,0d4h,0fah,0f4h,0fah,0f4h	; 64f8  P.P.............
+	defb 0fah,0f4h,0e8h,0f4h,000h	; 6508
+
+; ----------------------------------------------------------------------
+; DATOS rachas_650D: rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde
+;   el 1, ficha 0 de la lista de caracteres 0x6353 (p00:4925); lo leen
+;   p07:6275 (15 bytes)
+;   0x650d..0x651c  (15 bytes)
+DATA_rachas_650D:
+	defb 002h,0b0h,006h,0f0h,008h,0b9h,008h,0f0h,004h,090h,004h,0f9h,008h,090h,000h	; 650d  ...............
+
+; ----------------------------------------------------------------------
+; DATOS rachas_651C: rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde
+;   el 11, ficha 1 de la lista de caracteres 0x6353 (p00:4925); lo leen
+;   p07:6275 (10 bytes)
+;   0x651c..0x6526  (10 bytes)
+DATA_rachas_651C:
+	defb 002h,090h,003h,098h,082h,086h,096h,011h,090h,000h	; 651c  ..........
+
+; ----------------------------------------------------------------------
+; DATOS rachas_6526: rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde
+;   el 17, ficha 2 de la lista de caracteres 0x6353 (p00:4925); lo leen
+;   p07:6275 (70 bytes)
+;   0x6526..0x656c  (70 bytes)
+DATA_rachas_6526:
+	defb 008h,090h,008h,098h,081h,088h,007h,098h,008h,086h,008h,060h,082h,099h,090h,006h	; 6526  ...........`....
+	defb 0b9h,01eh,090h,082h,080h,098h,006h,090h,082h,080h,098h,005h,090h,013h,098h,008h	; 6536  ................
+	defb 086h,008h,060h,008h,090h,008h,0b9h,01dh,090h,003h,0b9h,008h,090h,002h,0b9h,006h	; 6546  ..`.............
+	defb 090h,010h,098h,008h,0b9h,083h,099h,0b9h,099h,015h,090h,008h,0b9h,008h,090h,010h	; 6556  ................
+	defb 098h,008h,086h,008h,060h,000h	; 6566
+
+; ----------------------------------------------------------------------
+; DATOS rachas_656C: rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde
+;   el 53, ficha 3 de la lista de caracteres 0x6353 (p00:4925); lo leen
+;   p07:6275 (264 bytes)
+;   0x656c..0x6674  (264 bytes)
+DATA_rachas_656C:
+	defb 00ch,0ffh,09ch,01fh,0c0h,0ffh,00fh,0ffh,0ffh,0feh,0e7h,03fh,0fch,000h,000h,0ffh	; 656c  ...........?....
+	defb 0cfh,007h,0e1h,0fch,07fh,03fh,003h,0ffh,0ffh,0fch,0e1h,01bh,0e6h,018h,0e0h,00bh	; 657c  .....?..........
+	defb 0ffh,08ch,079h,0ceh,0e3h,0f0h,0e0h,0ffh,0ffh,0feh,0c7h,03eh,0e0h,007h,005h,0ffh	; 658c  ..y........>....
+	defb 081h,01fh,003h,000h,004h,0ffh,083h,0bah,000h,000h,006h,0ffh,002h,0aah,082h,000h	; 659c  ................
+	defb 0e0h,007h,0f0h,004h,0ffh,086h,000h,0aah,0aah,0ffh,000h,000h,004h,018h,004h,03ch	; 65ac  ...............<
+	defb 086h,018h,081h,0c3h,0e7h,081h,0ffh,005h,000h,08bh,080h,05fh,02fh,050h,0d8h,027h	; 65bc  ..........._/P.'
+	defb 003h,007h,09fh,0e7h,0ffh,005h,000h,0c7h,001h,0f8h,0e4h,01bh,0c9h,0c9h,080h,0c0h	; 65cc  ................
+	defb 0f3h,0cfh,0ffh,004h,040h,003h,083h,010h,005h,001h,020h,001h,002h,002h,006h,006h	; 65dc  ....@..... .....
+	defb 048h,086h,0e2h,020h,002h,040h,000h,024h,070h,020h,008h,00ch,00ch,002h,044h,00eh	; 65ec  H.. .@.$p ....D.
+	defb 004h,010h,020h,060h,040h,006h,0cfh,0c6h,040h,080h,080h,036h,01ah,006h,003h,001h	; 65fc  .. `@...@..6....
+	defb 001h,018h,09ah,001h,000h,006h,006h,081h,081h,0c2h,0cch,040h,040h,080h,080h,004h	; 660c  ...........@@...
+	defb 000h,091h,030h,008h,005h,006h,002h,005h,00fh,00fh,0d0h,0b0h,060h,0e0h,0c0h,0a0h	; 661c  ..0.........`...
+	defb 0f0h,0f0h,0e0h,007h,0f0h,081h,0e0h,00eh,0f0h,093h,0ffh,000h,000h,001h,002h,005h	; 662c  ................
+	defb 005h,002h,001h,000h,0e0h,0f0h,0a8h,0b4h,0b4h,0a8h,050h,0e0h,0e0h,003h,040h,002h	; 663c  ..........P...@.
+	defb 0e0h,081h,0f0h,006h,000h,08ah,0e0h,0f8h,0f8h,007h,007h,07fh,07fh,03fh,01fh,0ffh	; 664c  .............?..
+	defb 004h,0f0h,094h,000h,0aah,0aah,0ffh,0f8h,0feh,0f4h,0beh,09ah,04ch,0feh,0feh,03fh	; 665c  ............L..?
+	defb 03fh,01fh,00fh,0ffh,0aah,0aah,0ffh,000h	; 666c  ?.......
+
+; ----------------------------------------------------------------------
+; DATOS rachas_6674: rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde
+;   el 53, ficha 3 de la lista de caracteres 0x6353 (p00:4925); lo leen
+;   p07:6275 (188 bytes)
+;   0x6674..0x6730  (188 bytes)
+DATA_rachas_6674:
+	defb 081h,098h,03eh,086h,081h,066h,00fh,086h,081h,099h,005h,010h,083h,0bah,0a9h,0a9h	; 6674  ..>..f..........
+	defb 005h,081h,008h,061h,083h,0bah,0a9h,098h,004h,0f8h,002h,0e8h,003h,0f8h,002h,0e8h	; 6684  ...a............
+	defb 085h,081h,085h,064h,065h,093h,006h,0b8h,08ah,085h,083h,098h,0c8h,084h,081h,081h	; 6694  ...de...........
+	defb 061h,061h,098h,006h,0a8h,08eh,087h,082h,0a8h,087h,085h,081h,081h,061h,061h,091h	; 66a4  aa...........aa.
+	defb 0d1h,0f1h,0d1h,0d1h,003h,091h,081h,0f1h,003h,091h,086h,061h,091h,0f1h,061h,061h	; 66b4  ...........a..aa
+	defb 0d1h,003h,0f1h,003h,0d1h,084h,0f1h,0d1h,0d1h,061h,003h,0f1h,084h,061h,091h,061h	; 66c4  .........a...a.a
+	defb 061h,003h,0d1h,009h,061h,082h,0d1h,0f1h,004h,0d1h,005h,061h,009h,091h,003h,061h	; 66d4  a...a......a...a
+	defb 083h,051h,041h,051h,005h,061h,084h,051h,041h,051h,091h,014h,081h,002h,061h,081h	; 66e4  .QAQ.a.QAQ....a.
+	defb 091h,003h,051h,096h,0a1h,0b1h,0f1h,0b1h,0a1h,041h,021h,051h,0a1h,0b1h,0f1h,0b1h	; 66f4  ..Q......A!Q....
+	defb 0a1h,041h,071h,051h,041h,041h,071h,051h,041h,0d9h,007h,0f8h,082h,0d8h,087h,003h	; 6704  .AqQAAqQA.......
+	defb 081h,002h,061h,081h,099h,005h,061h,093h,0bah,0a9h,095h,071h,071h,0f7h,074h,074h	; 6714  ..a...a....qq.tt
+	defb 054h,041h,051h,041h,041h,051h,041h,010h,0bah,0a9h,090h,000h	; 6724  TAQAAQA.....
+
+; ----------------------------------------------------------------------
+; DATOS rachas_6730: rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde
+;   el 1, ficha 0 de la lista de caracteres 0x636C (p00:4925); lo leen
+;   p07:6275 (653 bytes)
+;   0x6730..0x69bd  (653 bytes)
+DATA_rachas_6730:
+	defb 004h,000h,084h,007h,00fh,03fh,07fh,007h,000h,081h,0e0h,006h,000h,082h,001h,00fh	; 6730  .....?..........
+	defb 006h,000h,082h,0b7h,087h,006h,000h,082h,0fch,0ffh,003h,000h,085h,080h,0c0h,0e0h	; 6740  ................
+	defb 0f0h,0f8h,005h,000h,08ch,001h,003h,007h,000h,000h,0c0h,0f0h,0f8h,0fch,0feh,0feh	; 6750  ................
+	defb 01bh,007h,000h,085h,0f8h,0fch,0fch,0feh,0feh,003h,0ffh,002h,00fh,003h,01fh,003h	; 6760  ................
+	defb 03fh,002h,0ffh,086h,07fh,03eh,03eh,01ch,000h,000h,003h,03fh,088h,01fh,01eh,00ch	; 6770  ?....>>....?....
+	defb 000h,000h,0f0h,0c0h,080h,007h,000h,081h,00fh,003h,0ffh,082h,003h,03fh,016h,0ffh	; 6780  .............?..
+	defb 002h,003h,002h,000h,081h,0f0h,003h,0ffh,081h,0f0h,007h,0ffh,082h,0e7h,0c3h,004h	; 6790  ................
+	defb 0ffh,002h,00fh,005h,000h,086h,080h,0f8h,0feh,0ffh,080h,0f8h,008h,0ffh,002h,00fh	; 67a0  ................
+	defb 081h,001h,004h,000h,087h,0f8h,0feh,0c0h,0f0h,0f8h,0fch,0fch,004h,0feh,08ah,01ch	; 67b0  ................
+	defb 07fh,01fh,007h,003h,07fh,001h,003h,003h,03fh,004h,000h,089h,003h,00fh,03fh,0ffh	; 67c0  ........?.....?.
+	defb 003h,00fh,01fh,03fh,03fh,003h,07fh,087h,038h,000h,0fch,000h,000h,001h,01fh,007h	; 67d0  ...??...8.......
+	defb 0ffh,002h,0f8h,085h,0c0h,000h,000h,0cfh,000h,008h,0ffh,002h,0c0h,006h,000h,081h	; 67e0  ................
+	defb 0f0h,007h,0ffh,002h,03fh,004h,000h,081h,0fch,003h,0ffh,08ch,080h,0f0h,0fch,0ffh	; 67f0  ....?...........
+	defb 080h,0c0h,0e0h,0c0h,0feh,0f8h,000h,000h,003h,001h,003h,003h,002h,007h,004h,003h	; 6800  ................
+	defb 003h,001h,087h,000h,0ffh,07fh,03fh,01fh,007h,001h,004h,000h,081h,080h,003h,0c0h	; 6810  ......?.........
+	defb 002h,0e0h,003h,0c0h,002h,080h,003h,000h,082h,00fh,003h,006h,000h,08dh,0feh,0fch	; 6820  ................
+	defb 0f8h,0f0h,0e0h,0c0h,080h,000h,00fh,007h,003h,003h,001h,003h,000h,003h,0ffh,082h	; 6830  ................
+	defb 0feh,0e0h,003h,000h,082h,007h,001h,00bh,000h,083h,03eh,0ffh,0fch,003h,0f0h,003h	; 6840  ..........>.....
+	defb 0e0h,00ah,0c0h,005h,000h,083h,0c0h,0e0h,0f0h,006h,003h,004h,007h,002h,00fh,088h	; 6850  ................
+	defb 01fh,03fh,03fh,07fh,000h,0c0h,0f0h,0fch,003h,0ffh,084h,03fh,0fch,03fh,00fh,003h	; 6860  .??........?.?..
+	defb 007h,002h,003h,085h,0f0h,0f8h,0f8h,0fch,0fch,003h,0feh,008h,0ffh,088h,000h,060h	; 6870  ...............`
+	defb 0f8h,0fch,0feh,0feh,0ffh,0ffh,007h,000h,081h,0c0h,008h,0ffh,004h,000h,004h,0ffh	; 6880  ................
+	defb 002h,000h,082h,001h,03fh,009h,0ffh,008h,000h,08bh,01fh,000h,000h,0e0h,01fh,0e0h	; 6890  ....?...........
+	defb 0f0h,00eh,0f8h,0f8h,001h,003h,007h,002h,006h,0c4h,002h,000h,000h,03fh,07fh,07fh	; 68a0  .............?..
+	defb 041h,041h,063h,03eh,01ch,063h,063h,07fh,063h,063h,036h,01ch,000h,000h,0feh,0feh	; 68b0  AAc>.cc.cc6.....
+	defb 00ch,018h,00ch,0feh,0feh,000h,01ch,036h,063h,063h,07fh,063h,003h,080h,0c0h,0f0h	; 68c0  .......6cc.c....
+	defb 0f8h,0feh,00fh,03fh,0ffh,003h,007h,00fh,01fh,01fh,03fh,080h,080h,000h,000h,006h	; 68d0  ...?......?.....
+	defb 01fh,070h,0f8h,0fch,0feh,000h,003h,007h,00fh,00fh,01fh,01fh,03fh,000h,003h,0e0h	; 68e0  .p..........?...
+	defb 094h,060h,040h,040h,000h,0f8h,0fch,0feh,0feh,07fh,03fh,03fh,01fh,0c0h,0c0h,0e0h	; 68f0  .`@@......??....
+	defb 0f0h,0f8h,0fch,07fh,01fh,003h,000h,002h,063h,08bh,036h,01ch,000h,07fh,07fh,030h	; 6900  ........c.6....0
+	defb 018h,030h,07fh,07fh,00fh,004h,000h,08dh,07fh,077h,063h,000h,000h,03fh,030h,030h	; 6910  .0.......wc..?00
+	defb 03eh,030h,0c0h,000h,041h,003h,049h,002h,07fh,002h,0c0h,085h,000h,063h,077h,07fh	; 6920  >0..A.I......cw.
+	defb 00bh,003h,003h,004h,000h,084h,001h,00fh,03fh,07fh,004h,000h,082h,0f8h,007h,005h	; 6930  ........?.......
+	defb 000h,098h,03eh,0c1h,037h,0cdh,0f2h,0c0h,00fh,03fh,0ffh,080h,0e0h,0fch,0dfh,0fch	; 6940  ..>.7....?......
+	defb 0f0h,0c0h,000h,000h,01ch,03eh,0fah,0f8h,0ffh,03fh,005h,000h,082h,0f8h,0e0h,006h	; 6950  .....>...?......
+	defb 000h,083h,019h,006h,001h,005h,000h,0a8h,0dfh,0aah,055h,082h,070h,00fh,000h,000h	; 6960  ..........U.p...
+	defb 0fch,0ffh,0bfh,0eeh,055h,000h,0ffh,000h,02dh,0c3h,0fch,0ffh,02dh,056h,000h,0ffh	; 6970  ....U...-...-V..
+	defb 00fh,05fh,007h,0ffh,0eah,050h,00fh,0f0h,0fah,0eah,0f4h,054h,088h,070h,080h,000h	; 6980  ._...P.....T.p..
+	defb 008h,007h,003h,000h,085h,080h,0c0h,0e0h,0f0h,0fch,006h,000h,084h,0c0h,0f0h,000h	; 6990  ................
+	defb 0f0h,006h,0ffh,002h,000h,096h,01eh,07fh,0f9h,01fh,00fh,006h,01ch,03eh,063h,041h	; 69a0  .............>cA
+	defb 041h,07fh,07fh,000h,067h,06eh,07ch,066h,063h,063h,07eh,000h,000h	; 69b0  A...gn|fcc~..
+
+; ----------------------------------------------------------------------
+; DATOS rachas_69BD: rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde
+;   el 107, ficha 1 de la lista de caracteres 0x636C (p00:4925); lo leen
+;   p07:6275 (18 bytes)
+;   0x69bd..0x69cf  (18 bytes)
+DATA_rachas_69BD:
+	defb 090h,01ch,03eh,063h,041h,041h,07fh,07fh,000h,067h,06eh,07ch,066h,063h,063h,07eh	; 69bd  ..>cAA...gn|fcc~
+	defb 000h,000h	; 69cd
+
+; ----------------------------------------------------------------------
+; DATOS rachas_69CF: rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde
+;   el 1, ficha 0 de la lista de caracteres 0x636C (p00:4925); lo leen
+;   p07:6275 (223 bytes)
+;   0x69cf..0x6aae  (223 bytes)
+DATA_rachas_69CF:
+	defb 076h,0e0h,002h,0feh,005h,0ffh,081h,0eeh,004h,000h,004h,0eeh,008h,0ffh,081h,0feh	; 69cf  v...............
+	defb 007h,0e0h,002h,0feh,008h,0f0h,005h,0feh,00ah,0e0h,00bh,0feh,008h,0e0h,00ah,0feh	; 69df  ................
+	defb 005h,0e0h,003h,0feh,009h,0e0h,00ah,0feh,081h,0e0h,00ch,0feh,005h,0e0h,00ah,0feh	; 69ef  ................
+	defb 005h,0e0h,00bh,0feh,009h,0e0h,008h,0feh,004h,0e0h,056h,090h,031h,096h,002h,090h	; 69ff  ..........V.1...
+	defb 007h,096h,020h,060h,020h,080h,005h,098h,003h,080h,08ah,096h,0a9h,096h,096h,0a9h	; 6a0f  .. ` ...........
+	defb 096h,096h,0a9h,0e6h,0e6h,006h,0f6h,083h,060h,0a0h,0a0h,01ch,0a6h,081h,0a9h,005h	; 6a1f  ........`.......
+	defb 060h,009h,086h,002h,098h,004h,060h,004h,086h,002h,090h,007h,060h,002h,0e6h,005h	; 6a2f  `.....`.....`...
+	defb 0f6h,004h,096h,004h,090h,006h,098h,002h,090h,003h,080h,00ch,0a8h,005h,080h,00ah	; 6a3f  ................
+	defb 0a8h,002h,080h,004h,0a6h,002h,0a8h,003h,086h,003h,0a6h,004h,0a9h,006h,0f8h,002h	; 6a4f  ................
+	defb 0d8h,005h,0f8h,003h,0fdh,004h,0f8h,085h,0fdh,0d0h,0f0h,0d0h,086h,003h,098h,002h	; 6a5f  ................
+	defb 0f9h,002h,0d0h,005h,090h,084h,0f0h,0d0h,0d0h,098h,007h,090h,081h,080h,007h,090h	; 6a6f  ................
+	defb 00bh,0d0h,005h,070h,082h,0d0h,0ddh,003h,0d0h,003h,070h,003h,0d0h,081h,0ddh,003h	; 6a7f  ...p......p.....
+	defb 0d0h,089h,070h,0fdh,0d0h,0d0h,0ddh,0d0h,0d0h,070h,070h,004h,0d0h,004h,070h,008h	; 6a8f  ..p......pp...p.
+	defb 090h,008h,060h,010h,080h,004h,0f0h,084h,0f7h,0f0h,0f0h,070h,010h,0a8h,000h	; 6a9f  ..`........p...
+
+; ----------------------------------------------------------------------
+; DATOS rachas_6AAE: rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde
+;   el 107, ficha 1 de la lista de caracteres 0x636C (p00:4925); lo leen
+;   p07:6275 (3 bytes)
+;   0x6aae..0x6ab1  (3 bytes)
+DATA_rachas_6AAE:
+	defb 010h,0a8h,000h	; 6aae
+
+; ----------------------------------------------------------------------
+; DATOS rachas_6AB1: rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde
+;   el 111, ficha 0 de la lista de caracteres 0x6379 (p00:4925); lo leen
+;   p07:6275 (661 bytes)
+;   0x6ab1..0x6d46  (661 bytes)
+DATA_rachas_6AB1:
+	defb 085h,0a8h,0c0h,07ch,01ch,007h,003h,000h,08ah,0f9h,0f1h,0e2h,094h,080h,040h,081h	; 6ab1  ...|..........@.
+	defb 000h,0a6h,056h,003h,00ch,083h,038h,0e1h,087h,003h,010h,089h,0a0h,040h,080h,080h	; 6ac1  ..V...8......@..
+	defb 000h,010h,010h,0e0h,080h,004h,000h,002h,001h,082h,002h,01ch,003h,000h,08eh,08fh	; 6ad1  ................
+	defb 018h,018h,070h,020h,020h,060h,0c0h,000h,013h,0ech,0b9h,0c7h,080h,003h,000h,084h	; 6ae1  ..p  `..........
+	defb 080h,040h,040h,080h,004h,000h,084h,090h,082h,044h,038h,004h,000h,0b7h,0cah,0c9h	; 6af1  .@@......D8.....
+	defb 081h,089h,031h,0c2h,01ch,0e0h,03ch,0c0h,0c0h,080h,002h,01ch,0e0h,080h,040h,000h	; 6b01  ..1...<.......@.
+	defb 024h,080h,000h,024h,000h,002h,0d0h,080h,048h,080h,090h,000h,080h,000h,000h,020h	; 6b11  $..$....H......
+	defb 000h,090h,0c0h,0a0h,0c4h,080h,0c8h,040h,0a0h,040h,0a0h,048h,020h,0c0h,000h,002h	; 6b21  .......@.@.H ...
+	defb 000h,000h,040h,000h,022h,009h,000h,010h,0ffh,006h,000h,09ah,080h,0e0h,00fh,00fh	; 6b31  ..@."...........
+	defb 007h,003h,001h,001h,003h,007h,000h,01ch,032h,022h,039h,032h,00ch,0ffh,0fch,0e0h	; 6b41  ........2"92....
+	defb 000h,000h,001h,003h,003h,007h,004h,000h,08ch,001h,003h,003h,007h,007h,00fh,01fh	; 6b51  ................
+	defb 01fh,03fh,03fh,07fh,07fh,003h,000h,004h,001h,005h,003h,004h,007h,003h,000h,085h	; 6b61  .??.............
+	defb 001h,003h,007h,00fh,01fh,006h,000h,096h,001h,007h,007h,00fh,00fh,01fh,03eh,07fh	; 6b71  ..............>.
+	defb 0fah,0ech,007h,00fh,03fh,0e8h,0feh,0a0h,0eah,0b4h,048h,0a0h,000h,0c9h,007h,000h	; 6b81  ....?.....H.....
+	defb 081h,0d0h,008h,000h,082h,060h,01eh,004h,000h,0eah,003h,00fh,01fh,01fh,00fh,007h	; 6b91  .....`..........
+	defb 01fh,03bh,0feh,0d8h,0fdh,070h,0dbh,0ech,050h,0a4h,059h,020h,080h,001h,01fh,01fh	; 6ba1  .....p..P.Y ....
+	defb 0f0h,0f8h,0f8h,078h,018h,000h,000h,004h,090h,040h,0a0h,042h,0a0h,0fch,0ffh,0ffh	; 6bb1  ...x.....@.B....
+	defb 09fh,03fh,0ffh,0feh,0feh,0f0h,0c0h,080h,03fh,03eh,03eh,03ch,03ch,038h,018h,0b7h	; 6bc1  .?......?>><<8..
+	defb 047h,007h,08fh,000h,000h,0c8h,07fh,07fh,03fh,07fh,0fch,0d2h,0e8h,0d4h,0f0h,0a8h	; 6bd1  G.......?.......
+	defb 0dch,0aah,0d0h,0a4h,0d9h,06ah,0b7h,06fh,0eah,0d0h,0c8h,080h,050h,080h,000h,040h	; 6be1  .....j.o....P..@
+	defb 0eah,0edh,0d6h,0e8h,0feh,0ach,0feh,0feh,0f4h,0f2h,0a8h,0f0h,0a4h,0c0h,050h,080h	; 6bf1  ..............P.
+	defb 0a0h,0c9h,0feh,080h,004h,0c0h,002h,000h,08bh,001h,003h,00fh,03fh,00fh,007h,0f6h	; 6c01  ............?...
+	defb 003h,007h,00fh,00fh,003h,01fh,003h,0ffh,093h,0e0h,0f0h,0e8h,0b1h,0d4h,0e8h,042h	; 6c11  ...............B
+	defb 090h,040h,000h,000h,040h,000h,0fbh,0dfh,00fh,01fh,03fh,03fh,003h,07fh,08fh,001h	; 6c21  .@..@.....??....
+	defb 007h,0feh,0f8h,0e0h,080h,001h,00fh,0f0h,0e4h,091h,044h,0feh,0ffh,0f5h,004h,000h	; 6c31  ..........D.....
+	defb 090h,007h,07ch,0f4h,0b0h,080h,07eh,07fh,07dh,0f7h,0feh,0fah,0f5h,0c4h,07eh,00dh	; 6c41  ..|...~.}.....~.
+	defb 003h,004h,000h,084h,007h,003h,003h,001h,004h,000h,085h,00fh,07fh,080h,09fh,0f0h	; 6c51  ................
+	defb 003h,000h,084h,00fh,0ffh,07fh,0c0h,005h,000h,084h,006h,01ah,034h,028h,008h,000h	; 6c61  ............4(..
+	defb 084h,001h,003h,007h,007h,003h,00fh,081h,007h,003h,001h,0a0h,0f0h,087h,01eh,03eh	; 6c71  ...............>
+	defb 07ch,060h,0f8h,0d0h,0c4h,0c4h,088h,0fch,0feh,0bch,028h,0e8h,074h,0fah,070h,07eh	; 6c81  |`........(.t.p~
+	defb 098h,0c0h,0b0h,03eh,000h,000h,080h,0e0h,0a0h,0d0h,08ch,0c4h,005h,000h,085h,03eh	; 6c91  ...>...........>
+	defb 070h,0d8h,000h,001h,004h,003h,09ah,001h,000h,03ch,07eh,016h,003h,07eh,03eh,07eh	; 6ca1  p........<~..~>~
+	defb 03ch,0c3h,0e0h,074h,0b8h,0a1h,087h,078h,000h,018h,03ch,072h,0f2h,0e1h,0a3h,04ch	; 6cb1  <..t...x..<r...L
+	defb 030h,005h,000h,083h,03eh,070h,0c0h,004h,000h,093h,03ch,072h,0f9h,059h,0f4h,0e0h	; 6cc1  0...>p....<r.Y..
+	defb 080h,0fch,0e0h,0f3h,0f8h,0c0h,0f8h,0f4h,0a0h,0d2h,080h,050h,080h,003h,000h,083h	; 6cd1  ...........P....
+	defb 010h,038h,010h,003h,000h,086h,004h,002h,009h,026h,014h,008h,003h,000h,092h,071h	; 6ce1  .8.......&.....q
+	defb 04ah,049h,048h,048h,070h,000h,0c0h,020h,020h,058h,080h,040h,000h,003h,007h,003h	; 6cf1  JIHHp..  X.@....
+	defb 001h,007h,000h,085h,002h,004h,00ch,00eh,006h,005h,000h,088h,07eh,089h,0d0h,00eh	; 6d01  ............~...
+	defb 00ch,058h,0a1h,07eh,009h,000h,086h,080h,0c0h,0e0h,020h,040h,080h,005h,000h,081h	; 6d11  .X.~...... @....
+	defb 007h,004h,00fh,097h,006h,00dh,007h,0d0h,0e8h,062h,098h,041h,0f6h,08ch,003h,0a0h	; 6d21  .........b.A....
+	defb 0f0h,0d0h,0d0h,0b0h,0d0h,090h,0a0h,00ch,01eh,01eh,00ch,006h,000h,086h,007h,00fh	; 6d31  ................
+	defb 01fh,03fh,03ch,064h,000h	; 6d41
+
+; ----------------------------------------------------------------------
+; DATOS rachas_6D46: rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde
+;   el 111, ficha 0 de la lista de caracteres 0x6379 (p00:4925); lo leen
+;   p07:6275 (341 bytes)
+;   0x6d46..0x6e9b  (341 bytes)
+DATA_rachas_6D46:
+	defb 083h,086h,098h,098h,056h,061h,003h,081h,002h,061h,086h,081h,061h,051h,041h,041h	; 6d46  ....Va...a..aQAA
+	defb 071h,003h,041h,081h,051h,020h,041h,018h,000h,006h,0f1h,002h,0e1h,004h,0f1h,002h	; 6d56  q.A.Q A.........
+	defb 091h,08ch,0f1h,091h,081h,091h,0f1h,091h,081h,081h,061h,011h,081h,091h,041h,051h	; 6d66  ..........a...AQ
+	defb 084h,054h,051h,054h,051h,003h,041h,019h,071h,002h,051h,002h,041h,004h,051h,082h	; 6d76  .TQTQ.A.q.Q.A.Q.
+	defb 054h,051h,008h,054h,002h,0e4h,081h,0f1h,007h,0e1h,006h,041h,003h,0e1h,003h,0f1h	; 6d86  TQ.T.......A....
+	defb 081h,0feh,005h,0f5h,086h,0f4h,0f5h,0f4h,0f5h,0f4h,0f4h,004h,041h,004h,054h,083h	; 6d96  ............A.T.
+	defb 065h,051h,051h,01ah,054h,082h,051h,054h,003h,051h,00ah,041h,004h,064h,081h,084h	; 6da6  eQQ.T.QT.Q.A.d..
+	defb 005h,064h,084h,065h,086h,098h,054h,007h,0f5h,004h,0e5h,002h,051h,002h,041h,081h	; 6db6  .d.e..T.....Q.A.
+	defb 051h,009h,041h,007h,064h,002h,086h,087h,061h,081h,081h,091h,051h,051h,075h,003h	; 6dc6  Q.A.d...a...QQu.
+	defb 054h,003h,041h,005h,071h,002h,051h,082h,041h,084h,006h,041h,084h,051h,054h,051h	; 6dd6  T.A.q.Q.A..A.QTQ
+	defb 051h,005h,071h,003h,051h,005h,071h,002h,065h,002h,098h,004h,091h,083h,086h,081h	; 6de6  Q.q.Q.q.e.......
+	defb 098h,006h,091h,083h,0f1h,091h,081h,004h,061h,006h,071h,081h,0e1h,005h,0f1h,002h	; 6df6  ........a.q.....
+	defb 091h,002h,061h,006h,0f9h,08dh,098h,091h,086h,098h,098h,086h,081h,081h,061h,086h	; 6e06  ..a...........a.
+	defb 0f8h,0f9h,0f9h,004h,098h,081h,086h,005h,091h,083h,081h,061h,061h,006h,0f1h,082h	; 6e16  ...........aa...
+	defb 0f6h,098h,004h,0f1h,006h,091h,002h,098h,002h,086h,002h,061h,083h,0f8h,098h,086h	; 6e26  ...........a....
+	defb 005h,061h,088h,091h,0f1h,091h,091h,081h,081h,061h,061h,006h,0f1h,082h,0f6h,098h	; 6e36  .a.......aa.....
+	defb 005h,0f1h,08dh,091h,081h,061h,086h,098h,098h,086h,086h,061h,081h,081h,041h,051h	; 6e46  .....a.....a..AQ
+	defb 008h,041h,082h,0a1h,0f1h,01bh,0a1h,002h,071h,081h,0f1h,006h,0e1h,006h,0f1h,081h	; 6e56  .A......q.......
+	defb 071h,006h,0f1h,086h,0f7h,075h,075h,0e4h,0e1h,0e4h,00bh,0e1h,084h,041h,0e1h,041h	; 6e66  q....uu......A.A
+	defb 0e1h,007h,071h,084h,051h,071h,0f1h,051h,003h,0f1h,083h,0f5h,054h,0f5h,005h,0e4h	; 6e76  ..q.Qq.Q....T...
+	defb 08bh,041h,051h,041h,041h,0e1h,051h,0e1h,041h,0b1h,0b1h,0a1h,008h,091h,002h,0f1h	; 6e86  .AQAA.Q.A.......
+	defb 083h,091h,0f8h,0f8h,000h	; 6e96
+
+; ----------------------------------------------------------------------
+; DATOS rachas_6E9B: rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde
+;   el 104, ficha 4 de la lista de caracteres 0x639E (p00:4925); lo leen
+;   p07:6275 (220 bytes)
+;   0x6e9b..0x6f77  (220 bytes)
+DATA_rachas_6E9B:
+	defb 081h,001h,003h,003h,003h,007h,081h,00fh,003h,000h,086h,018h,03ch,03ch,018h,000h	; 6e9b  ............<<..
+	defb 030h,003h,070h,008h,0e0h,003h,070h,081h,030h,003h,00fh,004h,01fh,08ah,03fh,002h	; 6eab  0.p...p.0.....?.
+	defb 004h,00ch,00ch,01eh,01eh,09eh,073h,080h,003h,0c0h,003h,0e0h,004h,0f0h,004h,0f8h	; 6ebb  ......s.........
+	defb 096h,0fch,000h,0c0h,0c0h,03fh,0ffh,004h,0fbh,000h,0c0h,0cch,00ch,0f3h,020h,0dfh	; 6ecb  .....?........ .
+	defb 0ffh,0ffh,040h,0bfh,006h,006h,0f9h,009h,0ffh,002h,001h,082h,038h,080h,006h,000h	; 6edb  ..@.........8...
+	defb 086h,018h,03ch,07eh,07eh,07fh,07fh,003h,0ffh,006h,0fdh,0b9h,0ddh,0dfh,0ddh,0ddh	; 6eeb  ..<~~...........
+	defb 0d9h,098h,088h,088h,0ffh,0f6h,0f5h,0eeh,0f0h,0e6h,0e5h,0f6h,0f5h,0f1h,07fh,0b1h	; 6efb  ................
+	defb 015h,0d1h,07fh,0fbh,011h,01dh,0b0h,01ah,050h,01fh,058h,01ah,058h,0ffh,00fh,0afh	; 6f0b  ........P.X.X...
+	defb 01fh,0afh,0afh,08fh,0bfh,0ffh,0ffh,0fbh,0fbh,0f7h,0afh,09fh,08fh,0fch,0f8h,0e0h	; 6f1b  ................
+	defb 001h,007h,0ffh,000h,0c0h,005h,0ffh,0a7h,0fah,0bfh,07fh,0d5h,0aah,0d5h,0eah,0d5h	; 6f2b  ................
+	defb 0eah,0f5h,0eah,0f5h,0fah,0f5h,0eah,0f5h,0eah,0d5h,0eah,040h,0a0h,050h,0a0h,050h	; 6f3b  ...........@.P.P
+	defb 0a0h,050h,0a0h,0aah,0d5h,0eah,0d5h,0eah,0d5h,0eah,0d5h,010h,003h,007h,04fh,003h	; 6f4b  .P............O.
+	defb 00fh,099h,027h,000h,0c4h,0e0h,0f0h,0f0h,0d0h,0d2h,0a0h,003h,000h,003h,000h,003h	; 6f5b  ..'.............
+	defb 000h,003h,001h,0c0h,000h,0c0h,000h,0c0h,000h,0c0h,080h,000h	; 6f6b  ............
+
+; ----------------------------------------------------------------------
+; DATOS rachas_6F77: rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde
+;   el 104, ficha 4 de la lista de caracteres 0x639E (p00:4925); lo leen
+;   p07:6275 (62 bytes)
+;   0x6f77..0x6fb5  (62 bytes)
+DATA_rachas_6F77:
+	defb 081h,0b9h,02eh,0f9h,081h,097h,004h,0f9h,00ch,0e9h,003h,0f9h,002h,098h,082h,0f9h	; 6f77  ................
+	defb 098h,004h,0f9h,082h,098h,0f9h,003h,098h,084h,0f9h,098h,0f9h,0f9h,00ah,098h,00bh	; 6f87  ................
+	defb 0b9h,003h,0f9h,005h,0fbh,081h,0f7h,00dh,0feh,081h,0e9h,02eh,091h,022h,098h,008h	; 6f97  ............."..
+	defb 086h,00ah,0f1h,007h,0e1h,005h,0a1h,083h,091h,0a1h,0e1h,007h,091h,000h	; 6fa7  ..............
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_6FB5: rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino,
-;   >0x80 copia, 0 acaba); lo leen p07:60B6 (125 bytes)
+;   >0x80 copia, 0 acaba); lo leen p07:60B6, p07:62A4 (125 bytes)
 ;   0x6fb5..0x7032  (125 bytes)
 DATA_rachas_6FB5:
 	defb 04fh,000h,082h,02eh,02fh,01eh,000h,082h,030h,031h,055h,000h,095h,05dh,044h,04bh	; 6fb5  O.../...01U..]DK
@@ -816,8 +1023,10 @@ DATA_rachas_6FB5:
 	defb 05dh,000h,087h,074h,075h,04ah,087h,088h,057h,059h,064h,000h,000h	; 7025  ]..tuJ..WYd..
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x7032..0x73ff  (973 bytes)
-DATA_7032:
+; DATOS rachas_7032: rachas (p00:4F7F) a 0x3800 de 0xE223 = 1 (p07:62A4); lo
+;   leen p07:62A4 (168 bytes)
+;   0x7032..0x70da  (168 bytes)
+DATA_rachas_7032:
 	defb 07fh,000h,07fh,000h,00ah,000h,082h,001h,002h,004h,011h,08ah,00dh,011h,011h,010h	; 7032  ................
 	defb 011h,012h,013h,014h,015h,005h,010h,000h,090h,003h,004h,016h,017h,018h,019h,01ah	; 7042  ................
 	defb 00bh,00eh,01bh,01ch,01dh,01eh,01fh,020h,021h,010h,000h,090h,008h,009h,022h,023h	; 7052  ....... !....."#
@@ -828,57 +1037,77 @@ DATA_7032:
 	defb 071h,078h,02ch,02ah,000h,067h,03eh,026h,028h,000h,091h,08eh,08fh,05eh,090h,03dh	; 70a2  qx,*.g>&(....^.=
 	defb 046h,064h,058h,000h,033h,05ch,05fh,046h,091h,04ah,092h,047h,02fh,000h,096h,029h	; 70b2  FdX.3\_F.J.G/..)
 	defb 08bh,02ah,000h,042h,061h,02ch,054h,05fh,05eh,000h,032h,041h,035h,045h,059h,050h	; 70c2  .*.Ba,T_^.2A5EYP
-	defb 05fh,04ah,067h,03eh,026h,024h,000h,000h,07fh,000h,009h,000h,086h,001h,00fh,011h	; 70d2  _Jg>&$..........
-	defb 013h,016h,002h,005h,000h,084h,003h,004h,005h,002h,011h,000h,090h,01bh,010h,012h	; 70e2  ................
-	defb 014h,017h,019h,006h,000h,000h,007h,01ch,01eh,020h,022h,024h,008h,00fh,000h,091h	; 70f2  ......... "$....
-	defb 030h,03bh,000h,000h,009h,018h,01ah,00ah,000h,000h,00bh,01dh,01fh,021h,023h,015h	; 7102  0............!#.
-	defb 025h,00eh,000h,083h,026h,031h,038h,005h,000h,085h,00ch,000h,000h,00dh,00eh,013h	; 7112  %...&18.........
-	defb 000h,084h,061h,032h,039h,062h,00dh,000h,083h,04ah,037h,029h,00ch,000h,085h,027h	; 7122  ..a29b...J7)...'
-	defb 041h,044h,042h,03ah,00bh,000h,084h,067h,043h,034h,066h,00dh,000h,086h,028h,036h	; 7132  ADB:...gC4f...(6
-	defb 033h,045h,047h,063h,006h,000h,087h,068h,049h,04bh,039h,039h,035h,02ah,00eh,000h	; 7142  3EGc...hIK995*..
-	defb 093h,02bh,04ch,048h,03ch,03ch,064h,04eh,050h,03dh,03eh,069h,06bh,06ch,052h,046h	; 7152  .+LH<<dNP=>iklRF
-	defb 053h,02ch,000h,065h,00ch,000h,091h,06ah,000h,02dh,04dh,06dh,06eh,051h,03fh,03fh	; 7162  S,.e...j.-MmnQ??
-	defb 040h,04fh,054h,055h,056h,057h,02eh,058h,012h,000h,083h,02fh,059h,05ah,005h,000h	; 7172  @OTUVW.X.../YZ..
-	defb 087h,05bh,05ch,05dh,05eh,05fh,060h,065h,04dh,000h,091h,05dh,044h,04ah,093h,094h	; 7182  .[\]^_`eM..]DJ..
-	defb 04bh,000h,029h,06dh,06eh,02ah,000h,033h,034h,049h,05fh,026h,02fh,000h,093h,02ch	; 7192  K.)mn*.34I_&/..,
-	defb 095h,03ah,05fh,053h,033h,06fh,070h,06eh,071h,072h,073h,06eh,03dh,044h,03bh,03ch	; 71a2  .:_S3opnqrsn=D.<
-	defb 035h,041h,02dh,000h,091h,05dh,044h,04ah,08bh,05eh,000h,096h,097h,068h,086h,033h	; 71b2  5A-..]DJ.^...h.3
-	defb 043h,06ch,03dh,057h,05ah,026h,02fh,000h,08eh,04fh,05fh,050h,000h,098h,03ch,05bh	; 71c2  Cl=WZ&/..O_P..<[
-	defb 04eh,05fh,055h,063h,042h,060h,027h,02ch,000h,000h,07fh,000h,005h,000h,088h,07bh	; 71d2  N_UcB`',.......{
-	defb 07fh,000h,000h,081h,000h,000h,07bh,004h,000h,08bh,0adh,084h,0b0h,0b1h,070h,071h	; 71e2  ......{.......pq
-	defb 072h,085h,000h,0b7h,077h,009h,000h,084h,080h,082h,07bh,083h,006h,000h,08ch,0b8h	; 71f2  r...w.....{.....
-	defb 000h,000h,0afh,0b2h,07ah,074h,075h,000h,08ch,0a7h,090h,00dh,000h,084h,07bh,080h	; 7202  ....ztu.......{.
-	defb 000h,0bdh,004h,000h,08ah,0cbh,0b3h,000h,06fh,076h,000h,0b8h,08bh,093h,07eh,00ch	; 7212  ........ov....~.
-	defb 000h,095h,081h,000h,000h,081h,07bh,07bh,07fh,000h,0adh,0b5h,0bbh,079h,082h,000h	; 7222  ......{{.....y..
-	defb 085h,000h,087h,09ah,094h,096h,083h,00bh,000h,081h,0b6h,004h,000h,090h,081h,07bh	; 7232  ...............{
-	defb 07fh,080h,07bh,078h,0adh,000h,082h,000h,000h,088h,0a1h,097h,0a2h,095h,00dh,000h	; 7242  ..{x............
-	defb 084h,0aeh,0c3h,0c5h,07fh,004h,000h,08ch,0b8h,000h,000h,0b9h,0bah,089h,09dh,098h	; 7252  ................
-	defb 09ch,0a4h,09fh,07dh,00ah,000h,096h,080h,000h,0c7h,0c8h,0c9h,000h,000h,085h,000h	; 7262  ...}............
-	defb 000h,07fh,000h,0b5h,0bbh,079h,08ah,09bh,099h,0a0h,0a5h,0a8h,07ch,00ch,000h,084h	; 7272  .....y......|...
-	defb 0c1h,0c4h,0c6h,0adh,004h,000h,08bh,0b9h,080h,000h,078h,000h,0aah,0abh,0ach,086h	; 7282  ..........x.....
-	defb 08eh,0bch,00ah,000h,083h,082h,000h,0cah,004h,000h,08eh,082h,000h,0bdh,000h,0b7h	; 7292  ................
-	defb 073h,000h,0b8h,000h,000h,0bfh,0c0h,08dh,0a3h,010h,000h,084h,082h,000h,000h,080h	; 72a2  s...............
-	defb 004h,000h,087h,0adh,000h,000h,0beh,092h,0a6h,09eh,00dh,000h,081h,0bdh,004h,000h	; 72b2  ................
-	defb 081h,082h,004h,000h,081h,082h,004h,000h,085h,0c2h,000h,0a9h,08fh,091h,02dh,000h	; 72c2  ..............-.
-	defb 093h,040h,04ah,06dh,06eh,064h,000h,069h,034h,055h,058h,099h,09ah,091h,09bh,047h	; 72d2  .@Jmnd.i4UX....G
-	defb 09ch,09dh,09eh,05eh,02dh,000h,093h,037h,050h,035h,025h,09eh,09fh,092h,04ah,08bh	; 72e2  ...^-..7P5%...J.
-	defb 05eh,034h,06ah,063h,045h,05ah,058h,03dh,033h,026h,02dh,000h,092h,040h,034h,033h	; 72f2  ^4jcEZX=3&-..@43
-	defb 034h,041h,058h,0a1h,0a2h,04ah,09eh,09fh,092h,04ah,06fh,076h,077h,073h,027h,02eh	; 7302  4AX..J...Jovws'.
-	defb 000h,092h,032h,05bh,04bh,069h,046h,033h,0a3h,035h,044h,054h,06dh,06eh,04ah,0a4h	; 7312  ..2[KiF3.5DTmnJ.
-	defb 0c7h,055h,068h,026h,028h,000h,000h,07fh,000h,02eh,000h,086h,061h,060h,000h,000h	; 7322  .Uh&(.......a`..
-	defb 055h,056h,016h,000h,081h,04bh,003h,000h,081h,062h,004h,000h,081h,057h,004h,000h	; 7332  UV...K...b...W..
-	defb 081h,04bh,010h,000h,090h,04ah,04ch,000h,000h,05dh,035h,035h,063h,058h,035h,035h	; 7342  .K...JL..]55cX55
-	defb 052h,000h,000h,04ah,04ch,00fh,000h,092h,048h,049h,04ah,04bh,000h,05fh,03eh,03eh	; 7352  R..JL...HIJK._>>
-	defb 064h,059h,03eh,03eh,054h,000h,048h,049h,04ah,04bh,00fh,000h,091h,04dh,04eh,04fh	; 7362  dY>>T.HIJK...MNO
-	defb 05eh,03ah,03ah,042h,046h,044h,042h,03ah,03ah,053h,000h,04dh,04eh,04fh,00fh,000h	; 7372  ^::BFDB::S.MNO..
-	defb 090h,050h,051h,000h,05fh,03eh,03eh,043h,047h,045h,043h,03eh,03eh,054h,000h,050h	; 7382  .PQ._>>CGEC>>T.P
-	defb 051h,010h,000h,090h,066h,05bh,05eh,03bh,03ch,037h,03dh,039h,036h,039h,037h,038h	; 7392  Q...f[^.<7=96978
-	defb 039h,053h,066h,05bh,00eh,000h,002h,03fh,083h,05ch,067h,065h,00ah,041h,085h,05ah	; 73a2  9Sf[...?.\ge.A.Z
-	defb 05ch,067h,03fh,03fh,06ch,000h,08fh,040h,046h,033h,046h,05dh,03ah,068h,025h,05dh	; 73b2  \g??l..@F3F]:h%]
-	defb 044h,05eh,04dh,039h,053h,041h,031h,000h,08dh,006h,092h,04ah,079h,07ah,02ch,079h	; 73c2  D^M9SA1....Jyz,y
-	defb 07bh,07ch,07dh,074h,02ch,064h,033h,000h,08dh,09eh,09fh,092h,04ah,08bh,05eh,045h	; 73d2  {|}t,d3.....J.^E
-	defb 059h,054h,069h,03eh,041h,053h,033h,000h,091h,099h,09ah,091h,09bh,047h,0a7h,03ah	; 73e2  YTi>AS3......G.:
-	defb 044h,025h,0a8h,06bh,0a9h,063h,041h,05fh,055h,026h,029h,000h,000h	; 73f2  D%.k.cA_U&)..
+	defb 05fh,04ah,067h,03eh,026h,024h,000h,000h	; 70d2  _Jg>&$..
+
+; ----------------------------------------------------------------------
+; DATOS rachas_70DA: rachas (p00:4F7F) a 0x3800 de 0xE223 = 2 (p07:62A4); lo
+;   leen p07:62A4 (258 bytes)
+;   0x70da..0x71dc  (258 bytes)
+DATA_rachas_70DA:
+	defb 07fh,000h,009h,000h,086h,001h,00fh,011h,013h,016h,002h,005h,000h,084h,003h,004h	; 70da  ................
+	defb 005h,002h,011h,000h,090h,01bh,010h,012h,014h,017h,019h,006h,000h,000h,007h,01ch	; 70ea  ................
+	defb 01eh,020h,022h,024h,008h,00fh,000h,091h,030h,03bh,000h,000h,009h,018h,01ah,00ah	; 70fa  . "$....0.......
+	defb 000h,000h,00bh,01dh,01fh,021h,023h,015h,025h,00eh,000h,083h,026h,031h,038h,005h	; 710a  .....!#.%...&18.
+	defb 000h,085h,00ch,000h,000h,00dh,00eh,013h,000h,084h,061h,032h,039h,062h,00dh,000h	; 711a  ..........a29b..
+	defb 083h,04ah,037h,029h,00ch,000h,085h,027h,041h,044h,042h,03ah,00bh,000h,084h,067h	; 712a  .J7)...'ADB:...g
+	defb 043h,034h,066h,00dh,000h,086h,028h,036h,033h,045h,047h,063h,006h,000h,087h,068h	; 713a  C4f...(63EGc...h
+	defb 049h,04bh,039h,039h,035h,02ah,00eh,000h,093h,02bh,04ch,048h,03ch,03ch,064h,04eh	; 714a  IK995*...+LH<<dN
+	defb 050h,03dh,03eh,069h,06bh,06ch,052h,046h,053h,02ch,000h,065h,00ch,000h,091h,06ah	; 715a  P=>iklRFS,.e...j
+	defb 000h,02dh,04dh,06dh,06eh,051h,03fh,03fh,040h,04fh,054h,055h,056h,057h,02eh,058h	; 716a  .-MmnQ??@OTUVW.X
+	defb 012h,000h,083h,02fh,059h,05ah,005h,000h,087h,05bh,05ch,05dh,05eh,05fh,060h,065h	; 717a  .../YZ...[\]^_`e
+	defb 04dh,000h,091h,05dh,044h,04ah,093h,094h,04bh,000h,029h,06dh,06eh,02ah,000h,033h	; 718a  M..]DJ..K.)mn*.3
+	defb 034h,049h,05fh,026h,02fh,000h,093h,02ch,095h,03ah,05fh,053h,033h,06fh,070h,06eh	; 719a  4I_&/..,.:_S3opn
+	defb 071h,072h,073h,06eh,03dh,044h,03bh,03ch,035h,041h,02dh,000h,091h,05dh,044h,04ah	; 71aa  qrsn=D.<5A-..]DJ
+	defb 08bh,05eh,000h,096h,097h,068h,086h,033h,043h,06ch,03dh,057h,05ah,026h,02fh,000h	; 71ba  .^...h.3Cl=WZ&/.
+	defb 08eh,04fh,05fh,050h,000h,098h,03ch,05bh,04eh,05fh,055h,063h,042h,060h,027h,02ch	; 71ca  .O_P..<[N_UcB`',
+	defb 000h,000h	; 71da
+
+; ----------------------------------------------------------------------
+; DATOS rachas_71DC: rachas (p00:4F7F) a 0x3800 de 0xE223 = 3 (p07:62A4); lo
+;   leen p07:62A4 (333 bytes)
+;   0x71dc..0x7329  (333 bytes)
+DATA_rachas_71DC:
+	defb 07fh,000h,005h,000h,088h,07bh,07fh,000h,000h,081h,000h,000h,07bh,004h,000h,08bh	; 71dc  .....{......{...
+	defb 0adh,084h,0b0h,0b1h,070h,071h,072h,085h,000h,0b7h,077h,009h,000h,084h,080h,082h	; 71ec  ....pqr...w.....
+	defb 07bh,083h,006h,000h,08ch,0b8h,000h,000h,0afh,0b2h,07ah,074h,075h,000h,08ch,0a7h	; 71fc  {.........ztu...
+	defb 090h,00dh,000h,084h,07bh,080h,000h,0bdh,004h,000h,08ah,0cbh,0b3h,000h,06fh,076h	; 720c  ....{.........ov
+	defb 000h,0b8h,08bh,093h,07eh,00ch,000h,095h,081h,000h,000h,081h,07bh,07bh,07fh,000h	; 721c  ....~.......{{..
+	defb 0adh,0b5h,0bbh,079h,082h,000h,085h,000h,087h,09ah,094h,096h,083h,00bh,000h,081h	; 722c  ...y............
+	defb 0b6h,004h,000h,090h,081h,07bh,07fh,080h,07bh,078h,0adh,000h,082h,000h,000h,088h	; 723c  .....{..{x......
+	defb 0a1h,097h,0a2h,095h,00dh,000h,084h,0aeh,0c3h,0c5h,07fh,004h,000h,08ch,0b8h,000h	; 724c  ................
+	defb 000h,0b9h,0bah,089h,09dh,098h,09ch,0a4h,09fh,07dh,00ah,000h,096h,080h,000h,0c7h	; 725c  .........}......
+	defb 0c8h,0c9h,000h,000h,085h,000h,000h,07fh,000h,0b5h,0bbh,079h,08ah,09bh,099h,0a0h	; 726c  ...........y....
+	defb 0a5h,0a8h,07ch,00ch,000h,084h,0c1h,0c4h,0c6h,0adh,004h,000h,08bh,0b9h,080h,000h	; 727c  ..|.............
+	defb 078h,000h,0aah,0abh,0ach,086h,08eh,0bch,00ah,000h,083h,082h,000h,0cah,004h,000h	; 728c  x...............
+	defb 08eh,082h,000h,0bdh,000h,0b7h,073h,000h,0b8h,000h,000h,0bfh,0c0h,08dh,0a3h,010h	; 729c  ......s.........
+	defb 000h,084h,082h,000h,000h,080h,004h,000h,087h,0adh,000h,000h,0beh,092h,0a6h,09eh	; 72ac  ................
+	defb 00dh,000h,081h,0bdh,004h,000h,081h,082h,004h,000h,081h,082h,004h,000h,085h,0c2h	; 72bc  ................
+	defb 000h,0a9h,08fh,091h,02dh,000h,093h,040h,04ah,06dh,06eh,064h,000h,069h,034h,055h	; 72cc  ....-..@Jmnd.i4U
+	defb 058h,099h,09ah,091h,09bh,047h,09ch,09dh,09eh,05eh,02dh,000h,093h,037h,050h,035h	; 72dc  X....G...^-..7P5
+	defb 025h,09eh,09fh,092h,04ah,08bh,05eh,034h,06ah,063h,045h,05ah,058h,03dh,033h,026h	; 72ec  %...J.^4jcEZX=3&
+	defb 02dh,000h,092h,040h,034h,033h,034h,041h,058h,0a1h,0a2h,04ah,09eh,09fh,092h,04ah	; 72fc  -..@434AX..J...J
+	defb 06fh,076h,077h,073h,027h,02eh,000h,092h,032h,05bh,04bh,069h,046h,033h,0a3h,035h	; 730c  ovws'...2[KiF3.5
+	defb 044h,054h,06dh,06eh,04ah,0a4h,0c7h,055h,068h,026h,028h,000h,000h	; 731c  DTmnJ..Uh&(..
+
+; ----------------------------------------------------------------------
+; DATOS rachas_7329: rachas (p00:4F7F) a 0x3800 de 0xE223 = 4 (p07:62A4); lo
+;   leen p07:62A4 (214 bytes)
+;   0x7329..0x73ff  (214 bytes)
+DATA_rachas_7329:
+	defb 07fh,000h,02eh,000h,086h,061h,060h,000h,000h,055h,056h,016h,000h,081h,04bh,003h	; 7329  .....a`..UV...K.
+	defb 000h,081h,062h,004h,000h,081h,057h,004h,000h,081h,04bh,010h,000h,090h,04ah,04ch	; 7339  ..b...W...K...JL
+	defb 000h,000h,05dh,035h,035h,063h,058h,035h,035h,052h,000h,000h,04ah,04ch,00fh,000h	; 7349  ..]55cX55R..JL..
+	defb 092h,048h,049h,04ah,04bh,000h,05fh,03eh,03eh,064h,059h,03eh,03eh,054h,000h,048h	; 7359  .HIJK._>>dY>>T.H
+	defb 049h,04ah,04bh,00fh,000h,091h,04dh,04eh,04fh,05eh,03ah,03ah,042h,046h,044h,042h	; 7369  IJK...MNO^::BFDB
+	defb 03ah,03ah,053h,000h,04dh,04eh,04fh,00fh,000h,090h,050h,051h,000h,05fh,03eh,03eh	; 7379  ::S.MNO...PQ._>>
+	defb 043h,047h,045h,043h,03eh,03eh,054h,000h,050h,051h,010h,000h,090h,066h,05bh,05eh	; 7389  CGEC>>T.PQ...f[^
+	defb 03bh,03ch,037h,03dh,039h,036h,039h,037h,038h,039h,053h,066h,05bh,00eh,000h,002h	; 7399  .<7=969789Sf[...
+	defb 03fh,083h,05ch,067h,065h,00ah,041h,085h,05ah,05ch,067h,03fh,03fh,06ch,000h,08fh	; 73a9  ?.\ge.A.Z\g??l..
+	defb 040h,046h,033h,046h,05dh,03ah,068h,025h,05dh,044h,05eh,04dh,039h,053h,041h,031h	; 73b9  @F3F]:h%]D^M9SA1
+	defb 000h,08dh,006h,092h,04ah,079h,07ah,02ch,079h,07bh,07ch,07dh,074h,02ch,064h,033h	; 73c9  ....Jyz,y{|}t,d3
+	defb 000h,08dh,09eh,09fh,092h,04ah,08bh,05eh,045h,059h,054h,069h,03eh,041h,053h,033h	; 73d9  .....J.^EYTi>AS3
+	defb 000h,091h,099h,09ah,091h,09bh,047h,0a7h,03ah,044h,025h,0a8h,06bh,0a9h,063h,041h	; 73e9  ......G.:D%.k.cA
+	defb 05fh,055h,026h,029h,000h,000h	; 73f9
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_73FF: rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino,
@@ -1355,12 +1584,12 @@ L_7E19:
 	ret			;7e26
 
 ; ----------------------------------------------------------------------
-; DATOS resto_7E27: lo apuntan con el banco puesto p07:7E1C (0x7E27); el
-;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
-;   p07:7E1C (12 bytes)
+; DATOS tiempos_7E27: 6 palabras, una por 0xE223 (de 0 a 5; p07:7E1C: 0x7E27 +
+;   2 x 0xE223): el tiempo con el que se compara el contador 0xE216 (rst 20h);
+;   lo leen p07:7E1C (12 bytes)
 ;   0x7e27..0x7e33  (12 bytes)
-DATA_resto_7E27:
-	defb 0edh,001h,000h,00eh,0e8h,011h,0f8h,014h,05ah,019h,0e4h,01bh	; 7e27  ........Z...
+DATA_tiempos_7E27:
+	defw 001edh,00e00h,011e8h,014f8h,0195ah,01be4h	; 7e27
 
 ; ======================================================================
 ; CODIGO 0x7e33..0x7e54  (33 bytes)
@@ -1386,11 +1615,11 @@ L_7E33:
 	ret			;7e53
 
 ; ----------------------------------------------------------------------
-; DATOS resto_7E54: lo apuntan con el banco puesto p07:7E41 (0x7E54); el
-;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
-;   p07:7E41 (4 bytes)
+; DATOS relleno_7E54: 4 bytes, uno por 0xE309 (de 0 a 3; p07:7E41: 0x7E54 +
+;   0xE309): el valor con el que FILVRM llena 0x120 bytes desde 0x0808; lo
+;   leen p07:7E47 (4 bytes)
 ;   0x7e54..0x7e58  (4 bytes)
-DATA_resto_7E54:
+DATA_relleno_7E54:
 	defb 040h,050h,070h,0f0h	; 7e54
 
 ; ======================================================================
@@ -1484,13 +1713,12 @@ L_7EE2:
 	ret			;7ee6
 
 ; ----------------------------------------------------------------------
-; DATOS resto_7EE7: lo apuntan con el banco puesto p07:7E9D (0x7EE7); el
-;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
-;   p07:7E9D (20 bytes)
+; DATOS tabla_7EE7: 10 punteros, uno por 0xE312 (p07:7E9D: 0x7EE7 + 2 x
+;   0xE312): rachas a 0x3800; lo leen p07:7EA0 (20 bytes)
 ;   0x7ee7..0x7efb  (20 bytes)
-DATA_resto_7EE7:
-	defb 0b8h,096h,026h,097h,0c1h,097h,004h,098h,046h,098h,089h,098h,01fh,099h,049h,099h	; 7ee7  ..&.....F.....I.
-	defb 0dch,099h,006h,09ah	; 7ef7
+DATA_tabla_7EE7:
+	defw 096b8h,09726h,097c1h,09804h,09846h,09889h,0991fh,09949h	; 7ee7
+	defw 099dch,09a06h	; 7ef7
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_7EFB: rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino,

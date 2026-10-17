@@ -1,6 +1,39 @@
 
 # --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
 D 0x8000 0x8042 rachas_7FF6_cola  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba) (sigue del banco 7); lo leen p07:7D9C (66 bytes)
+D 0x8245 0x8281 escenas_8245  10 fichas de 6 bytes (p07:7E80: 0x8245 + 6 x 0xE312, de 0 a 9), que p08:8042 copia a 0xE3F4: lista de caracteres (p08:80AC) y dos listas de copias (p08:810A); lo leen p07:7E8A (60 bytes)
+F 0x8245 6
+D 0x8281 0x8288 caracteres_8281  lista de caracteres (p08:80AC) de la ficha 0 de 0x8245; lo leen p08:80AC (7 bytes)
+D 0x8288 0x828F caracteres_8288  lista de caracteres (p08:80AC) de la ficha 1 de 0x8245; lo leen p08:80AC (7 bytes)
+D 0x828F 0x8296 caracteres_828F  lista de caracteres (p08:80AC) de la ficha 5 de 0x8245; lo leen p08:80AC (7 bytes)
+D 0x8296 0x829D caracteres_8296  lista de caracteres (p08:80AC) de la ficha 7 de 0x8245; lo leen p08:80AC (7 bytes)
+D 0x829D 0x82A4 caracteres_829D  lista de caracteres (p08:80AC) de la ficha 9 de 0x8245; lo leen p08:80AC (7 bytes)
+D 0x82A4 0x82A5 copias_82A4  lista de copias (p08:810A -> p00:48B7) de la ficha 0 de 0x8245; lo leen p08:8112 (1 bytes)
+D 0x82A5 0x82AE copias_82A5  lista de copias (p08:810A -> p00:48B7) de la ficha 9 de 0x8245; lo leen p08:8112 (9 bytes)
+D 0x82AE 0x82AF copias_82AE  lista de copias (p08:810A -> p00:48B7) de la ficha 0 de 0x8245; lo leen p08:8112 (1 bytes)
+D 0x82AF 0x82BC copias_82AF  lista de copias (p08:810A -> p00:48B7) de la ficha 9 de 0x8245; lo leen p08:8112 (13 bytes)
+D 0x82BC 0x82C6 lista3_82BC  fichas de 3 bytes [n][m][tercios] que p08:816B recorre hasta un 0 (p07:7ECD -> p08:815E); lo leen p08:8180 (10 bytes)
+F 0x82BC 3
+D 0x82C6 0x86F6 rachas_82C6  rachas (p08:8120, sin el 0x80 de destino) que van a 0x2000 + 8 x caracter desde el 1, ficha 0 de la lista 0x8281 (p08:80D7); lo leen p08:80AC (1072 bytes)
+D 0x86F6 0x8721 rachas_86F6  rachas (p08:8120, sin el 0x80 de destino) que van a 0x0000 + 8 x caracter desde el 1, ficha 0 de la lista 0x8281 (p08:80D7); lo leen p08:80AC (43 bytes)
+D 0x8721 0x8A76 rachas_8721  rachas (p08:8120, sin el 0x80 de destino) que van a 0x2000 + 8 x caracter desde el 1, ficha 0 de la lista 0x8288 (p08:80D7); lo leen p08:80AC (853 bytes)
+D 0x8A76 0x8C5D rachas_8A76  rachas (p08:8120, sin el 0x80 de destino) que van a 0x0000 + 8 x caracter desde el 1, ficha 0 de la lista 0x8288 (p08:80D7); lo leen p08:80AC (487 bytes)
+D 0x8C5D 0x8F86 rachas_8C5D  rachas (p08:8120, sin el 0x80 de destino) que van a 0x2000 + 8 x caracter desde el 1, ficha 0 de la lista 0x828F (p08:80D7); lo leen p08:80AC (809 bytes)
+D 0x8F86 0x90C3 rachas_8F86  rachas (p08:8120, sin el 0x80 de destino) que van a 0x0000 + 8 x caracter desde el 1, ficha 0 de la lista 0x828F (p08:80D7); lo leen p08:80AC (317 bytes)
+D 0x90C3 0x933D rachas_90C3  rachas (p08:8120, sin el 0x80 de destino) que van a 0x2000 + 8 x caracter desde el 1, ficha 0 de la lista 0x8296 (p08:80D7); lo leen p08:80AC (634 bytes)
+D 0x933D 0x9542 rachas_933D  rachas (p08:8120, sin el 0x80 de destino) que van a 0x0000 + 8 x caracter desde el 1, ficha 0 de la lista 0x8296 (p08:80D7); lo leen p08:80AC (517 bytes)
+D 0x9542 0x968F rachas_9542  rachas (p08:8120, sin el 0x80 de destino) que van a 0x2000 + 8 x caracter desde el 1, ficha 0 de la lista 0x829D (p08:80D7); lo leen p08:80AC (333 bytes)
+D 0x968F 0x96B8 rachas_968F  rachas (p08:8120, sin el 0x80 de destino) que van a 0x0000 + 8 x caracter desde el 1, ficha 0 de la lista 0x829D (p08:80D7); lo leen p08:80AC (41 bytes)
+D 0x96B8 0x9726 rachas_96B8  rachas (p00:4F7F) a 0x3800 de la ficha 0 (p07:7EA6); lo leen p07:7EA6 (110 bytes)
+D 0x9726 0x97C1 rachas_9726  rachas (p00:4F7F) a 0x3800 de la ficha 1 (p07:7EA6); lo leen p07:7EA6 (155 bytes)
+D 0x97C1 0x9804 rachas_97C1  rachas (p00:4F7F) a 0x3800 de la ficha 2 (p07:7EA6); lo leen p07:7EA6 (67 bytes)
+D 0x9804 0x9846 rachas_9804  rachas (p00:4F7F) a 0x3800 de la ficha 3 (p07:7EA6); lo leen p07:7EA6 (66 bytes)
+D 0x9846 0x9889 rachas_9846  rachas (p00:4F7F) a 0x3800 de la ficha 4 (p07:7EA6); lo leen p07:7EA6 (67 bytes)
+D 0x9889 0x991F rachas_9889  rachas (p00:4F7F) a 0x3800 de la ficha 5 (p07:7EA6); lo leen p07:7EA6 (150 bytes)
+D 0x991F 0x9949 rachas_991F  rachas (p00:4F7F) a 0x3800 de la ficha 6 (p07:7EA6); lo leen p07:7EA6 (42 bytes)
+D 0x9949 0x99DC rachas_9949  rachas (p00:4F7F) a 0x3800 de la ficha 7 (p07:7EA6); lo leen p07:7EA6 (147 bytes)
+D 0x99DC 0x9A06 rachas_99DC  rachas (p00:4F7F) a 0x3800 de la ficha 8 (p07:7EA6); lo leen p07:7EA6 (42 bytes)
+D 0x9A06 0x9A5B rachas_9A06  rachas (p00:4F7F) a 0x3800 de la ficha 9 (p07:7EA6); lo leen p07:7EA6 (85 bytes)
 D 0x9AF7 0x9B01 tabla_9AF7  5 destinos del despachador p00:408F (call en p08:9AF4, el indice en A): 9B01, 9B1C, 9B22, 9B2B, 9B3D; lo leen p08:9AF4 (10 bytes)
 F 0x9AF7 w5
 D 0x9C42 0x9C4E tabla_9C42  6 destinos del despachador p00:408F (call en p08:9C3F, el indice en A): 9C4E, 9C52, 9C56, 9C5A, 544F, 9C60; lo leen p08:9C3F (12 bytes)
@@ -9,10 +42,6 @@ D 0x9D11 0x9D19 tabla_9D11  4 destinos del despachador p00:408F (call en p08:9D0
 F 0x9D11 w4
 D 0x9F33 0xA000 relleno_ff  205 bytes a 0xFF hasta el final del banco: relleno; lo leen nadie (205 bytes)
 F 0x9F33 16
-D 0x8245 0x85FF resto_8245  lo apuntan con el banco puesto p07:7E80 (0x8245), p07:7ECD (0x82BC); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:7E80, p07:7ECD (954 bytes)
-F 0x8245 16
-D 0x866F 0x9A5B resto_866F  lo apuntan con el banco puesto p00:411E (0x9000), p00:43C1 (0x9000); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:411E, p00:43C1 (5100 bytes)
-F 0x866F 16
 D 0x9A8D 0x9AE5 resto_9A8D  lo apuntan con el banco puesto p08:9A81 (0x9A8D); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p08:9A81 (88 bytes)
 F 0x9A8D 16
 D 0x9B6A 0x9B76 resto_9B6A  lo apuntan con el banco puesto p08:9B5F (0x9B6A); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p08:9B5F (12 bytes)

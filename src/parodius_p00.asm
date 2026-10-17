@@ -3375,13 +3375,20 @@ L_56DF:
 	jr L_56D0		;56e5
 
 ; ----------------------------------------------------------------------
-; DATOS resto_56E7: lo apuntan con el banco puesto p00:56C4 (0x56E7), p00:5698
-;   (0x56EB); el tamano es lo que hay hasta lo siguiente, no sale de
-;   recorrerlo; lo leen p00:56C4, p00:5698 (18 bytes)
-;   0x56e7..0x56f9  (18 bytes)
-DATA_resto_56E7:
-	defb 010h,008h,009h,0ffh,003h,013h,001h,016h,005h,00fh,00dh,010h,00ch,014h,004h,006h	; 56e7  ................
-	defb 009h,0ffh	; 56f7
+; DATOS letras_56E7: lista de caracteres de 0xA068 (8 bytes cada uno) que
+;   p00:56CA escribe seguidos en la VRAM, hasta uno con el bit 7 (p00:56D3);
+;   lo leen p00:56C4 (4 bytes)
+;   0x56e7..0x56eb  (4 bytes)
+DATA_letras_56E7:
+	defb 010h,008h,009h,0ffh	; 56e7
+
+; ----------------------------------------------------------------------
+; DATOS letras_56EB: lista de caracteres de 0xA068 (8 bytes cada uno) que
+;   p00:56CA escribe seguidos en la VRAM, hasta uno con el bit 7 (p00:56D3);
+;   lo leen p00:5698 (14 bytes)
+;   0x56eb..0x56f9  (14 bytes)
+DATA_letras_56EB:
+	defb 003h,013h,001h,016h,005h,00fh,00dh,010h,00ch,014h,004h,006h,009h,0ffh	; 56eb  ..............
 
 ; ======================================================================
 ; CODIGO 0x56f9..0x58e0  (487 bytes)
