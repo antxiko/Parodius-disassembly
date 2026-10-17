@@ -1,0 +1,9 @@
+
+# --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
+D 0xBEF8 0xC000 relleno_ff  264 bytes a 0xFF hasta el final del banco: relleno; lo leen nadie (264 bytes)
+F 0xBEF8 16
+D 0xA000 0xBC00 resto_A000  lo apuntan con el banco puesto p00:56BE (0xA000), p00:570B (0xA000), p00:56D7 (0xA068), p00:571B (0xA070), p00:54A6 (0xA140), p00:54C7 (0xA140); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:56BE, p00:570B, p00:56D7, p00:571B, p00:54A6, p00:54C7 (7168 bytes)
+F 0xA000 16
+D 0xBC6D 0xBCBD resto_BC6D  lo apuntan con el banco puesto p09:BC21 (0xBC6D); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p09:BC21 (80 bytes)
+F 0xBC6D 16
+# --- fin de los bloques de bloques.py ---

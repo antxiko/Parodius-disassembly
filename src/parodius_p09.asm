@@ -10,8 +10,13 @@
 
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xa000..0xbc00  (7168 bytes)
-DATA_A000:
+; DATOS resto_A000: lo apuntan con el banco puesto p00:56BE (0xA000), p00:570B
+;   (0xA000), p00:56D7 (0xA068), p00:571B (0xA070), p00:54A6 (0xA140),
+;   p00:54C7 (0xA140); el tamano es lo que hay hasta lo siguiente, no sale de
+;   recorrerlo; lo leen p00:56BE, p00:570B, p00:56D7, p00:571B, p00:54A6,
+;   p00:54C7 (7168 bytes)
+;   0xa000..0xbc00  (7168 bytes)
+DATA_resto_A000:
 	defb 000h,01ch,022h,063h,063h,063h,022h,01ch,000h,018h,038h,018h,018h,018h,018h,07eh	; a000  .."ccc"...8....~
 	defb 000h,03eh,063h,003h,00eh,03ch,070h,07fh,000h,03eh,063h,003h,00eh,003h,063h,03eh	; a010  .>c..<p..>c...c>
 	defb 000h,00eh,01eh,036h,066h,066h,07fh,006h,000h,07fh,060h,07eh,063h,003h,063h,03eh	; a020  ...6ff....`~c.c>
@@ -531,8 +536,11 @@ L_BC64:
 	ret			;bc6c
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xbc6d..0xbcbd  (80 bytes)
-DATA_BC6D:
+; DATOS resto_BC6D: lo apuntan con el banco puesto p09:BC21 (0xBC6D); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p09:BC21 (80 bytes)
+;   0xbc6d..0xbcbd  (80 bytes)
+DATA_resto_BC6D:
 	defb 0eeh,0ddh,0ddh,0ddh,0eeh,0eeh,0deh,0eeh,0ddh,0ddh,0deh,0eeh,0eeh,0ddh,0deh,0eeh	; bc6d  ................
 	defb 039h,039h,000h,000h,000h,000h,000h,000h,039h,039h,039h,039h,000h,000h,039h,039h	; bc7d  99......9999..99
 	defb 000h,000h,000h,000h,000h,000h,039h,039h,039h,039h,000h,000h,000h,000h,039h,039h	; bc8d  ......9999....99
@@ -841,8 +849,10 @@ L_BEE8:
 	jr L_BEBB		;bef6
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xbef8..0xc000  (264 bytes)
-DATA_BEF8:
+; DATOS relleno_ff: 264 bytes a 0xFF hasta el final del banco: relleno; lo
+;   leen nadie (264 bytes)
+;   0xbef8..0xc000  (264 bytes)
+DATA_relleno_ff:
 	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bef8  ................
 	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bf08  ................
 	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bf18  ................

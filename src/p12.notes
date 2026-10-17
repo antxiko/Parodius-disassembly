@@ -1,0 +1,8 @@
+
+# --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
+D 0x86B7 0x8941 rachas_86B7  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p00:46E4 (650 bytes)
+D 0x8000 0x86B7 resto_8000  lo apuntan con el banco puesto p00:46FE (0x85C1), p00:46EA (0x8613), p00:4749 (0x8682), p00:46F4 (0x86B6); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:46FE, p00:46EA, p00:4749, p00:46F4 (1719 bytes)
+F 0x8000 16
+D 0x8941 0xA000 resto_8941  lo apuntan con el banco puesto p00:46B0 (0x8941), p00:411E (0x9000); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:46B0, p00:411E (5823 bytes)
+F 0x8941 16
+# --- fin de los bloques de bloques.py ---

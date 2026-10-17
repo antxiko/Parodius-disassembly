@@ -10,8 +10,13 @@
 
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6000..0x8000  (8192 bytes)
-DATA_6000:
+; DATOS resto_6000: lo apuntan con el banco puesto p00:48A1 (0x6010), p00:48AB
+;   (0x6022), p00:4800 (0x6036), p00:4483 (0x62C4), p00:445B (0x62F4),
+;   p00:480F (0x65CB); el tamano es lo que hay hasta lo siguiente, no sale de
+;   recorrerlo; lo leen p00:48A1, p00:48AB, p00:4800, p00:4483, p00:445B,
+;   p00:480F (8192 bytes)
+;   0x6000..0x8000  (8192 bytes)
+DATA_resto_6000:
 	defb 06eh,060h,099h,060h,0e2h,060h,0f5h,060h,032h,061h,057h,061h,049h,060h,049h,060h	; 6000  n`.`.`.`2aWaI`I`
 	defb 049h,060h,0b9h,061h,0ceh,061h,0efh,061h,0f0h,061h,00dh,062h,022h,062h,0ach,061h	; 6010  I`.a.a.a.a.b"b.a
 	defb 0ach,061h,0ach,061h,054h,062h,065h,062h,082h,062h,08bh,062h,09ch,062h,0b5h,062h	; 6020  .a.aTbeb.b.b.b.b

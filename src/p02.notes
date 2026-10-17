@@ -1,0 +1,47 @@
+
+# --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
+D 0x8067 0x8077 tabla_8067  8 destinos del despachador p00:408F (call en p02:8064, el indice en A): 8077, 808B, 808B, 807D, 808C, 807D, 807D, 808B; lo leen p02:8064 (16 bytes)
+F 0x8067 w8
+D 0x80CC 0x80DC tabla_80CC  8 destinos del despachador p00:408F (call en p02:80C9, el indice en A): 80DC, 808B, 808B, 80E7, 80FA, 80E7, 80E7, 808B; lo leen p02:80C9 (16 bytes)
+F 0x80CC w8
+D 0x812E 0x813E tabla_812E  8 destinos del despachador p00:408F (call en p02:812B, el indice en A): 813E, 808B, 808B, 8149, 815D, 8149, 8149, 808B; lo leen p02:812B (16 bytes)
+F 0x812E w8
+D 0x81AF 0x81BF tabla_81AF  8 destinos del despachador p00:408F (call en p02:81AC, el indice en A): 81BF, 81BF, 81EC, 8208, 8267, 8242, 8242, 8207; lo leen p02:81AC (16 bytes)
+F 0x81AF w8
+D 0x876F 0x8781 tabla_876F  9 destinos del despachador p00:408F (call en p02:876C, el indice en A): 8781, 87E8, 8835, 8879, 88B4, 88C7, 88F3, 890C, 891B; lo leen p02:876C (18 bytes)
+F 0x876F w8
+D 0x8994 0x89EC tabla_8994  44 destinos del despachador p00:408F (call en p02:8991, el indice en A): 932A, 5FEB, 940D, 961C, 9679, 96FD, 97E0, 988E, 897B, 9918, 9A4F, 9A4F, 9A4F, A32C, 91ED, 9D20, 9BDC, 9C27, 9BDC, 9E1A, 9248, 9E7E, 9EEB, 9F64, A03B, A05F, A108, A4B5, A12B, 897B, A1DD, 8B12, 897B, 897B, 897B, 897B, 897B, 897B, 92C2, 8B12, 9D20, A3FD, A58A, A62A; lo leen p02:8991 (88 bytes)
+F 0x8994 w8
+D 0x8BEB 0x8C43 tabla_8BEB  44 destinos del despachador p00:408F (call en p02:8BE8, el indice en A): 92F5, 5F8E, 93CA, 95FD, 9668, 96DC, 97A3, 983C, 8B12, 98F9, 9A33, 9A33, 9A33, A2E2, 91CC, A382, 9B86, 9BEB, 9DB5, 9DC0, 91CC, 9E49, 9ED3, 9F39, A002, A042, A0BF, A4AC, A11A, A14C, A181, 9272, 9286, 928E, 929A, 9296, 928A, 927D, 92F4, 9272, A38B, A3CF, A56D, A60D; lo leen p02:8BE8 (88 bytes)
+F 0x8BEB w8
+D 0x9413 0x941B tabla_9413  4 destinos del despachador p00:408F (call en p02:9410, el indice en A): 941B, 9467, 94A3, 9474; lo leen p02:9410 (8 bytes)
+F 0x9413 w4
+D 0x9C30 0x9C3C tabla_9C30  6 destinos del despachador p00:408F (call en p02:9C2D, el indice en A): 9C3C, 9C67, 9CB5, 9CE8, 9D04, 9D14; lo leen p02:9C2D (12 bytes)
+F 0x9C30 w6
+D 0x8366 0x837E resto_8366  lo apuntan con el banco puesto p02:8353 (0x8366); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p02:8353 (24 bytes)
+F 0x8366 16
+D 0x84CA 0x84EA resto_84CA  lo apuntan con el banco puesto p02:84B7 (0x84CA), p02:84A1 (0x84D4), p02:84AC (0x84E4); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p02:84B7, p02:84A1, p02:84AC (32 bytes)
+F 0x84CA 16
+D 0x8694 0x869D resto_8694  lo apuntan con el banco puesto p02:8670 (0x8694), p02:8676 (0x8698); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p02:8670, p02:8676 (9 bytes)
+F 0x8694 16
+D 0x8C5C 0x8C75 resto_8C5C  lo apuntan con el banco puesto p02:8C4E (0x8C5C); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p02:8C4E (25 bytes)
+F 0x8C5C 16
+D 0x9029 0x9169 resto_9029  lo apuntan con el banco puesto p02:8FEA (0x9029), p02:9880 (0x9094), p02:8F7C (0x9129), p02:9D60 (0x9129); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p02:8FEA, p02:9880, p02:8F7C, p02:9D60 (320 bytes)
+F 0x9029 16
+D 0x9198 0x919B resto_9198  lo apuntan con el banco puesto p02:9188 (0x9198); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p02:9188 (3 bytes)
+F 0x9198 16
+D 0x91E9 0x91ED resto_91E9  lo apuntan con el banco puesto p02:91DD (0x91E9); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p02:91DD (4 bytes)
+F 0x91E9 16
+D 0x93B3 0x93B7 resto_93B3  lo apuntan con el banco puesto p02:93AD (0x93B3); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p02:93AD (4 bytes)
+F 0x93B3 16
+D 0x95A6 0x95AE resto_95A6  lo apuntan con el banco puesto p02:958E (0x95A6); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p02:958E (8 bytes)
+F 0x95A6 16
+D 0x9758 0x9760 resto_9758  lo apuntan con el banco puesto p02:9721 (0x9758); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p02:9721 (8 bytes)
+F 0x9758 16
+D 0x979F 0x97A3 resto_979F  lo apuntan con el banco puesto p02:9795 (0x979F); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p02:9795 (4 bytes)
+F 0x979F 16
+D 0x9A2B 0x9A33 resto_9A2B  lo apuntan con el banco puesto p02:9A16 (0x9A2B), p02:9A1B (0x9A2F); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p02:9A16, p02:9A1B (8 bytes)
+F 0x9A2B 16
+D 0x9FFC 0xA000 resto_9FFC  lo apuntan con el banco puesto p02:9FD4 (0x9FFC), p02:9FD9 (0x9FFF); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p02:9FD4, p02:9FD9 (4 bytes)
+F 0x9FFC 16
+# --- fin de los bloques de bloques.py ---

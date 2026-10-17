@@ -92,8 +92,11 @@ L_6075:
 	ret			;6078
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6079..0x608d  (20 bytes)
-DATA_6079:
+; DATOS resto_6079: lo apuntan con el banco puesto p01:6020 (0x6079), p00:5FDC
+;   (0x6089); el tamano es lo que hay hasta lo siguiente, no sale de
+;   recorrerlo; lo leen p01:6020, p00:5FDC (20 bytes)
+;   0x6079..0x608d  (20 bytes)
+DATA_resto_6079:
 	defb 050h,040h,030h,028h,024h,022h,020h,01eh,01ch,01ah,018h,016h,014h,012h,010h,00ch	; 6079  P@0($" .........
 	defb 00ah,004h,00dh,007h	; 6089
 
@@ -109,9 +112,12 @@ L_608D:
 	call 0408fh		;6092
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6095..0x60a3  (14 bytes)
-DATA_6095:
-	defb 077h,0b0h,074h,0b2h,0feh,0b3h,04ch,0b7h,032h,0b9h,0e7h,0bbh,016h,0beh	; 6095  w.t...L.2.....
+; DATOS tabla_6095: 7 destinos del despachador p00:408F (call en p01:6092, el
+;   indice en A): B077, B274, B3FE, B74C, B932, BBE7, BE16; lo leen p01:6092
+;   (14 bytes)
+;   0x6095..0x60a3  (14 bytes)
+DATA_tabla_6095:
+	defw 0b077h,0b274h,0b3feh,0b74ch,0b932h,0bbe7h,0be16h	; 6095
 
 ; ======================================================================
 ; CODIGO 0x60a3..0x61eb  (328 bytes)
@@ -325,8 +331,12 @@ L_61DE:
 	ret			;61ea
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x61eb..0x620b  (32 bytes)
-DATA_61EB:
+; DATOS resto_61EB: lo apuntan con el banco puesto p01:60B1 (0x61FB), p01:60C9
+;   (0x61FE), p01:61A9 (0x6201), p01:60D2 (0x6203); el tamano es lo que hay
+;   hasta lo siguiente, no sale de recorrerlo; lo leen p01:60B1, p01:60C9,
+;   p01:61A9, p01:60D2 (32 bytes)
+;   0x61eb..0x620b  (32 bytes)
+DATA_resto_61EB:
 	defb 027h,0b0h,031h,0b0h,03bh,0b0h,045h,0b0h,04fh,0b0h,059h,0b0h,063h,0b0h,06dh,0b0h	; 61eb  '.1...E.O.Y.c.m.
 	defb 006h,00dh,011h,026h,02dh,031h,0c4h,0c2h,0c3h,003h,003h,003h,003h,002h,003h,003h	; 61fb  ...&-1..........
 
@@ -345,8 +355,11 @@ L_620B:
 	ret			;6218
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6219..0x621f  (6 bytes)
-DATA_6219:
+; DATOS resto_6219: lo apuntan con el banco puesto p01:6211 (0x6219); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:6211 (6 bytes)
+;   0x6219..0x621f  (6 bytes)
+DATA_resto_6219:
 	defb 0deh,0a5h,0b6h,0a6h,0eeh,0a7h	; 6219
 
 ; ======================================================================
@@ -530,10 +543,13 @@ L_632E:
 	call 0408fh		;632f
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6332..0x634e  (28 bytes)
-DATA_6332:
-	defb 0a6h,071h,024h,072h,091h,073h,0b4h,074h,002h,044h,018h,076h,06fh,076h,0a6h,076h	; 6332  .q$r.s.t.D.vov.v
-	defb 0c3h,077h,035h,078h,0a4h,079h,0ech,079h,02bh,05dh,0e5h,05dh	; 6342  .w5x.y.y+].]
+; DATOS tabla_6332: 14 destinos del despachador p00:408F (call en p01:632F, el
+;   indice en A): 71A6, 7224, 7391, 74B4, 4402, 7618, 766F, 76A6, 77C3, 7835,
+;   79A4, 79EC, 5D2B, 5DE5; lo leen p01:632F (28 bytes)
+;   0x6332..0x634e  (28 bytes)
+DATA_tabla_6332:
+	defw 071a6h,07224h,07391h,074b4h,04402h,07618h,0766fh,076a6h	; 6332
+	defw 077c3h,07835h,079a4h,079ech,05d2bh,05de5h	; 6342
 
 ; ======================================================================
 ; CODIGO 0x634e..0x639f  (81 bytes)
@@ -583,9 +599,19 @@ L_639A:
 	jp 04f66h		;639c
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x639f..0x63a7  (8 bytes)
-DATA_639F:
-	defb 002h,092h,053h,0ffh,003h,092h,053h,0ffh	; 639f  ..S...S.
+; DATOS resto_639F: lo apuntan con el banco puesto p01:638E (0x639F); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:638E (4 bytes)
+;   0x639f..0x63a3  (4 bytes)
+DATA_resto_639F:
+	defb 002h,092h,053h,0ffh	; 639f
+
+; ----------------------------------------------------------------------
+; DATOS lista_s_63A3: lista a la VRAM sin destino delante (p00:4F66; 0xFE otro
+;   destino; 0xFF acaba); lo leen p01:639C (4 bytes)
+;   0x63a3..0x63a7  (4 bytes)
+DATA_lista_s_63A3:
+	defb 003h,092h,053h,0ffh	; 63a3
 
 ; ======================================================================
 ; CODIGO 0x63a7..0x63d2  (43 bytes)
@@ -624,8 +650,11 @@ L_63B2:
 	ret			;63d1
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x63d2..0x63fa  (40 bytes)
-DATA_63D2:
+; DATOS resto_63D2: lo apuntan con el banco puesto p01:63AD (0x63D2); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:63AD (40 bytes)
+;   0x63d2..0x63fa  (40 bytes)
+DATA_resto_63D2:
 	defb 038h,050h,000h,009h,038h,050h,004h,00fh,050h,050h,018h,004h,050h,050h,01ch,00fh	; 63d2  8P..8P..PP..PP..
 	defb 068h,050h,030h,006h,068h,050h,034h,00bh,080h,050h,048h,007h,080h,050h,04ch,00fh	; 63e2  hP0.hP4..PH..PL.
 	defb 098h,050h,060h,005h,098h,050h,064h,00fh	; 63f2  .P`..Pd.
@@ -666,16 +695,40 @@ L_6414:
 	ret			;642a
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x642b..0x64a8  (125 bytes)
-DATA_642B:
+; DATOS rachas3_642B: rachas a la VRAM en los tres tercios (p00:4F4E ->
+;   p00:4F7F); lo leen p01:6400 (38 bytes)
+;   0x642b..0x6451  (38 bytes)
+DATA_rachas3_642B:
 	defb 08dh,004h,00fh,017h,061h,08ah,0e0h,0f9h,0fdh,000h,000h,0c0h,0c0h,040h,003h,0c0h	; 642b  ....a........@..
 	defb 006h,0fdh,092h,03dh,00ch,0c0h,0c0h,0d0h,0c8h,0c8h,090h,010h,00dh,003h,05fh,044h	; 643b  ...=.........._D
-	defb 05eh,044h,04ch,056h,02ch,000h,004h,0f0h,083h,075h,0f5h,0f5h,005h,0f0h,004h,0e0h	; 644b  ^DLV,....u......
-	defb 008h,0f0h,008h,0e0h,008h,0f0h,000h,077h,0b9h,000h,018h,021h,0bah,0c0h,018h,0c3h	; 645b  .......w...!....
-	defb 0bah,080h,019h,077h,0bbh,040h,01ah,032h,0bch,000h,01bh,088h,038h,067h,05bh,05eh	; 646b  ...w.@.2....8g[^
-	defb 000h,035h,058h,06bh,050h,03eh,037h,028h,0feh,0eeh,038h,074h,075h,0feh,04eh,039h	; 647b  .5XkP>7(..8tu.N9
-	defb 07ah,073h,0b7h,073h,0feh,0aeh,039h,0d0h,0d1h,0d2h,073h,0feh,00eh,03ah,0d3h,0d3h	; 648b  zs.s..9...s..:..
-	defb 070h,073h,0feh,06eh,03ah,0c9h,076h,06eh,0cah,07dh,0cbh,02ch,0ffh	; 649b  ps.n:.vn.}.,.
+	defb 05eh,044h,04ch,056h,02ch,000h	; 644b
+
+; ----------------------------------------------------------------------
+; DATOS rachas3_6451: rachas a la VRAM en los tres tercios (p00:4F4E ->
+;   p00:4F7F); lo leen p01:6409 (17 bytes)
+;   0x6451..0x6462  (17 bytes)
+DATA_rachas3_6451:
+	defb 004h,0f0h,083h,075h,0f5h,0f5h,005h,0f0h,004h,0e0h,008h,0f0h,008h,0e0h,008h,0f0h	; 6451  ...u............
+	defb 000h	; 6461
+
+; ----------------------------------------------------------------------
+; DATOS resto_6462: lo apuntan con el banco puesto p01:6411 (0x6462); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:6411 (20 bytes)
+;   0x6462..0x6476  (20 bytes)
+DATA_resto_6462:
+	defb 077h,0b9h,000h,018h,021h,0bah,0c0h,018h,0c3h,0bah,080h,019h,077h,0bbh,040h,01ah	; 6462  w...!.......w.@.
+	defb 032h,0bch,000h,01bh	; 6472
+
+; ----------------------------------------------------------------------
+; DATOS lista_6476: lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro
+;   destino; 0xFF acaba); lo leen p01:6388 (50 bytes)
+;   0x6476..0x64a8  (50 bytes)
+DATA_lista_6476:
+	defb 088h,038h,067h,05bh,05eh,000h,035h,058h,06bh,050h,03eh,037h,028h,0feh,0eeh,038h	; 6476  .8g[^.5XkP>7(..8
+	defb 074h,075h,0feh,04eh,039h,07ah,073h,0b7h,073h,0feh,0aeh,039h,0d0h,0d1h,0d2h,073h	; 6486  tu.N9zs.s..9...s
+	defb 0feh,00eh,03ah,0d3h,0d3h,070h,073h,0feh,06eh,03ah,0c9h,076h,06eh,0cah,07dh,0cbh	; 6496  ..:..ps.n:.vn.}.
+	defb 02ch,0ffh	; 64a6
 
 ; ======================================================================
 ; CODIGO 0x64a8..0x6538  (144 bytes)
@@ -767,8 +820,11 @@ L_652D:
 	ret			;6537
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6538..0x6542  (10 bytes)
-DATA_6538:
+; DATOS resto_6538: lo apuntan con el banco puesto p01:6530 (0x6538); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:6530 (10 bytes)
+;   0x6538..0x6542  (10 bytes)
+DATA_resto_6538:
 	defb 0e8h,038h,048h,039h,0a8h,039h,008h,03ah,068h,03ah	; 6538  .8H9.9.:h:
 
 ; ======================================================================
@@ -1268,26 +1324,93 @@ L_68B6:
 	jp 00056h		;68c5   ; BIOS FILVRM - Fills VRAM with value
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x68c8..0x69d9  (273 bytes)
+; DATOS sin identificar  0x68c8..0x68d6  (14 bytes)
 DATA_68C8:
-	defb 00ch,03ah,02ch,02fh,021h,024h,000h,026h,021h,029h,02ch,025h,024h,0ffh,088h,038h	; 68c8  .:,/!$.&!),%$..8
-	defb 01dh,00fh,00dh,01ch,00fh,01eh,000h,010h,01fh,018h,00dh,01eh,013h,019h,018h,0feh	; 68d8  ................
-	defb 0ech,038h,016h,01ah,017h,00ch,018h,014h,0feh,02ch,039h,00eh,021h,020h,00dh,017h	; 68e8  .8.......,9.! ..
-	defb 01bh,0feh,06ch,039h,021h,00ch,018h,01ch,005h,00ch,021h,015h,0feh,0ach,039h,01eh	; 68f8  ..l9!.....!...9.
-	defb 00fh,020h,01dh,0feh,0ech,039h,006h,014h,01dh,011h,024h,0feh,02ch,03ah,01bh,011h	; 6908  . ...9....$.,:..
-	defb 024h,011h,019h,0ffh,0f3h,03ah,030h,031h,0feh,0e1h,03ah,02eh,0feh,0f0h,03ah,032h	; 6918  $....:01..:...:2
-	defb 032h,0feh,0fdh,03ah,032h,032h,0ffh,0e6h,03ah,033h,02fh,0ffh,0e6h,03ah,034h,02fh	; 6928  2..:22..:3/..:4/
-	defb 0ffh,06ah,038h,093h,015h,019h,018h,00bh,017h,013h,000h,002h,00ah,009h,009h,0feh	; 6938  .j8.............
-	defb 06ah,039h,0a0h,000h,0a1h,0a2h,0a3h,0a4h,0a5h,0a6h,0a7h,0a8h,000h,0a0h,0feh,0cbh	; 6948  j9..............
-	defb 039h,069h,05bh,068h,000h,032h,040h,06bh,050h,063h,037h,028h,0feh,00ah,03ah,002h	; 6958  9i[h.2@kPc7(..:.
-	defb 092h,068h,000h,058h,039h,03dh,062h,034h,0cbh,074h,02ch,073h,027h,0ffh,04ah,03ah	; 6968  .h.X9=b4.t,s'.J:
-	defb 002h,092h,068h,000h,066h,089h,039h,05eh,0aah,05ah,027h,0ffh,08ah,03ah,003h,092h	; 6978  ..h.f.9^.Z'..:..
-	defb 068h,000h,058h,039h,03dh,062h,034h,0cbh,074h,02ch,073h,027h,0ffh,0cah,03ah,003h	; 6988  h.X9=b4.t,s'..:.
-	defb 092h,068h,000h,0aeh,05dh,0c8h,000h,03dh,05fh,03ah,05fh,047h,046h,05ah,027h,0ffh	; 6998  .h..]..=_:_GFZ'.
-	defb 0d5h,0d6h,0ffh,00fh,039h,002h,092h,053h,0ffh,00fh,039h,003h,092h,053h,0ffh,04dh	; 69a8  ....9..S..9..S.M
-	defb 039h,03bh,059h,0c8h,047h,000h,043h,0d4h,03ah,05ah,0feh,00ah,039h,032h,05fh,03ch	; 69b8  9.Y.G.C.:Z..92_<
-	defb 05fh,000h,054h,034h,08ah,05fh,068h,050h,063h,03fh,027h,0feh,04ah,039h,010h,006h	; 69c8  _.T4._hPc?'.J9..
-	defb 0ffh	; 69d8
+	defb 00ch,03ah,02ch,02fh,021h,024h,000h,026h,021h,029h,02ch,025h,024h,0ffh	; 68c8  .:,/!$.&!),%$.
+
+; ----------------------------------------------------------------------
+; DATOS lista_68D6: lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro
+;   destino; 0xFF acaba); lo leen p00:4C31 (70 bytes)
+;   0x68d6..0x691c  (70 bytes)
+DATA_lista_68D6:
+	defb 088h,038h,01dh,00fh,00dh,01ch,00fh,01eh,000h,010h,01fh,018h,00dh,01eh,013h,019h	; 68d6  .8..............
+	defb 018h,0feh,0ech,038h,016h,01ah,017h,00ch,018h,014h,0feh,02ch,039h,00eh,021h,020h	; 68e6  ...8.......,9.!
+	defb 00dh,017h,01bh,0feh,06ch,039h,021h,00ch,018h,01ch,005h,00ch,021h,015h,0feh,0ach	; 68f6  ....l9!.....!...
+	defb 039h,01eh,00fh,020h,01dh,0feh,0ech,039h,006h,014h,01dh,011h,024h,0feh,02ch,03ah	; 6906  9.. ...9....$.,:
+	defb 01bh,011h,024h,011h,019h,0ffh	; 6916
+
+; ----------------------------------------------------------------------
+; DATOS lista_691C: lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro
+;   destino; 0xFF acaba); lo leen p00:50ED (19 bytes)
+;   0x691c..0x692f  (19 bytes)
+DATA_lista_691C:
+	defb 0f3h,03ah,030h,031h,0feh,0e1h,03ah,02eh,0feh,0f0h,03ah,032h,032h,0feh,0fdh,03ah	; 691c  .:01..:...:22..:
+	defb 032h,032h,0ffh	; 692c
+
+; ----------------------------------------------------------------------
+; DATOS resto_692F: lo apuntan con el banco puesto p00:50F3 (0x692F); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p00:50F3 (5 bytes)
+;   0x692f..0x6934  (5 bytes)
+DATA_resto_692F:
+	defb 0e6h,03ah,033h,02fh,0ffh	; 692f
+
+; ----------------------------------------------------------------------
+; DATOS lista_6934: lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro
+;   destino; 0xFF acaba); lo leen p00:50FC (5 bytes)
+;   0x6934..0x6939  (5 bytes)
+DATA_lista_6934:
+	defb 0e6h,03ah,034h,02fh,0ffh	; 6934
+
+; ----------------------------------------------------------------------
+; DATOS lista_6939: lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro
+;   destino; 0xFF acaba); lo leen p00:54B8 (61 bytes)
+;   0x6939..0x6976  (61 bytes)
+DATA_lista_6939:
+	defb 06ah,038h,093h,015h,019h,018h,00bh,017h,013h,000h,002h,00ah,009h,009h,0feh,06ah	; 6939  j8.............j
+	defb 039h,0a0h,000h,0a1h,0a2h,0a3h,0a4h,0a5h,0a6h,0a7h,0a8h,000h,0a0h,0feh,0cbh,039h	; 6949  9..............9
+	defb 069h,05bh,068h,000h,032h,040h,06bh,050h,063h,037h,028h,0feh,00ah,03ah,002h,092h	; 6959  i[h.2@kPc7(..:..
+	defb 068h,000h,058h,039h,03dh,062h,034h,0cbh,074h,02ch,073h,027h,0ffh	; 6969  h.X9=b4.t,s'.
+
+; ----------------------------------------------------------------------
+; DATOS sin identificar  0x6976..0x69a8  (50 bytes)
+DATA_6976:
+	defb 04ah,03ah,002h,092h,068h,000h,066h,089h,039h,05eh,0aah,05ah,027h,0ffh,08ah,03ah	; 6976  J:..h.f.9^.Z'..:
+	defb 003h,092h,068h,000h,058h,039h,03dh,062h,034h,0cbh,074h,02ch,073h,027h,0ffh,0cah	; 6986  ..h.X9=b4.t,s'..
+	defb 03ah,003h,092h,068h,000h,0aeh,05dh,0c8h,000h,03dh,05fh,03ah,05fh,047h,046h,05ah	; 6996  :..h..]..=_:_GFZ
+	defb 027h,0ffh	; 69a6
+
+; ----------------------------------------------------------------------
+; DATOS lista_s_69A8: lista a la VRAM sin destino delante (p00:4F66; 0xFE otro
+;   destino; 0xFF acaba); lo leen p00:5509 (3 bytes)
+;   0x69a8..0x69ab  (3 bytes)
+DATA_lista_s_69A8:
+	defb 0d5h,0d6h,0ffh	; 69a8
+
+; ----------------------------------------------------------------------
+; DATOS resto_69AB: lo apuntan con el banco puesto p00:4E35 (0x69AB); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p00:4E35 (6 bytes)
+;   0x69ab..0x69b1  (6 bytes)
+DATA_resto_69AB:
+	defb 00fh,039h,002h,092h,053h,0ffh	; 69ab
+
+; ----------------------------------------------------------------------
+; DATOS lista_69B1: lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro
+;   destino; 0xFF acaba); lo leen p00:4E3F (6 bytes)
+;   0x69b1..0x69b7  (6 bytes)
+DATA_lista_69B1:
+	defb 00fh,039h,003h,092h,053h,0ffh	; 69b1
+
+; ----------------------------------------------------------------------
+; DATOS lista_69B7: lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro
+;   destino; 0xFF acaba); se solapan 2 bloques: (lista_69C3 69C3-69D9); lo
+;   leen p00:4D70, p00:4D8F (34 bytes)
+;   0x69b7..0x69d9  (34 bytes)
+DATA_lista_69B7:
+	defb 04dh,039h,03bh,059h,0c8h,047h,000h,043h,0d4h,03ah,05ah,0feh,00ah,039h,032h,05fh	; 69b7  M9.Y.G.C.:Z..92_
+	defb 03ch,05fh,000h,054h,034h,08ah,05fh,068h,050h,063h,03fh,027h,0feh,04ah,039h,010h	; 69c7  <_.T4._hPc?'.J9.
+	defb 006h,0ffh	; 69d7
 
 ; ======================================================================
 ; CODIGO 0x69d9..0x6a3d  (100 bytes)
@@ -1348,8 +1471,11 @@ L_6A18:
 	jp 0ac27h		;6a3a
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6a3d..0x6a54  (23 bytes)
-DATA_6A3D:
+; DATOS resto_6A3D: lo apuntan con el banco puesto p01:6A1E (0x6A3D), p03:AC27
+;   (0x6A4B); el tamano es lo que hay hasta lo siguiente, no sale de
+;   recorrerlo; lo leen p01:6A1E, p03:AC27 (23 bytes)
+;   0x6a3d..0x6a54  (23 bytes)
+DATA_resto_6A3D:
 	defb 001h,000h,000h,000h,000h,000h,000h,000h,000h,002h,024h,00ah,000h,000h,000h,00ah	; 6a3d  ..........$.....
 	defb 00fh,002h,007h,00dh,004h,00ch,008h	; 6a4d
 
@@ -1508,9 +1634,12 @@ L_6B52:
 	call 0408fh		;6b54
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6b57..0x6b65  (14 bytes)
-DATA_6B57:
-	defb 04dh,06dh,044h,06dh,065h,06bh,08dh,06dh,065h,06bh,0cch,06dh,0b4h,06eh	; 6b57  MmDmek.mek.m.n
+; DATOS tabla_6B57: 7 destinos del despachador p00:408F (call en p01:6B54, el
+;   indice en A): 6D4D, 6D44, 6B65, 6D8D, 6B65, 6DCC, 6EB4; lo leen p01:6B54
+;   (14 bytes)
+;   0x6b57..0x6b65  (14 bytes)
+DATA_tabla_6B57:
+	defw 06d4dh,06d44h,06b65h,06d8dh,06b65h,06dcch,06eb4h	; 6b57
 
 ; ======================================================================
 ; CODIGO 0x6b65..0x6cac  (327 bytes)
@@ -1718,8 +1847,11 @@ L_6C98:
 	ret			;6cab
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6cac..0x6cbc  (16 bytes)
-DATA_6CAC:
+; DATOS resto_6CAC: lo apuntan con el banco puesto p01:6C99 (0x6CAC); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:6C99 (16 bytes)
+;   0x6cac..0x6cbc  (16 bytes)
+DATA_resto_6CAC:
 	defb 000h,000h,000h,001h,000h,000h,000h,001h,000h,000h,000h,001h,000h,000h,000h,002h	; 6cac  ................
 
 ; ======================================================================
@@ -1860,8 +1992,11 @@ L_6D7F:
 	ret			;6d84
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6d85..0x6d8d  (8 bytes)
-DATA_6D85:
+; DATOS resto_6D85: lo apuntan con el banco puesto p01:6D6D (0x6D85); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:6D6D (8 bytes)
+;   0x6d85..0x6d8d  (8 bytes)
+DATA_resto_6D85:
 	defb 008h,090h,008h,008h,090h,008h,090h,090h	; 6d85  ........
 
 ; ======================================================================
@@ -1904,8 +2039,11 @@ L_6DBC:
 	jp 08b28h		;6dc1
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6dc4..0x6dcc  (8 bytes)
-DATA_6DC4:
+; DATOS resto_6DC4: lo apuntan con el banco puesto p01:6DA5 (0x6DC4), p01:6ECC
+;   (0x6DC4); el tamano es lo que hay hasta lo siguiente, no sale de
+;   recorrerlo; lo leen p01:6DA5, p01:6ECC (8 bytes)
+;   0x6dc4..0x6dcc  (8 bytes)
+DATA_resto_6DC4:
 	defb 040h,090h,030h,080h,060h,020h,070h,050h	; 6dc4  @.0.` pP
 
 ; ======================================================================
@@ -1940,8 +2078,11 @@ L_6DD5:
 	jp 08b28h		;6df2
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6df5..0x6df9  (4 bytes)
-DATA_6DF5:
+; DATOS resto_6DF5: lo apuntan con el banco puesto p01:6DE4 (0x6DF5); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:6DE4 (4 bytes)
+;   0x6df5..0x6df9  (4 bytes)
+DATA_resto_6DF5:
 	defb 048h,028h,088h,068h	; 6df5
 
 ; ======================================================================
@@ -2074,8 +2215,11 @@ L_6EA0:
 	ret			;6ea9
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6eaa..0x6eb4  (10 bytes)
-DATA_6EAA:
+; DATOS resto_6EAA: lo apuntan con el banco puesto p01:6E1B (0x6EAA); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:6E1B (10 bytes)
+;   0x6eaa..0x6eb4  (10 bytes)
+DATA_resto_6EAA:
 	defb 00ch,025h,02ch,038h,041h,070h,080h,089h,090h,099h	; 6eaa  .%,8Ap....
 
 ; ======================================================================
@@ -2219,10 +2363,13 @@ L_6F95:
 	call 0408fh		;6f99
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6f9c..0x6fb8  (28 bytes)
-DATA_6F9C:
-	defb 0c8h,071h,044h,072h,0b3h,073h,0e5h,074h,00bh,044h,036h,076h,088h,076h,0d3h,076h	; 6f9c  .qDr.s.t.D6v.v.v
-	defb 0dbh,077h,07ch,078h,0b9h,079h,019h,07ah,03ah,05dh,0fdh,05dh	; 6fac  .w|x.y.z:].]
+; DATOS tabla_6F9C: 14 destinos del despachador p00:408F (call en p01:6F99, el
+;   indice en A): 71C8, 7244, 73B3, 74E5, 440B, 7636, 7688, 76D3, 77DB, 787C,
+;   79B9, 7A19, 5D3A, 5DFD; lo leen p01:6F99 (28 bytes)
+;   0x6f9c..0x6fb8  (28 bytes)
+DATA_tabla_6F9C:
+	defw 071c8h,07244h,073b3h,074e5h,0440bh,07636h,07688h,076d3h	; 6f9c
+	defw 077dbh,0787ch,079b9h,07a19h,05d3ah,05dfdh	; 6fac
 
 ; ======================================================================
 ; CODIGO 0x6fb8..0x70a2  (234 bytes)
@@ -2360,8 +2507,11 @@ L_7094:
 	ret			;70a1
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x70a2..0x70d8  (54 bytes)
-DATA_70A2:
+; DATOS resto_70A2: lo apuntan con el banco puesto p01:7085 (0x70A2); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:7085 (54 bytes)
+;   0x70a2..0x70d8  (54 bytes)
+DATA_resto_70A2:
 	defb 0a8h,070h,0b8h,070h,0c8h,070h,000h,000h,000h,000h,000h,008h,004h,000h,000h,013h	; 70a2  .p.p.p..........
 	defb 010h,000h,000h,000h,000h,000h,000h,001h,005h,000h,009h,006h,00ch,000h,002h,016h	; 70b2  ................
 	defb 00eh,000h,003h,00fh,000h,000h,007h,00ah,00ch,00bh,012h,014h,006h,00dh,011h,015h	; 70c2  ................
@@ -2447,9 +2597,11 @@ L_714E:
 	call 0408fh		;7152
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x7155..0x715d  (8 bytes)
-DATA_7155:
-	defb 05dh,071h,06dh,071h,07dh,071h,081h,071h	; 7155  ]qmq}q.q
+; DATOS tabla_7155: 4 destinos del despachador p00:408F (call en p01:7152, el
+;   indice en A): 715D, 716D, 717D, 7181; lo leen p01:7152 (8 bytes)
+;   0x7155..0x715d  (8 bytes)
+DATA_tabla_7155:
+	defw 0715dh,0716dh,0717dh,07181h	; 7155  -> L_715D L_716D L_717D L_7181
 
 ; ======================================================================
 ; CODIGO 0x715d..0x719e  (65 bytes)
@@ -2499,8 +2651,11 @@ L_7185:
 	ret			;719d
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x719e..0x71a6  (8 bytes)
-DATA_719E:
+; DATOS resto_719E: lo apuntan con el banco puesto p01:7174 (0x719E); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:7174 (8 bytes)
+;   0x719e..0x71a6  (8 bytes)
+DATA_resto_719E:
 	defb 010h,020h,030h,040h,060h,070h,080h,090h	; 719e  . 0@`p..
 
 ; ======================================================================
@@ -2631,9 +2786,11 @@ L_728B:
 	call 0408fh		;7297
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x729a..0x72a2  (8 bytes)
-DATA_729A:
-	defb 0a2h,072h,0b3h,072h,0a9h,072h,0bah,072h	; 729a  .r.r.r.r
+; DATOS tabla_729A: 4 destinos del despachador p00:408F (call en p01:7297, el
+;   indice en A): 72A2, 72B3, 72A9, 72BA; lo leen p01:7297 (8 bytes)
+;   0x729a..0x72a2  (8 bytes)
+DATA_tabla_729A:
+	defw 072a2h,072b3h,072a9h,072bah	; 729a  -> L_72A2 L_72B3 L_72A9 L_72BA
 
 ; ======================================================================
 ; CODIGO 0x72a2..0x72e2  (64 bytes)
@@ -2673,9 +2830,11 @@ L_72D2:
 	call 0408fh		;72df
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x72e2..0x72ea  (8 bytes)
-DATA_72E2:
-	defb 0f2h,072h,003h,073h,0eah,072h,0fbh,072h	; 72e2  .r.s.r.r
+; DATOS tabla_72E2: 4 destinos del despachador p00:408F (call en p01:72DF, el
+;   indice en A): 72F2, 7303, 72EA, 72FB; lo leen p01:72DF (8 bytes)
+;   0x72e2..0x72ea  (8 bytes)
+DATA_tabla_72E2:
+	defw 072f2h,07303h,072eah,072fbh	; 72e2  -> L_72F2 L_7303 L_72EA L_72FB
 
 ; ======================================================================
 ; CODIGO 0x72ea..0x731f  (53 bytes)
@@ -2712,9 +2871,11 @@ L_7315:
 	call 0408fh		;731c
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x731f..0x7327  (8 bytes)
-DATA_731F:
-	defb 027h,073h,027h,073h,03bh,073h,04dh,073h	; 731f  's's.sMs
+; DATOS tabla_731F: 4 destinos del despachador p00:408F (call en p01:731C, el
+;   indice en A): 7327, 7327, 733B, 734D; lo leen p01:731C (8 bytes)
+;   0x731f..0x7327  (8 bytes)
+DATA_tabla_731F:
+	defw 07327h,07327h,0733bh,0734dh	; 731f  -> L_7327 L_7327 L_733B L_734D
 
 ; ======================================================================
 ; CODIGO 0x7327..0x74f8  (465 bytes)
@@ -2953,8 +3114,11 @@ L_74E5:
 	ret			;74f7
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x74f8..0x74fe  (6 bytes)
-DATA_74F8:
+; DATOS resto_74F8: lo apuntan con el banco puesto p01:74ED (0x74F8); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:74ED (6 bytes)
+;   0x74f8..0x74fe  (6 bytes)
+DATA_resto_74F8:
 	defb 0ffh,001h,001h,002h,002h,0ffh	; 74f8
 
 ; ======================================================================
@@ -2967,10 +3131,13 @@ L_74FE:
 	call 0408fh		;7501
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x7504..0x7518  (20 bytes)
-DATA_7504:
-	defb 018h,075h,038h,075h,055h,075h,06ah,075h,093h,075h,0a9h,075h,0b1h,075h,06ah,075h	; 7504  .u8uUuju.u.u.uju
-	defb 0beh,075h,0cdh,075h	; 7514
+; DATOS tabla_7504: 10 destinos del despachador p00:408F (call en p01:7501, el
+;   indice en A): 7518, 7538, 7555, 756A, 7593, 75A9, 75B1, 756A, 75BE, 75CD;
+;   lo leen p01:7501 (20 bytes)
+;   0x7504..0x7518  (20 bytes)
+DATA_tabla_7504:
+	defw 07518h,07538h,07555h,0756ah,07593h,075a9h,075b1h,0756ah	; 7504
+	defw 075beh,075cdh	; 7514  -> L_75BE L_75CD
 
 ; ======================================================================
 ; CODIGO 0x7518..0x76d0  (440 bytes)
@@ -3195,8 +3362,11 @@ L_76CB:
 	ret			;76cf
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x76d0..0x76d3  (3 bytes)
-DATA_76D0:
+; DATOS resto_76D0: lo apuntan con el banco puesto p01:76BC (0x76D0); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:76BC (3 bytes)
+;   0x76d0..0x76d3  (3 bytes)
+DATA_resto_76D0:
 	defb 0f2h,0efh,0f6h	; 76d0
 
 ; ======================================================================
@@ -3281,9 +3451,12 @@ L_7752:
 	call 0408fh		;775f
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x7762..0x7772  (16 bytes)
-DATA_7762:
-	defb 072h,077h,0f3h,076h,0fdh,076h,08fh,077h,072h,077h,08ah,077h,0f3h,076h,084h,077h	; 7762  rw.v.v.wrw.w.v.w
+; DATOS tabla_7762: 8 destinos del despachador p00:408F (call en p01:775F, el
+;   indice en A): 7772, 76F3, 76FD, 778F, 7772, 778A, 76F3, 7784; lo leen
+;   p01:775F (16 bytes)
+;   0x7762..0x7772  (16 bytes)
+DATA_tabla_7762:
+	defw 07772h,076f3h,076fdh,0778fh,07772h,0778ah,076f3h,07784h	; 7762
 
 ; ======================================================================
 ; CODIGO 0x7772..0x77bd  (75 bytes)
@@ -3332,8 +3505,11 @@ L_77B9:
 	ret			;77bc
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x77bd..0x77c3  (6 bytes)
-DATA_77BD:
+; DATOS resto_77BD: lo apuntan con el banco puesto p01:77A5 (0x77BD); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:77A5 (6 bytes)
+;   0x77bd..0x77c3  (6 bytes)
+DATA_resto_77BD:
 	defb 0f4h,0f2h,0f0h,0efh,0f8h,0f6h	; 77bd
 
 ; ======================================================================
@@ -3645,8 +3821,11 @@ L_79EC:
 	jr $+62		;7a13
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x7a15..0x7a19  (4 bytes)
-DATA_7A15:
+; DATOS resto_7A15: lo apuntan con el banco puesto p01:7A02 (0x7A15); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:7A02 (4 bytes)
+;   0x7a15..0x7a19  (4 bytes)
+DATA_resto_7A15:
 	defb 001h,004h,006h,008h	; 7a15
 
 ; ======================================================================
@@ -3664,9 +3843,11 @@ L_7A19:
 	call 0408fh		;7a24
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x7a27..0x7a2f  (8 bytes)
-DATA_7A27:
-	defb 02fh,07ah,055h,07ah,06ch,07ah,085h,07ah	; 7a27  /zUzlz.z
+; DATOS tabla_7A27: 4 destinos del despachador p00:408F (call en p01:7A24, el
+;   indice en A): 7A2F, 7A55, 7A6C, 7A85; lo leen p01:7A24 (8 bytes)
+;   0x7a27..0x7a2f  (8 bytes)
+DATA_tabla_7A27:
+	defw 07a2fh,07a55h,07a6ch,07a85h	; 7a27  -> L_7A2F L_7A55 L_7A6C L_7A85
 
 ; ======================================================================
 ; CODIGO 0x7a2f..0x7a9f  (112 bytes)
@@ -3736,8 +3917,11 @@ L_7A91:
 	ret			;7a9e
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x7a9f..0x7aef  (80 bytes)
-DATA_7A9F:
+; DATOS resto_7A9F: lo apuntan con el banco puesto p01:6F7D (0x7A9F); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p01:6F7D (80 bytes)
+;   0x7a9f..0x7aef  (80 bytes)
+DATA_resto_7A9F:
 	defb 0a7h,07ah,0cbh,07ah,0b9h,07ah,0ddh,07ah,090h,001h,002h,004h,003h,001h,002h,004h	; 7a9f  .z.z.z.z........
 	defb 003h,0c0h,020h,0c0h,040h,0c0h,020h,0c0h,040h,000h,090h,004h,003h,001h,002h,004h	; 7aaf  .. .@. .@.......
 	defb 003h,001h,002h,0c0h,040h,0c0h,020h,0c0h,040h,0c0h,020h,000h,090h,041h,071h,071h	; 7abf  ....@. .@. ..Aqq
@@ -3773,11 +3957,18 @@ L_7B0F:
 	call 0408fh		;7b10
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x7b13..0x7b39  (38 bytes)
-DATA_7B13:
-	defb 0a1h,07dh,0deh,07dh,007h,07fh,034h,07eh,007h,07dh,0b3h,07ch,0b3h,07ch,003h,07ch	; 7b13  .}.}..4~.}.|.|.|
-	defb 0fdh,07eh,00ah,087h,087h,087h,047h,0fdh,07eh,000h,0feh,005h,028h,004h,0fdh,070h	; 7b23  .~....G.~...(..p
-	defb 00ch,0c9h,0fdh,070h,00dh,0c9h	; 7b33
+; DATOS tabla_7B13: 11 destinos del despachador p00:408F (call en p01:7B10, el
+;   indice en A): 7DA1, 7DDE, 7F07, 7E34, 7D07, 7CB3, 7CB3, 7C03, 7EFD, 870A,
+;   8787; lo leen p01:7B10 (22 bytes)
+;   0x7b13..0x7b29  (22 bytes)
+DATA_tabla_7B13:
+	defw 07da1h,07ddeh,07f07h,07e34h,07d07h,07cb3h,07cb3h,07c03h	; 7b13
+	defw 07efdh,0870ah,08787h	; 7b23  -> L_7EFD 0x870a 0x8787
+
+; ----------------------------------------------------------------------
+; DATOS sin identificar  0x7b29..0x7b39  (16 bytes)
+DATA_7B29:
+	defb 047h,0fdh,07eh,000h,0feh,005h,028h,004h,0fdh,070h,00ch,0c9h,0fdh,070h,00dh,0c9h	; 7b29  G.~...(..p...p..
 
 ; ======================================================================
 ; CODIGO 0x7b39..0x7d97  (606 bytes)
@@ -4119,9 +4310,11 @@ L_7D77:
 	call 0408fh		;7d94
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x7d97..0x7da1  (10 bytes)
-DATA_7D97:
-	defb 041h,043h,046h,043h,04bh,043h,050h,043h,029h,042h	; 7d97  ACFCKCPC)B
+; DATOS tabla_7D97: 5 destinos del despachador p00:408F (call en p01:7D94, el
+;   indice en A): 4341, 4346, 434B, 4350, 4229; lo leen p01:7D94 (10 bytes)
+;   0x7d97..0x7da1  (10 bytes)
+DATA_tabla_7D97:
+	defw 04341h,04346h,0434bh,04350h,04229h	; 7d97
 
 ; ======================================================================
 ; CODIGO 0x7da1..0x7fff  (606 bytes)
@@ -4473,6 +4666,9 @@ L_7FF8:
 	ret			;7ffe
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x7fff..0x8000  (1 bytes)
+; DATOS partida_7FFF: los 1 primeros bytes de una instruccion de 3 (11 10 EB)
+;   que sigue en el banco 2: el trazador de un solo banco no puede verla
+;   entera (tools/bancos.py); lo leen p01:7FFF (1 bytes)
+;   0x7fff..0x8000  (1 bytes)
 L_7FFF:
 	defb 011h	; 7fff

@@ -1,0 +1,11 @@
+
+# --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
+D 0x8000 0x925D partitura_8000  partitura (p04:66D0: ordenes 0xD0-0xFF y notas) de los sonidos 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11 y otros; 28 bytes los leen dos canales con distinto largo de nota; lo leen p04:66DC (4701 bytes)
+F 0x8000 16
+D 0x925D 0x9776 suelto_925D  1305 bytes entre partituras que no lee nadie; lo leen nadie (1305 bytes)
+F 0x925D 16
+D 0x9776 0x9E80 partitura_9776  partitura (p04:66D0: ordenes 0xD0-0xFF y notas) de los sonidos 0x34, 0x35; lo leen p04:66DC (1802 bytes)
+F 0x9776 16
+D 0x9E80 0xA000 relleno_ff  384 bytes a 0xFF hasta el final del banco: relleno; lo leen nadie (384 bytes)
+F 0x9E80 16
+# --- fin de los bloques de bloques.py ---

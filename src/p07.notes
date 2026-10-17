@@ -1,0 +1,55 @@
+
+# --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
+D 0x6053 0x605F tabla_6053  6 destinos del despachador p00:408F (call en p07:6050, el indice en A): 608A, 60D0, 60D4, 60D8, 60DC, 60FA; lo leen p07:6050 (12 bytes)
+F 0x6053 w6
+D 0x608E 0x6096 tabla_608E  4 destinos del despachador p00:408F (call en p07:608B, el indice en A): 6096, 60BB, 60C1, 60CA; lo leen p07:608B (8 bytes)
+F 0x608E w4
+D 0x60E0 0x60E6 tabla_60E0  3 destinos del despachador p00:408F (call en p07:60DD, el indice en A): 615B, 60E6, 60F0; lo leen p07:60DD (6 bytes)
+F 0x60E0 w3
+D 0x60FE 0x6102 tabla_60FE  2 destinos del despachador p00:408F (call en p07:60FB, el indice en A): 6102, 6140; lo leen p07:60FB (4 bytes)
+F 0x60FE w2
+D 0x6153 0x615B tabla_6153  4 destinos del despachador p00:408F (call en p07:6150, el indice en A): 615B, 616A, 6171, 617B; lo leen p07:6150 (8 bytes)
+F 0x6153 w4
+D 0x62BF 0x62C5 tabla_62BF  3 destinos del despachador p00:408F (call en p07:62BC, el indice en A): 62C5, 62C6, 62E4; lo leen p07:62BC (6 bytes)
+F 0x62BF w3
+D 0x6FB5 0x7032 rachas_6FB5  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p07:60B6 (125 bytes)
+D 0x73FF 0x7526 rachas_73FF  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p08:9AEB (295 bytes)
+D 0x7526 0x7A9D rachas_7526  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); se solapan 2 bloques: (rachas3_7526 7526-7A9D); lo leen p07:611C, p07:61A2, p07:61CA, p07:7C7E, p07:7DC9, p07:609F, p07:61B6 (1399 bytes)
+D 0x7C0B 0x7C15 lista_7C0B  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p07:7DE4 (10 bytes)
+D 0x7C15 0x7C37 lista_7C15  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p07:6130 (34 bytes)
+D 0x7C5E 0x7C6A tabla_7C5E  6 destinos del despachador p00:408F (call en p07:7C5B, el indice en A): 7C6A, 7CB5, 7CF3, 7D5F, 7D88, 7DB1; lo leen p07:7C5B (12 bytes)
+F 0x7C5E w6
+D 0x7C6E 0x7C72 tabla_7C6E  2 destinos del despachador p00:408F (call en p07:7C6B, el indice en A): 7C72, 7CAB; lo leen p07:7C6B (4 bytes)
+F 0x7C6E w2
+D 0x7CB9 0x7CBF tabla_7CB9  3 destinos del despachador p00:408F (call en p07:7CB6, el indice en A): 7CBF, 7CD9, 7CE9; lo leen p07:7CB6 (6 bytes)
+F 0x7CB9 w3
+D 0x7CF7 0x7CFF tabla_7CF7  4 destinos del despachador p00:408F (call en p07:7CF4, el indice en A): 7CFF, 7D1B, 7D48, 7D50; lo leen p07:7CF4 (8 bytes)
+F 0x7CF7 w4
+D 0x7D63 0x7D67 tabla_7D63  2 destinos del despachador p00:408F (call en p07:7D60, el indice en A): 7D67, 7D7E; lo leen p07:7D60 (4 bytes)
+F 0x7D63 w2
+D 0x7D8C 0x7D90 tabla_7D8C  2 destinos del despachador p00:408F (call en p07:7D89, el indice en A): 7D90, 7DA7; lo leen p07:7D89 (4 bytes)
+F 0x7D8C w2
+D 0x7DB5 0x7DBD tabla_7DB5  4 destinos del despachador p00:408F (call en p07:7DB2, el indice en A): 7DBD, 7DEF, 7E03, 7E0A; lo leen p07:7DB2 (8 bytes)
+F 0x7DB5 w4
+D 0x7E76 0x7E80 tabla_7E76  5 destinos del despachador p00:408F (call en p07:7E73, el indice en A): 7E80, 7EAE, 7EBD, 7EC4, 7ED5; lo leen p07:7E73 (10 bytes)
+F 0x7E76 w5
+D 0x7EFB 0x7F50 rachas_7EFB  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p07:7C95 (85 bytes)
+D 0x7F50 0x7F51 rachas_7F50  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p07:7CCE (1 bytes)
+D 0x7F51 0x7FA8 rachas_7F51  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p07:7D0B (87 bytes)
+D 0x7FA8 0x7FF6 rachas_7FA8  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p07:7D73 (78 bytes)
+D 0x7FF6 0x8000 rachas_7FF6  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba) (sigue en el banco 8, en 0x8000); lo leen p07:7D9C (10 bytes)
+D 0x6190 0x619C resto_6190  lo apuntan con el banco puesto p07:6185 (0x6190); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:6185 (12 bytes)
+F 0x6190 16
+D 0x62A7 0x62B1 resto_62A7  lo apuntan con el banco puesto p07:629B (0x62A7); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:629B (10 bytes)
+F 0x62A7 16
+D 0x6317 0x6578 resto_6317  lo apuntan con el banco puesto p07:6260 (0x632F); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:6260 (609 bytes)
+F 0x6317 16
+D 0x7A9D 0x7C0B resto_7A9D  lo apuntan con el banco puesto p07:62C9 (0x7A9D); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:62C9 (366 bytes)
+F 0x7A9D 16
+D 0x7E27 0x7E33 resto_7E27  lo apuntan con el banco puesto p07:7E1C (0x7E27); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:7E1C (12 bytes)
+F 0x7E27 16
+D 0x7E54 0x7E58 resto_7E54  lo apuntan con el banco puesto p07:7E41 (0x7E54); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:7E41 (4 bytes)
+F 0x7E54 16
+D 0x7EE7 0x7EFB resto_7EE7  lo apuntan con el banco puesto p07:7E9D (0x7EE7); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:7E9D (20 bytes)
+F 0x7EE7 16
+# --- fin de los bloques de bloques.py ---

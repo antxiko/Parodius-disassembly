@@ -1,0 +1,5 @@
+
+# --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
+D 0x8000 0xA000 resto_8000  lo apuntan con el banco puesto p00:411E (0x9000), p00:5264 (0x92A0), p00:5278 (0x92B4); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:411E, p00:5264, p00:5278 (8192 bytes)
+F 0x8000 16
+# --- fin de los bloques de bloques.py ---

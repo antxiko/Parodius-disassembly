@@ -1,0 +1,213 @@
+
+# --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
+D 0x626A 0x6316 sonidos  86 punteros, uno por sonido del 1 al 0x56 (A en p04:602F, tabla en 0x6268 + 2 x A): su cabecera [canales][prioridad][una palabra por canal]. La entrada 0 serian los dos ultimos bytes del codigo de delante: no hay sonido 0; lo leen p04:60A0 (172 bytes)
+F 0x626A w8
+D 0x6316 0x6328 cabecera_01  cabecera del sonido 0x01: canales 0xFF, prioridad 0xF0 y 8 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (18 bytes)
+F 0x6316 18
+D 0x6328 0x632E cabecera_02  cabecera del sonido 0x02: canales 0x30, prioridad 0x02 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6328 6
+D 0x632E 0x6334 cabecera_03  cabecera del sonido 0x03: canales 0x30, prioridad 0x03 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x632E 6
+D 0x6334 0x633A cabecera_04  cabecera del sonido 0x04: canales 0x30, prioridad 0x03 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6334 6
+D 0x633A 0x6340 cabecera_05  cabecera del sonido 0x05: canales 0x30, prioridad 0x0A y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x633A 6
+D 0x6340 0x6346 cabecera_06  cabecera del sonido 0x06: canales 0x30, prioridad 0x0C y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6340 6
+D 0x6346 0x634C cabecera_07  cabecera del sonido 0x07: canales 0x30, prioridad 0x04 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6346 6
+D 0x634C 0x6352 cabecera_08  cabecera del sonido 0x08: canales 0x30, prioridad 0x0D y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x634C 6
+D 0x6352 0x6358 cabecera_09  cabecera del sonido 0x09: canales 0x30, prioridad 0x0C y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6352 6
+D 0x6358 0x636A cabecera_0A  cabecera del sonido 0x0A: canales 0xFF, prioridad 0x47 y 8 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (18 bytes)
+F 0x6358 18
+D 0x636A 0x6370 cabecera_0B  cabecera del sonido 0x0B: canales 0x30, prioridad 0x12 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x636A 6
+D 0x6370 0x6382 cabecera_0C  cabecera del sonido 0x0C: canales 0xFF, prioridad 0x46 y 8 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (18 bytes)
+F 0x6370 18
+D 0x6382 0x6388 cabecera_0D  cabecera del sonido 0x0D: canales 0x30, prioridad 0x04 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6382 6
+D 0x6388 0x638E cabecera_0E  cabecera del sonido 0x0E: canales 0x30, prioridad 0x0D y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6388 6
+D 0x638E 0x6394 cabecera_0F  cabecera del sonido 0x0F: canales 0x30, prioridad 0x0D y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x638E 6
+D 0x6394 0x639A cabecera_10  cabecera del sonido 0x10: canales 0x30, prioridad 0x0B y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6394 6
+D 0x639A 0x63A0 cabecera_11  cabecera del sonido 0x11: canales 0x30, prioridad 0x0D y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x639A 6
+D 0x63A0 0x63A6 cabecera_12  cabecera del sonido 0x12: canales 0x30, prioridad 0x0D y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63A0 6
+D 0x63A6 0x63AC cabecera_13  cabecera del sonido 0x13: canales 0x30, prioridad 0x0E y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63A6 6
+D 0x63AC 0x63B2 cabecera_14  cabecera del sonido 0x14: canales 0x30, prioridad 0x0A y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63AC 6
+D 0x63B2 0x63B8 cabecera_15  cabecera del sonido 0x15: canales 0x30, prioridad 0x05 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63B2 6
+D 0x63B8 0x63BE cabecera_16  cabecera del sonido 0x16: canales 0x30, prioridad 0x0E y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63B8 6
+D 0x63BE 0x63C4 cabecera_17  cabecera del sonido 0x17: canales 0x30, prioridad 0x0A y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63BE 6
+D 0x63C4 0x63CA cabecera_18  cabecera del sonido 0x18: canales 0x30, prioridad 0x08 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63C4 6
+D 0x63CA 0x63D0 cabecera_19  cabecera del sonido 0x19: canales 0x30, prioridad 0x08 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63CA 6
+D 0x63D0 0x63D6 cabecera_1A  cabecera del sonido 0x1A: canales 0x30, prioridad 0x0B y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63D0 6
+D 0x63D6 0x63DC cabecera_1B  cabecera del sonido 0x1B: canales 0x30, prioridad 0x02 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63D6 6
+D 0x63DC 0x63E2 cabecera_1C  cabecera del sonido 0x1C: canales 0x30, prioridad 0x0D y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63DC 6
+D 0x63E2 0x63E8 cabecera_1D  cabecera del sonido 0x1D: canales 0x30, prioridad 0x05 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63E2 6
+D 0x63E8 0x63EE cabecera_1E  cabecera del sonido 0x1E: canales 0x30, prioridad 0x04 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63E8 6
+D 0x63EE 0x63F4 cabecera_1F  cabecera del sonido 0x1F: canales 0x30, prioridad 0x09 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63EE 6
+D 0x63F4 0x63FA cabecera_20  cabecera del sonido 0x20: canales 0x30, prioridad 0x09 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63F4 6
+D 0x63FA 0x6400 cabecera_21  cabecera del sonido 0x21: canales 0x30, prioridad 0x70 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x63FA 6
+D 0x6400 0x6406 cabecera_22  cabecera del sonido 0x22: canales 0x30, prioridad 0x0D y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6400 6
+D 0x6406 0x640C cabecera_23  cabecera del sonido 0x23: canales 0x30, prioridad 0x22 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6406 6
+D 0x640C 0x6412 cabecera_24  cabecera del sonido 0x24: canales 0x30, prioridad 0x10 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x640C 6
+D 0x6412 0x6418 cabecera_25  cabecera del sonido 0x25: canales 0x30, prioridad 0x0E y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6412 6
+D 0x6418 0x641E cabecera_26  cabecera del sonido 0x26: canales 0x30, prioridad 0x0B y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6418 6
+D 0x641E 0x6424 cabecera_27  cabecera del sonido 0x27: canales 0x30, prioridad 0x08 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x641E 6
+D 0x6424 0x642A cabecera_28  cabecera del sonido 0x28: canales 0x30, prioridad 0x10 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6424 6
+D 0x642A 0x6430 cabecera_29  cabecera del sonido 0x29: canales 0x30, prioridad 0x12 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x642A 6
+D 0x6430 0x6436 cabecera_2A  cabecera del sonido 0x2A: canales 0x30, prioridad 0x05 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6430 6
+D 0x6436 0x643C cabecera_2B  cabecera del sonido 0x2B: canales 0x30, prioridad 0x13 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6436 6
+D 0x643C 0x6442 cabecera_2C  cabecera del sonido 0x2C: canales 0x30, prioridad 0x0A y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x643C 6
+D 0x6442 0x6454 cabecera_2D  cabecera del sonido 0x2D: canales 0xFF, prioridad 0x46 y 8 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (18 bytes)
+F 0x6442 18
+D 0x6454 0x645A cabecera_2E  cabecera del sonido 0x2E: canales 0x30, prioridad 0x14 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6454 6
+D 0x645A 0x646C cabecera_2F  cabecera del sonido 0x2F: canales 0xFF, prioridad 0x16 y 8 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (18 bytes)
+F 0x645A 18
+D 0x646C 0x647E cabecera_30  cabecera del sonido 0x30: canales 0xFF, prioridad 0x16 y 8 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (18 bytes)
+F 0x646C 18
+D 0x647E 0x6490 cabecera_31  cabecera del sonido 0x31: canales 0xFF, prioridad 0x46 y 8 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (18 bytes)
+F 0x647E 18
+D 0x6490 0x64A2 cabecera_32  cabecera del sonido 0x32: canales 0xFF, prioridad 0x48 y 8 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (18 bytes)
+F 0x6490 18
+D 0x64A2 0x64B2 cabecera_33  cabecera del sonido 0x33: canales 0xDF, prioridad 0x70 y 7 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (16 bytes)
+F 0x64A2 16
+D 0x64B2 0x64C0 cabecera_34  cabecera del sonido 0x34: canales 0xCF, prioridad 0x16 y 6 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (14 bytes)
+F 0x64B2 14
+D 0x64C0 0x64CE cabecera_35  cabecera del sonido 0x35: canales 0xCF, prioridad 0x16 y 6 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (14 bytes)
+F 0x64C0 14
+D 0x64CE 0x64DC cabecera_36  cabecera del sonido 0x36: canales 0xCF, prioridad 0x16 y 6 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (14 bytes)
+F 0x64CE 14
+D 0x64DC 0x64EA cabecera_37  cabecera del sonido 0x37: canales 0xCF, prioridad 0x16 y 6 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (14 bytes)
+F 0x64DC 14
+D 0x64EA 0x64F8 cabecera_38  cabecera del sonido 0x38: canales 0xCF, prioridad 0x16 y 6 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (14 bytes)
+F 0x64EA 14
+D 0x64F8 0x6506 cabecera_39  cabecera del sonido 0x39: canales 0xCF, prioridad 0x16 y 6 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (14 bytes)
+F 0x64F8 14
+D 0x6506 0x6514 cabecera_3A  cabecera del sonido 0x3A: canales 0xCF, prioridad 0x16 y 6 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (14 bytes)
+F 0x6506 14
+D 0x6514 0x6522 cabecera_3B  cabecera del sonido 0x3B: canales 0xCF, prioridad 0x16 y 6 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (14 bytes)
+F 0x6514 14
+D 0x6522 0x6530 cabecera_3C  cabecera del sonido 0x3C: canales 0xCF, prioridad 0x16 y 6 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (14 bytes)
+F 0x6522 14
+D 0x6530 0x653E cabecera_3D  cabecera del sonido 0x3D: canales 0xCF, prioridad 0x16 y 6 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (14 bytes)
+F 0x6530 14
+D 0x653E 0x6544 cabecera_3E  cabecera del sonido 0x3E: canales 0x30, prioridad 0x02 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x653E 6
+D 0x6544 0x654A cabecera_3F  cabecera del sonido 0x3F: canales 0x30, prioridad 0x02 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6544 6
+D 0x654A 0x6550 cabecera_40  cabecera del sonido 0x40: canales 0x30, prioridad 0x02 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x654A 6
+D 0x6550 0x6556 cabecera_41  cabecera del sonido 0x41: canales 0x30, prioridad 0x02 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6550 6
+D 0x6556 0x655C cabecera_42  cabecera del sonido 0x42: canales 0x30, prioridad 0x09 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6556 6
+D 0x655C 0x6562 cabecera_43  cabecera del sonido 0x43: canales 0x30, prioridad 0x10 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x655C 6
+D 0x6562 0x6566 cabecera_44  cabecera del sonido 0x44: canales 0x20, prioridad 0x20 y 1 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (4 bytes)
+F 0x6562 4
+D 0x6566 0x656C cabecera_45  cabecera del sonido 0x45: canales 0x30, prioridad 0x25 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6566 6
+D 0x656C 0x6572 cabecera_46  cabecera del sonido 0x46: canales 0x30, prioridad 0x25 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x656C 6
+D 0x6572 0x6578 cabecera_47  cabecera del sonido 0x47: canales 0x30, prioridad 0x13 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6572 6
+D 0x6578 0x658A cabecera_48  cabecera del sonido 0x48: canales 0xFF, prioridad 0x30 y 8 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (18 bytes)
+F 0x6578 18
+D 0x658A 0x6590 cabecera_49  cabecera del sonido 0x49: canales 0x30, prioridad 0x02 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x658A 6
+D 0x6590 0x6596 cabecera_4A  cabecera del sonido 0x4A: canales 0x30, prioridad 0x08 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6590 6
+D 0x6596 0x659C cabecera_4B  cabecera del sonido 0x4B: canales 0x30, prioridad 0x08 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x6596 6
+D 0x659C 0x65A2 cabecera_4C  cabecera del sonido 0x4C: canales 0x30, prioridad 0x0B y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x659C 6
+D 0x65A2 0x65A8 cabecera_4D  cabecera del sonido 0x4D: canales 0x30, prioridad 0x0B y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x65A2 6
+D 0x65A8 0x65AE cabecera_4E  cabecera del sonido 0x4E: canales 0x30, prioridad 0x10 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x65A8 6
+D 0x65AE 0x65B4 cabecera_4F  cabecera del sonido 0x4F: canales 0x30, prioridad 0x0F y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x65AE 6
+D 0x65B4 0x65BA cabecera_50  cabecera del sonido 0x50: canales 0x30, prioridad 0x11 y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x65B4 6
+D 0x65BA 0x65CC cabecera_51  cabecera del sonido 0x51: canales 0xFF, prioridad 0x16 y 8 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (18 bytes)
+F 0x65BA 18
+D 0x65CC 0x65D2 cabecera_52  cabecera del sonido 0x52: canales 0x30, prioridad 0x0D y 2 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (6 bytes)
+F 0x65CC 6
+D 0x65D2 0x65E4 cabecera_53  cabecera del sonido 0x53: canales 0xFF, prioridad 0x47 y 8 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (18 bytes)
+F 0x65D2 18
+D 0x65E4 0x65F6 cabecera_54  cabecera del sonido 0x54: canales 0xFF, prioridad 0x47 y 8 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (18 bytes)
+F 0x65E4 18
+D 0x65F6 0x6608 cabecera_55  cabecera del sonido 0x55: canales 0xFF, prioridad 0x47 y 8 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (18 bytes)
+F 0x65F6 18
+D 0x6608 0x661A cabecera_56  cabecera del sonido 0x56: canales 0xFF, prioridad 0x47 y 8 partituras (p04:60B0 copia 18 bytes a 0xE1C4); lo leen p04:60A0 (18 bytes)
+F 0x6608 18
+D 0x675C 0x6769 notas_psg  13 bytes: el divisor de cada nota (de do a do) que p04:6727 lee con el indice < 12 (p04:6723) y dobla por la octava (p04:6738); el 13 no lo lee nadie; lo leen p04:6727 (13 bytes)
+F 0x675C 13
+D 0x6AFA 0x6B38 ordenes  31 destinos, uno por orden de la partitura de 0xE0 a 0xFE (p04:6AE5: HL = 0x6AFA + 2 x (orden & 0x1F); jp (hl) en p04:6AF9); el 0xFF no llega aqui (lo mira antes p04:66DD); lo leen p04:6AF9 (62 bytes)
+F 0x6AFA w8
+D 0x70EC 0x714E ondas  49 punteros a las formas de onda del SCC (orden 0xF8 de la partitura, p04:6CBA: 0x70EC + 2 x n); apuntan a las de detras; lo leen p04:6CC6 (98 bytes)
+F 0x70EC w8
+D 0x714E 0x75D2 ondas_714E  38 formas de onda del SCC de 32 muestras con signo, que empiezan en 0x714E, 0x716E, 0x718E, 0x71AE, 0x71CE, 0x71EE, 0x720E, 0x722E, 0x724E, 0x726E, 0x728E, 0x72AE, 0x72CE, 0x72EE, 0x730E, 0x732E, 0x734E, 0x736E, 0x738E, 0x73AE, 0x73CE, 0x73E6, 0x73F6, 0x740E, 0x742E, 0x744E, 0x746E, 0x748E, 0x74AE, 0x74B2, 0x74D2, 0x74F2, 0x7512, 0x7532, 0x7552, 0x7572, 0x7592, 0x75B2; se solapan: una onda empieza dentro de otra; ninguna partitura pide 0x714E, 0x73F6, 0x746E, 0x7592, 0x75B2; lo leen p04:6CC6 (1156 bytes)
+F 0x714E 16
+D 0x75D2 0x75E6 golpes_75D2  10 punteros a los guiones de bateria del modo con el bit 2 y la octava distinta de 1 (p04:6819: la cifra alta de la nota); lo leen p04:67F3 (20 bytes)
+F 0x75D2 w8
+D 0x75E6 0x76B9 partitura_75E6  partitura (p04:66D0: ordenes 0xD0-0xFF y notas) de golpe 0 de 0x75D2, golpe 1 de 0x75D2, golpe 2 de 0x75D2, golpe 3 de 0x75D2, golpe 4 de 0x75D2, golpe 5 de 0x75D2 y otros; lo leen p04:66DC (211 bytes)
+F 0x75E6 16
+D 0x76B9 0x76D1 golpes_76B9  12 punteros a los guiones de bateria del modo con el bit 2 y la octava 1 (p04:6819: la cifra alta de la nota); lo leen p04:67F3 (24 bytes)
+F 0x76B9 w8
+D 0x76D1 0x7798 partitura_76D1  partitura (p04:66D0: ordenes 0xD0-0xFF y notas) de golpe 0 de 0x76B9, golpe 1 de 0x76B9, golpe 10 de 0x76B9, golpe 11 de 0x76B9, golpe 3 de 0x76B9, golpe 5 de 0x76B9 y otros; lo leen p04:66DC (199 bytes)
+F 0x76D1 16
+D 0x7798 0x77B0 golpes_7798  12 punteros a los guiones de bateria del modo con el bit 3 y la octava distinta de 1 (p04:6819: la cifra alta de la nota); lo leen p04:67F3 (24 bytes)
+F 0x7798 w8
+D 0x77B0 0x78AC partitura_77B0  partitura (p04:66D0: ordenes 0xD0-0xFF y notas) de golpe 0 de 0x7798, golpe 1 de 0x7798, golpe 10 de 0x7798, golpe 11 de 0x7798, golpe 2 de 0x7798, golpe 3 de 0x7798 y otros; lo leen p04:66DC (252 bytes)
+F 0x77B0 16
+D 0x78AC 0x78C4 golpes_78AC  12 punteros a los guiones de bateria del modo con el bit 3 y la octava 1 (p04:6819: la cifra alta de la nota); lo leen p04:67F3 (24 bytes)
+F 0x78AC w8
+D 0x78C4 0x79C0 partitura_78C4  partitura (p04:66D0: ordenes 0xD0-0xFF y notas) de golpe 0 de 0x78AC, golpe 1 de 0x78AC, golpe 10 de 0x78AC, golpe 11 de 0x78AC, golpe 2 de 0x78AC, golpe 3 de 0x78AC y otros; lo leen p04:66DC (252 bytes)
+F 0x78C4 16
+D 0x79C0 0x79D8 golpes_79C0  12 punteros a los guiones de bateria del modo con el bit 4 y la octava distinta de 1 (p04:6819: la cifra alta de la nota); las entradas 8, 9, 10, 11 apuntan a la tabla de 0x7A24, no a un guion; lo leen p04:67F3 (24 bytes)
+F 0x79C0 w8
+D 0x79D8 0x7A24 partitura_79D8  partitura (p04:66D0: ordenes 0xD0-0xFF y notas) de golpe 0 de 0x79C0, golpe 1 de 0x79C0, golpe 3 de 0x79C0, golpe 5 de 0x79C0; lo leen p04:66DC (76 bytes)
+F 0x79D8 16
+D 0x7A24 0x7A3C golpes_7A24  12 punteros a los guiones de bateria del modo con el bit 4 y la octava 1 (p04:6819: la cifra alta de la nota); lo leen p04:67F3 (24 bytes)
+F 0x7A24 w8
+D 0x7A3C 0x8000 partitura_7A3C  partitura (p04:66D0: ordenes 0xD0-0xFF y notas) de los sonidos 0x01, 0x0A, 0x0B, 0x0C, 0x02, 0x03 y otros; lo leen p04:66DC (1476 bytes)
+F 0x7A3C 16
+D 0x6169 0x618D resto_6169  lo apuntan con el banco puesto p04:6160 (0x6169); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p04:6160 (36 bytes)
+F 0x6169 16
+D 0x6E42 0x6E4E resto_6E42  lo apuntan con el banco puesto p04:6E12 (0x6E42), p04:6E1D (0x6E46), p04:6E28 (0x6E4A); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p04:6E12, p04:6E1D, p04:6E28 (12 bytes)
+F 0x6E42 16
+# --- fin de los bloques de bloques.py ---

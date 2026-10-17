@@ -10,8 +10,11 @@
 
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x8000..0x8042  (66 bytes)
-DATA_8000:
+; DATOS rachas_7FF6_cola: rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80
+;   destino, >0x80 copia, 0 acaba) (sigue del banco 7); lo leen p07:7D9C (66
+;   bytes)
+;   0x8000..0x8042  (66 bytes)
+DATA_rachas_7FF6_cola:
 	defb 008h,011h,085h,07fh,013h,014h,015h,005h,010h,000h,083h,003h,004h,06ah,003h,011h	; 8000  .............j..
 	defb 08ah,078h,079h,07ah,07bh,011h,031h,081h,082h,020h,021h,010h,000h,083h,008h,009h	; 8010  .xyz{.1.. !.....
 	defb 06bh,005h,011h,088h,07ch,011h,011h,031h,081h,082h,020h,021h,010h,000h,082h,006h	; 8020  k...|..1.. !....
@@ -309,8 +312,11 @@ L_8237:
 	ret			;8244
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x8245..0x85ff  (954 bytes)
-DATA_8245:
+; DATOS resto_8245: lo apuntan con el banco puesto p07:7E80 (0x8245), p07:7ECD
+;   (0x82BC); el tamano es lo que hay hasta lo siguiente, no sale de
+;   recorrerlo; lo leen p07:7E80, p07:7ECD (954 bytes)
+;   0x8245..0x85ff  (954 bytes)
+DATA_resto_8245:
 	defb 081h,082h,0a4h,082h,0aeh,082h,088h,082h,0a4h,082h,0aeh,082h,081h,082h,0a4h,082h	; 8245  ................
 	defb 0aeh,082h,081h,082h,0a4h,082h,0aeh,082h,081h,082h,0a4h,082h,0aeh,082h,08fh,082h	; 8255  ................
 	defb 0a4h,082h,0aeh,082h,081h,082h,0a4h,082h,0aeh,082h,096h,082h,0a4h,082h,0aeh,082h	; 8265  ................
@@ -482,8 +488,11 @@ L_8659:
 	jr L_85FF		;866d
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x866f..0x9a5b  (5100 bytes)
-DATA_866F:
+; DATOS resto_866F: lo apuntan con el banco puesto p00:411E (0x9000), p00:43C1
+;   (0x9000); el tamano es lo que hay hasta lo siguiente, no sale de
+;   recorrerlo; lo leen p00:411E, p00:43C1 (5100 bytes)
+;   0x866f..0x9a5b  (5100 bytes)
+DATA_resto_866F:
 	defb 0c0h,0c0h,003h,007h,007h,00eh,00eh,01ch,038h,060h,0f0h,0f0h,0ffh,0ffh,004h,0f0h	; 866f  ........8`......
 	defb 002h,001h,002h,0ffh,004h,001h,008h,0e0h,002h,00fh,003h,01fh,002h,03eh,08bh,07ch	; 867f  .............>.|
 	defb 0e0h,0e0h,0f0h,070h,078h,03ch,03eh,01fh,000h,000h,004h,001h,002h,0ffh,082h,03eh	; 868f  ...px<>........>
@@ -838,8 +847,11 @@ L_9A7C:
 	ret			;9a8c
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x9a8d..0x9ae5  (88 bytes)
-DATA_9A8D:
+; DATOS resto_9A8D: lo apuntan con el banco puesto p08:9A81 (0x9A8D); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p08:9A81 (88 bytes)
+;   0x9a8d..0x9ae5  (88 bytes)
+DATA_resto_9A8D:
 	defb 057h,000h,000h,000h,057h,000h,000h,000h,057h,000h,000h,000h,057h,000h,000h,000h	; 9a8d  W...W...W...W...
 	defb 057h,090h,020h,00fh,057h,090h,024h,004h,057h,060h,018h,007h,057h,060h,01ch,001h	; 9a9d  W. .W.$.W`..W`..
 	defb 047h,000h,000h,000h,047h,000h,000h,000h,047h,000h,000h,000h,047h,000h,000h,000h	; 9aad  G...G...G...G...
@@ -862,9 +874,11 @@ L_9AEE:
 	call 0408fh		;9af4
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x9af7..0x9b01  (10 bytes)
-DATA_9AF7:
-	defb 001h,09bh,01ch,09bh,022h,09bh,02bh,09bh,03dh,09bh	; 9af7  ....".+.=.
+; DATOS tabla_9AF7: 5 destinos del despachador p00:408F (call en p08:9AF4, el
+;   indice en A): 9B01, 9B1C, 9B22, 9B2B, 9B3D; lo leen p08:9AF4 (10 bytes)
+;   0x9af7..0x9b01  (10 bytes)
+DATA_tabla_9AF7:
+	defw 09b01h,09b1ch,09b22h,09b2bh,09b3dh	; 9af7
 
 ; ======================================================================
 ; CODIGO 0x9b01..0x9b6a  (105 bytes)
@@ -931,8 +945,11 @@ L_9B5C:
 	ret			;9b69
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x9b6a..0x9b76  (12 bytes)
-DATA_9B6A:
+; DATOS resto_9B6A: lo apuntan con el banco puesto p08:9B5F (0x9B6A); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p08:9B5F (12 bytes)
+;   0x9b6a..0x9b76  (12 bytes)
+DATA_resto_9B6A:
 	defb 030h,00ch,088h,00eh,0e0h,010h,038h,013h,008h,016h,060h,018h	; 9b6a  0.....8...`.
 
 ; ======================================================================
@@ -989,8 +1006,11 @@ L_9BBA:
 	ret			;9bcd
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x9bce..0x9bd3  (5 bytes)
-DATA_9BCE:
+; DATOS resto_9BCE: lo apuntan con el banco puesto p08:9B93 (0x9BCE); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p08:9B93 (5 bytes)
+;   0x9bce..0x9bd3  (5 bytes)
+DATA_resto_9BCE:
 	defb 057h,057h,047h,047h,038h	; 9bce
 
 ; ======================================================================
@@ -1072,9 +1092,12 @@ L_9C39:
 	call 0408fh		;9c3f
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x9c42..0x9c4e  (12 bytes)
-DATA_9C42:
-	defb 04eh,09ch,052h,09ch,056h,09ch,05ah,09ch,04fh,054h,060h,09ch	; 9c42  N.R.V.Z.OT`.
+; DATOS tabla_9C42: 6 destinos del despachador p00:408F (call en p08:9C3F, el
+;   indice en A): 9C4E, 9C52, 9C56, 9C5A, 544F, 9C60; lo leen p08:9C3F (12
+;   bytes)
+;   0x9c42..0x9c4e  (12 bytes)
+DATA_tabla_9C42:
+	defw 09c4eh,09c52h,09c56h,09c5ah,0544fh,09c60h	; 9c42
 
 ; ======================================================================
 ; CODIGO 0x9c4e..0x9c64  (22 bytes)
@@ -1100,8 +1123,11 @@ L_9C60:
 	ret			;9c63
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x9c64..0x9c98  (52 bytes)
-DATA_9C64:
+; DATOS resto_9C64: lo apuntan con el banco puesto p08:9C24 (0x9C64); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p08:9C24 (52 bytes)
+;   0x9c64..0x9c98  (52 bytes)
+DATA_resto_9C64:
 	defb 070h,09ch,077h,09ch,07eh,09ch,087h,09ch,08ch,09ch,092h,09ch,04bh,04fh,04eh,041h	; 9c64  p.w.~.......KONA
 	defb 04dh,049h,00dh,042h,055h,054h,041h,04bh,04fh,00dh,054h,041h,04bh,04fh,031h,038h	; 9c74  MI.BUTAKO.TAKO18
 	defb 054h,048h,00dh,050h,041h,052h,04fh,00dh,05ah,045h,04eh,042h,055h,00dh,04bh,041h	; 9c84  TH.PARO.ZENBU.KA
@@ -1145,8 +1171,11 @@ L_9CBE:
 	ret			;9cbf
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x9cc0..0x9d08  (72 bytes)
-DATA_9CC0:
+; DATOS resto_9CC0: lo apuntan con el banco puesto p08:9CB1 (0x9CC0); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p08:9CB1 (72 bytes)
+;   0x9cc0..0x9d08  (72 bytes)
+DATA_resto_9CC0:
 	defb 030h,031h,032h,033h,034h,035h,036h,037h,038h,039h,02dh,05eh,009h,040h,05bh,03bh	; 9cc0  0123456789-^.@[.
 	defb 03ah,05dh,02ch,02eh,02fh,05fh,041h,042h,043h,044h,045h,046h,047h,048h,049h,04ah	; 9cd0  :],./_ABCDEFGHIJ
 	defb 04bh,04ch,04dh,04eh,04fh,050h,051h,052h,053h,054h,055h,056h,057h,058h,059h,05ah	; 9ce0  KLMNOPQRSTUVWXYZ
@@ -1164,9 +1193,11 @@ L_9D08:
 	call 0408fh		;9d0e
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x9d11..0x9d19  (8 bytes)
-DATA_9D11:
-	defb 019h,09dh,023h,09dh,04eh,09dh,058h,09dh	; 9d11  ..#.N.X.
+; DATOS tabla_9D11: 4 destinos del despachador p00:408F (call en p08:9D0E, el
+;   indice en A): 9D19, 9D23, 9D4E, 9D58; lo leen p08:9D0E (8 bytes)
+;   0x9d11..0x9d19  (8 bytes)
+DATA_tabla_9D11:
+	defw 09d19h,09d23h,09d4eh,09d58h	; 9d11  -> L_9D19 L_9D23 L_9D4E L_9D58
 
 ; ======================================================================
 ; CODIGO 0x9d19..0x9d3e  (37 bytes)
@@ -1196,8 +1227,11 @@ L_9D2E:
 	jr L_9D1E		;9d3c
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x9d3e..0x9d4e  (16 bytes)
-DATA_9D3E:
+; DATOS resto_9D3E: lo apuntan con el banco puesto p08:9D33 (0x9D3E); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p08:9D33 (16 bytes)
+;   0x9d3e..0x9d4e  (16 bytes)
+DATA_resto_9D3E:
 	defb 001h,025h,007h,026h,01eh,006h,044h,03ch,007h,080h,040h,007h,0c0h,040h,007h,000h	; 9d3e  .%.&..D<..@..@..
 
 ; ======================================================================
@@ -1293,8 +1327,12 @@ L_9D77:
 	ret			;9de4
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x9de5..0xa000  (539 bytes)
-DATA_9DE5:
+; DATOS resto_9DE5: lo apuntan con el banco puesto p08:9D83 (0x9DE5), p08:9DCE
+;   (0x9DE5), p08:9D95 (0x9DEB), p08:9B50 (0x9DF4); el tamano es lo que hay
+;   hasta lo siguiente, no sale de recorrerlo; lo leen p08:9D83, p08:9DCE,
+;   p08:9D95, p08:9B50 (334 bytes)
+;   0x9de5..0x9f33  (334 bytes)
+DATA_resto_9DE5:
 	defb 001h,000h,000h,002h,003h,000h,01ch,001h,090h,0f0h,000h,008h,05bh,001h,090h,0fch	; 9de5  ............[...
 	defb 09dh,04ah,09eh,098h,09eh,0dch,09eh,006h,000h,08dh,05dh,044h,04bh,000h,07ah,073h	; 9df5  .J........]DK.zs
 	defb 0b7h,073h,033h,034h,049h,05fh,026h,033h,000h,08dh,0b8h,0b9h,055h,058h,000h,08bh	; 9e05  .s34I_&3....UX..
@@ -1315,17 +1353,23 @@ DATA_9DE5:
 	defb 0cch,073h,0cdh,070h,067h,03eh,064h,000h,0ceh,0c2h,050h,045h,033h,047h,046h,058h	; 9ef5  .s.pg>d...PE3GFX
 	defb 05fh,057h,034h,02dh,000h,095h,099h,03ch,046h,0cfh,037h,058h,075h,077h,075h,077h	; 9f05  _W4-...<F.7Xuwuw
 	defb 045h,064h,05fh,06ah,059h,050h,03eh,03ch,037h,033h,025h,02bh,000h,08dh,057h,05ch	; 9f15  Ed_jYP><73%+..W\
-	defb 03dh,061h,034h,047h,000h,041h,04ah,051h,050h,03eh,026h,02dh,000h,000h,0ffh,0ffh	; 9f25  =a4G.AJQP>&-....
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9f35  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9f45  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9f55  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9f65  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9f75  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9f85  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9f95  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9fa5  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9fb5  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9fc5  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9fd5  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9fe5  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9ff5  ...........
+	defb 03dh,061h,034h,047h,000h,041h,04ah,051h,050h,03eh,026h,02dh,000h,000h	; 9f25  =a4G.AJQP>&-..
+
+; ----------------------------------------------------------------------
+; DATOS relleno_ff: 205 bytes a 0xFF hasta el final del banco: relleno; lo
+;   leen nadie (205 bytes)
+;   0x9f33..0xa000  (205 bytes)
+DATA_relleno_ff:
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9f33  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9f43  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9f53  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9f63  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9f73  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9f83  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9f93  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9fa3  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9fb3  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9fc3  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9fd3  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9fe3  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; 9ff3  .............

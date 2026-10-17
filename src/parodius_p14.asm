@@ -10,8 +10,11 @@
 
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x8000..0xa000  (8192 bytes)
-DATA_8000:
+; DATOS resto_8000: lo apuntan con el banco puesto p00:411E (0x9000), p00:5264
+;   (0x92A0), p00:5278 (0x92B4); el tamano es lo que hay hasta lo siguiente,
+;   no sale de recorrerlo; lo leen p00:411E, p00:5264, p00:5278 (8192 bytes)
+;   0x8000..0xa000  (8192 bytes)
+DATA_resto_8000:
 	defb 012h,080h,0c2h,081h,032h,084h,042h,086h,022h,088h,002h,08ah,072h,08ch,0f2h,08dh	; 8000  ....2.B."...r...
 	defb 002h,090h,000h,001h,000h,002h,000h,000h,002h,000h,003h,001h,002h,004h,000h,001h	; 8010  ................
 	defb 000h,002h,003h,005h,000h,003h,001h,000h,001h,005h,003h,001h,000h,002h,000h,005h	; 8020  ................

@@ -1,0 +1,86 @@
+
+# --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
+D 0x6095 0x60A3 tabla_6095  7 destinos del despachador p00:408F (call en p01:6092, el indice en A): B077, B274, B3FE, B74C, B932, BBE7, BE16; lo leen p01:6092 (14 bytes)
+F 0x6095 w7
+D 0x6332 0x634E tabla_6332  14 destinos del despachador p00:408F (call en p01:632F, el indice en A): 71A6, 7224, 7391, 74B4, 4402, 7618, 766F, 76A6, 77C3, 7835, 79A4, 79EC, 5D2B, 5DE5; lo leen p01:632F (28 bytes)
+F 0x6332 w8
+D 0x63A3 0x63A7 lista_s_63A3  lista a la VRAM sin destino delante (p00:4F66; 0xFE otro destino; 0xFF acaba); lo leen p01:639C (4 bytes)
+D 0x642B 0x6451 rachas3_642B  rachas a la VRAM en los tres tercios (p00:4F4E -> p00:4F7F); lo leen p01:6400 (38 bytes)
+D 0x6451 0x6462 rachas3_6451  rachas a la VRAM en los tres tercios (p00:4F4E -> p00:4F7F); lo leen p01:6409 (17 bytes)
+D 0x6476 0x64A8 lista_6476  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p01:6388 (50 bytes)
+D 0x68D6 0x691C lista_68D6  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p00:4C31 (70 bytes)
+D 0x691C 0x692F lista_691C  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p00:50ED (19 bytes)
+D 0x6934 0x6939 lista_6934  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p00:50FC (5 bytes)
+D 0x6939 0x6976 lista_6939  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p00:54B8 (61 bytes)
+D 0x69A8 0x69AB lista_s_69A8  lista a la VRAM sin destino delante (p00:4F66; 0xFE otro destino; 0xFF acaba); lo leen p00:5509 (3 bytes)
+D 0x69B1 0x69B7 lista_69B1  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p00:4E3F (6 bytes)
+D 0x69B7 0x69D9 lista_69B7  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); se solapan 2 bloques: (lista_69C3 69C3-69D9); lo leen p00:4D70, p00:4D8F (34 bytes)
+D 0x6B57 0x6B65 tabla_6B57  7 destinos del despachador p00:408F (call en p01:6B54, el indice en A): 6D4D, 6D44, 6B65, 6D8D, 6B65, 6DCC, 6EB4; lo leen p01:6B54 (14 bytes)
+F 0x6B57 w7
+D 0x6F9C 0x6FB8 tabla_6F9C  14 destinos del despachador p00:408F (call en p01:6F99, el indice en A): 71C8, 7244, 73B3, 74E5, 440B, 7636, 7688, 76D3, 77DB, 787C, 79B9, 7A19, 5D3A, 5DFD; lo leen p01:6F99 (28 bytes)
+F 0x6F9C w8
+D 0x7155 0x715D tabla_7155  4 destinos del despachador p00:408F (call en p01:7152, el indice en A): 715D, 716D, 717D, 7181; lo leen p01:7152 (8 bytes)
+F 0x7155 w4
+D 0x729A 0x72A2 tabla_729A  4 destinos del despachador p00:408F (call en p01:7297, el indice en A): 72A2, 72B3, 72A9, 72BA; lo leen p01:7297 (8 bytes)
+F 0x729A w4
+D 0x72E2 0x72EA tabla_72E2  4 destinos del despachador p00:408F (call en p01:72DF, el indice en A): 72F2, 7303, 72EA, 72FB; lo leen p01:72DF (8 bytes)
+F 0x72E2 w4
+D 0x731F 0x7327 tabla_731F  4 destinos del despachador p00:408F (call en p01:731C, el indice en A): 7327, 7327, 733B, 734D; lo leen p01:731C (8 bytes)
+F 0x731F w4
+D 0x7504 0x7518 tabla_7504  10 destinos del despachador p00:408F (call en p01:7501, el indice en A): 7518, 7538, 7555, 756A, 7593, 75A9, 75B1, 756A, 75BE, 75CD; lo leen p01:7501 (20 bytes)
+F 0x7504 w8
+D 0x7762 0x7772 tabla_7762  8 destinos del despachador p00:408F (call en p01:775F, el indice en A): 7772, 76F3, 76FD, 778F, 7772, 778A, 76F3, 7784; lo leen p01:775F (16 bytes)
+F 0x7762 w8
+D 0x7A27 0x7A2F tabla_7A27  4 destinos del despachador p00:408F (call en p01:7A24, el indice en A): 7A2F, 7A55, 7A6C, 7A85; lo leen p01:7A24 (8 bytes)
+F 0x7A27 w4
+D 0x7B13 0x7B29 tabla_7B13  11 destinos del despachador p00:408F (call en p01:7B10, el indice en A): 7DA1, 7DDE, 7F07, 7E34, 7D07, 7CB3, 7CB3, 7C03, 7EFD, 870A, 8787; lo leen p01:7B10 (22 bytes)
+F 0x7B13 w8
+D 0x7D97 0x7DA1 tabla_7D97  5 destinos del despachador p00:408F (call en p01:7D94, el indice en A): 4341, 4346, 434B, 4350, 4229; lo leen p01:7D94 (10 bytes)
+F 0x7D97 w5
+D 0x7FFF 0x8000 partida_7FFF  los 1 primeros bytes de una instruccion de 3 (11 10 EB) que sigue en el banco 2: el trazador de un solo banco no puede verla entera (tools/bancos.py); lo leen p01:7FFF (1 bytes)
+F 0x7FFF 1
+D 0x6079 0x608D resto_6079  lo apuntan con el banco puesto p01:6020 (0x6079), p00:5FDC (0x6089); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:6020, p00:5FDC (20 bytes)
+F 0x6079 16
+D 0x61EB 0x620B resto_61EB  lo apuntan con el banco puesto p01:60B1 (0x61FB), p01:60C9 (0x61FE), p01:61A9 (0x6201), p01:60D2 (0x6203); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:60B1, p01:60C9, p01:61A9, p01:60D2 (32 bytes)
+F 0x61EB 16
+D 0x6219 0x621F resto_6219  lo apuntan con el banco puesto p01:6211 (0x6219); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:6211 (6 bytes)
+F 0x6219 16
+D 0x639F 0x63A3 resto_639F  lo apuntan con el banco puesto p01:638E (0x639F); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:638E (4 bytes)
+F 0x639F 16
+D 0x63D2 0x63FA resto_63D2  lo apuntan con el banco puesto p01:63AD (0x63D2); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:63AD (40 bytes)
+F 0x63D2 16
+D 0x6462 0x6476 resto_6462  lo apuntan con el banco puesto p01:6411 (0x6462); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:6411 (20 bytes)
+F 0x6462 16
+D 0x6538 0x6542 resto_6538  lo apuntan con el banco puesto p01:6530 (0x6538); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:6530 (10 bytes)
+F 0x6538 16
+D 0x692F 0x6934 resto_692F  lo apuntan con el banco puesto p00:50F3 (0x692F); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:50F3 (5 bytes)
+F 0x692F 16
+D 0x69AB 0x69B1 resto_69AB  lo apuntan con el banco puesto p00:4E35 (0x69AB); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:4E35 (6 bytes)
+F 0x69AB 16
+D 0x6A3D 0x6A54 resto_6A3D  lo apuntan con el banco puesto p01:6A1E (0x6A3D), p03:AC27 (0x6A4B); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:6A1E, p03:AC27 (23 bytes)
+F 0x6A3D 16
+D 0x6CAC 0x6CBC resto_6CAC  lo apuntan con el banco puesto p01:6C99 (0x6CAC); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:6C99 (16 bytes)
+F 0x6CAC 16
+D 0x6D85 0x6D8D resto_6D85  lo apuntan con el banco puesto p01:6D6D (0x6D85); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:6D6D (8 bytes)
+F 0x6D85 16
+D 0x6DC4 0x6DCC resto_6DC4  lo apuntan con el banco puesto p01:6DA5 (0x6DC4), p01:6ECC (0x6DC4); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:6DA5, p01:6ECC (8 bytes)
+F 0x6DC4 16
+D 0x6DF5 0x6DF9 resto_6DF5  lo apuntan con el banco puesto p01:6DE4 (0x6DF5); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:6DE4 (4 bytes)
+F 0x6DF5 16
+D 0x6EAA 0x6EB4 resto_6EAA  lo apuntan con el banco puesto p01:6E1B (0x6EAA); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:6E1B (10 bytes)
+F 0x6EAA 16
+D 0x70A2 0x70D8 resto_70A2  lo apuntan con el banco puesto p01:7085 (0x70A2); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:7085 (54 bytes)
+F 0x70A2 16
+D 0x719E 0x71A6 resto_719E  lo apuntan con el banco puesto p01:7174 (0x719E); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:7174 (8 bytes)
+F 0x719E 16
+D 0x74F8 0x74FE resto_74F8  lo apuntan con el banco puesto p01:74ED (0x74F8); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:74ED (6 bytes)
+F 0x74F8 16
+D 0x76D0 0x76D3 resto_76D0  lo apuntan con el banco puesto p01:76BC (0x76D0); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:76BC (3 bytes)
+F 0x76D0 16
+D 0x77BD 0x77C3 resto_77BD  lo apuntan con el banco puesto p01:77A5 (0x77BD); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:77A5 (6 bytes)
+F 0x77BD 16
+D 0x7A15 0x7A19 resto_7A15  lo apuntan con el banco puesto p01:7A02 (0x7A15); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:7A02 (4 bytes)
+F 0x7A15 16
+D 0x7A9F 0x7AEF resto_7A9F  lo apuntan con el banco puesto p01:6F7D (0x7A9F); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p01:6F7D (80 bytes)
+F 0x7A9F 16
+# --- fin de los bloques de bloques.py ---

@@ -18,8 +18,13 @@
 l58dfh:	equ 0x058df
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4000..0x402e  (46 bytes)
-DATA_4000:
+; DATOS resto_4000: lo apuntan con el banco puesto p00:4E67 (0x4000), p00:5656
+;   (0x4010), p00:5660 (0x4011), p03:A57A (0x401F), p03:A5ED (0x401F),
+;   p03:A61A (0x401F); el tamano es lo que hay hasta lo siguiente, no sale de
+;   recorrerlo; lo leen p00:4E67, p00:5656, p00:5660, p03:A57A, p03:A5ED,
+;   p03:A61A (46 bytes)
+;   0x4000..0x402e  (46 bytes)
+DATA_resto_4000:
 	defb 041h,042h,099h,040h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 4000  AB.@............
 	defb 043h,044h,007h,059h,0b8h,000h,0e2h,004h,041h,0e2h,006h,040h,0e2h,002h,0e2h,000h	; 4010  CD.Y....A..@....
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,080h,000h,000h,000h,0ffh,0ffh	; 4020  ..............
@@ -941,8 +946,11 @@ L_4607:
 	jp 00056h		;4614   ; BIOS FILVRM - Fills VRAM with value
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4617..0x4621  (10 bytes)
-DATA_4617:
+; DATOS resto_4617: lo apuntan con el banco puesto p00:4608 (0x4617); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p00:4608 (10 bytes)
+;   0x4617..0x4621  (10 bytes)
+DATA_resto_4617:
 	defb 040h,050h,070h,0e0h,0f0h,0b0h,0f0h,0e0h,070h,050h	; 4617  @Pp.....pP
 
 ; ======================================================================
@@ -1073,8 +1081,11 @@ L_4705:
 	jr L_4705		;471c
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x471e..0x473f  (33 bytes)
-DATA_471E:
+; DATOS resto_471E: lo apuntan con el banco puesto p00:473F (0x471E); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p00:473F (33 bytes)
+;   0x471e..0x473f  (33 bytes)
+DATA_resto_471E:
 	defb 002h,003h,050h,05ch,001h,003h,050h,068h,002h,003h,068h,074h,001h,001h,080h,084h	; 471e  ..P\..Ph..ht....
 	defb 002h,001h,088h,08ch,001h,001h,088h,090h,002h,001h,090h,094h,002h,002h,0b0h,0b8h	; 472e  ................
 	defb 000h	; 473e
@@ -1579,10 +1590,13 @@ L_4AE9:
 	call L_408F		;4ae9
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4aec..0x4afe  (18 bytes)
-DATA_4AEC:
-	defb 0feh,04ah,028h,04bh,035h,04bh,08bh,04bh,05eh,04ch,0a9h,04ch,0c9h,04ch,01fh,04dh	; 4aec  .J(K5K.K^L.L.L.M
-	defb 092h,04dh	; 4afc
+; DATOS tabla_4AEC: 9 destinos del despachador p00:408F (call en p00:4AE9, el
+;   indice en A): 4AFE, 4B28, 4B35, 4B8B, 4C5E, 4CA9, 4CC9, 4D1F, 4D92; lo
+;   leen p00:4AE9 (18 bytes)
+;   0x4aec..0x4afe  (18 bytes)
+DATA_tabla_4AEC:
+	defw 04afeh,04b28h,04b35h,04b8bh,04c5eh,04ca9h,04cc9h,04d1fh	; 4aec
+	defw 04d92h	; 4afc  -> L_4D92
 
 ; ======================================================================
 ; CODIGO 0x4afe..0x4b39  (59 bytes)
@@ -1623,9 +1637,11 @@ L_4B35:
 	call L_408F		;4b36
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4b39..0x4b41  (8 bytes)
-DATA_4B39:
-	defb 041h,04bh,050h,04bh,061h,04bh,06dh,04bh	; 4b39  AKPKaKmK
+; DATOS tabla_4B39: 4 destinos del despachador p00:408F (call en p00:4B36, el
+;   indice en A): 4B41, 4B50, 4B61, 4B6D; lo leen p00:4B36 (8 bytes)
+;   0x4b39..0x4b41  (8 bytes)
+DATA_tabla_4B39:
+	defw 04b41h,04b50h,04b61h,04b6dh	; 4b39  -> L_4B41 L_4B50 L_4B61 L_4B6D
 
 ; ======================================================================
 ; CODIGO 0x4b41..0x4b8f  (78 bytes)
@@ -1678,9 +1694,12 @@ L_4B8B:
 	call L_408F		;4b8c
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4b8f..0x4b9d  (14 bytes)
-DATA_4B8F:
-	defb 09dh,04bh,0c3h,04bh,0e5h,04bh,002h,04ch,02eh,04ch,037h,04ch,049h,04ch	; 4b8f  .K.K.K.L.L7LIL
+; DATOS tabla_4B8F: 7 destinos del despachador p00:408F (call en p00:4B8C, el
+;   indice en A): 4B9D, 4BC3, 4BE5, 4C02, 4C2E, 4C37, 4C49; lo leen p00:4B8C
+;   (14 bytes)
+;   0x4b8f..0x4b9d  (14 bytes)
+DATA_tabla_4B8F:
+	defw 04b9dh,04bc3h,04be5h,04c02h,04c2eh,04c37h,04c49h	; 4b8f
 
 ; ======================================================================
 ; CODIGO 0x4b9d..0x4bdd  (64 bytes)
@@ -1719,8 +1738,11 @@ L_4BC3:
 	jp L_4F75		;4bda
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4bdd..0x4be5  (8 bytes)
-DATA_4BDD:
+; DATOS resto_4BDD: lo apuntan con el banco puesto p00:4BC9 (0x4BDD); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p00:4BC9 (8 bytes)
+;   0x4bdd..0x4be5  (8 bytes)
+DATA_resto_4BDD:
 	defb 065h,069h,076h,069h,084h,069h,095h,069h	; 4bdd  eivi.i.i
 
 ; ======================================================================
@@ -1885,8 +1907,11 @@ L_4D01:
 	ret			;4d15
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4d16..0x4d19  (3 bytes)
-DATA_4D16:
+; DATOS resto_4D16: lo apuntan con el banco puesto p00:4D01 (0x4D16); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p00:4D01 (3 bytes)
+;   0x4d16..0x4d19  (3 bytes)
+DATA_resto_4D16:
 	defb 001h,004h,005h	; 4d16
 
 ; ======================================================================
@@ -1988,8 +2013,11 @@ L_4DA9:
 	ret			;4dcd
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4dce..0x4e2f  (97 bytes)
-DATA_4DCE:
+; DATOS resto_4DCE: lo apuntan con el banco puesto p00:4ADC (0x4DCE); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p00:4ADC (97 bytes)
+;   0x4dce..0x4e2f  (97 bytes)
+DATA_resto_4DCE:
 	defb 0cdh,0c5h,04eh,021h,011h,0e2h,0cdh,09dh,04eh,0b7h,0c8h,021h,004h,0e2h,036h,000h	; 4dce  ..N!....N..!..6.
 	defb 06eh,011h,012h,0e2h,046h,010h,022h,0e6h,030h,028h,029h,01ah,00eh,040h,0feh,002h	; 4dde  n...F.".0()..@..
 	defb 038h,002h,0cbh,0e9h,0e6h,001h,0eeh,001h,032h,02ch,0e2h,079h,032h,002h,0e2h,036h	; 4dee  8.......2,.y2..6
@@ -2045,8 +2073,11 @@ L_4E75:
 	ret			;4e7e
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4e7f..0x4e87  (8 bytes)
-DATA_4E7F:
+; DATOS resto_4E7F: lo apuntan con el banco puesto p00:4E6E (0x4E7F); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p00:4E6E (8 bytes)
+;   0x4e7f..0x4e87  (8 bytes)
+DATA_resto_4E7F:
 	defb 002h,0e2h,00eh,07fh,007h,076h,003h,0efh	; 4e7f  .....v..
 
 ; ======================================================================
@@ -2348,8 +2379,11 @@ L_501D:
 	ret			;5023
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5024..0x5026  (2 bytes)
-DATA_5024:
+; DATOS resto_5024: lo apuntan con el banco puesto p00:4FF0 (0x5024); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p00:4FF0 (2 bytes)
+;   0x5024..0x5026  (2 bytes)
+DATA_resto_5024:
 	defb 003h,001h	; 5024
 
 ; ======================================================================
@@ -2853,8 +2887,12 @@ L_5332:
 	ret			;5338
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5339..0x5361  (40 bytes)
-DATA_5339:
+; DATOS resto_5339: lo apuntan con el banco puesto p00:52D8 (0x5339), p00:52B4
+;   (0x5341), p00:52FE (0x5341), p00:532E (0x5341); el tamano es lo que hay
+;   hasta lo siguiente, no sale de recorrerlo; lo leen p00:52D8, p00:52B4,
+;   p00:52FE, p00:532E (40 bytes)
+;   0x5339..0x5361  (40 bytes)
+DATA_resto_5339:
 	defb 0ffh,000h,0ffh,0ffh,000h,0ffh,0ffh,0ffh,002h,00fh,005h,013h,00ah,001h,00dh,006h	; 5339  ................
 	defb 011h,008h,00bh,002h,010h,007h,00dh,005h,012h,00ch,002h,012h,009h,00eh,014h,011h	; 5349  ................
 	defb 002h,005h,00dh,00ah,013h,006h,00fh,009h	; 5359  ........
@@ -2905,9 +2943,12 @@ L_539C:
 	call L_408F		;539e
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x53a1..0x53af  (14 bytes)
-DATA_53A1:
-	defb 0afh,053h,0bch,053h,0cch,053h,0deh,053h,0f8h,053h,02fh,054h,00bh,054h	; 53a1  .S.S.S.S.S/T.T
+; DATOS tabla_53A1: 7 destinos del despachador p00:408F (call en p00:539E, el
+;   indice en A): 53AF, 53BC, 53CC, 53DE, 53F8, 542F, 540B; lo leen p00:539E
+;   (14 bytes)
+;   0x53a1..0x53af  (14 bytes)
+DATA_tabla_53A1:
+	defw 053afh,053bch,053cch,053deh,053f8h,0542fh,0540bh	; 53a1
 
 ; ======================================================================
 ; CODIGO 0x53af..0x5494  (229 bytes)
@@ -3035,8 +3076,11 @@ L_5481:
 	ret			;5493
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5494..0x54a0  (12 bytes)
-DATA_5494:
+; DATOS resto_5494: lo apuntan con el banco puesto p00:5481 (0x5494), p00:548C
+;   (0x549B); el tamano es lo que hay hasta lo siguiente, no sale de
+;   recorrerlo; lo leen p00:5481, p00:548C (12 bytes)
+;   0x5494..0x54a0  (12 bytes)
+DATA_resto_5494:
 	defb 006h,0e8h,0a1h,093h,0aah,0a3h,000h,0cbh,0e2h,036h,017h,000h	; 5494  .........6..
 
 ; ======================================================================
@@ -3144,8 +3188,11 @@ L_5566:
 	jr L_553A		;5566
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5568..0x55ac  (68 bytes)
-DATA_5568:
+; DATOS resto_5568: lo apuntan con el banco puesto p00:554A (0x5568); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p00:554A (68 bytes)
+;   0x5568..0x55ac  (68 bytes)
+DATA_resto_5568:
 	defb 070h,055h,07fh,055h,08eh,055h,09dh,055h,030h,031h,032h,033h,000h,02fh,034h,035h	; 5568  pU.U.U.U0123./45
 	defb 036h,037h,033h,038h,033h,039h,0ffh,030h,031h,032h,033h,000h,03ah,031h,03bh,037h	; 5578  673839.0123.:1.7
 	defb 033h,039h,000h,000h,000h,0ffh,037h,034h,031h,039h,000h,02fh,034h,035h,036h,037h	; 5588  39....7419./4567
@@ -3205,8 +3252,11 @@ L_5603:
 	ret			;560e
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x560f..0x5620  (17 bytes)
-DATA_560F:
+; DATOS resto_560F: lo apuntan con el banco puesto p00:5603 (0x560F); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p00:5603 (17 bytes)
+;   0x560f..0x5620  (17 bytes)
+DATA_resto_560F:
 	defb 050h,041h,052h,04fh,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,0e0h,000h	; 560f  PARO............
 	defb 010h	; 561f
 
@@ -3326,8 +3376,11 @@ L_56DF:
 	jr L_56D0		;56e5
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x56e7..0x56f9  (18 bytes)
-DATA_56E7:
+; DATOS resto_56E7: lo apuntan con el banco puesto p00:56C4 (0x56E7), p00:5698
+;   (0x56EB); el tamano es lo que hay hasta lo siguiente, no sale de
+;   recorrerlo; lo leen p00:56C4, p00:5698 (18 bytes)
+;   0x56e7..0x56f9  (18 bytes)
+DATA_resto_56E7:
 	defb 010h,008h,009h,0ffh,003h,013h,001h,016h,005h,00fh,00dh,010h,00ch,014h,004h,006h	; 56e7  ................
 	defb 009h,0ffh	; 56f7
 
@@ -3578,8 +3631,11 @@ L_58DF:
 	ret			;58df
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x58e0..0x58fb  (27 bytes)
-DATA_58E0:
+; DATOS resto_58E0: lo apuntan con el banco puesto p00:4D0B (0x58E7), p00:5893
+;   (0x58E7); el tamano es lo que hay hasta lo siguiente, no sale de
+;   recorrerlo; lo leen p00:4D0B, p00:5893 (27 bytes)
+;   0x58e0..0x58fb  (27 bytes)
+DATA_resto_58E0:
 	defb 026h,051h,026h,053h,070h,04dh,060h,060h,060h,0c0h,000h,000h,001h,014h,001h,010h	; 58e0  &Q&SpM```.......
 	defb 001h,0f4h,000h,01ch,001h,0ffh,00fh,0ffh,00fh,0ffh,00fh	; 58f0  ...........
 
@@ -3733,8 +3789,11 @@ L_5A0B:
 	jp L_44F3		;5a0e
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5a11..0x5a29  (24 bytes)
-DATA_5A11:
+; DATOS resto_5A11: lo apuntan con el banco puesto p00:59FE (0x5A11), p00:5A0B
+;   (0x5A1D); el tamano es lo que hay hasta lo siguiente, no sale de
+;   recorrerlo; lo leen p00:59FE, p00:5A0B (24 bytes)
+;   0x5a11..0x5a29  (24 bytes)
+DATA_resto_5A11:
 	defb 013h,0b2h,018h,0b2h,01dh,0b2h,024h,0b2h,02bh,0b2h,030h,0b2h,000h,00ah,0a8h,00ah	; 5a11  ......$.+.0.....
 	defb 050h,00bh,0f8h,00bh,0a0h,00ch,048h,00dh	; 5a21  P.....H.
 
@@ -4166,8 +4225,11 @@ L_5CC3:
 	jp 066a8h		;5cde
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5ce1..0x5d01  (32 bytes)
-DATA_5CE1:
+; DATOS resto_5CE1: lo apuntan con el banco puesto p00:5CA7 (0x5CE1); el
+;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+;   p00:5CA7 (32 bytes)
+;   0x5ce1..0x5d01  (32 bytes)
+DATA_resto_5CE1:
 	defb 01ch,008h,024h,008h,01ah,008h,01ch,008h,023h,018h,023h,020h,021h,018h,021h,020h	; 5ce1  ..$.....#.# !.!
 	defb 024h,020h,021h,028h,01bh,020h,023h,028h,021h,038h,022h,038h,023h,038h,020h,038h	; 5cf1  $ !(. #(!8"8#8 8
 
@@ -4241,8 +4303,11 @@ L_5D66:
 	ret			;5d6e
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x5d6f..0x5d83  (20 bytes)
-DATA_5D6F:
+; DATOS resto_5D6F: lo apuntan con el banco puesto p00:5DA1 (0x5D6F), p00:5DBC
+;   (0x5D7F); el tamano es lo que hay hasta lo siguiente, no sale de
+;   recorrerlo; lo leen p00:5DA1, p00:5DBC (20 bytes)
+;   0x5d6f..0x5d83  (20 bytes)
+DATA_resto_5D6F:
 	defb 076h,077h,078h,079h,07ah,07bh,07ch,07dh,084h,085h,086h,087h,080h,081h,082h,083h	; 5d6f  vwxyz{|}........
 	defb 07eh,07fh,089h,088h	; 5d7f
 

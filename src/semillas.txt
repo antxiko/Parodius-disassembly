@@ -1,0 +1,37 @@
+# Semillas a mano: 'pNN 0xADDR b6000 b8000 bA000  # por que'.
+#
+# p04:6AE5: los codigos 0xE0-0xFE de la partitura saltan por la tabla de
+# p04:6AFA (HL = 0x6AFA + 2 x (codigo & 0x1F); jp (hl) en p04:6AF9). Son 31
+# palabras: la tabla acaba donde empieza el primer destino (0x6B38). El
+# sonido corre con los bancos 4-5-6.
+p04 0x6B38 4 5 6  # codigo 0xE0 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6B4E 4 5 6  # codigo 0xE1 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6B38 4 5 6  # codigo 0xE2 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6B4E 4 5 6  # codigo 0xE3 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6B6B 4 5 6  # codigo 0xE4 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6B95 4 5 6  # codigo 0xE5 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6BA9 4 5 6  # codigo 0xE6 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6BB9 4 5 6  # codigo 0xE7 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6BCB 4 5 6  # codigo 0xE8 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6BDC 4 5 6  # codigo 0xE9 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6BE3 4 5 6  # codigo 0xEA de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6BEA 4 5 6  # codigo 0xEB de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6C3D 4 5 6  # codigo 0xEC de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6C47 4 5 6  # codigo 0xED de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6C4E 4 5 6  # codigo 0xEE de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6C59 4 5 6  # codigo 0xEF de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6C5F 4 5 6  # codigo 0xF0 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6C69 4 5 6  # codigo 0xF1 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6C84 4 5 6  # codigo 0xF2 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6C93 4 5 6  # codigo 0xF3 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6C99 4 5 6  # codigo 0xF4 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6C9F 4 5 6  # codigo 0xF5 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6CA5 4 5 6  # codigo 0xF6 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6CAF 4 5 6  # codigo 0xF7 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6CBA 4 5 6  # codigo 0xF8 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6CD4 4 5 6  # codigo 0xF9 de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6CDF 4 5 6  # codigo 0xFA de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6CE7 4 5 6  # codigo 0xFB de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6D01 4 5 6  # codigo 0xFC de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6D16 4 5 6  # codigo 0xFD de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+p04 0x6D19 4 5 6  # codigo 0xFE de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))

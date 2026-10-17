@@ -1,0 +1,30 @@
+
+# --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
+D 0x8000 0x8042 rachas_7FF6_cola  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba) (sigue del banco 7); lo leen p07:7D9C (66 bytes)
+D 0x9AF7 0x9B01 tabla_9AF7  5 destinos del despachador p00:408F (call en p08:9AF4, el indice en A): 9B01, 9B1C, 9B22, 9B2B, 9B3D; lo leen p08:9AF4 (10 bytes)
+F 0x9AF7 w5
+D 0x9C42 0x9C4E tabla_9C42  6 destinos del despachador p00:408F (call en p08:9C3F, el indice en A): 9C4E, 9C52, 9C56, 9C5A, 544F, 9C60; lo leen p08:9C3F (12 bytes)
+F 0x9C42 w6
+D 0x9D11 0x9D19 tabla_9D11  4 destinos del despachador p00:408F (call en p08:9D0E, el indice en A): 9D19, 9D23, 9D4E, 9D58; lo leen p08:9D0E (8 bytes)
+F 0x9D11 w4
+D 0x9F33 0xA000 relleno_ff  205 bytes a 0xFF hasta el final del banco: relleno; lo leen nadie (205 bytes)
+F 0x9F33 16
+D 0x8245 0x85FF resto_8245  lo apuntan con el banco puesto p07:7E80 (0x8245), p07:7ECD (0x82BC); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p07:7E80, p07:7ECD (954 bytes)
+F 0x8245 16
+D 0x866F 0x9A5B resto_866F  lo apuntan con el banco puesto p00:411E (0x9000), p00:43C1 (0x9000); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:411E, p00:43C1 (5100 bytes)
+F 0x866F 16
+D 0x9A8D 0x9AE5 resto_9A8D  lo apuntan con el banco puesto p08:9A81 (0x9A8D); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p08:9A81 (88 bytes)
+F 0x9A8D 16
+D 0x9B6A 0x9B76 resto_9B6A  lo apuntan con el banco puesto p08:9B5F (0x9B6A); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p08:9B5F (12 bytes)
+F 0x9B6A 16
+D 0x9BCE 0x9BD3 resto_9BCE  lo apuntan con el banco puesto p08:9B93 (0x9BCE); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p08:9B93 (5 bytes)
+F 0x9BCE 16
+D 0x9C64 0x9C98 resto_9C64  lo apuntan con el banco puesto p08:9C24 (0x9C64); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p08:9C24 (52 bytes)
+F 0x9C64 16
+D 0x9CC0 0x9D08 resto_9CC0  lo apuntan con el banco puesto p08:9CB1 (0x9CC0); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p08:9CB1 (72 bytes)
+F 0x9CC0 16
+D 0x9D3E 0x9D4E resto_9D3E  lo apuntan con el banco puesto p08:9D33 (0x9D3E); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p08:9D33 (16 bytes)
+F 0x9D3E 16
+D 0x9DE5 0x9F33 resto_9DE5  lo apuntan con el banco puesto p08:9D83 (0x9DE5), p08:9DCE (0x9DE5), p08:9D95 (0x9DEB), p08:9B50 (0x9DF4); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p08:9D83, p08:9DCE, p08:9D95, p08:9B50 (334 bytes)
+F 0x9DE5 16
+# --- fin de los bloques de bloques.py ---
