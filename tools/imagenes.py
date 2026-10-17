@@ -92,6 +92,12 @@ def todas(salida, solo=None):
         repite_png("v3", 6, sale("konami.png"))
     if quiere("titulo.png"):
         repite_png("v3", 9, sale("titulo.png"))
+    if quiere("titulo_solo.png"):
+        # el rotulo PARODIUS solo: filas 4-9 y columnas 2-29 del titulo rehecho
+        from PIL import Image
+        repite_png("v3", 9, sale("titulo_solo.png"))
+        Image.open(os.path.join(salida, "titulo_solo.png")).crop((32, 64, 480, 160)).save(
+            os.path.join(salida, "titulo_solo.png"))
     for k, t in enumerate(PRESENTACION, 1):
         n = "historia_%02d.png" % k
         if quiere(n):

@@ -1,0 +1,98 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parodius - commented disassembly</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="Parodius">
+  <p class="claim">All nine stages in full (three of them secret), the five characters with every weapon, the bosses, the enemies, the intro and the ending animated, the pause words, the game saved on the <em>Game Master 2</em> and the music taken from its own engine.</p>
+  <p class="ficha">Konami - <b>(c) Konami 1988</b> - Cartridge <b>RC-759</b>, 128 KB MegaROM (Konami with SCC) - <b>MSX</b> - Dump <b>2220363a...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>There are no screenshots here.</b> The maps, the bosses, the characters and the labels are <b>drawn from the bytes of the ROM</b>; the intro and ending screens are <b>rebuilt from the bytes of the ROM</b> and match openMSX's VRAM byte for byte; the animations are the VRAM of every frame of a game in openMSX, with their graphics checked against the ROM.</p>
+<nav><a href="THE-STAGES.html">The stages</a><a href="THE-CHARACTERS.html">The characters</a><a href="THE-ENEMIES.html">The enemies</a><a href="THE-BOSSES.html">The bosses</a><a href="THE-SEQUENCES.html">The sequences</a><a href="THE-MUSIC.html">The music</a><a href="THE-TEXTS.html">The texts</a><span style="opacity:.35">|</span><a href="CURIOSITIES.html">Curiosities</a><span style="opacity:.35">|</span><a href="UNDER-THE-HOOD.html">Under the hood</a><a href="es/" style="margin-left:auto;color:var(--oro)">En castellano</a></nav>
+<section id="numbers">
+  <h2>The cartridge in numbers</h2>
+  <div class="cifras"><div class="cifra"><b>100%</b><span>of the binary explained</span></div><div class="cifra"><b>2,385</b><span>routines and labels</span></div><div class="cifra"><b>40.1%</b><span>of the listing commented</span></div><div class="cifra"><b>35,953</b><span>bytes of code</span></div><div class="cifra"><b>95,119</b><span>bytes of data</span></div><div class="cifra"><b>0</b><span>bytes unidentified</span></div></div>
+</section>
+<section id="pages"><h2>What is inside</h2><div class="hall"><h3>The game</h3><ul><li><a href="THE-STAGES.html">The stages</a>: the nine stages, every map whole and a clip of each.</li><li><a href="THE-CHARACTERS.html">The characters</a>: the five characters, the power-up bar and every weapon firing.</li><li><a href="THE-ENEMIES.html">The enemies</a>: the enemies of each stage and the explosions that shout.</li><li><a href="THE-BOSSES.html">The bosses</a>: the six bosses, built from their pieces.</li><li><a href="THE-SEQUENCES.html">The sequences</a>: the intro, the story, the character select and the ending, animated.</li><li><a href="THE-MUSIC.html">The music</a>: the 18 tunes, from its own sound engine.</li><li><a href="THE-TEXTS.html">The texts</a>: every text of the cartridge, in Japanese and translated.</li></ul></div><div class="hall"><h3>Curiosities</h3><ul><li><a href="CURIOSITIES.html">Curiosities</a>: the pause words, the secret stages, the Game Master 2, what is still open.</li></ul></div><div class="hall"><h3>Under the hood</h3><ul><li><a href="UNDER-THE-HOOD.html">Under the hood</a>: rebuilding the ROM, the mapper, the interrupt, the RAM and the code.</li></ul></div></section>
+<footer><p>This is documentation and preservation work: the code and artwork still belong to their authors and to Konami, and the cartridge image is not distributed.</p></footer>
