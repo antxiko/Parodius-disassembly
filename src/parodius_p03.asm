@@ -211,19 +211,19 @@ L_A14C:
 	ret			;a16b
 L_A16C:
 	ld c,a			;a16c   ; A +- (azar & 0x9C) x 2, sin pasarse de 0 a 0xFF
-	call 04540h		;a16d
+	call 04540h		;a16d   ; D = (azar & 0x9C) x 2
 	and 09ch		;a170
 	add a,a			;a172
 	ld d,a			;a173
 	ld a,c			;a174
-	jr nc,L_A17C		;a175
+	jr nc,L_A17C		;a175   ; con el bit 7 del azar, A - D (A + D si se pasa de 0)
 	sub d			;a177
 	ret nc			;a178
 	add a,d			;a179
 	add a,d			;a17a
 	ret			;a17b
 L_A17C:
-	add a,d			;a17c
+	add a,d			;a17c   ; sin el, A + D (A - D si se pasa de 0xFF)
 	ret nc			;a17d
 	sub d			;a17e
 	sub d			;a17f
@@ -290,9 +290,9 @@ L_A1DD:
 	jr c,L_A207		;a203
 	neg		;a205
 L_A207:
-	ld (ix+02ah),a		;a207
+	ld (ix+02ah),a		;a207   ; IX+2A = el sentido de giro (+1 por encima de y = 0x58, -1 por debajo); IX+02 = 2
 	ld (ix+002h),002h		;a20a
-	ld a,(ix+00fh)		;a20e
+	ld a,(ix+00fh)		;a20e   ; con IX+0F = 1, desde la direccion 8; si no, desde la 0 y el giro al reves
 	dec a			;a211
 	jr z,L_A21F		;a212
 	ld a,(ix+02ah)		;a214
@@ -312,11 +312,11 @@ L_A223:
 	jr z,L_A231		;a22d
 	ld b,000h		;a22f
 L_A231:
-	ld (ix+002h),002h		;a231
+	ld (ix+002h),002h		;a231   ; cada 2 cuadros la direccion + IX+2A (de 0 a 15)
 	ld a,(ix+02ch)		;a235
 	add a,(ix+02ah)		;a238
 	and 00fh		;a23b
-	cp b			;a23d
+	cp b			;a23d   ; al llegar a B (8 con IX+0F = 1, 0 si no), la vuelta esta dada (p03:A24B)
 	jr z,L_A24B		;a23e
 L_A240:
 	ld (ix+02ch),a		;a240   ; la velocidad de la direccion IX+2C (p03:A29B)
@@ -482,7 +482,7 @@ L_A38B:
 	ld a,(ix+00fh)		;a39b
 	cp 006h		;a39e   ; del 0 al 5 hacia un lado, del 6 en adelante hacia el otro
 	jr nc,L_A3AE		;a3a0
-	add a,a			;a3a2
+	add a,a			;a3a2   ; del 0 al 5: 0xE8D9 = 0x28 - 8 x A y 0xE8D2 = 1
 	add a,a			;a3a3
 	add a,a			;a3a4
 	neg		;a3a5
@@ -491,7 +491,7 @@ L_A38B:
 	ld a,001h		;a3aa
 	jr L_A3B7		;a3ac
 L_A3AE:
-	sub 006h		;a3ae
+	sub 006h		;a3ae   ; del 6 en adelante: 0xE8D9 = 8 x (A - 6) + 8 y 0xE8D2 = 0
 	add a,a			;a3b0
 	add a,a			;a3b1
 	add a,a			;a3b2
@@ -893,14 +893,14 @@ L_A689:
 	ld de,00010h		;a694
 	ld b,009h		;a697
 L_A699:
-	ld a,(iy+000h)		;a699
+	ld a,(iy+000h)		;a699   ; cada disparo en uso (IY): acarreo si le da
 	or a			;a69c
 	call nz,L_A6AF		;a69d
 	jr c,L_A6A6		;a6a0
-	add iy,de		;a6a2
+	add iy,de		;a6a2   ; el siguiente (0x10 bytes)
 	djnz L_A699		;a6a4
 L_A6A6:
-	ld de,00040h		;a6a6
+	ld de,00040h		;a6a6   ; la ficha siguiente (0x40 bytes)
 	add ix,de		;a6a9
 	pop bc			;a6ab
 	djnz L_A689		;a6ac
@@ -1035,11 +1035,11 @@ L_A7AB:
 	ld a,(ix+015h)		;a7ae
 	and a			;a7b1
 	ret z			;a7b2
-	ld c,000h		;a7b3
-	ld a,(ix+016h)		;a7b5
+	ld c,000h		;a7b3   ; C = 0; sin grupo (IX+15), nada
+	ld a,(ix+016h)		;a7b5   ; su grupo (IX+16) en 0xE390 (p01:6CBC); sin el, nada
 	call 06cbch		;a7b8
 	ret c			;a7bb
-	ld a,(hl)			;a7bc
+	ld a,(hl)			;a7bc   ; uno menos en su cuenta (el byte 3); al llegar a 0, el grupo se borra y C = 1
 	inc l			;a7bd
 	inc l			;a7be
 	dec (hl)			;a7bf
@@ -1067,11 +1067,11 @@ L_A7D6:
 	ld de,00010h		;a7e1
 	ld b,009h		;a7e4
 L_A7E6:
-	ld a,(iy+000h)		;a7e6
+	ld a,(iy+000h)		;a7e6   ; cada disparo en uso (IY): acarreo si le da
 	or a			;a7e9
 	call nz,L_A7FC		;a7ea
 	jr c,L_A7F3		;a7ed
-	add iy,de		;a7ef
+	add iy,de		;a7ef   ; el siguiente (0x10 bytes)
 	djnz L_A7E6		;a7f1
 L_A7F3:
 	ld de,00010h		;a7f3
@@ -1106,11 +1106,11 @@ L_A822:
 L_A826:
 	ld hl,(0f000h)		;a826   ; y la x
 	inc hl			;a829
-	ld a,(ix+006h)		;a82a
+	ld a,(ix+006h)		;a82a   ; la x + el segundo byte de la tabla (0xF000) contra la del disparo
 	add a,(hl)			;a82d
 	sub (iy+005h)		;a82e
 	jp nc,L_A83D		;a831
-	neg		;a834
+	neg		;a834   ; con el disparo a la derecha, a menos del cuarto byte: le da
 	inc hl			;a836
 	inc hl			;a837
 	cp (hl)			;a838
@@ -1122,25 +1122,25 @@ L_A83D:
 	ret			;a843
 L_A844:
 	ld a,(ix+004h)		;a844   ; con el ancho (IX+09) y el alto (IX+0A) de la ficha, en caracteres x 8
-	sub (iy+003h)		;a847
+	sub (iy+003h)		;a847   ; la y contra la del disparo
 	jp nc,L_A85E		;a84a
-	neg		;a84d
+	neg		;a84d   ; con el disparo mas abajo, a menos de su alto (IX+0A) x 8
 	dec a			;a84f
 	ld c,(ix+00ah)		;a850
 	sla c		;a853
 	sla c		;a855
 	sla c		;a857
 	cp c			;a859
-	jp c,L_A862		;a85a
+	jp c,L_A862		;a85a   ; dentro: la x
 	ret			;a85d
 L_A85E:
 	cp (iy+00dh)		;a85e
 	ret nc			;a861
 L_A862:
-	ld a,(ix+006h)		;a862
+	ld a,(ix+006h)		;a862   ; la x contra la del disparo
 	sub (iy+005h)		;a865
 	jp nc,L_A87B		;a868
-	neg		;a86b
+	neg		;a86b   ; con el disparo a la derecha, a menos de su ancho (IX+09) x 8: le da
 	ld c,(ix+009h)		;a86d
 	sla c		;a870
 	sla c		;a872
@@ -1201,14 +1201,14 @@ L_A8CA:
 	ld hl,0eb80h		;a8d2
 	ld b,004h		;a8d5
 L_A8D7:
-	ld a,(hl)			;a8d7
+	ld a,(hl)			;a8d7   ; el primero libre de los 4 (8 bytes cada uno)
 	and a			;a8d8
 	jr z,L_A8E3		;a8d9
 	ld a,008h		;a8db
 	add a,l			;a8dd
 	ld l,a			;a8de
 	djnz L_A8D7		;a8df
-	xor a			;a8e1
+	xor a			;a8e1   ; sin sitio: sin acarreo
 	ret			;a8e2
 L_A8E3:
 	ld a,005h		;a8e3   ; tipo 5 - B, cuenta 4, y, x y 2: acarreo
@@ -1223,7 +1223,7 @@ L_A8E3:
 	inc l			;a8ee
 	inc l			;a8ef
 	inc l			;a8f0
-	ld (hl),002h		;a8f1
+	ld (hl),002h		;a8f1   ; el byte 6 = 2 y acarreo
 	scf			;a8f3
 	ret			;a8f4
 L_A8F5:
@@ -1364,15 +1364,15 @@ L_A9A9:
 	ld b,009h		;a9c6
 L_A9C8:
 	ld a,(ix+000h)		;a9c8   ; cada disparo enemigo que entra en ella se acaba y le quita un golpe
-	and a			;a9cb
+	and a			;a9cb   ; las que estan en uso y sin el bit 7
 	jp z,L_A9E6		;a9cc
 	jp m,L_A9E6		;a9cf
-	ld a,l			;a9d2
+	ld a,l			;a9d2   ; en y, de 2 por encima a 0x10 por debajo de la barrera (L)
 	sub (ix+004h)		;a9d3
 	add a,010h		;a9d6
 	cp 013h		;a9d8
 	jr nc,L_A9E6		;a9da
-	ld a,h			;a9dc
+	ld a,h			;a9dc   ; en x, de 2 a 0x0C a la derecha de la barrera (H)
 	sub (ix+006h)		;a9dd
 	add a,00ch		;a9e0
 	cp 00bh		;a9e2
@@ -1462,7 +1462,7 @@ L_AA88:
 	cp l			;aa88
 	jr nc,L_AA9A		;aa89
 L_AA8B:
-	ld a,(ix+006h)		;aa8b
+	ld a,(ix+006h)		;aa8b   ; la x: a menos de C por la izquierda o de H por la derecha (acarreo)
 	sub d			;aa8e
 	jp nc,L_AA98		;aa8f
 	neg		;aa92
@@ -1473,7 +1473,7 @@ L_AA98:
 	cp h			;aa98
 	ret c			;aa99
 L_AA9A:
-	exx			;aa9a
+	exx			;aa9a   ; la siguiente (0x40 bytes); ninguna, sin acarreo
 	add ix,de		;aa9b
 	exx			;aa9d
 	djnz L_AA72		;aa9e
@@ -1565,7 +1565,7 @@ L_AB50:
 	call 044ech		;ab56   ; palabra_de_de: DE = la palabra DE + 2 x A
 	jp 05053h		;ab59
 L_AB5C:
-	ld hl,0e336h		;ab5c
+	ld hl,0e336h		;ab5c   ; 0xE336 + 1, como mucho 7
 	ld a,(hl)			;ab5f
 	inc a			;ab60
 	cp 008h		;ab61
@@ -1622,7 +1622,7 @@ L_ABAE:
 	cp (iy+00dh)		;abae
 	ret nc			;abb1
 L_ABB2:
-	ld a,(0e9e4h)		;abb2
+	ld a,(0e9e4h)		;abb2   ; y en x: con el disparo a la derecha, a menos de C; a la izquierda, a menos de su ancho (IY+0C)
 	sub (iy+005h)		;abb5
 	jp nc,L_ABC2		;abb8
 	neg		;abbb
@@ -1868,7 +1868,7 @@ L_AD6A:
 	ld iy,0e470h		;ad6a   ; contra cada disparo
 	ld b,009h		;ad6e
 L_AD70:
-	push bc			;ad70
+	push bc			;ad70   ; cada disparo en uso contra el punto HL (p03:AD98)
 	ld a,(iy+000h)		;ad71
 	or a			;ad74
 	jr z,L_AD7C		;ad75
@@ -1876,7 +1876,7 @@ L_AD70:
 	call L_AD98		;ad78
 	pop hl			;ad7b
 L_AD7C:
-	ld de,00010h		;ad7c
+	ld de,00010h		;ad7c   ; el siguiente (0x10 bytes)
 	add iy,de		;ad7f
 	pop bc			;ad81
 	djnz L_AD70		;ad82
@@ -1892,11 +1892,11 @@ L_AD85:
 	jr L_AD6A		;ad96
 L_AD98:
 	ld a,c			;ad98   ; el rectangulo del punto: 0x10 x 0x10 (0x80 x 0x80 con C = 1)
-	ld (0e3d9h),a		;ad99
+	ld (0e3d9h),a		;ad99   ; 0xE3D9 = C y 0xE3D7 = el punto; BC = el rectangulo
 	ld (0e3d7h),hl		;ad9c
 	call L_AE64		;ad9f
 	ld hl,0e3d7h		;ada2
-	ld a,(hl)			;ada5
+	ld a,(hl)			;ada5   ; en y: con el disparo por debajo, a menos de C; por encima, a menos de su alto (IY+0D)
 	inc a			;ada6
 	sub (iy+003h)		;ada7
 	jp nc,L_ADB4		;adaa
@@ -1908,7 +1908,7 @@ L_ADB4:
 	cp (iy+00dh)		;adb4
 	ret nc			;adb7
 L_ADB8:
-	inc l			;adb8
+	inc l			;adb8   ; en x: con el disparo a la derecha, a menos de B; a la izquierda, a menos de su ancho (IY+0C)
 	ld a,(hl)			;adb9
 	sub (iy+005h)		;adba
 	jp nc,L_ADC7		;adbd
@@ -1963,14 +1963,14 @@ L_AE21:
 	ld de,00100h		;ae29
 	jp 05053h		;ae2c
 L_AE2F:
-	ld a,(0e340h)		;ae2f   ; lo que hace cada jefe al recibir: 1 se marca cada 8; 2 acelera; 6 y 7 IX+17
+	ld a,(0e340h)		;ae2f   ; lo que hace cada jefe al recibir: 1 se marca cada 8; 2 parpadea; 6 y 7 IX+17
 	cp 001h		;ae32
 	jr z,L_AE4B		;ae34
-	cp 002h		;ae36
+	cp 002h		;ae36   ; jefe 2: p03:AE5B
 	jr z,L_AE5B		;ae38
 	cp 006h		;ae3a
 	jr z,L_AE46		;ae3c
-	cp 007h		;ae3e
+	cp 007h		;ae3e   ; jefe 7 (y el 6, p03:AE46): IX+17 = 1
 	ret nz			;ae40
 	ld (ix+017h),001h		;ae41
 	ret			;ae45
@@ -1978,7 +1978,7 @@ L_AE46:
 	ld (ix+017h),001h		;ae46
 	ret			;ae4a
 L_AE4B:
-	ld a,(0e22ch)		;ae4b
+	ld a,(0e22ch)		;ae4b   ; jefe 1: sin 0xE22C = 1, cada 8 golpes el bit 7 de IX+00
 	dec a			;ae4e
 	ret z			;ae4f
 	ld a,(ix+012h)		;ae50
@@ -1987,7 +1987,7 @@ L_AE4B:
 	set 7,(ix+000h)		;ae56
 	ret			;ae5a
 L_AE5B:
-	ld (ix+01ah),001h		;ae5b
+	ld (ix+01ah),001h		;ae5b   ; jefe 2: IX+1A = 1 e IX+1B = 0x10 (la pieza 2 parpadea, p03:B328)
 	ld (ix+01bh),010h		;ae5f
 	ret			;ae63
 L_AE64:
@@ -2012,11 +2012,11 @@ L_AE7C:
 L_AE80:
 	ld c,001h		;ae80   ; la y 8 mas
 L_AE82:
-	and a			;ae82
+	and a			;ae82   ; cada 8 cuadros
 	dec (ix+002h)		;ae83
 	ret nz			;ae86
 	ld (ix+002h),008h		;ae87
-	ld l,(ix+003h)		;ae8b
+	ld l,(ix+003h)		;ae8b   ; la y (16 bits) 8 menos con C = 0, 8 mas con C = 1
 	ld h,(ix+004h)		;ae8e
 	push de			;ae91
 	bit 0,c		;ae92
@@ -2028,7 +2028,7 @@ L_AE9C:
 	ld (ix+003h),l		;ae9d
 	ld (ix+004h),h		;aea0
 	pop de			;aea3
-	or a			;aea4
+	or a			;aea4   ; y contra DE: Z al llegar
 	sbc hl,de		;aea5
 	ret			;aea7
 L_AEA8:
@@ -2040,8 +2040,8 @@ L_AEAE:
 	and a			;aeae
 	dec (ix+002h)		;aeaf
 	ret nz			;aeb2
-	ld (ix+002h),a		;aeb3
-	ld a,(ix+005h)		;aeb6
+	ld (ix+002h),a		;aeb3   ; IX+02 = A otra vez
+	ld a,(ix+005h)		;aeb6   ; la x 8 mas con el bit 0 de E, 8 menos sin el
 	ld b,008h		;aeb9
 	bit 0,e		;aebb
 	jr nz,L_AEC1		;aebd
@@ -2121,11 +2121,11 @@ L_AF19:
 L_AF37:
 	ld l,(ix+003h)		;af37   ; fuera de la pantalla, el punto en 0xE0
 	ld h,(ix+004h)		;af3a
-	add hl,de			;af3d
+	add hl,de			;af3d   ; la y + DE; con el byte alto distinto de 0, fuera
 	ld a,h			;af3e
 	and a			;af3f
 	jr nz,L_AF4D		;af40
-	ld (ix+013h),l		;af42
+	ld (ix+013h),l		;af42   ; IX+13 = esa y, IX+14 = la x + C
 	ld a,(ix+005h)		;af45
 	add a,c			;af48
 	ld (ix+014h),a		;af49
@@ -2161,7 +2161,7 @@ L_AF7D:
 	jr z,L_AF87		;af83
 	ld a,008h		;af85
 L_AF87:
-	ld (ix+002h),a		;af87
+	ld (ix+002h),a		;af87   ; IX+02 = la espera; el objeto en (y + E, x + D), si esta en la pantalla
 	ld l,(ix+003h)		;af8a
 	ld h,(ix+004h)		;af8d
 	ld a,e			;af90
@@ -2471,7 +2471,7 @@ L_B222:
 	dec (ix+01ch)		;b222   ; cada 4 cuadros IX+1A + 1: la pieza 2 con el dibujo 2 en los impares, el 1 y un disparo en los pares
 	ret nz			;b225
 	call L_B1D4		;b226
-	ld a,(ix+01ah)		;b229
+	ld a,(ix+01ah)		;b229   ; IX+1A + 1; al cuarto, p03:B253
 	inc a			;b22c
 	cp 004h		;b22d
 	jr z,L_B253		;b22f
@@ -2906,10 +2906,10 @@ L_B510:
 	ld de,00008h		;b514
 	ld b,003h		;b517
 L_B519:
-	ld (hl),a			;b519
+	ld (hl),a			;b519   ; 0 en el primer byte de cada una (8 bytes)
 	add hl,de			;b51a
 	djnz L_B519		;b51b
-	ld a,0e0h		;b51d
+	ld a,0e0h		;b51d   ; y el sprite 0xEB78 fuera (y = 0xE0)
 	ld (0eb78h),a		;b51f
 	ret			;b522
 L_B523:
@@ -3140,7 +3140,7 @@ L_B698:
 	ld b,003h		;b6a0
 L_B6A2:
 	call 04540h		;b6a2
-	and b			;b6a5
+	and b			;b6a5   ; B = (azar & B) + 1
 	inc a			;b6a6
 	ld b,a			;b6a7
 	ld a,c			;b6a8   ; si es hacia el borde en el que esta, el contrario
@@ -4027,7 +4027,7 @@ L_BCD7:
 	jr c,L_BCE7		;bce3
 	ld a,003h		;bce5
 L_BCE7:
-	add a,b			;bce7
+	add a,b			;bce7   ; A = 4 x (0xE24A + B) + B
 	add a,a			;bce8
 	add a,a			;bce9
 	add a,b			;bcea

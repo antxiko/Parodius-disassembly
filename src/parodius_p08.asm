@@ -34,12 +34,12 @@ copia_escena:		; copia a 0xE3F4 la ficha de 6 bytes de HL y pone 0xE3F0 = 1
 	ld (0e3f0h),hl		;804d   ; guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2) y el byte siguiente (16 bits)
 	ret			;8050
 L_8051:
-	ld a,(0e3f1h)		;8051
+	ld a,(0e3f1h)		;8051   ; la escena que aparece, segun 0xE3F1:
 	dec a			;8054
 	jr z,L_807A		;8055
 	dec a			;8057
 	jr z,L_8097		;8058
-	xor a			;805a
+	xor a			;805a   ; 0: los colores a 0 y los dibujos con C = 0xF0
 	ld (0e3f2h),a		;805b
 	ld c,000h		;805e
 	call caracteres_e3f4		;8060   ; caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
@@ -47,7 +47,7 @@ L_8051:
 	ld (0e3f2h),a		;8065
 	ld c,0f0h		;8068
 	call caracteres_e3f4		;806a   ; caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
-	call copias_e3f6		;806d   ; copias_e3f6: las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
+	call copias_e3f6		;806d   ; sus copias, 0xE3F3 = 1 y el paso siguiente
 	ld a,001h		;8070
 	ld (0e3f3h),a		;8072
 L_8075:
@@ -55,7 +55,7 @@ L_8075:
 	inc (hl)			;8078
 	ret			;8079
 L_807A:
-	xor a			;807a
+	xor a			;807a   ; 1: los colores con C = 0xE3F3 (cada cuadro gira 3 bits a la izquierda y + 1, hasta 0xFF) y sus copias
 	ld (0e3f2h),a		;807b
 	ld a,(0e3f3h)		;807e
 	ld c,a			;8081
@@ -72,7 +72,7 @@ L_807A:
 	ld (hl),a			;8095
 	ret			;8096
 L_8097:
-	ld a,001h		;8097
+	ld a,001h		;8097   ; 2: los dibujos enteros (C = 0xFF), sus copias, p00:5863 y se acaba (0xE3F0 = 0)
 	ld (0e3f2h),a		;8099
 	ld c,0ffh		;809c
 	call caracteres_e3f4		;809e   ; caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
@@ -84,7 +84,7 @@ L_8097:
 caracteres_e3f4:		; la lista de caracteres de 0xE3F4 con las rachas de p08:8120
 	ld ix,(0e3f4h)		;80ac   ; lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
 L_80B0:
-	ld a,(ix+000h)		;80b0
+	ld a,(ix+000h)		;80b0   ; cada ficha de 6 bytes hasta un 0: los tercios del byte 0 (bit 0 0x1000, bit 1 0x0800, bit 2 0x0000)
 	and a			;80b3
 	ret z			;80b4
 	rra			;80b5
@@ -96,17 +96,17 @@ L_80B0:
 	bit 2,(ix+000h)		;80c6
 	ld de,00000h		;80ca
 	call nz,L_80D7		;80cd
-	ld de,00006h		;80d0
+	ld de,00006h		;80d0   ; la siguiente
 	add ix,de		;80d3
 	jr L_80B0		;80d5
 L_80D7:
-	ld l,(ix+003h)		;80d7
+	ld l,(ix+003h)		;80d7   ; el caracter del byte 3 x 8 en ese tercio
 	ld h,000h		;80da
 	add hl,hl			;80dc
 	add hl,hl			;80dd
 	add hl,hl			;80de
 	add hl,de			;80df
-	ld a,(0e3f2h)		;80e0
+	ld a,(0e3f2h)		;80e0   ; con 0xE3F2 = 0, los colores (0x2000 mas) de las rachas de los bytes 1-2
 	dec a			;80e3
 	jr z,L_80F8		;80e4
 	ld de,02000h		;80e6
@@ -118,7 +118,7 @@ L_80D7:
 	pop ix		;80f5
 	ret			;80f7
 L_80F8:
-	ld de,00000h		;80f8
+	ld de,00000h		;80f8   ; con 0xE3F2 = 1, los dibujos de las rachas de los bytes 4-5
 	add hl,de			;80fb
 	ld e,(ix+004h)		;80fc
 	ld d,(ix+005h)		;80ff
@@ -138,7 +138,7 @@ copias_e3f6:		; las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
 rachas_8120:		; rachas de DE a la VRAM sin el 0x80 de otro destino
 	call 04f1ah		;8120   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 L_8123:
-	ld a,(de)			;8123
+	ld a,(de)			;8123   ; un 0 acaba; con el bit 7, B bytes seguidos; sin el, B veces el mismo
 	and a			;8124
 	ret z			;8125
 	inc de			;8126
@@ -148,38 +148,38 @@ L_8123:
 	jr z,L_8145		;812b
 	ld b,a			;812d
 L_812E:
-	ld a,(de)			;812e
+	ld a,(de)			;812e   ; cada byte AND C al VDP; en los colores, C gira 3 bits por byte
 	and c			;812f
 	inc de			;8130
 	exx			;8131
 	out (c),a		;8132
 	exx			;8134
-	ld a,(0e3f2h)		;8135
+	ld a,(0e3f2h)		;8135   ; en los dibujos (0xE3F2 = 1), C se queda
 	and a			;8138
 	jr nz,L_8141		;8139
 	rrc c		;813b
 	rrc c		;813d
 	rrc c		;813f
 L_8141:
-	djnz L_812E		;8141
+	djnz L_812E		;8141   ; los B bytes y la racha siguiente
 	jr L_8123		;8143
 L_8145:
-	ld a,(de)			;8145
+	ld a,(de)			;8145   ; el mismo byte B veces, AND C
 	inc de			;8146
 L_8147:
-	and c			;8147
+	and c			;8147   ; AND C al VDP
 	exx			;8148
 	out (c),a		;8149
 	exx			;814b
 	ex af,af'			;814c
-	ld a,(0e3f2h)		;814d
+	ld a,(0e3f2h)		;814d   ; en los colores, C gira 3 bits
 	and a			;8150
 	jr nz,L_8159		;8151
 	rrc c		;8153
 	rrc c		;8155
 	rrc c		;8157
 L_8159:
-	ex af,af'			;8159
+	ex af,af'			;8159   ; B veces y la racha siguiente
 	djnz L_8147		;815a
 	jr L_8123		;815c
 empieza_lista3:		; 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
@@ -190,17 +190,17 @@ empieza_lista3:		; 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
 	ld (0e3f0h),a		;8167   ; guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 	ret			;816a
 L_816B:
-	ld a,(0e3f0h)		;816b   ; lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
+	ld a,(0e3f0h)		;816b   ; la lista que desaparece (0xE3F0 = 2), segun 0xE3F1:
 	cp 002h		;816e
 	ret nz			;8170
 	ld a,(0e3f1h)		;8171
 	dec a			;8174
 	jr z,L_81B4		;8175
-	ld ix,(0e3f4h)		;8177   ; lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
+	ld ix,(0e3f4h)		;8177   ; 0: los dibujos con 0xF0 (0xE3F3)
 	ld a,0f0h		;817b
 	ld (0e3f3h),a		;817d
 L_8180:
-	ld a,(ix+000h)		;8180
+	ld a,(ix+000h)		;8180   ; cada ficha de 3 bytes hasta un 0: el byte 2 dice los tercios (bit 2 0x0000, bit 1 0x0800, bit 0 0x1000)
 	and a			;8183
 	jr z,L_81AC		;8184
 	bit 2,(ix+002h)		;8186
@@ -212,18 +212,18 @@ L_8180:
 	bit 0,(ix+002h)		;819a
 	ld de,01000h		;819e
 	call nz,L_81F7		;81a1
-	inc ix		;81a4
+	inc ix		;81a4   ; la siguiente
 	inc ix		;81a6
 	inc ix		;81a8
 	jr L_8180		;81aa
 L_81AC:
-	ld a,07fh		;81ac
+	ld a,07fh		;81ac   ; 0xE3F3 = 0x7F y el paso siguiente
 	ld (0e3f3h),a		;81ae
 	jp L_8075		;81b1
 L_81B4:
-	ld ix,(0e3f4h)		;81b4   ; lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
+	ld ix,(0e3f4h)		;81b4   ; 1: los colores (0x2000, 0x2800, 0x3000) con 0xE3F3
 L_81B8:
-	ld a,(ix+000h)		;81b8
+	ld a,(ix+000h)		;81b8   ; cada ficha de 3 bytes hasta un 0, en los tercios del byte 2
 	and a			;81bb
 	jr z,L_81E4		;81bc
 	bit 2,(ix+002h)		;81be
@@ -235,12 +235,12 @@ L_81B8:
 	bit 0,(ix+002h)		;81d2
 	ld de,03000h		;81d6
 	call nz,L_81F7		;81d9
-	inc ix		;81dc
+	inc ix		;81dc   ; la siguiente (3 bytes)
 	inc ix		;81de
 	inc ix		;81e0
 	jr L_81B8		;81e2
 L_81E4:
-	ld hl,0e3f3h		;81e4
+	ld hl,0e3f3h		;81e4   ; cada cuadro 0xE3F3 / 2; al llegar a 0, p00:5863 y se acaba (0xE3F0 = 0)
 	ld a,(hl)			;81e7
 	and a			;81e8
 	jr z,L_81EF		;81e9
@@ -253,7 +253,7 @@ L_81EF:
 	ld (0e3f0h),a		;81f3   ; guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 	ret			;81f6
 L_81F7:
-	ld l,(ix+001h)		;81f7
+	ld l,(ix+001h)		;81f7   ; BC = el byte 1 x 8 bytes desde el caracter del byte 0 en ese tercio
 	ld h,000h		;81fa
 	add hl,hl			;81fc
 	add hl,hl			;81fd
@@ -267,7 +267,7 @@ L_81F7:
 	add hl,hl			;8208
 	add hl,de			;8209
 	push hl			;820a
-	ld de,0e500h		;820b   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
+	ld de,0e500h		;820b   ; a 0xE500 (de paso), AND 0xE3F3 y otra vez a la VRAM
 	push bc			;820e
 	call 00059h		;820f   ; BIOS LDIRMV - Block transfers to memory from VRAM
 	pop bc			;8212
@@ -279,32 +279,32 @@ L_81F7:
 	call 0005ch		;821c   ; BIOS LDIRVM - Block transfers to VRAM from memory
 	ret			;821f
 L_8220:
-	ld hl,0e500h		;8220   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
+	ld hl,0e500h		;8220   ; cada byte de 0xE500 AND E
 	ld a,(0e3f3h)		;8223
 	ld e,a			;8226
-	ld a,(0e3f1h)		;8227
+	ld a,(0e3f1h)		;8227   ; en los colores (paso 1), E gira 3 bits por byte
 	dec a			;822a
 	jr z,L_8237		;822b
 L_822D:
-	ld a,e			;822d
+	ld a,e			;822d   ; sin girar (paso 0)
 	and (hl)			;822e
 	ld (hl),a			;822f
 	inc hl			;8230
-	dec bc			;8231
+	dec bc			;8231   ; BC bytes
 	ld a,b			;8232
 	or c			;8233
 	jr nz,L_822D		;8234
 	ret			;8236
 L_8237:
-	ld a,e			;8237
+	ld a,e			;8237   ; E gira 3 bits a la derecha
 	rrca			;8238
 	rrca			;8239
 	rrca			;823a
 	ld e,a			;823b
-	and (hl)			;823c
+	and (hl)			;823c   ; y AND con cada byte
 	ld (hl),a			;823d
 	inc hl			;823e
-	dec bc			;823f
+	dec bc			;823f   ; BC bytes
 	ld a,b			;8240
 	or c			;8241
 	jr nz,L_8237		;8242
@@ -924,21 +924,21 @@ DATA_rachas_9A06:
 
 L_9A5B:
 	xor a			;9a5b
-	ld (0e320h),a		;9a5c   ; guarda 1 si el scroll avanzo este cuadro
+	ld (0e320h),a		;9a5c   ; la pantalla de los 5: su paso (0xE320) y cual (0xE322) a 0
 	ld (0e322h),a		;9a5f
 	inc a			;9a62
-	ld (0e321h),a		;9a63   ; guarda el principio del recorrido del mapa (16 bits)
-	ld hl,0e310h		;9a66
+	ld (0e321h),a		;9a63   ; 0xE321 = 1: en marcha
+	ld hl,0e310h		;9a66   ; y 0xE310-0xE314 (sus alturas) a 0
 	ld b,005h		;9a69
 L_9A6B:
 	ld (hl),000h		;9a6b
 	inc hl			;9a6d
 	djnz L_9A6B		;9a6e
-	call L_9AE5		;9a70
+	call L_9AE5		;9a70   ; sus rachas en 0x1800 y sus sprites
 	call L_9A77		;9a73
 	ret			;9a76
 L_9A77:
-	ld hl,0eb00h		;9a77   ; apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
+	ld hl,0eb00h		;9a77   ; los 0x80 bytes de sprites de 0xEB00 fuera y los 0x58 de 0x9A8D
 	ld b,080h		;9a7a
 L_9A7C:
 	ld (hl),0e0h		;9a7c
@@ -969,12 +969,12 @@ DATA_resto_9A8D:
 
 
 L_9AE5:
-	ld de,073ffh		;9ae5
+	ld de,073ffh		;9ae5   ; las rachas de 0x73FF en 0x1800
 	ld hl,01800h		;9ae8
 	jp 04f7fh		;9aeb   ; rachas: descomprime las rachas de DE en la VRAM HL
 L_9AEE:
-	call L_9B8F		;9aee
-	ld a,(0e320h)		;9af1   ; lee 1 si el scroll avanzo este cuadro
+	call L_9B8F		;9aee   ; sus sprites
+	ld a,(0e320h)		;9af1   ; y segun su paso (0xE320):
 	call 0408fh		;9af4   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -990,32 +990,32 @@ DATA_tabla_9AF7:
 
 
 L_9B01:
-	call L_9B76		;9b01
+	call L_9B76		;9b01   ; 0: sube el de 0xE322
 	ret c			;9b04
 	ld a,(0e322h)		;9b05
 	and a			;9b08
 	jr nz,L_9B11		;9b09
 	ld a,002h		;9b0b
-	ld (0e320h),a		;9b0d   ; guarda 1 si el scroll avanzo este cuadro
+	ld (0e320h),a		;9b0d   ; el primero, sin letrero: el paso 2
 	ret			;9b10
 L_9B11:
-	call 061e4h		;9b11
+	call 061e4h		;9b11   ; los demas: borra (p07:61E4) y su letrero
 	call L_9B42		;9b14
 L_9B17:
-	ld hl,0e320h		;9b17   ; apunta a 1 si el scroll avanzo este cuadro
+	ld hl,0e320h		;9b17   ; el paso siguiente (0xE320)
 	inc (hl)			;9b1a
 	ret			;9b1b
 L_9B1C:
-	call 0620fh		;9b1c
+	call 0620fh		;9b1c   ; 1: la cortinilla aparece (p07:620F)
 	ret nz			;9b1f
 	jr L_9B17		;9b20
 L_9B22:
-	call L_9B5C		;9b22
+	call L_9B5C		;9b22   ; 2: al llegar al tiempo (p08:9B5C), desaparece (p07:61F7)
 	ret c			;9b25
 	call 061f7h		;9b26
 	jr L_9B17		;9b29
 L_9B2B:
-	call 06239h		;9b2b
+	call 06239h		;9b2b   ; 3: al acabar (p07:6239), el siguiente (0xE322 + 1); al quinto, el paso 4
 	ret nz			;9b2e
 	ld hl,0e322h		;9b2f
 	inc (hl)			;9b32
@@ -1023,14 +1023,14 @@ L_9B2B:
 	cp 005h		;9b34
 	jr z,L_9B17		;9b36
 	xor a			;9b38
-	ld (0e320h),a		;9b39   ; guarda 1 si el scroll avanzo este cuadro
+	ld (0e320h),a		;9b39   ; si no, otra vez el paso 0
 	ret			;9b3c
 L_9B3D:
 	xor a			;9b3d
-	ld (0e321h),a		;9b3e   ; guarda el principio del recorrido del mapa (16 bits)
+	ld (0e321h),a		;9b3e   ; 4: se acaba (0xE321 = 0)
 	ret			;9b41
 L_9B42:
-	ld hl,03a00h		;9b42
+	ld hl,03a00h		;9b42   ; 0x100 bytes de 0x3A00 a 0 y las rachas de 0x9DF4 + 2 x (0xE322 - 1)
 	ld bc,00100h		;9b45
 	xor a			;9b48
 	call 00056h		;9b49   ; BIOS FILVRM - Fills VRAM with value
@@ -1041,7 +1041,7 @@ L_9B42:
 	ld hl,03a00h		;9b56
 	jp 04f7fh		;9b59   ; rachas: descomprime las rachas de DE en la VRAM HL
 L_9B5C:
-	ld a,(0e322h)		;9b5c
+	ld a,(0e322h)		;9b5c   ; acarreo hasta que 0xE216 llegue a la palabra 0x9B6A + 2 x 0xE322
 	ld de,09b6ah		;9b5f
 	call 044ech		;9b62   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,(0e216h)		;9b65   ; lee la cuenta de interrupciones (16 bits)
@@ -1062,7 +1062,7 @@ DATA_resto_9B6A:
 
 
 L_9B76:
-	ld a,(0e322h)		;9b76
+	ld a,(0e322h)		;9b76   ; cada 8 cuadros sube 0xE310 + 4 - 0xE322; acarreo hasta 0x10
 	sub 004h		;9b79
 	neg		;9b7b
 	ld hl,0e310h		;9b7d
@@ -1076,7 +1076,7 @@ L_9B76:
 	cp 010h		;9b8c
 	ret			;9b8e
 L_9B8F:
-	ld ix,0e310h		;9b8f
+	ld ix,0e310h		;9b8f   ; los 5 sprites (de dos en dos): la y de 0x9BCE menos su altura (0xE310-0xE314)
 	ld hl,09bceh		;9b93
 	ld de,0eb10h		;9b96
 	ld b,002h		;9b99
@@ -1087,22 +1087,22 @@ L_9B8F:
 	ld de,0eb50h		;9ba6
 	ld b,001h		;9ba9
 	call L_9BBA		;9bab
-	ld hl,0eb00h		;9bae   ; apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
+	ld hl,0eb00h		;9bae   ; los 0x80 bytes de 0xEB00 a los atributos (0x3B00)
 	ld de,03b00h		;9bb1
 	ld bc,00080h		;9bb4
 	jp 0005ch		;9bb7   ; BIOS LDIRVM - Block transfers to VRAM from memory
 L_9BBA:
-	ld a,(hl)			;9bba
+	ld a,(hl)			;9bba   ; la y menos la altura en dos sprites seguidos (4 bytes cada uno)
 	sub (ix+000h)		;9bbb
 	ld (de),a			;9bbe
-	inc ix		;9bbf
+	inc ix		;9bbf   ; el siguiente de 0xE310 y de 0x9BCE
 	inc hl			;9bc1
-	inc de			;9bc2
+	inc de			;9bc2   ; 4 bytes mas alla, el otro sprite
 	inc de			;9bc3
 	inc de			;9bc4
 	inc de			;9bc5
 	ld (de),a			;9bc6
-	inc de			;9bc7
+	inc de			;9bc7   ; y 4 mas, el par siguiente
 	inc de			;9bc8
 	inc de			;9bc9
 	inc de			;9bca
@@ -1123,37 +1123,37 @@ DATA_resto_9BCE:
 
 
 L_9BD3:
-	push hl			;9bd3
+	push hl			;9bd3   ; al poner la pausa (p01:6823): 0xE3C0 y 0xE3C1 a 0 y las 8 teclas de 0xE3C2 borradas
 	push bc			;9bd4
 	ld hl,00000h		;9bd5
 	ld (0e3c0h),hl		;9bd8
 	ld hl,0e3c2h		;9bdb
 	ld b,008h		;9bde
 L_9BE0:
-	ld (hl),000h		;9be0
+	ld (hl),000h		;9be0   ; 8 bytes a 0
 	inc hl			;9be2
 	djnz L_9BE0		;9be3
-	pop bc			;9be5
+	pop bc			;9be5   ; y vuelve con HL y BC
 	pop hl			;9be6
 	ret			;9be7
 L_9BE8:
-	ld a,(0e26dh)		;9be8
+	ld a,(0e26dh)		;9be8   ; en la pausa (p00:550C), las palabras: con una ya dicha (0xE26D), nada
 	and a			;9beb
 	ret nz			;9bec
-	ld a,(0e400h)		;9bed   ; lee el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
+	ld a,(0e400h)		;9bed   ; sin jugador, nada
 	dec a			;9bf0
 	ret m			;9bf1
-	call L_9C98		;9bf2
+	call L_9C98		;9bf2   ; la tecla pulsada (p08:9C98); sin tecla, o la misma que antes (0xE3C1), nada
 	and a			;9bf5
 	ret z			;9bf6
 	ld hl,0e3c1h		;9bf7
 	cp (hl)			;9bfa
 	ret z			;9bfb
-	ld (hl),a			;9bfc
+	ld (hl),a			;9bfc   ; la ultima (0xE3C1)
 	ld c,a			;9bfd
-	cp 00dh		;9bfe
+	cp 00dh		;9bfe   ; 0x0D (RETURN): p08:9C12
 	jr z,L_9C12		;9c00
-	ld hl,0e3c0h		;9c02
+	ld hl,0e3c0h		;9c02   ; si no, a la lista de 0xE3C2 (hasta 8; 0xE3C0 cuantas)
 	ld a,(hl)			;9c05
 	cp 008h		;9c06
 	ret nc			;9c08
@@ -1163,34 +1163,34 @@ L_9BE8:
 	ld (hl),c			;9c10
 	ret			;9c11
 L_9C12:
-	ld hl,L_9BD3		;9c12
+	ld hl,L_9BD3		;9c12   ; al acabar, la lista se borra (p08:9BD3)
 	push hl			;9c15
-	ld bc,00600h		;9c16
+	ld bc,00600h		;9c16   ; contra las 6 palabras de 0x9C64: KONAMI, BUTAKO, TAKO18TH, PARO, ZENBU y KATAI
 L_9C19:
-	push bc			;9c19
+	push bc			;9c19   ; cada palabra (C de 0 a 5)
 	call L_9C24		;9c1a
 	pop bc			;9c1d
-	jr nc,L_9C39		;9c1e
-	inc c			;9c20
+	jr nc,L_9C39		;9c1e   ; la dice: p08:9C39
+	inc c			;9c20   ; la siguiente
 	djnz L_9C19		;9c21
 	ret			;9c23
 L_9C24:
-	ld de,09c64h		;9c24
+	ld de,09c64h		;9c24   ; acarreo si la palabra C de 0x9C64 (acaba en 0x0D) no es la de 0xE3C2
 	ld a,c			;9c27
 	call 044ech		;9c28   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,0e3c2h		;9c2b
 L_9C2E:
-	ld a,(de)			;9c2e
+	ld a,(de)			;9c2e   ; letra a letra; al llegar a su 0x0D, la dice (sin acarreo)
 	cp 00dh		;9c2f
 	ret z			;9c31
-	cp (hl)			;9c32
+	cp (hl)			;9c32   ; una distinta: acarreo
 	inc de			;9c33
 	inc hl			;9c34
 	jr z,L_9C2E		;9c35
 	scf			;9c37
 	ret			;9c38
 L_9C39:
-	ld a,001h		;9c39
+	ld a,001h		;9c39   ; la dice: 0xE26D = 1 y lo suyo (tabla de detras)
 	ld (0e26dh),a		;9c3b
 	ld a,c			;9c3e
 	call 0408fh		;9c3f   ; despacha: salta a la entrada A de la tabla que va detras del call
@@ -1209,21 +1209,21 @@ DATA_tabla_9C42:
 
 
 L_9C4E:
-	ld a,008h		;9c4e
+	ld a,008h		;9c4e   ; KONAMI: el objeto de 0xE9E0 sale siempre con el valor 8 (0xE26E, p01:6A32)
 	jr L_9C5C		;9c50
 L_9C52:
-	ld a,007h		;9c52
+	ld a,007h		;9c52   ; BUTAKO: con el 7
 	jr L_9C5C		;9c54
 L_9C56:
-	ld a,006h		;9c56
+	ld a,006h		;9c56   ; TAKO18TH: con el 6
 	jr L_9C5C		;9c58
 L_9C5A:
-	ld a,002h		;9c5a
+	ld a,002h		;9c5a   ; PARO: con el 2
 L_9C5C:
 	ld (0e26eh),a		;9c5c
 	ret			;9c5f
 L_9C60:
-	ld (0e26fh),a		;9c60
+	ld (0e26fh),a		;9c60   ; KATAI: 0xE26F = 5 (la barrera con 0x14 golpes, p00:540B); ZENBU va a p00:544F
 	ret			;9c63
 
 ; ----------------------------------------------------------------------
@@ -1243,7 +1243,7 @@ DATA_resto_9C64:
 
 
 L_9C98:
-	ld b,008h		;9c98
+	ld b,008h		;9c98   ; la tecla: SNSMAT de las filas 0 a 7; la primera con algo
 	ld e,000h		;9c9a
 L_9C9C:
 	ld a,e			;9c9c
@@ -1253,11 +1253,11 @@ L_9C9C:
 	jr nz,L_9CAC		;9ca2
 	inc e			;9ca4
 	djnz L_9C9C		;9ca5
-	xor a			;9ca7
+	xor a			;9ca7   ; ninguna: 0xE3C1 = 0
 	ld (0e3c1h),a		;9ca8
 	ret			;9cab
 L_9CAC:
-	ld b,a			;9cac
+	ld b,a			;9cac   ; su codigo: el byte 0x9CC0 + 8 x fila + el primer bit pulsado (ASCII; 0x0D el RETURN)
 	ld a,e			;9cad
 	add a,a			;9cae
 	add a,a			;9caf
@@ -1292,7 +1292,7 @@ DATA_resto_9CC0:
 
 
 L_9D08:
-	call 0441dh		;9d08   ; en_p01_660f: con 1-2-3 llama a p01:660F y vuelve a 7-8-9
+	call 0441dh		;9d08   ; el viaje al sitio secreto (con 0xE332, p01:6702), segun 0xE303:
 	ld a,(0e303h)		;9d0b
 	call 0408fh		;9d0e   ; despacha: salta a la entrada A de la tabla que va detras del call
 
@@ -1309,14 +1309,14 @@ DATA_tabla_9D11:
 
 
 L_9D19:
-	ld a,01eh		;9d19
+	ld a,01eh		;9d19   ; 0: 0xE304 = 0x1E cuadros de espera
 	ld (0e304h),a		;9d1b
 L_9D1E:
-	ld hl,0e303h		;9d1e
+	ld hl,0e303h		;9d1e   ; el paso siguiente (0xE303)
 	inc (hl)			;9d21
 	ret			;9d22
 L_9D23:
-	ld hl,0e304h		;9d23
+	ld hl,0e304h		;9d23   ; 1: al acabar, los sprites desde 0xEB10 fuera (B = 0: 0x100 bytes)
 	dec (hl)			;9d26
 	ret nz			;9d27
 	ld hl,0eb10h		;9d28
@@ -1325,7 +1325,7 @@ L_9D2E:
 	ld (hl),0e0h		;9d2e
 	inc hl			;9d30
 	djnz L_9D2E		;9d31
-	ld hl,09d3eh		;9d33
+	ld hl,09d3eh		;9d33   ; la lista de 0x9D3E desaparece y el sonido 0x51
 	call empieza_lista3		;9d36   ; empieza_lista3: 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
 	call 04391h		;9d39   ; sonido_51: pide el sonido 0x51
 	jr L_9D1E		;9d3c
@@ -1344,17 +1344,17 @@ DATA_resto_9D3E:
 
 
 L_9D4E:
-	call L_816B		;9d4e
+	call L_816B		;9d4e   ; 2: hasta que acabe (p08:816B)
 	ld a,(0e3f0h)		;9d51   ; lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 	and a			;9d54
 	ret nz			;9d55
 	jr $-56		;9d56
 L_9D58:
-	ld hl,03800h		;9d58
+	ld hl,03800h		;9d58   ; 3: 0x2C0 bytes de la tabla de nombres a 0
 	xor a			;9d5b
 	ld bc,002c0h		;9d5c
 	call 00056h		;9d5f   ; BIOS FILVRM - Fills VRAM with value
-	ld hl,0e332h		;9d62
+	ld hl,0e332h		;9d62   ; la fase = 0xE332 (7, 8 o 9), 0xE332 y 0xE21B a 0, el scroll a 0 y a empezar (p00:5828)
 	ld a,(hl)			;9d65
 	ld (hl),000h		;9d66
 	ld (0e241h),a		;9d68   ; guarda la fase (de 1 a 9)
@@ -1365,10 +1365,10 @@ L_9D58:
 	ld (0e243h),hl		;9d71   ; guarda la posicion del scroll (16 bits)
 	jp 05828h		;9d74
 L_9D77:
-	ld a,(0e400h)		;9d77   ; lee el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
+	ld a,(0e400h)		;9d77   ; cada cuadro: los sitios secretos, en las fases 1 a 6 con jugador
 	dec a			;9d7a
 	ret m			;9d7b
-	ld a,(0e241h)		;9d7c   ; lee la fase (de 1 a 9)
+	ld a,(0e241h)		;9d7c   ; el byte 0x9DE5 + fase - 1: 1 en la fase 1, 2 en la 4, 3 en la 5; 0 las demas
 	cp 007h		;9d7f
 	ret nc			;9d81
 	dec a			;9d82
@@ -1377,12 +1377,12 @@ L_9D77:
 	ld a,(hl)			;9d89
 	dec a			;9d8a
 	ret m			;9d8b
-	ld c,a			;9d8c
+	ld c,a			;9d8c   ; ya visitado (0xE270 + n - 1), nada
 	ld hl,0e270h		;9d8d
 	call 044fch		;9d90   ; byte_de_hl: A = el byte HL + A
 	and a			;9d93
 	ret nz			;9d94
-	ld hl,09debh		;9d95
+	ld hl,09debh		;9d95   ; su sitio en 0x9DEB + 3 x (n - 1): el scroll (16 bits) y la y
 	ld a,c			;9d98
 	add a,a			;9d99
 	add a,c			;9d9a
@@ -1392,7 +1392,7 @@ L_9D77:
 	ld d,(hl)			;9da0
 	inc hl			;9da1
 	ld c,(hl)			;9da2
-	ld hl,(0e243h)		;9da3   ; lee la posicion del scroll (16 bits)
+	ld hl,(0e243h)		;9da3   ; en los 0x20 caracteres de scroll de pasado ese, su x en la pantalla
 	ex de,hl			;9da6
 	and a			;9da7
 	sbc hl,de		;9da8
@@ -1404,17 +1404,17 @@ L_9D77:
 	add a,a			;9db1
 	add a,a			;9db2
 	ld b,a			;9db3
-	ld a,(0e406h)		;9db4   ; lee la x del jugador
+	ld a,(0e406h)		;9db4   ; el jugador a menos de 0x10 en x
 	sub b			;9db7
 	add a,010h		;9db8
 	cp 020h		;9dba
 	ret nc			;9dbc
-	ld a,(0e404h)		;9dbd   ; lee la y del jugador
+	ld a,(0e404h)		;9dbd   ; y en y
 	sub c			;9dc0
 	add a,010h		;9dc1
 	cp 020h		;9dc3
 	ret nc			;9dc5
-	xor a			;9dc6
+	xor a			;9dc6   ; 0xE303 = 0, 0xE332 = n + 6 (la fase 7, 8 o 9) y visitado (0xE26F + n = 1)
 	ld (0e303h),a		;9dc7
 	ld a,(0e241h)		;9dca   ; lee la fase (de 1 a 9)
 	dec a			;9dcd

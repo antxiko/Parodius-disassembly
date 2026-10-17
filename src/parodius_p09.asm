@@ -1872,21 +1872,21 @@ DATA_relleno_BBC2:
 
 
 L_BC00:
-	ld a,(0e3e0h)		;bc00
+	ld a,(0e3e0h)		;bc00   ; al final de la fase 3 (0xE3E0, p02:8835) los caracteres del escenario caen, columna a columna
 	or a			;bc03
 	ret z			;bc04
-	ld a,(0e3e1h)		;bc05
+	ld a,(0e3e1h)		;bc05   ; 0xE3E1 = 1: en marcha (p09:BCBD); 0: lo prepara
 	dec a			;bc08
 	jp z,L_BCBD		;bc09
-	ld ix,0ea00h		;bc0c
+	ld ix,0ea00h		;bc0c   ; las 32 columnas de 0xEA00 (8 bytes cada una)
 	ld b,020h		;bc10
 L_BC12:
-	xor a			;bc12
+	xor a			;bc12   ; IX+00 = 1 (esperando), IX+01 e IX+02 a 0
 	ld (ix+001h),a		;bc13
 	ld (ix+002h),a		;bc16
 	inc a			;bc19
 	ld (ix+000h),a		;bc1a
-	ld a,b			;bc1d
+	ld a,b			;bc1d   ; IX+04 = su fila de arriba: un nibble del byte 0xBC6D + (columna - 1) / 2
 	dec a			;bc1e
 	srl a		;bc1f
 	ld hl,0bc6dh		;bc21
@@ -1900,28 +1900,28 @@ L_BC12:
 	rra			;bc2e
 	rra			;bc2f
 L_BC30:
-	and 00fh		;bc30
+	and 00fh		;bc30   ; (el alto con la columna impar, el bajo con la par)
 	ld (ix+004h),a		;bc32
-	ld a,b			;bc35
+	ld a,b			;bc35   ; IX+03 = su x: (columna - 1) x 8
 	dec a			;bc36
 	rla			;bc37
 	rla			;bc38
 	rla			;bc39
 	and 0f8h		;bc3a
 	ld (ix+003h),a		;bc3c
-	ld de,00008h		;bc3f
+	ld de,00008h		;bc3f   ; la siguiente
 	add ix,de		;bc42
 	djnz L_BC12		;bc44
-	ld hl,0e3e4h		;bc46
+	ld hl,0e3e4h		;bc46   ; 0xE3E4 = 0xFF y en marcha (0xE3E1 = 1)
 	ld (hl),0ffh		;bc49
 	ld hl,0e3e1h		;bc4b
 	inc (hl)			;bc4e
 L_BC4F:
-	ld c,00fh		;bc4f
+	ld c,00fh		;bc4f   ; la espera hasta la siguiente: 0xE3E4 baja cada vez
 	ld hl,0e3e4h		;bc51
 	dec (hl)			;bc54
 	ld a,(hl)			;bc55
-	cp 0a0h		;bc56
+	cp 0a0h		;bc56   ; 1 a 0x10 cuadros mientras 0xE3E4 >= 0xA0, 1 a 8 hasta 0x40, luego 1 a 4
 	jr nc,L_BC64		;bc58
 	ld c,007h		;bc5a
 	cp 040h		;bc5c
@@ -1929,7 +1929,7 @@ L_BC4F:
 	ld c,003h		;bc60
 	ld (hl),002h		;bc62
 L_BC64:
-	call 04540h		;bc64
+	call 04540h		;bc64   ; 0xE3E3 = (azar & C) + 1
 	and c			;bc67
 	inc a			;bc68
 	ld (0e3e3h),a		;bc69
@@ -1953,44 +1953,44 @@ DATA_resto_BC6D:
 
 
 L_BCBD:
-	call L_BD85		;bcbd
+	call L_BD85		;bcbd   ; en marcha: echa a caer otra (p09:BD85) y mueve las que caen
 	ld ix,0ea00h		;bcc0
 	ld b,020h		;bcc4
 L_BCC6:
-	ld a,(ix+000h)		;bcc6
+	ld a,(ix+000h)		;bcc6   ; cada columna con IX+00 de 2 en adelante
 	sub 002h		;bcc9
 	jr c,L_BCD2		;bccb
 	push bc			;bccd
 	call L_BCDA		;bcce
 	pop bc			;bcd1
 L_BCD2:
-	ld de,00008h		;bcd2
+	ld de,00008h		;bcd2   ; la siguiente
 	add ix,de		;bcd5
 	djnz L_BCC6		;bcd7
 	ret			;bcd9
 L_BCDA:
-	dec a			;bcda
+	dec a			;bcda   ; segun IX+00: 3 parpadea, 4 cae; 2 empieza
 	jr z,L_BD05		;bcdb
 	dec a			;bcdd
 	jr z,L_BD49		;bcde
-	ld (ix+006h),a		;bce0
+	ld (ix+006h),a		;bce0   ; 2: IX+06 = 0xFE, la y = la fila x 8 (IX+02)
 	ld a,(ix+004h)		;bce3
 	rla			;bce6
 	rla			;bce7
 	rla			;bce8
 	and 0f8h		;bce9
 	ld (ix+002h),a		;bceb
-	ld l,a			;bcee
+	ld l,a			;bcee   ; IX+05 = el caracter del escenario en (y, x); IX+07 = 0
 	ld h,(ix+003h)		;bcef
 	call 05168h		;bcf2
 	ld a,(hl)			;bcf5
 	ld (ix+005h),a		;bcf6
 	ld (ix+007h),000h		;bcf9
-	inc (ix+000h)		;bcfd
+	inc (ix+000h)		;bcfd   ; IX+00 = 3 y 0x20 cuadros (IX+01)
 	ld (ix+001h),020h		;bd00
 	ret			;bd04
 L_BD05:
-	dec (ix+001h)		;bd05
+	dec (ix+001h)		;bd05   ; 3: cada 4 cuadros el caracter y el 0 se cambian (parpadea)
 	jr z,L_BD1D		;bd08
 	ld a,(ix+001h)		;bd0a
 	and 003h		;bd0d
@@ -2001,7 +2001,7 @@ L_BD05:
 	ld (ix+007h),a		;bd19
 	ret			;bd1c
 L_BD1D:
-	ld a,(ix+007h)		;bd1d
+	ld a,(ix+007h)		;bd1d   ; al acabar, el caracter otra vez, IX+00 = 4 y el sonido 0x1B
 	or a			;bd20
 	jr z,L_BD26		;bd21
 	ld (ix+005h),a		;bd23
@@ -2009,8 +2009,8 @@ L_BD26:
 	inc (ix+000h)		;bd26
 	call 042a6h		;bd29   ; sonido_1B: pide el sonido 0x1B
 L_BD2C:
-	ld (ix+001h),004h		;bd2c
-	inc (ix+006h)		;bd30
+	ld (ix+001h),004h		;bd2c   ; IX+01 = la espera de cada paso: 4, 3 desde IX+06 = 6, 2 desde 0x0B, 1 desde 0x10
+	inc (ix+006h)		;bd30   ; IX+06 + 1: cada vez mas deprisa
 	ld a,(ix+006h)		;bd33
 	cp 006h		;bd36
 	ret c			;bd38
@@ -2023,26 +2023,26 @@ L_BD2C:
 	dec (ix+001h)		;bd45
 	ret			;bd48
 L_BD49:
-	dec (ix+001h)		;bd49
+	dec (ix+001h)		;bd49   ; 4: cada IX+01 cuadros, 8 mas abajo
 	ret nz			;bd4c
 	call L_BD2C		;bd4d
 	ld a,(ix+002h)		;bd50
 	add a,008h		;bd53
 	ld (ix+002h),a		;bd55
-	ld l,a			;bd58
+	ld l,a			;bd58   ; en el sitio nuevo, un caracter que no sea 0: se para
 	ld h,(ix+003h)		;bd59
 	call 05168h		;bd5c
 	ld a,(hl)			;bd5f
 	or a			;bd60
 	ret z			;bd61
-	dec (ix+004h)		;bd62
+	dec (ix+004h)		;bd62   ; la fila de arriba una menos (IX+04); queda mas: IX+00 = 1 (otra vez esperando)
 	ld a,(ix+004h)		;bd65
 	inc a			;bd68
 	jr z,L_BD70		;bd69
 	ld (ix+000h),001h		;bd6b
 	ret			;bd6f
 L_BD70:
-	ld (ix+000h),a		;bd70
+	ld (ix+000h),a		;bd70   ; acabada la columna, IX+00 = 0; acabadas las 0x20 (0xE3E2), 0xE3E0-0xE3E3 a 0
 	ld hl,0e3e2h		;bd73
 	dec (hl)			;bd76
 	ret nz			;bd77
@@ -2053,7 +2053,7 @@ L_BD70:
 	ldir		;bd82
 	ret			;bd84
 L_BD85:
-	ld hl,0e3e3h		;bd85
+	ld hl,0e3e3h		;bd85   ; al acabar la espera 0xE3E3, otra; y una columna al azar (0 a 31)
 	dec (hl)			;bd88
 	ret nz			;bd89
 	call L_BC4F		;bd8a
@@ -2067,7 +2067,7 @@ L_BD85:
 	call 04085h		;bd9a   ; hl_mas_a: HL = HL + A
 	ld b,020h		;bd9d
 L_BD9F:
-	ld a,(hl)			;bd9f
+	ld a,(hl)			;bd9f   ; desde ella, la primera que espera (IX+00 = 1), dando la vuelta en 0xEB00
 	dec a			;bda0
 	jr z,L_BDB5		;bda1
 	ld de,00008h		;bda3
@@ -2080,13 +2080,13 @@ L_BDB2:
 	djnz L_BD9F		;bdb2
 	ret			;bdb4
 L_BDB5:
-	inc (hl)			;bdb5
+	inc (hl)			;bdb5   ; IX+00 = 2: empieza
 	ret			;bdb6
 L_BDB7:
-	ld ix,0ea00h		;bdb7
+	ld ix,0ea00h		;bdb7   ; las que caen, a su sitio en el escenario
 	ld b,020h		;bdbb
 L_BDBD:
-	ld a,(ix+000h)		;bdbd
+	ld a,(ix+000h)		;bdbd   ; cada columna con IX+00 de 2 en adelante
 	sub 002h		;bdc0
 	call nc,L_BDCD		;bdc2
 	ld de,00008h		;bdc5
@@ -2094,17 +2094,17 @@ L_BDBD:
 	djnz L_BDBD		;bdca
 	ret			;bdcc
 L_BDCD:
-	ld h,(ix+003h)		;bdcd
+	ld h,(ix+003h)		;bdcd   ; su caracter (IX+05) en (y, x)
 	ld l,(ix+002h)		;bdd0
 	call 05168h		;bdd3
 	ld a,(ix+005h)		;bdd6
 	ld (hl),a			;bdd9
 	ret			;bdda
 L_BDDB:
-	ld ix,0ea00h		;bddb
+	ld ix,0ea00h		;bddb   ; las que caen, fuera del escenario
 	ld b,020h		;bddf
 L_BDE1:
-	ld a,(ix+000h)		;bde1
+	ld a,(ix+000h)		;bde1   ; cada columna con IX+00 de 2 en adelante
 	sub 002h		;bde4
 	call nc,L_BDF1		;bde6
 	ld de,00008h		;bde9
@@ -2112,25 +2112,25 @@ L_BDE1:
 	djnz L_BDE1		;bdee
 	ret			;bdf0
 L_BDF1:
-	ld h,(ix+003h)		;bdf1
+	ld h,(ix+003h)		;bdf1   ; un 0 en (y, x)
 	ld l,(ix+002h)		;bdf4
 	call 05168h		;bdf7
 	xor a			;bdfa
 	ld (hl),a			;bdfb
 	ret			;bdfc
 L_BDFD:
-	call L_BE32		;bdfd
-	ld a,b			;be00
+	call L_BE32		;bdfd   ; la ficha del tipo 5 de 0xE900 al crearla (p01:6332): con el scroll en uno de sus sitios, el bit 2 de IX+0B
+	ld a,b			;be00   ; en el 3 o el 4 (0x190, 0x198), tambien el bit 3
 	cp 003h		;be01
 	jr c,L_BE09		;be03
 	set 3,(ix+00bh)		;be05
 L_BE09:
-	call L_BEC3		;be09
+	call L_BEC3		;be09   ; sus pasos (IX+0E), IX+02 = 0x48, IX+0D = 0xFF, 8 x 8 caracteres
 	ld (ix+002h),048h		;be0c
 	ld (ix+00dh),0ffh		;be10
 	ld (ix+009h),008h		;be14
 	ld (ix+00ah),008h		;be18
-	ld (ix+007h),015h		;be1c
+	ld (ix+007h),015h		;be1c   ; el dibujo 0x15 y 8 hacia abajo (IX+0F); con el bit 0 de IX+0B, el 0x17 y hacia arriba
 	ld (ix+00fh),008h		;be20
 	ld a,(ix+00bh)		;be24
 	rra			;be27
@@ -2139,20 +2139,20 @@ L_BE09:
 	ld (ix+00fh),0f8h		;be2d
 	ret			;be31
 L_BE32:
-	ld b,008h		;be32
+	ld b,008h		;be32   ; B = cual de las palabras de 0xBE4D (0xD6, 0x158, 0x190, 0x198; las 4 de despues ya son codigo) es el scroll; 0 ninguna
 L_BE34:
 	push bc			;be34
 	ld a,b			;be35
 	ld hl,L_BE48+3		;be36
 	call 044f3h		;be39   ; palabra_de_hl: DE = la palabra HL + 2 x A
-	ld hl,(0e243h)		;be3c   ; lee la posicion del scroll (16 bits)
+	ld hl,(0e243h)		;be3c   ; contra el scroll (0xE243)
 	call 00020h		;be3f   ; BIOS DCOMPR - Compares HL with DE
 	pop bc			;be42
 	jr z,L_BE48		;be43
 	djnz L_BE34		;be45
 	ret			;be47
 L_BE48:
-	set 2,(ix+00bh)		;be48
+	set 2,(ix+00bh)		;be48   ; encontrado: el bit 2 de IX+0B
 	ret			;be4c
 
 ; ----------------------------------------------------------------------
@@ -2169,7 +2169,7 @@ DATA_tabla_BE4D:
 
 
 L_BE55:
-	bit 1,(ix+00bh)		;be55
+	bit 1,(ix+00bh)		;be55   ; cada cuadro (p01:6F9C); con el bit 1 de IX+0B, nada; segun su paso:
 	ret nz			;be59
 	ld a,(ix+001h)		;be5a
 	dec a			;be5d
@@ -2178,7 +2178,7 @@ L_BE55:
 	jr z,L_BEB0		;be61
 	dec a			;be63
 	jr z,L_BED9		;be64
-	dec (ix+002h)		;be66
+	dec (ix+002h)		;be66   ; 0: IX+02 baja; a 0x10, el dibujo siguiente; a 0, el paso 1
 	jr z,L_BE75		;be69
 	ld a,(ix+002h)		;be6b
 	cp 010h		;be6e
@@ -2188,7 +2188,7 @@ L_BE55:
 L_BE75:
 	inc (ix+001h)		;be75
 L_BE78:
-	ld a,010h		;be78
+	ld a,010h		;be78   ; IX+02 = 0x10 (8 con el bit 2 de IX+0B)
 	bit 2,(ix+00bh)		;be7a
 	jr z,L_BE82		;be7e
 	ld a,008h		;be80
@@ -2196,16 +2196,16 @@ L_BE82:
 	ld (ix+002h),a		;be82
 	ret			;be85
 L_BE86:
-	ld a,(ix+006h)		;be86
+	ld a,(ix+006h)		;be86   ; 1: con la x por debajo de 8, el paso 2 ya
 	cp 008h		;be89
 	jr c,L_BEAB		;be8b
-	dec (ix+002h)		;be8d
+	dec (ix+002h)		;be8d   ; cada IX+02 cuadros un paso; acabados los de IX+0E, IX+02 = 4 y el paso 2
 	ret nz			;be90
 	dec (ix+00eh)		;be91
 	jr z,L_BEA3		;be94
 	call L_BE78		;be96
 L_BE99:
-	ld a,(ix+004h)		;be99
+	ld a,(ix+004h)		;be99   ; la y + IX+0F (8 o -8)
 	add a,(ix+00fh)		;be9c
 	ld (ix+004h),a		;be9f
 	ret			;bea2
@@ -2217,17 +2217,17 @@ L_BEAB:
 	inc (ix+001h)		;beab
 	jr L_BEB4		;beae
 L_BEB0:
-	dec (ix+002h)		;beb0
+	dec (ix+002h)		;beb0   ; 2: al acabar IX+02, el paso 3
 	ret nz			;beb3
 L_BEB4:
-	ld (ix+002h),001h		;beb4
+	ld (ix+002h),001h		;beb4   ; IX+02 = 1 y el paso siguiente
 	inc (ix+001h)		;beb8
 L_BEBB:
-	ld a,(ix+00fh)		;bebb
+	ld a,(ix+00fh)		;bebb   ; el sentido al reves (IX+0F)
 	neg		;bebe
 	ld (ix+00fh),a		;bec0
 L_BEC3:
-	ld a,005h		;bec3
+	ld a,005h		;bec3   ; IX+0E = cuantos pasos: 5; 9 con el bit 2 de IX+0B; 7 con los bits 2 y 3
 	bit 2,(ix+00bh)		;bec5
 	jr z,L_BED5		;bec9
 	ld a,009h		;becb
@@ -2238,14 +2238,14 @@ L_BED5:
 	ld (ix+00eh),a		;bed5
 	ret			;bed8
 L_BED9:
-	dec (ix+002h)		;bed9
+	dec (ix+002h)		;bed9   ; 3: vuelve, un paso cada cuadro
 	ret nz			;bedc
 	dec (ix+00eh)		;bedd
 	jr z,L_BEE8		;bee0
 	ld (ix+002h),001h		;bee2
 	jr L_BE99		;bee6
 L_BEE8:
-	call 042abh		;bee8   ; sonido_1C: pide el sonido 0x1C
+	call 042abh		;bee8   ; al acabar, el sonido 0x1C, IX+02 = 0x20, el dibujo de antes y otra vez el paso 0
 	ld (ix+002h),020h		;beeb
 	dec (ix+007h)		;beef
 	ld (ix+001h),000h		;bef2

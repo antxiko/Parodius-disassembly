@@ -1,4 +1,62 @@
 
+
+# --- A MANO: comentarios escritos leyendo el codigo ---
+C 0xBC00 al final de la fase 3 (0xE3E0, p02:8835) los caracteres del escenario caen, columna a columna
+C 0xBC05 0xE3E1 = 1: en marcha (p09:BCBD); 0: lo prepara
+C 0xBC0C las 32 columnas de 0xEA00 (8 bytes cada una)
+C 0xBC12 IX+00 = 1 (esperando), IX+01 e IX+02 a 0
+C 0xBC1D IX+04 = su fila de arriba: un nibble del byte 0xBC6D + (columna - 1) / 2
+C 0xBC30 (el alto con la columna impar, el bajo con la par)
+C 0xBC35 IX+03 = su x: (columna - 1) x 8
+C 0xBC3F la siguiente
+C 0xBC46 0xE3E4 = 0xFF y en marcha (0xE3E1 = 1)
+C 0xBC4F la espera hasta la siguiente: 0xE3E4 baja cada vez
+C 0xBC56 1 a 0x10 cuadros mientras 0xE3E4 >= 0xA0, 1 a 8 hasta 0x40, luego 1 a 4
+C 0xBC64 0xE3E3 = (azar & C) + 1
+C 0xBCBD en marcha: echa a caer otra (p09:BD85) y mueve las que caen
+C 0xBCC6 cada columna con IX+00 de 2 en adelante
+C 0xBCD2 la siguiente
+C 0xBCDA segun IX+00: 3 parpadea, 4 cae; 2 empieza
+C 0xBCE0 2: IX+06 = 0xFE, la y = la fila x 8 (IX+02)
+C 0xBCEE IX+05 = el caracter del escenario en (y, x); IX+07 = 0
+C 0xBCFD IX+00 = 3 y 0x20 cuadros (IX+01)
+C 0xBD05 3: cada 4 cuadros el caracter y el 0 se cambian (parpadea)
+C 0xBD1D al acabar, el caracter otra vez, IX+00 = 4 y el sonido 0x1B
+C 0xBD2C IX+01 = la espera de cada paso: 4, 3 desde IX+06 = 6, 2 desde 0x0B, 1 desde 0x10
+C 0xBD30 IX+06 + 1: cada vez mas deprisa
+C 0xBD49 4: cada IX+01 cuadros, 8 mas abajo
+C 0xBD58 en el sitio nuevo, un caracter que no sea 0: se para
+C 0xBD62 la fila de arriba una menos (IX+04); queda mas: IX+00 = 1 (otra vez esperando)
+C 0xBD70 acabada la columna, IX+00 = 0; acabadas las 0x20 (0xE3E2), 0xE3E0-0xE3E3 a 0
+C 0xBD85 al acabar la espera 0xE3E3, otra; y una columna al azar (0 a 31)
+C 0xBD9F desde ella, la primera que espera (IX+00 = 1), dando la vuelta en 0xEB00
+C 0xBDB5 IX+00 = 2: empieza
+C 0xBDB7 las que caen, a su sitio en el escenario
+C 0xBDBD cada columna con IX+00 de 2 en adelante
+C 0xBDCD su caracter (IX+05) en (y, x)
+C 0xBDDB las que caen, fuera del escenario
+C 0xBDE1 cada columna con IX+00 de 2 en adelante
+C 0xBDF1 un 0 en (y, x)
+C 0xBDFD la ficha del tipo 5 de 0xE900 al crearla (p01:6332): con el scroll en uno de sus sitios, el bit 2 de IX+0B
+C 0xBE00 en el 3 o el 4 (0x190, 0x198), tambien el bit 3
+C 0xBE09 sus pasos (IX+0E), IX+02 = 0x48, IX+0D = 0xFF, 8 x 8 caracteres
+C 0xBE1C el dibujo 0x15 y 8 hacia abajo (IX+0F); con el bit 0 de IX+0B, el 0x17 y hacia arriba
+C 0xBE32 B = cual de las palabras de 0xBE4D (0xD6, 0x158, 0x190, 0x198; las 4 de despues ya son codigo) es el scroll; 0 ninguna
+C 0xBE3C contra el scroll (0xE243)
+C 0xBE48 encontrado: el bit 2 de IX+0B
+C 0xBE55 cada cuadro (p01:6F9C); con el bit 1 de IX+0B, nada; segun su paso:
+C 0xBE66 0: IX+02 baja; a 0x10, el dibujo siguiente; a 0, el paso 1
+C 0xBE78 IX+02 = 0x10 (8 con el bit 2 de IX+0B)
+C 0xBE86 1: con la x por debajo de 8, el paso 2 ya
+C 0xBE8D cada IX+02 cuadros un paso; acabados los de IX+0E, IX+02 = 4 y el paso 2
+C 0xBE99 la y + IX+0F (8 o -8)
+C 0xBEB0 2: al acabar IX+02, el paso 3
+C 0xBEB4 IX+02 = 1 y el paso siguiente
+C 0xBEBB el sentido al reves (IX+0F)
+C 0xBEC3 IX+0E = cuantos pasos: 5; 9 con el bit 2 de IX+0B; 7 con los bits 2 y 3
+C 0xBED9 3: vuelve, un paso cada cuadro
+C 0xBEE8 al acabar, el sonido 0x1C, IX+02 = 0x20, el dibujo de antes y otra vez el paso 0
+# --- fin de lo escrito a mano ---
 # --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
 D 0xA000 0xA068 dibujos_A000  0x68 bytes que p00:5708 copia a la VRAM (0x2008, 0x2808 y 0x3008) con LDIRVM; p00:56BE copia los 0x50 primeros a 0x3190; lo leen p00:570B, p00:56BE (104 bytes)
 F 0xA000 8
@@ -196,6 +254,4 @@ C 0xBD29 sonido_1B: pide el sonido 0x1B
 C 0xBD9A hl_mas_a: HL = HL + A
 C 0xBDA7 apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 C 0xBE39 palabra_de_hl: DE = la palabra HL + 2 x A
-C 0xBE3C lee la posicion del scroll (16 bits)
-C 0xBEE8 sonido_1C: pide el sonido 0x1C
 # --- fin de las anotaciones de anota.py ---

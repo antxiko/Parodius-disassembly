@@ -96,12 +96,12 @@ L_6074:
 	ld (hl),a			;607a
 	ret			;607b
 L_607C:
-	ld hl,0e380h		;607c
+	ld hl,0e380h		;607c   ; cada 0x3C cuadros (0xE380), 0xE381 baja hasta 0: una espera en segundos
 	dec (hl)			;607f
 	ret nz			;6080
-	ld (hl),03ch		;6081
+	ld (hl),03ch		;6081   ; 0xE380 = 0x3C otra vez
 	inc hl			;6083
-	ld a,(hl)			;6084
+	ld a,(hl)			;6084   ; 0xE381 (los segundos), si no es 0, uno menos
 	and a			;6085
 	ret z			;6086
 	dec a			;6087
@@ -225,7 +225,7 @@ L_6102:
 	call L_6074		;613a
 	jp L_6067		;613d
 L_6140:
-	call L_62B1		;6140
+	call L_62B1		;6140   ; el letrero (p07:62B1) y p00:45F5; al llegar al tiempo (p07:6182), 0xE222 = 0 y se acaba
 	call 045f5h		;6143
 	call L_6182		;6146
 	ret c			;6149
@@ -325,15 +325,15 @@ L_61E4:
 	call 00056h		;61eb   ; BIOS FILVRM - Fills VRAM with value
 L_61EE:
 	xor a			;61ee
-	ld (0e300h),a		;61ef   ; guarda la cuenta de cuadros del jugador tocado
+	ld (0e300h),a		;61ef   ; la cortinilla desde la linea 0 (0xE300) y 0xE301 = 1: aparece
 	inc a			;61f2
 	ld (0e301h),a		;61f3
 	ret			;61f6
 L_61F7:
-	ld a,002h		;61f7
+	ld a,002h		;61f7   ; 0xE301 = 2: desaparece
 	ld (0e301h),a		;61f9
 	xor a			;61fc
-	ld (0e300h),a		;61fd   ; guarda la cuenta de cuadros del jugador tocado
+	ld (0e300h),a		;61fd   ; desde la linea 0 (0xE300)
 	ret			;6200
 L_6201:
 	ld c,0f0h		;6201
@@ -346,10 +346,10 @@ L_620F:
 L_6211:
 	ld hl,01008h		;6211
 	call L_623D		;6214
-	ld a,(0e203h)		;6217   ; lee la cuenta de cuadros del juego
+	ld a,(0e203h)		;6217   ; cada 4 cuadros
 	and 003h		;621a
 	ret nz			;621c
-	ld hl,0e300h		;621d   ; apunta a la cuenta de cuadros del jugador tocado
+	ld hl,0e300h		;621d   ; la linea siguiente (0xE300); a las 8, 0xE301 = 0
 	ld a,(hl)			;6220
 	inc a			;6221
 	ld (hl),a			;6222
@@ -368,7 +368,7 @@ L_6239:
 	ld c,000h		;6239
 	jr L_6211		;623b
 L_623D:
-	ld a,(0e300h)		;623d   ; lee la cuenta de cuadros del jugador tocado
+	ld a,(0e300h)		;623d   ; la linea 0xE300 de los caracteres: cada 4 cuadros, C en 0xD3 de ellos (de 8 en 8 bytes)
 	call 04085h		;6240   ; hl_mas_a: HL = HL + A
 	ld a,(0e203h)		;6243   ; lee la cuenta de cuadros del juego
 	and 003h		;6246
@@ -443,13 +443,13 @@ DATA_tabla_62A7:
 
 
 L_62B1:
-	ld c,007h		;62b1
+	ld c,007h		;62b1   ; el letrero, una letra cada 7 cuadros (0xE308)
 L_62B3:
 	ld hl,0e308h		;62b3
 	dec (hl)			;62b6
 	ret nz			;62b7
 	ld (hl),c			;62b8
-	ld a,(0e300h)		;62b9   ; lee la cuenta de cuadros del jugador tocado
+	ld a,(0e300h)		;62b9   ; segun 0xE300: 0 nada, 1 empieza el letrero 0xE301, 2 escribe
 	call 0408fh		;62bc   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -467,7 +467,7 @@ DATA_tabla_62BF:
 L_62C5:
 	ret			;62c5
 L_62C6:
-	ld a,(0e301h)		;62c6
+	ld a,(0e301h)		;62c6   ; los 4 bytes de 0x7A9D + 4 x 0xE301: 0xE302 el texto y 0xE304 donde va (tabla de nombres)
 	ld hl,07a9dh		;62c9
 	add a,a			;62cc
 	add a,a			;62cd
@@ -475,13 +475,13 @@ L_62C6:
 	ld de,0e302h		;62d1
 	ld bc,00004h		;62d4
 	ldir		;62d7
-	ld hl,(0e304h)		;62d9
+	ld hl,(0e304h)		;62d9   ; 0xE306 = el principio de la linea
 	ld (0e306h),hl		;62dc
-	ld hl,0e300h		;62df   ; apunta a la cuenta de cuadros del jugador tocado
+	ld hl,0e300h		;62df   ; 0xE300 = 2: a escribir
 	inc (hl)			;62e2
 	ret			;62e3
 L_62E4:
-	ld hl,(0e302h)		;62e4
+	ld hl,(0e302h)		;62e4   ; la letra siguiente de 0xE302: 0xFF acaba, 0xFE otra linea
 	ld a,(hl)			;62e7
 	inc hl			;62e8
 	ld (0e302h),hl		;62e9
@@ -489,17 +489,17 @@ L_62E4:
 	jr z,L_62FF		;62ee
 	cp 0feh		;62f0
 	jr z,L_6304		;62f2
-	ld hl,(0e304h)		;62f4
+	ld hl,(0e304h)		;62f4   ; a la VRAM en 0xE304 y la siguiente
 	call 0004dh		;62f7   ; BIOS WRTVRM - Writes data in VRAM
 	inc hl			;62fa
 	ld (0e304h),hl		;62fb
 	ret			;62fe
 L_62FF:
 	xor a			;62ff
-	ld (0e300h),a		;6300   ; guarda la cuenta de cuadros del jugador tocado
+	ld (0e300h),a		;6300   ; acabado: 0xE300 = 0
 	ret			;6303
 L_6304:
-	ld hl,(0e306h)		;6304
+	ld hl,(0e306h)		;6304   ; otra linea: 0x40 mas abajo (dos filas) y una espera de 0x20 cuadros
 	ld de,00040h		;6307
 	add hl,de			;630a
 	ld (0e306h),hl		;630b
@@ -1339,9 +1339,9 @@ L_7C72:
 	call L_7C9F		;7c99
 	jp L_6067		;7c9c
 L_7C9F:
-	ld l,001h		;7c9f
+	ld l,001h		;7c9f   ; empieza el letrero A
 	ld h,a			;7ca1
-	ld (0e300h),hl		;7ca2   ; guarda la cuenta de cuadros del jugador tocado y el byte siguiente (16 bits)
+	ld (0e300h),hl		;7ca2   ; 0xE300 = 1, 0xE301 = A y 0xE308 = 1
 	ld a,001h		;7ca5
 	ld (0e308h),a		;7ca7
 	ret			;7caa
@@ -1377,7 +1377,7 @@ L_7CBF:
 	call L_606C		;7cd3
 	jp L_6067		;7cd6
 L_7CD9:
-	call L_7E70		;7cd9
+	call L_7E70		;7cd9   ; la secuencia de 0xE310 (p07:7E70); al acabar, el letrero 1 y el subpaso siguiente
 	ld a,(0e310h)		;7cdc
 	and a			;7cdf
 	ret nz			;7ce0
@@ -1428,14 +1428,14 @@ L_7D1B:
 	call L_7C9F		;7d2d
 	jp L_6067		;7d30
 L_7D33:
-	ld hl,038b6h		;7d33
+	ld hl,038b6h		;7d33   ; 2 x 2 caracteres (0x83 a 0x86) en la tabla de nombres 0x38B6
 	ld a,083h		;7d36
 	call L_7D40		;7d38
 	inc a			;7d3b
 	ld de,0001fh		;7d3c
 	add hl,de			;7d3f
 L_7D40:
-	call 0004dh		;7d40   ; BIOS WRTVRM - Writes data in VRAM
+	call 0004dh		;7d40   ; BIOS WRTVRM - Writes data in VRAM | A y A + 1 en HL y HL + 1
 	inc a			;7d43
 	inc hl			;7d44
 	jp 0004dh		;7d45   ; BIOS WRTVRM - Writes data in VRAM
@@ -1445,7 +1445,7 @@ L_7D48:
 	ret nz			;7d4c
 	jp L_6067		;7d4d
 L_7D50:
-	call L_62B1		;7d50
+	call L_62B1		;7d50   ; el letrero; al llegar al tiempo (p07:7E19), el reloj a 0x12 y la escena siguiente
 	call L_7E19		;7d53
 	ret c			;7d56
 	ld a,012h		;7d57
@@ -1621,19 +1621,19 @@ DATA_relleno_7E54:
 
 
 L_7E58:
-	ld hl,00008h		;7e58
+	ld hl,00008h		;7e58   ; los caracteres (0x0008, 0x7F8 bytes, dos tercios) a 0
 	ld bc,007f8h		;7e5b
 	ld d,002h		;7e5e
 	xor a			;7e60
 	call 04f3fh		;7e61
-	xor a			;7e64
+	xor a			;7e64   ; 0xE311 y 0xE312 a 0 y la secuencia en marcha (0xE310 = 1)
 	ld (0e312h),a		;7e65
 	ld (0e311h),a		;7e68
 	inc a			;7e6b
 	ld (0e310h),a		;7e6c
 	ret			;7e6f
 L_7E70:
-	ld a,(0e311h)		;7e70
+	ld a,(0e311h)		;7e70   ; segun 0xE311 (tabla de detras):
 	call 0408fh		;7e73   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -1649,7 +1649,7 @@ DATA_tabla_7E76:
 
 
 L_7E80:
-	ld hl,08245h		;7e80
+	ld hl,08245h		;7e80   ; 0: los graficos de p08:8245 + 6 x 0xE312 (p08:8042), 0x200 bytes de la tabla de nombres a 0 y las rachas de 0x7EE7 + 2 x 0xE312
 	ld a,(0e312h)		;7e83
 	add a,a			;7e86
 	ld c,a			;7e87
@@ -1667,11 +1667,11 @@ L_7E80:
 	ld hl,03800h		;7ea3
 	call 04f7fh		;7ea6   ; rachas: descomprime las rachas de DE en la VRAM HL
 L_7EA9:
-	ld hl,0e311h		;7ea9
+	ld hl,0e311h		;7ea9   ; el paso siguiente (0xE311)
 	inc (hl)			;7eac
 	ret			;7ead
 L_7EAE:
-	call 08051h		;7eae
+	call 08051h		;7eae   ; 1: p08:8051 hasta que 0xE3F0 sea 0; luego un segundo de espera
 	ld a,(0e3f0h)		;7eb1   ; lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 	and a			;7eb4
 	ret nz			;7eb5
@@ -1679,12 +1679,12 @@ L_7EAE:
 	call L_6074		;7eb8
 	jr L_7EA9		;7ebb
 L_7EBD:
-	ld a,(0e381h)		;7ebd
+	ld a,(0e381h)		;7ebd   ; 2: al acabar la espera
 	and a			;7ec0
 	ret nz			;7ec1
 	jr L_7EA9		;7ec2
 L_7EC4:
-	ld hl,0e312h		;7ec4
+	ld hl,0e312h		;7ec4   ; 3: 0xE312 + 1; a la decima se acaba (0xE310 = 0); si no, la lista de 3 bytes de p08:82BC
 	inc (hl)			;7ec7
 	ld a,(hl)			;7ec8
 	cp 00ah		;7ec9
@@ -1693,7 +1693,7 @@ L_7EC4:
 	call 0815eh		;7ed0   ; empieza_lista3: 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
 	jr L_7EA9		;7ed3
 L_7ED5:
-	call 0816bh		;7ed5
+	call 0816bh		;7ed5   ; 4: p08:816B hasta que 0xE3F0 sea 0; y otra vez al 0
 	ld a,(0e3f0h)		;7ed8   ; lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 	and a			;7edb
 	ret nz			;7edc

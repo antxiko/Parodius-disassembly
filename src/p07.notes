@@ -1,4 +1,41 @@
 
+
+# --- A MANO: comentarios escritos leyendo el codigo ---
+C 0x607C cada 0x3C cuadros (0xE380), 0xE381 baja hasta 0: una espera en segundos
+C 0x6081 0xE380 = 0x3C otra vez
+C 0x6084 0xE381 (los segundos), si no es 0, uno menos
+C 0x6140 el letrero (p07:62B1) y p00:45F5; al llegar al tiempo (p07:6182), 0xE222 = 0 y se acaba
+C 0x61EF la cortinilla desde la linea 0 (0xE300) y 0xE301 = 1: aparece
+C 0x61F7 0xE301 = 2: desaparece
+C 0x61FD desde la linea 0 (0xE300)
+C 0x6217 cada 4 cuadros
+C 0x621D la linea siguiente (0xE300); a las 8, 0xE301 = 0
+C 0x623D la linea 0xE300 de los caracteres: cada 4 cuadros, C en 0xD3 de ellos (de 8 en 8 bytes)
+C 0x62B1 el letrero, una letra cada 7 cuadros (0xE308)
+C 0x62B9 segun 0xE300: 0 nada, 1 empieza el letrero 0xE301, 2 escribe
+C 0x62C6 los 4 bytes de 0x7A9D + 4 x 0xE301: 0xE302 el texto y 0xE304 donde va (tabla de nombres)
+C 0x62D9 0xE306 = el principio de la linea
+C 0x62DF 0xE300 = 2: a escribir
+C 0x62E4 la letra siguiente de 0xE302: 0xFF acaba, 0xFE otra linea
+C 0x62F4 a la VRAM en 0xE304 y la siguiente
+C 0x6300 acabado: 0xE300 = 0
+C 0x6304 otra linea: 0x40 mas abajo (dos filas) y una espera de 0x20 cuadros
+C 0x7C9F empieza el letrero A
+C 0x7CA2 0xE300 = 1, 0xE301 = A y 0xE308 = 1
+C 0x7CD9 la secuencia de 0xE310 (p07:7E70); al acabar, el letrero 1 y el subpaso siguiente
+C 0x7D33 2 x 2 caracteres (0x83 a 0x86) en la tabla de nombres 0x38B6
+C 0x7D40 A y A + 1 en HL y HL + 1
+C 0x7D50 el letrero; al llegar al tiempo (p07:7E19), el reloj a 0x12 y la escena siguiente
+C 0x7E58 los caracteres (0x0008, 0x7F8 bytes, dos tercios) a 0
+C 0x7E64 0xE311 y 0xE312 a 0 y la secuencia en marcha (0xE310 = 1)
+C 0x7E70 segun 0xE311 (tabla de detras):
+C 0x7E80 0: los graficos de p08:8245 + 6 x 0xE312 (p08:8042), 0x200 bytes de la tabla de nombres a 0 y las rachas de 0x7EE7 + 2 x 0xE312
+C 0x7EA9 el paso siguiente (0xE311)
+C 0x7EAE 1: p08:8051 hasta que 0xE3F0 sea 0; luego un segundo de espera
+C 0x7EBD 2: al acabar la espera
+C 0x7EC4 3: 0xE312 + 1; a la decima se acaba (0xE310 = 0); si no, la lista de 3 bytes de p08:82BC
+C 0x7ED5 4: p08:816B hasta que 0xE3F0 sea 0; y otra vez al 0
+# --- fin de lo escrito a mano ---
 # --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
 D 0x6053 0x605F tabla_6053  6 destinos del despachador p00:408F (call en p07:6050, el indice en A): 608A, 60D0, 60D4, 60D8, 60DC, 60FA; lo leen p07:6050 (12 bytes)
 F 0x6053 w6
@@ -129,11 +166,6 @@ C 0x618B lee la cuenta de interrupciones (16 bits)
 C 0x61A2 rachas: descomprime las rachas de DE en la VRAM HL
 C 0x61B6 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 C 0x61CA rachas: descomprime las rachas de DE en la VRAM HL
-C 0x61EF guarda la cuenta de cuadros del jugador tocado
-C 0x61FD guarda la cuenta de cuadros del jugador tocado
-C 0x6217 lee la cuenta de cuadros del juego
-C 0x621D apunta a la cuenta de cuadros del jugador tocado
-C 0x623D lee la cuenta de cuadros del jugador tocado
 C 0x6240 hl_mas_a: HL = HL + A
 C 0x6243 lee la cuenta de cuadros del juego
 C 0x626A hl_mas_a: HL = HL + A
@@ -142,11 +174,8 @@ C 0x6285 copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles 
 C 0x6294 copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
 C 0x629E palabra_de_de: DE = la palabra DE + 2 x A
 C 0x62A4 rachas: descomprime las rachas de DE en la VRAM HL
-C 0x62B9 lee la cuenta de cuadros del jugador tocado
 C 0x62BC despacha: salta a la entrada A de la tabla que va detras del call
 C 0x62CE hl_mas_a: HL = HL + A
-C 0x62DF apunta a la cuenta de cuadros del jugador tocado
-C 0x6300 guarda la cuenta de cuadros del jugador tocado
 C 0x7C37 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 C 0x7C3A sonido_32: pide el sonido 0x32
 C 0x7C4F guarda la cuenta de interrupciones (16 bits)
@@ -155,7 +184,6 @@ C 0x7C6B despacha: salta a la entrada A de la tabla que va detras del call
 C 0x7C72 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 C 0x7C7E rachas: descomprime las rachas de DE en la VRAM HL
 C 0x7C95 rachas: descomprime las rachas de DE en la VRAM HL
-C 0x7CA2 guarda la cuenta de cuadros del jugador tocado y el byte siguiente (16 bits)
 C 0x7CB6 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x7CBF borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 C 0x7CCE rachas: descomprime las rachas de DE en la VRAM HL

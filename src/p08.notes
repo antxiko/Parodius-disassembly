@@ -1,4 +1,111 @@
 
+
+# --- A MANO: comentarios escritos leyendo el codigo ---
+C 0x8051 la escena que aparece, segun 0xE3F1:
+C 0x805A 0: los colores a 0 y los dibujos con C = 0xF0
+C 0x806D sus copias, 0xE3F3 = 1 y el paso siguiente
+C 0x807A 1: los colores con C = 0xE3F3 (cada cuadro gira 3 bits a la izquierda y + 1, hasta 0xFF) y sus copias
+C 0x8097 2: los dibujos enteros (C = 0xFF), sus copias, p00:5863 y se acaba (0xE3F0 = 0)
+C 0x80B0 cada ficha de 6 bytes hasta un 0: los tercios del byte 0 (bit 0 0x1000, bit 1 0x0800, bit 2 0x0000)
+C 0x80D0 la siguiente
+C 0x80D7 el caracter del byte 3 x 8 en ese tercio
+C 0x80E0 con 0xE3F2 = 0, los colores (0x2000 mas) de las rachas de los bytes 1-2
+C 0x80F8 con 0xE3F2 = 1, los dibujos de las rachas de los bytes 4-5
+C 0x8123 un 0 acaba; con el bit 7, B bytes seguidos; sin el, B veces el mismo
+C 0x812E cada byte AND C al VDP; en los colores, C gira 3 bits por byte
+C 0x8135 en los dibujos (0xE3F2 = 1), C se queda
+C 0x8141 los B bytes y la racha siguiente
+C 0x8145 el mismo byte B veces, AND C
+C 0x8147 AND C al VDP
+C 0x814D en los colores, C gira 3 bits
+C 0x8159 B veces y la racha siguiente
+C 0x816B la lista que desaparece (0xE3F0 = 2), segun 0xE3F1:
+C 0x8177 0: los dibujos con 0xF0 (0xE3F3)
+C 0x8180 cada ficha de 3 bytes hasta un 0: el byte 2 dice los tercios (bit 2 0x0000, bit 1 0x0800, bit 0 0x1000)
+C 0x81A4 la siguiente
+C 0x81AC 0xE3F3 = 0x7F y el paso siguiente
+C 0x81B4 1: los colores (0x2000, 0x2800, 0x3000) con 0xE3F3
+C 0x81B8 cada ficha de 3 bytes hasta un 0, en los tercios del byte 2
+C 0x81DC la siguiente (3 bytes)
+C 0x81E4 cada cuadro 0xE3F3 / 2; al llegar a 0, p00:5863 y se acaba (0xE3F0 = 0)
+C 0x81F7 BC = el byte 1 x 8 bytes desde el caracter del byte 0 en ese tercio
+C 0x820B a 0xE500 (de paso), AND 0xE3F3 y otra vez a la VRAM
+C 0x8220 cada byte de 0xE500 AND E
+C 0x8227 en los colores (paso 1), E gira 3 bits por byte
+C 0x822D sin girar (paso 0)
+C 0x8231 BC bytes
+C 0x8237 E gira 3 bits a la derecha
+C 0x823C y AND con cada byte
+C 0x823F BC bytes
+C 0x9A5C la pantalla de los 5: su paso (0xE320) y cual (0xE322) a 0
+C 0x9A63 0xE321 = 1: en marcha
+C 0x9A66 y 0xE310-0xE314 (sus alturas) a 0
+C 0x9A70 sus rachas en 0x1800 y sus sprites
+C 0x9A77 los 0x80 bytes de sprites de 0xEB00 fuera y los 0x58 de 0x9A8D
+C 0x9AE5 las rachas de 0x73FF en 0x1800
+C 0x9AEE sus sprites
+C 0x9AF1 y segun su paso (0xE320):
+C 0x9B01 0: sube el de 0xE322
+C 0x9B0D el primero, sin letrero: el paso 2
+C 0x9B11 los demas: borra (p07:61E4) y su letrero
+C 0x9B17 el paso siguiente (0xE320)
+C 0x9B1C 1: la cortinilla aparece (p07:620F)
+C 0x9B22 2: al llegar al tiempo (p08:9B5C), desaparece (p07:61F7)
+C 0x9B2B 3: al acabar (p07:6239), el siguiente (0xE322 + 1); al quinto, el paso 4
+C 0x9B39 si no, otra vez el paso 0
+C 0x9B3E 4: se acaba (0xE321 = 0)
+C 0x9B42 0x100 bytes de 0x3A00 a 0 y las rachas de 0x9DF4 + 2 x (0xE322 - 1)
+C 0x9B5C acarreo hasta que 0xE216 llegue a la palabra 0x9B6A + 2 x 0xE322
+C 0x9B76 cada 8 cuadros sube 0xE310 + 4 - 0xE322; acarreo hasta 0x10
+C 0x9B8F los 5 sprites (de dos en dos): la y de 0x9BCE menos su altura (0xE310-0xE314)
+C 0x9BAE los 0x80 bytes de 0xEB00 a los atributos (0x3B00)
+C 0x9BBA la y menos la altura en dos sprites seguidos (4 bytes cada uno)
+C 0x9BBF el siguiente de 0xE310 y de 0x9BCE
+C 0x9BC2 4 bytes mas alla, el otro sprite
+C 0x9BC7 y 4 mas, el par siguiente
+C 0x9BD3 al poner la pausa (p01:6823): 0xE3C0 y 0xE3C1 a 0 y las 8 teclas de 0xE3C2 borradas
+C 0x9BE0 8 bytes a 0
+C 0x9BE5 y vuelve con HL y BC
+C 0x9BE8 en la pausa (p00:550C), las palabras: con una ya dicha (0xE26D), nada
+C 0x9BED sin jugador, nada
+C 0x9BF2 la tecla pulsada (p08:9C98); sin tecla, o la misma que antes (0xE3C1), nada
+C 0x9BFC la ultima (0xE3C1)
+C 0x9BFE 0x0D (RETURN): p08:9C12
+C 0x9C02 si no, a la lista de 0xE3C2 (hasta 8; 0xE3C0 cuantas)
+C 0x9C12 al acabar, la lista se borra (p08:9BD3)
+C 0x9C16 contra las 6 palabras de 0x9C64: KONAMI, BUTAKO, TAKO18TH, PARO, ZENBU y KATAI
+C 0x9C19 cada palabra (C de 0 a 5)
+C 0x9C1E la dice: p08:9C39
+C 0x9C20 la siguiente
+C 0x9C24 acarreo si la palabra C de 0x9C64 (acaba en 0x0D) no es la de 0xE3C2
+C 0x9C2E letra a letra; al llegar a su 0x0D, la dice (sin acarreo)
+C 0x9C32 una distinta: acarreo
+C 0x9C39 la dice: 0xE26D = 1 y lo suyo (tabla de detras)
+C 0x9C4E KONAMI: el objeto de 0xE9E0 sale siempre con el valor 8 (0xE26E, p01:6A32)
+C 0x9C52 BUTAKO: con el 7
+C 0x9C56 TAKO18TH: con el 6
+C 0x9C5A PARO: con el 2
+C 0x9C60 KATAI: 0xE26F = 5 (la barrera con 0x14 golpes, p00:540B); ZENBU va a p00:544F
+C 0x9C98 la tecla: SNSMAT de las filas 0 a 7; la primera con algo
+C 0x9CA7 ninguna: 0xE3C1 = 0
+C 0x9CAC su codigo: el byte 0x9CC0 + 8 x fila + el primer bit pulsado (ASCII; 0x0D el RETURN)
+C 0x9D08 el viaje al sitio secreto (con 0xE332, p01:6702), segun 0xE303:
+C 0x9D19 0: 0xE304 = 0x1E cuadros de espera
+C 0x9D1E el paso siguiente (0xE303)
+C 0x9D23 1: al acabar, los sprites desde 0xEB10 fuera (B = 0: 0x100 bytes)
+C 0x9D33 la lista de 0x9D3E desaparece y el sonido 0x51
+C 0x9D4E 2: hasta que acabe (p08:816B)
+C 0x9D58 3: 0x2C0 bytes de la tabla de nombres a 0
+C 0x9D62 la fase = 0xE332 (7, 8 o 9), 0xE332 y 0xE21B a 0, el scroll a 0 y a empezar (p00:5828)
+C 0x9D77 cada cuadro: los sitios secretos, en las fases 1 a 6 con jugador
+C 0x9D7C el byte 0x9DE5 + fase - 1: 1 en la fase 1, 2 en la 4, 3 en la 5; 0 las demas
+C 0x9D8C ya visitado (0xE270 + n - 1), nada
+C 0x9D95 su sitio en 0x9DEB + 3 x (n - 1): el scroll (16 bits) y la y
+C 0x9DA3 en los 0x20 caracteres de scroll de pasado ese, su x en la pantalla
+C 0x9DB4 el jugador a menos de 0x10 en x
+C 0x9DBD y en y
+C 0x9DC6 0xE303 = 0, 0xE332 = n + 6 (la fase 7, 8 o 9) y visitado (0xE26F + n = 1)
+# --- fin de lo escrito a mano ---
 # --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
 D 0x8000 0x8042 rachas_7FF6_cola  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba) (sigue del banco 7); lo leen p07:7D9C (66 bytes)
 D 0x8245 0x8281 escenas_8245  10 fichas de 6 bytes (p07:7E80: 0x8245 + 6 x 0xE312, de 0 a 9), que p08:8042 copia a 0xE3F4: lista de caracteres (p08:80AC) y dos listas de copias (p08:810A); lo leen p07:7E8A (60 bytes)
@@ -68,7 +175,6 @@ C 0x8042 apunta a la ficha de 6 bytes de la escena (p08:8042)
 C 0x804D guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2) y el byte siguiente (16 bits)
 C 0x8060 caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
 C 0x806A caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
-C 0x806D copias_e3f6: las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
 C 0x8082 caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
 C 0x8085 copias_e3f6: las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
 C 0x809E caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
@@ -82,51 +188,30 @@ C 0x811D copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles 
 C 0x8120 puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 C 0x815E guarda la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
 C 0x8167 guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
-C 0x816B lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
-C 0x8177 lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
-C 0x81B4 lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
 C 0x81F3 guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
-C 0x820B apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
 C 0x8218 apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
-C 0x8220 apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
-C 0x9A5C guarda 1 si el scroll avanzo este cuadro
-C 0x9A63 guarda el principio del recorrido del mapa (16 bits)
-C 0x9A77 apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 C 0x9A84 apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 C 0x9AEB rachas: descomprime las rachas de DE en la VRAM HL
-C 0x9AF1 lee 1 si el scroll avanzo este cuadro
 C 0x9AF4 despacha: salta a la entrada A de la tabla que va detras del call
-C 0x9B0D guarda 1 si el scroll avanzo este cuadro
-C 0x9B17 apunta a 1 si el scroll avanzo este cuadro
-C 0x9B39 guarda 1 si el scroll avanzo este cuadro
-C 0x9B3E guarda el principio del recorrido del mapa (16 bits)
 C 0x9B53 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x9B59 rachas: descomprime las rachas de DE en la VRAM HL
 C 0x9B62 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x9B65 lee la cuenta de interrupciones (16 bits)
 C 0x9B80 hl_mas_a: HL = HL + A
 C 0x9B83 lee la cuenta de cuadros del juego
-C 0x9BAE apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
-C 0x9BED lee el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
 C 0x9C0D hl_mas_a: HL = HL + A
 C 0x9C28 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x9C3F despacha: salta a la entrada A de la tabla que va detras del call
 C 0x9CB4 hl_mas_a: HL = HL + A
-C 0x9D08 en_p01_660f: con 1-2-3 llama a p01:660F y vuelve a 7-8-9
 C 0x9D0E despacha: salta a la entrada A de la tabla que va detras del call
 C 0x9D36 empieza_lista3: 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
 C 0x9D39 sonido_51: pide el sonido 0x51
 C 0x9D51 lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 C 0x9D68 guarda la fase (de 1 a 9)
 C 0x9D71 guarda la posicion del scroll (16 bits)
-C 0x9D77 lee el jugador: 0 no hay, 1 normal, 2 con barrera; bit 7 tocado (ficha de 0x10)
-C 0x9D7C lee la fase (de 1 a 9)
 C 0x9D86 hl_mas_a: HL = HL + A
 C 0x9D90 byte_de_hl: A = el byte HL + A
 C 0x9D9B hl_mas_a: HL = HL + A
-C 0x9DA3 lee la posicion del scroll (16 bits)
-C 0x9DB4 lee la x del jugador
-C 0x9DBD lee la y del jugador
 C 0x9DCA lee la fase (de 1 a 9)
 C 0x9DD1 hl_mas_a: HL = HL + A
 C 0x9DDF hl_mas_a: HL = HL + A
