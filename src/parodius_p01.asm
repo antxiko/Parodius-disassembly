@@ -634,7 +634,7 @@ L_63B2:
 	out (c),a		;63ba
 	exx			;63bc
 	inc hl			;63bd
-	ld a,(0e203h)		;63be
+	ld a,(0e203h)		;63be   ; lee la cuenta de cuadros del juego
 	and 008h		;63c1
 	add a,(hl)			;63c3
 	exx			;63c4
@@ -743,7 +743,7 @@ L_64A8:
 	and a			;64b4
 	ret			;64b5
 L_64B6:
-	ld a,(0e208h)		;64b6
+	ld a,(0e208h)		;64b6   ; lee los mandos recien pulsados
 	ld c,a			;64b9
 	and 030h		;64ba
 	jr nz,L_64C7		;64bc
@@ -1002,7 +1002,7 @@ L_664A:
 	ld e,070h		;665a
 	rst 20h			;665c
 	jr nc,L_668A		;665d
-	ld a,(0e203h)		;665f
+	ld a,(0e203h)		;665f   ; lee la cuenta de cuadros del juego
 	bit 5,a		;6662
 	jr z,L_668A		;6664
 	ld hl,03800h		;6666
@@ -1205,7 +1205,7 @@ L_67D4:
 	call 08431h		;67e6
 	jp 052d3h		;67e9
 L_67EC:
-	ld a,(0e202h)		;67ec
+	ld a,(0e202h)		;67ec   ; lee las marcas de la partida: bit 7 el segundo jugador, bit 5 partida de dos
 	and 040h		;67ef
 	ret z			;67f1
 	ld a,(0e227h)		;67f2
@@ -1429,7 +1429,7 @@ L_69D9:
 	ld a,(0e436h)		;69d9
 	and a			;69dc
 	ret z			;69dd
-	ld a,(0e220h)		;69de
+	ld a,(0e220h)		;69de   ; lee el reloj (BCD), que baja cada 0x3C cuadros
 	ld hl,0e307h		;69e1
 	cp (hl)			;69e4
 	ld (hl),a			;69e5
@@ -1440,7 +1440,7 @@ L_69D9:
 L_69EE:
 	ld hl,03addh		;69ee
 	ld b,001h		;69f1
-	ld de,0e220h		;69f3
+	ld de,0e220h		;69f3   ; apunta a el reloj (BCD), que baja cada 0x3C cuadros
 	ld a,(de)			;69f6
 	and a			;69f7
 	jp nz,05141h		;69f8
@@ -1567,7 +1567,7 @@ L_6AC1:
 	ld bc,00005h		;6ad8
 	add hl,bc			;6adb
 	ldi		;6adc
-	ld a,(0e203h)		;6ade
+	ld a,(0e203h)		;6ade   ; lee la cuenta de cuadros del juego
 	and 004h		;6ae1
 	ld a,(hl)			;6ae3
 	jr z,L_6AE7		;6ae4
@@ -2344,10 +2344,10 @@ L_6F68:
 	ld (ix+00dh),a		;6f68
 	ret			;6f6b
 L_6F6C:
-	ld a,(0e203h)		;6f6c
+	ld a,(0e203h)		;6f6c   ; lee la cuenta de cuadros del juego
 	and 003h		;6f6f
 	ret nz			;6f71
-	ld a,(0e203h)		;6f72
+	ld a,(0e203h)		;6f72   ; lee la cuenta de cuadros del juego
 	bit 2,a		;6f75
 	ld a,000h		;6f77
 	jr z,L_6F7D		;6f79
@@ -2568,7 +2568,7 @@ L_7107:
 	ld a,(0e3e6h)		;710b
 	or a			;710e
 	jr z,L_7121		;710f
-	ld a,(0e203h)		;7111
+	ld a,(0e203h)		;7111   ; lee la cuenta de cuadros del juego
 	rra			;7114
 	jr nc,L_7121		;7115
 	ld hl,0e3e7h		;7117
@@ -2587,7 +2587,7 @@ L_7121:
 	jr nc,L_7132		;712e
 	ld b,01fh		;7130
 L_7132:
-	ld a,(0e203h)		;7132
+	ld a,(0e203h)		;7132   ; lee la cuenta de cuadros del juego
 	and b			;7135
 	ret nz			;7136
 	call 04540h		;7137
@@ -3079,7 +3079,7 @@ L_7487:
 	ret nz			;7499
 	jr L_7480		;749a
 L_749C:
-	ld a,(0e203h)		;749c
+	ld a,(0e203h)		;749c   ; lee la cuenta de cuadros del juego
 	and 007h		;749f
 	ret nz			;74a1
 	ld a,(ix+00bh)		;74a2
@@ -3157,7 +3157,7 @@ DATA_tabla_7504:
 L_7518:
 	dec (ix+00eh)		;7518
 	jr z,L_752C		;751b
-	ld a,(0e203h)		;751d
+	ld a,(0e203h)		;751d   ; lee la cuenta de cuadros del juego
 	rra			;7520
 	rra			;7521
 	ld a,00fh		;7522
@@ -3188,7 +3188,7 @@ L_7555:
 L_7558:
 	call L_75DF		;7558
 L_755B:
-	ld a,(0e203h)		;755b
+	ld a,(0e203h)		;755b   ; lee la cuenta de cuadros del juego
 	and 003h		;755e
 	ret nz			;7560
 	ld a,(ix+007h)		;7561
@@ -3998,10 +3998,10 @@ L_7B3E:
 	ld a,(0e400h)		;7b3e
 	dec a			;7b41
 	ret m			;7b42
-	ld a,(0e208h)		;7b43
+	ld a,(0e208h)		;7b43   ; lee los mandos recien pulsados
 	and 010h		;7b46
 	jr nz,L_7B59		;7b48
-	ld a,(0e209h)		;7b4a
+	ld a,(0e209h)		;7b4a   ; lee los mandos (el joystick 1 y las filas 4 y 8 del teclado)
 	and 010h		;7b4d
 	jr z,L_7B39		;7b4f
 	ld hl,0e434h		;7b51
@@ -4606,7 +4606,7 @@ L_7F71:
 	ld (iy+003h),a		;7f81
 	ret			;7f84
 L_7F85:
-	ld a,(0e203h)		;7f85
+	ld a,(0e203h)		;7f85   ; lee la cuenta de cuadros del juego
 	and 002h		;7f88
 	ld a,01ch		;7f8a
 	jr z,L_7F90		;7f8c

@@ -11,16 +11,16 @@ F 0xA704 16
 D 0xB094 0xB1F6 rachas_d_B094  [destino en la VRAM] y rachas (p00:4F79 -> p00:4F7F); lo leen p00:5989 (354 bytes)
 D 0xB1F6 0xB234 sin_lector_B1F6  62 bytes delante de la tabla de 0xB234, con forma de coordenadas (pares que se repiten): no los lee ninguna instruccion: SIN LECTOR a la vista; lo leen nadie (62 bytes)
 F 0xB1F6 16
-D 0xB234 0xB23C por_fase_B234  un byte por fase (p00:5A67: 0xB234 + fase, con A = 0xE241): el tope de 0xE383; las fases 8 y 9 leerian ya los dos primeros bytes de la tabla de detras; el 0 no lo lee nadie; lo leen p00:5A6A (8 bytes)
+D 0xB234 0xB23C por_fase_B234  un byte por fase (p00:5A67: 0xB234 + fase, con A = 0xE241): cada cuantos cuadros avanza la animacion de caracteres (0 = ninguna); las fases 8 y 9 leerian ya los dos primeros bytes de la tabla de detras; el 0 no lo lee nadie; lo leen p00:5A6A (8 bytes)
 F 0xB234 8
-D 0xB23E 0xB250 tabla_B23C  9 punteros, uno por fase (p00:5A88: 0xB23C + 2 x fase); lo leen p00:5A8B (18 bytes)
+D 0xB23E 0xB250 tabla_B23C  9 punteros, uno por fase (p00:5A88: 0xB23C + 2 x fase): la animacion de caracteres; lo leen p00:5A8B (18 bytes)
 F 0xB23E w8
-D 0xB250 0xB319 ficha_B250  ficha que p00:5A8F lee empezando por la cuenta (comparada con 0xE382 + 1) (entradas 1, 2, 3, 4, 7, 8, 9 de la tabla 0xB23C); el tamano es hasta lo que apunta la entrada siguiente, no sale de recorrerlo; lo leen p00:5A8F (201 bytes)
-F 0xB250 16
-D 0xB319 0xB392 ficha_B319  ficha que p00:5A8F lee empezando por la cuenta (comparada con 0xE382 + 1) (entrada 5 de la tabla 0xB23C); el tamano es hasta lo que apunta la entrada siguiente, no sale de recorrerlo; lo leen p00:5A8F (121 bytes)
-F 0xB319 16
-D 0xB392 0xB3ED sin_lector_B392  91 bytes delante de la tabla de 0xB3ED: no los lee ninguna instruccion: SIN LECTOR a la vista; lo leen nadie (91 bytes)
-F 0xB392 16
+D 0xB250 0xB319 ficha_B250  la animacion de caracteres: [pasos] y una ficha de 10 bytes por paso, [caracter][marcas][8 bytes] (p00:5A85: el bit 3 de las marcas elige 0x0000 o 0x2000 y los bits 0-2 los tercios) (entradas 1, 2, 3, 4, 7, 8, 9 de la tabla 0xB23C); lo leen p00:5A8F (201 bytes)
+F 0xB250 10
+D 0xB319 0xB392 ficha_B319  la animacion de caracteres: [pasos] y una ficha de 10 bytes por paso, [caracter][marcas][8 bytes] (p00:5A85: el bit 3 de las marcas elige 0x0000 o 0x2000 y los bits 0-2 los tercios) (entrada 5 de la tabla 0xB23C); lo leen p00:5A8F (121 bytes)
+F 0xB319 10
+D 0xB392 0xB3ED ficha_B392  la animacion de caracteres: [pasos] y una ficha de 10 bytes por paso, [caracter][marcas][8 bytes] (p00:5A85: el bit 3 de las marcas elige 0x0000 o 0x2000 y los bits 0-2 los tercios) (entrada 6 de la tabla 0xB23C); lo leen p00:5A8F (91 bytes)
+F 0xB392 10
 D 0xB3ED 0xB437 tabla_B3ED  37 punteros (p00:5BB3/5CC5: 0xB3ED + 2 x A, con A = IX+07 o el byte de la lista); lo leen p00:5BB6 (74 bytes)
 F 0xB3ED w8
 D 0xB437 0xB443 ficha_B437  ficha que p00:5BB9 lee con IX (entrada 0 de la tabla 0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de recorrerlo; lo leen p00:5BB9 (12 bytes)

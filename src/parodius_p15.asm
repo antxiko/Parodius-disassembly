@@ -345,9 +345,9 @@ DATA_sin_lector_B1F6:
 
 ; ----------------------------------------------------------------------
 ; DATOS por_fase_B234: un byte por fase (p00:5A67: 0xB234 + fase, con A =
-;   0xE241): el tope de 0xE383; las fases 8 y 9 leerian ya los dos primeros
-;   bytes de la tabla de detras; el 0 no lo lee nadie; lo leen p00:5A6A (8
-;   bytes)
+;   0xE241): cada cuantos cuadros avanza la animacion de caracteres (0 =
+;   ninguna); las fases 8 y 9 leerian ya los dos primeros bytes de la tabla de
+;   detras; el 0 no lo lee nadie; lo leen p00:5A6A (8 bytes)
 ;   0xb234..0xb23c  (8 bytes)
 DATA_por_fase_B234:
 	defb 000h,000h,000h,000h,001h,002h,002h,000h	; b234  ........
@@ -361,61 +361,80 @@ DATA_resto_B23C:
 	defb 000h,000h	; b23c
 
 ; ----------------------------------------------------------------------
-; DATOS tabla_B23C: 9 punteros, uno por fase (p00:5A88: 0xB23C + 2 x fase); lo
-;   leen p00:5A8B (18 bytes)
+; DATOS tabla_B23C: 9 punteros, uno por fase (p00:5A88: 0xB23C + 2 x fase): la
+;   animacion de caracteres; lo leen p00:5A8B (18 bytes)
 ;   0xb23e..0xb250  (18 bytes)
 DATA_tabla_B23C:
 	defw 0b250h,0b250h,0b250h,0b250h,0b319h,0b392h,0b250h,0b250h	; b23e
 	defw 0b250h	; b24e  -> DATA_ficha_B250
 
 ; ----------------------------------------------------------------------
-; DATOS ficha_B250: ficha que p00:5A8F lee empezando por la cuenta (comparada
-;   con 0xE382 + 1) (entradas 1, 2, 3, 4, 7, 8, 9 de la tabla 0xB23C); el
-;   tamano es hasta lo que apunta la entrada siguiente, no sale de recorrerlo;
-;   lo leen p00:5A8F (201 bytes)
+; DATOS ficha_B250: la animacion de caracteres: [pasos] y una ficha de 10
+;   bytes por paso, [caracter][marcas][8 bytes] (p00:5A85: el bit 3 de las
+;   marcas elige 0x0000 o 0x2000 y los bits 0-2 los tercios) (entradas 1, 2,
+;   3, 4, 7, 8, 9 de la tabla 0xB23C); lo leen p00:5A8F (201 bytes)
 ;   0xb250..0xb319  (201 bytes)
 DATA_ficha_B250:
-	defb 014h,053h,007h,031h,00fh,07fh,03ch,0feh,0f0h,08ch,07eh,053h,00fh,041h,051h,071h	; b250  .S.1..<...~S.AQq
-	defb 0f7h,071h,051h,041h,041h,044h,007h,000h,000h,000h,000h,000h,000h,000h,000h,045h	; b260  .qQAAD.........E
-	defb 007h,000h,000h,028h,010h,028h,000h,000h,000h,046h,007h,010h,010h,038h,0feh,038h	; b270  ...(.(...F...8.8
-	defb 010h,010h,000h,053h,007h,07fh,03ch,0feh,0f0h,08ch,07eh,031h,00fh,053h,00fh,071h	; b280  ...S..<...~1.S.q
-	defb 0f7h,071h,051h,041h,041h,041h,051h,044h,007h,000h,000h,028h,010h,028h,000h,000h	; b290  .qQAAAQD...(.(..
-	defb 000h,045h,007h,010h,010h,038h,0feh,038h,010h,010h,000h,046h,007h,000h,000h,028h	; b2a0  .E...8.8...F...(
-	defb 010h,028h,000h,000h,000h,053h,007h,0feh,0f0h,08ch,07eh,031h,00fh,07fh,03ch,053h	; b2b0  .(...S....~1..<S
-	defb 00fh,071h,051h,041h,041h,041h,051h,071h,0f7h,044h,007h,010h,010h,038h,0feh,038h	; b2c0  .qQAAAQq.D...8.8
-	defb 010h,010h,000h,045h,007h,000h,000h,028h,010h,028h,000h,000h,000h,046h,007h,000h	; b2d0  ...E...(.(...F..
-	defb 000h,000h,000h,000h,000h,000h,000h,053h,007h,08ch,07eh,031h,00fh,07fh,03ch,0feh	; b2e0  .......S..~1..<.
-	defb 0f0h,053h,00fh,041h,041h,041h,051h,071h,0f7h,071h,051h,044h,007h,000h,000h,028h	; b2f0  .S.AAAQq.qQD...(
-	defb 010h,028h,000h,000h,000h,045h,007h,000h,000h,000h,000h,000h,000h,000h,000h,046h	; b300  .(...E.........F
-	defb 007h,000h,000h,028h,010h,028h,000h,000h,000h	; b310  ...(.(...
+	defb 014h,053h,007h,031h,00fh,07fh,03ch,0feh,0f0h,08ch	; b250  .S.1..<...
+	defb 07eh,053h,00fh,041h,051h,071h,0f7h,071h,051h,041h	; b25a  ~S.AQq.qQA
+	defb 041h,044h,007h,000h,000h,000h,000h,000h,000h,000h	; b264  AD........
+	defb 000h,045h,007h,000h,000h,028h,010h,028h,000h,000h	; b26e  .E...(.(..
+	defb 000h,046h,007h,010h,010h,038h,0feh,038h,010h,010h	; b278  .F...8.8..
+	defb 000h,053h,007h,07fh,03ch,0feh,0f0h,08ch,07eh,031h	; b282  .S..<...~1
+	defb 00fh,053h,00fh,071h,0f7h,071h,051h,041h,041h,041h	; b28c  .S.q.qQAAA
+	defb 051h,044h,007h,000h,000h,028h,010h,028h,000h,000h	; b296  QD...(.(..
+	defb 000h,045h,007h,010h,010h,038h,0feh,038h,010h,010h	; b2a0  .E...8.8..
+	defb 000h,046h,007h,000h,000h,028h,010h,028h,000h,000h	; b2aa  .F...(.(..
+	defb 000h,053h,007h,0feh,0f0h,08ch,07eh,031h,00fh,07fh	; b2b4  .S....~1..
+	defb 03ch,053h,00fh,071h,051h,041h,041h,041h,051h,071h	; b2be  <S.qQAAAQq
+	defb 0f7h,044h,007h,010h,010h,038h,0feh,038h,010h,010h	; b2c8  .D...8.8..
+	defb 000h,045h,007h,000h,000h,028h,010h,028h,000h,000h	; b2d2  .E...(.(..
+	defb 000h,046h,007h,000h,000h,000h,000h,000h,000h,000h	; b2dc  .F........
+	defb 000h,053h,007h,08ch,07eh,031h,00fh,07fh,03ch,0feh	; b2e6  .S..~1..<.
+	defb 0f0h,053h,00fh,041h,041h,041h,051h,071h,0f7h,071h	; b2f0  .S.AAAQq.q
+	defb 051h,044h,007h,000h,000h,028h,010h,028h,000h,000h	; b2fa  QD...(.(..
+	defb 000h,045h,007h,000h,000h,000h,000h,000h,000h,000h	; b304  .E........
+	defb 000h,046h,007h,000h,000h,028h,010h,028h,000h,000h	; b30e  .F...(.(..
+	defb 000h	; b318
 
 ; ----------------------------------------------------------------------
-; DATOS ficha_B319: ficha que p00:5A8F lee empezando por la cuenta (comparada
-;   con 0xE382 + 1) (entrada 5 de la tabla 0xB23C); el tamano es hasta lo que
-;   apunta la entrada siguiente, no sale de recorrerlo; lo leen p00:5A8F (121
-;   bytes)
+; DATOS ficha_B319: la animacion de caracteres: [pasos] y una ficha de 10
+;   bytes por paso, [caracter][marcas][8 bytes] (p00:5A85: el bit 3 de las
+;   marcas elige 0x0000 o 0x2000 y los bits 0-2 los tercios) (entrada 5 de la
+;   tabla 0xB23C); lo leen p00:5A8F (121 bytes)
 ;   0xb319..0xb392  (121 bytes)
 DATA_ficha_B319:
-	defb 00ch,052h,004h,000h,000h,000h,000h,028h,06ch,05ah,02ch,05ah,001h,034h,05ah,036h	; b319  .R.....(lZ,Z.4Z6
-	defb 014h,000h,000h,000h,000h,057h,007h,000h,000h,010h,000h,010h,008h,00ch,004h,05ah	; b329  .....W.........Z
-	defb 004h,000h,000h,014h,015h,095h,095h,04ah,034h,052h,001h,02ch,052h,0a9h,0a9h,0a8h	; b339  .......J4R.,R...
-	defb 028h,000h,000h,056h,007h,005h,00ah,002h,00eh,01eh,01ch,018h,000h,052h,004h,000h	; b349  (..V.........R..
-	defb 000h,028h,0a8h,0a9h,0a9h,052h,02ch,05ah,001h,034h,04ah,095h,095h,015h,014h,000h	; b359  .(...R,Z.4J.....
-	defb 000h,057h,007h,000h,000h,000h,000h,004h,000h,008h,010h,05ah,004h,000h,000h,000h	; b369  .W.........Z....
-	defb 000h,014h,036h,05ah,034h,052h,001h,02ch,05ah,06ch,028h,000h,000h,000h,000h,056h	; b379  ..6Z4R.,Zl(....V
-	defb 007h,014h,004h,008h,018h,038h,038h,038h,010h	; b389  .....888.
+	defb 00ch,052h,004h,000h,000h,000h,000h,028h,06ch,05ah	; b319  .R.....(lZ
+	defb 02ch,05ah,001h,034h,05ah,036h,014h,000h,000h,000h	; b323  ,Z.4Z6....
+	defb 000h,057h,007h,000h,000h,010h,000h,010h,008h,00ch	; b32d  .W........
+	defb 004h,05ah,004h,000h,000h,014h,015h,095h,095h,04ah	; b337  .Z.......J
+	defb 034h,052h,001h,02ch,052h,0a9h,0a9h,0a8h,028h,000h	; b341  4R.,R...(.
+	defb 000h,056h,007h,005h,00ah,002h,00eh,01eh,01ch,018h	; b34b  .V........
+	defb 000h,052h,004h,000h,000h,028h,0a8h,0a9h,0a9h,052h	; b355  .R...(...R
+	defb 02ch,05ah,001h,034h,04ah,095h,095h,015h,014h,000h	; b35f  ,Z.4J.....
+	defb 000h,057h,007h,000h,000h,000h,000h,004h,000h,008h	; b369  .W........
+	defb 010h,05ah,004h,000h,000h,000h,000h,014h,036h,05ah	; b373  .Z......6Z
+	defb 034h,052h,001h,02ch,05ah,06ch,028h,000h,000h,000h	; b37d  4R.,Zl(...
+	defb 000h,056h,007h,014h,004h,008h,018h,038h,038h,038h	; b387  .V.....888
+	defb 010h	; b391
 
 ; ----------------------------------------------------------------------
-; DATOS sin_lector_B392: 91 bytes delante de la tabla de 0xB3ED: no los lee
-;   ninguna instruccion: SIN LECTOR a la vista; lo leen nadie (91 bytes)
+; DATOS ficha_B392: la animacion de caracteres: [pasos] y una ficha de 10
+;   bytes por paso, [caracter][marcas][8 bytes] (p00:5A85: el bit 3 de las
+;   marcas elige 0x0000 o 0x2000 y los bits 0-2 los tercios) (entrada 6 de la
+;   tabla 0xB23C); lo leen p00:5A8F (91 bytes)
 ;   0xb392..0xb3ed  (91 bytes)
-DATA_sin_lector_B392:
-	defb 009h,04dh,007h,03ch,05eh,05ah,03eh,02ch,018h,000h,000h,04fh,007h,034h,04ah,0b4h	; b392  .M.<^Z>,...O.4J.
-	defb 0d6h,05ah,05ah,034h,000h,04dh,007h,000h,000h,000h,038h,068h,074h,05ch,038h,04eh	; b3a2  .ZZ4.M....8ht\8N
-	defb 007h,03ch,05eh,05ah,03eh,02ch,018h,000h,000h,04dh,007h,034h,04ah,0b4h,0d6h,05ah	; b3b2  .<^Z>,...M.4J..Z
-	defb 05ah,034h,000h,04eh,007h,000h,000h,000h,038h,068h,074h,05ch,038h,04fh,007h,03ch	; b3c2  Z4.N....8ht\8O.<
-	defb 05eh,05ah,03eh,02ch,018h,000h,000h,04eh,007h,034h,04ah,0b4h,0d6h,05ah,05ah,034h	; b3d2  ^Z>,...N.4J..ZZ4
-	defb 000h,04fh,007h,000h,000h,000h,038h,068h,074h,05ch,038h	; b3e2  .O....8ht\8
+DATA_ficha_B392:
+	defb 009h,04dh,007h,03ch,05eh,05ah,03eh,02ch,018h,000h	; b392  .M.<^Z>,..
+	defb 000h,04fh,007h,034h,04ah,0b4h,0d6h,05ah,05ah,034h	; b39c  .O.4J..ZZ4
+	defb 000h,04dh,007h,000h,000h,000h,038h,068h,074h,05ch	; b3a6  .M....8ht\
+	defb 038h,04eh,007h,03ch,05eh,05ah,03eh,02ch,018h,000h	; b3b0  8N.<^Z>,..
+	defb 000h,04dh,007h,034h,04ah,0b4h,0d6h,05ah,05ah,034h	; b3ba  .M.4J..ZZ4
+	defb 000h,04eh,007h,000h,000h,000h,038h,068h,074h,05ch	; b3c4  .N....8ht\
+	defb 038h,04fh,007h,03ch,05eh,05ah,03eh,02ch,018h,000h	; b3ce  8O.<^Z>,..
+	defb 000h,04eh,007h,034h,04ah,0b4h,0d6h,05ah,05ah,034h	; b3d8  .N.4J..ZZ4
+	defb 000h,04fh,007h,000h,000h,000h,038h,068h,074h,05ch	; b3e2  .O....8ht\
+	defb 038h	; b3ec
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_B3ED: 37 punteros (p00:5BB3/5CC5: 0xB3ED + 2 x A, con A = IX+07

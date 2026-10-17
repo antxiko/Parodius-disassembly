@@ -113,6 +113,7 @@ C 0x6027 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILV
 C 0x602A sonido_31: pide el sonido 0x31
 C 0x603F guarda la cuenta de interrupciones (16 bits)
 C 0x6050 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x606C apunta a la cuenta de 0x3C cuadros del reloj
 C 0x608B despacha: salta a la entrada A de la tabla que va detras del call
 C 0x609F rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 C 0x60B6 rachas: descomprime las rachas de DE en la VRAM HL
@@ -128,7 +129,9 @@ C 0x618B lee la cuenta de interrupciones (16 bits)
 C 0x61A2 rachas: descomprime las rachas de DE en la VRAM HL
 C 0x61B6 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 C 0x61CA rachas: descomprime las rachas de DE en la VRAM HL
+C 0x6217 lee la cuenta de cuadros del juego
 C 0x6240 hl_mas_a: HL = HL + A
+C 0x6243 lee la cuenta de cuadros del juego
 C 0x626A hl_mas_a: HL = HL + A
 C 0x6275 caracteres: la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
 C 0x6285 copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
@@ -151,6 +154,8 @@ C 0x7CCE rachas: descomprime las rachas de DE en la VRAM HL
 C 0x7CF4 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x7CFF borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 C 0x7D0B rachas: descomprime las rachas de DE en la VRAM HL
+C 0x7D1E lee el reloj (BCD), que baja cada 0x3C cuadros
+C 0x7D48 lee el reloj (BCD), que baja cada 0x3C cuadros
 C 0x7D60 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x7D67 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 C 0x7D73 rachas: descomprime las rachas de DE en la VRAM HL
@@ -165,6 +170,7 @@ C 0x7DF4 lee la cuenta de interrupciones (16 bits)
 C 0x7E11 guarda la posicion del scroll (16 bits)
 C 0x7E1F palabra_de_de: DE = la palabra DE + 2 x A
 C 0x7E22 lee la cuenta de interrupciones (16 bits)
+C 0x7E33 lee la cuenta de cuadros del juego
 C 0x7E44 hl_mas_a: HL = HL + A
 C 0x7E73 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x7E8A hl_mas_a: HL = HL + A

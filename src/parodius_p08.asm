@@ -1067,7 +1067,7 @@ L_9B76:
 	neg		;9b7b
 	ld hl,0e310h		;9b7d
 	call 04085h		;9b80   ; hl_mas_a: HL = HL + A
-	ld a,(0e203h)		;9b83
+	ld a,(0e203h)		;9b83   ; lee la cuenta de cuadros del juego
 	and 007h		;9b86
 	scf			;9b88
 	ret nz			;9b89

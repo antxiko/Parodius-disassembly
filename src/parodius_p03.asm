@@ -354,7 +354,7 @@ L_A27F:
 L_A28B:
 	ld b,003h		;a28b
 L_A28D:
-	ld a,(0e203h)		;a28d
+	ld a,(0e203h)		;a28d   ; lee la cuenta de cuadros del juego
 	and b			;a290
 	ret nz			;a291
 	ld a,(ix+01ch)		;a292
@@ -551,7 +551,7 @@ DATA_tabla_A40A:
 
 
 L_A412:
-	ld a,(0e203h)		;a412
+	ld a,(0e203h)		;a412   ; lee la cuenta de cuadros del juego
 	rra			;a415
 	ret nc			;a416
 	ld a,(ix+004h)		;a417
@@ -562,7 +562,7 @@ L_A412:
 	inc (ix+001h)		;a422
 	ret			;a425
 L_A426:
-	ld a,(0e203h)		;a426
+	ld a,(0e203h)		;a426   ; lee la cuenta de cuadros del juego
 	rra			;a429
 	ret nc			;a42a
 	ld a,(ix+006h)		;a42b
@@ -716,7 +716,7 @@ L_A54B:
 	ld (ix+01dh),a		;a54e
 	ret			;a551
 L_A552:
-	ld a,(0e203h)		;a552
+	ld a,(0e203h)		;a552   ; lee la cuenta de cuadros del juego
 	and 00fh		;a555
 	ld hl,0a55dh		;a557
 	jp 044fch		;a55a   ; byte_de_hl: A = el byte HL + A
@@ -1008,7 +1008,7 @@ L_A772:
 	ld a,(0e268h)		;a777
 	cp 00ch		;a77a
 	ret c			;a77c
-	ld a,(0e331h)		;a77d
+	ld a,(0e331h)		;a77d   ; lee el azar (p00:4547 le suma 3 x A)
 	and 003h		;a780
 	ret nz			;a782
 	ld e,(ix+004h)		;a783
@@ -1438,7 +1438,7 @@ L_AA38:
 	cp 005h		;aa5a
 	ret z			;aa5c
 L_AA5D:
-	ld a,(0e202h)		;aa5d
+	ld a,(0e202h)		;aa5d   ; lee las marcas de la partida: bit 7 el segundo jugador, bit 5 partida de dos
 	bit 6,a		;aa60
 	ret z			;aa62
 	jp 0872dh		;aa63
@@ -1783,7 +1783,7 @@ L_ACBF:
 L_ACC1:
 	ld l,03ch		;acc1
 	ld h,a			;acc3
-	ld (0e21fh),hl		;acc4
+	ld (0e21fh),hl		;acc4   ; guarda la cuenta de 0x3C cuadros del reloj y el byte siguiente (16 bits)
 	jp 06542h		;acc7
 L_ACCA:
 	ld a,030h		;acca
@@ -3002,7 +3002,7 @@ L_B5A9:
 	ld b,h			;b5b6
 	ld c,l			;b5b7
 	call L_AFA0		;b5b8
-	ld a,(0e203h)		;b5bb
+	ld a,(0e203h)		;b5bb   ; lee la cuenta de cuadros del juego
 	and 003h		;b5be
 	ret nz			;b5c0
 	inc (ix+017h)		;b5c1

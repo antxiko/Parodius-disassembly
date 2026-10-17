@@ -812,7 +812,7 @@ L_84F6:
 	ld a,(0e400h)		;84f6
 	dec a			;84f9
 	ret m			;84fa
-	ld a,(0e209h)		;84fb
+	ld a,(0e209h)		;84fb   ; lee los mandos (el joystick 1 y las filas 4 y 8 del teclado)
 	and 00fh		;84fe
 	ret z			;8500
 	ld c,a			;8501
@@ -928,7 +928,7 @@ L_85C4:
 	ld (0e405h),hl		;85c4
 	ret			;85c7
 L_85C8:
-	ld a,(0e209h)		;85c8
+	ld a,(0e209h)		;85c8   ; lee los mandos (el joystick 1 y las filas 4 y 8 del teclado)
 	and 00fh		;85cb
 	ret z			;85cd
 	ld hl,0e40eh		;85ce
@@ -1020,7 +1020,7 @@ L_864F:
 	and a			;8654
 	ret z			;8655
 	jp m,L_8667		;8656
-	ld a,(0e203h)		;8659
+	ld a,(0e203h)		;8659   ; lee la cuenta de cuadros del juego
 	and 008h		;865c
 	ld (0e407h),a		;865e
 	add a,004h		;8661
@@ -1141,7 +1141,7 @@ L_8707:
 	ldi		;8713
 	ldi		;8715
 	ex de,hl			;8717
-	ld a,(0e203h)		;8718
+	ld a,(0e203h)		;8718   ; lee la cuenta de cuadros del juego
 	and 004h		;871b
 	ld a,008h		;871d
 	jr z,L_8723		;871f
@@ -1570,7 +1570,7 @@ L_8A1E:
 	jr z,L_8A2F		;8a2b
 	ld b,003h		;8a2d
 L_8A2F:
-	ld a,(0e203h)		;8a2f
+	ld a,(0e203h)		;8a2f   ; lee la cuenta de cuadros del juego
 	and b			;8a32
 	ret nz			;8a33
 L_8A34:
@@ -1851,7 +1851,7 @@ L_8C4A:
 	ld a,(0e268h)		;8c4b
 	ld hl,08c5ch		;8c4e
 	call 04085h		;8c51   ; hl_mas_a: HL = HL + A
-	ld a,(0e203h)		;8c54
+	ld a,(0e203h)		;8c54   ; lee la cuenta de cuadros del juego
 	and 007h		;8c57
 	add a,(hl)			;8c59
 	pop hl			;8c5a
@@ -2809,7 +2809,7 @@ L_93EB:
 	ld de,00200h		;93f5
 	call L_8CBA		;93f8
 L_93FB:
-	ld a,(0e203h)		;93fb
+	ld a,(0e203h)		;93fb   ; lee la cuenta de cuadros del juego
 	ld b,a			;93fe
 	ld a,(0e8e2h)		;93ff
 	add a,a			;9402
@@ -3067,7 +3067,7 @@ L_95D5:
 	scf			;95de
 	ret			;95df
 L_95E0:
-	ld a,(0e203h)		;95e0
+	ld a,(0e203h)		;95e0   ; lee la cuenta de cuadros del juego
 	and 01fh		;95e3
 	jr nz,L_95EE		;95e5
 	dec (ix+029h)		;95e7
@@ -3129,7 +3129,7 @@ L_9664:
 	ld (ix+01ch),a		;9664
 	ret			;9667
 L_9668:
-	ld a,(0e203h)		;9668
+	ld a,(0e203h)		;9668   ; lee la cuenta de cuadros del juego
 	rra			;966b
 	rra			;966c
 	ld hl,00400h		;966d
@@ -3265,7 +3265,7 @@ L_9771:
 	call L_978E		;9779
 	jp L_97EE		;977c
 L_977F:
-	ld a,(0e203h)		;977f
+	ld a,(0e203h)		;977f   ; lee la cuenta de cuadros del juego
 	and 003h		;9782
 	ret nz			;9784
 	ld a,(ix+01ch)		;9785
@@ -3463,7 +3463,7 @@ L_98E7:
 	ret nz			;98eb
 	jp L_8EC1		;98ec
 L_98EF:
-	ld a,(0e203h)		;98ef
+	ld a,(0e203h)		;98ef   ; lee la cuenta de cuadros del juego
 	and 01fh		;98f2
 	ret nz			;98f4
 	dec (ix+029h)		;98f5

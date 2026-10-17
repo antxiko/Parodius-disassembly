@@ -346,15 +346,17 @@ DATA_resto_A5DE:
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_A95D: 5 punteros, de la fase 1 a la 5 (0xE241; p00:595B: 0xA95D
-;   + 2 x fase); la palabra 0 es 0xFFFF y la que seria la de la fase 6 ya es
-;   el principio de la lista de la 1; lo leen p00:595E (10 bytes)
+;   + 2 x fase; la demo solo pasa por esas, p00:5909); la palabra 0 es 0xFFFF
+;   y la que seria la de la fase 6 ya es el principio de la lista de la 1; lo
+;   leen p00:595E (10 bytes)
 ;   0xa95f..0xa969  (10 bytes)
 DATA_tabla_A95D:
 	defw 0a969h,0aa4ch,0ab7fh,0ac98h,0adcbh	; a95f
 
 ; ----------------------------------------------------------------------
-; DATOS parejas_A969: parejas [cuenta][valor] de la fase 1 que p00:5951 lee
-;   una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una
+; DATOS parejas_A969: los mandos de la demo de la fase 1: parejas
+;   [cuenta][mandos] que p00:5951 lee una a una (0xE20D es el numero de
+;   pareja) y p00:5943 pone en 0xE209/0xE208 durante cuenta cuadros, hasta una
 ;   cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de
 ;   detras; lo leen p00:5966 (227 bytes)
 ;   0xa969..0xaa4c  (227 bytes)
@@ -475,8 +477,9 @@ DATA_parejas_A969:
 	defb 0ffh	; aa4b
 
 ; ----------------------------------------------------------------------
-; DATOS parejas_AA4C: parejas [cuenta][valor] de la fase 2 que p00:5951 lee
-;   una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una
+; DATOS parejas_AA4C: los mandos de la demo de la fase 2: parejas
+;   [cuenta][mandos] que p00:5951 lee una a una (0xE20D es el numero de
+;   pareja) y p00:5943 pone en 0xE209/0xE208 durante cuenta cuadros, hasta una
 ;   cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de
 ;   detras; lo leen p00:5966 (307 bytes)
 ;   0xaa4c..0xab7f  (307 bytes)
@@ -637,8 +640,9 @@ DATA_parejas_AA4C:
 	defb 0ffh	; ab7e
 
 ; ----------------------------------------------------------------------
-; DATOS parejas_AB7F: parejas [cuenta][valor] de la fase 3 que p00:5951 lee
-;   una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una
+; DATOS parejas_AB7F: los mandos de la demo de la fase 3: parejas
+;   [cuenta][mandos] que p00:5951 lee una a una (0xE20D es el numero de
+;   pareja) y p00:5943 pone en 0xE209/0xE208 durante cuenta cuadros, hasta una
 ;   cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de
 ;   detras; lo leen p00:5966 (281 bytes)
 ;   0xab7f..0xac98  (281 bytes)
@@ -786,8 +790,9 @@ DATA_parejas_AB7F:
 	defb 0ffh	; ac97
 
 ; ----------------------------------------------------------------------
-; DATOS parejas_AC98: parejas [cuenta][valor] de la fase 4 que p00:5951 lee
-;   una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una
+; DATOS parejas_AC98: los mandos de la demo de la fase 4: parejas
+;   [cuenta][mandos] que p00:5951 lee una a una (0xE20D es el numero de
+;   pareja) y p00:5943 pone en 0xE209/0xE208 durante cuenta cuadros, hasta una
 ;   cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de
 ;   detras; lo leen p00:5966 (307 bytes)
 ;   0xac98..0xadcb  (307 bytes)
@@ -948,8 +953,9 @@ DATA_parejas_AC98:
 	defb 0ffh	; adca
 
 ; ----------------------------------------------------------------------
-; DATOS parejas_ADCB: parejas [cuenta][valor] de la fase 5 que p00:5951 lee
-;   una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una
+; DATOS parejas_ADCB: los mandos de la demo de la fase 5: parejas
+;   [cuenta][mandos] que p00:5951 lee una a una (0xE20D es el numero de
+;   pareja) y p00:5943 pone en 0xE209/0xE208 durante cuenta cuadros, hasta una
 ;   cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de
 ;   detras; lo leen p00:5966 (375 bytes)
 ;   0xadcb..0xaf42  (375 bytes)

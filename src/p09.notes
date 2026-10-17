@@ -28,17 +28,17 @@ D 0xA543 0xA56A rachas_A543  rachas (p00:4F7F) a la tabla de nombres desde 0x18E
 D 0xA56A 0xA589 rachas_A56A  rachas (p00:4F7F) a la tabla de nombres desde 0x18E0, escena 1; lo leen p00:466D (31 bytes)
 D 0xA589 0xA5B6 rachas_A589  rachas (p00:4F7F) a la tabla de nombres desde 0x18E0, escena 2; lo leen p00:466D (45 bytes)
 D 0xA5B6 0xA5DE rachas_A5B6  rachas (p00:4F7F) a la tabla de nombres desde 0x18E0, escena 3; lo leen p00:466D (40 bytes)
-D 0xA95F 0xA969 tabla_A95D  5 punteros, de la fase 1 a la 5 (0xE241; p00:595B: 0xA95D + 2 x fase); la palabra 0 es 0xFFFF y la que seria la de la fase 6 ya es el principio de la lista de la 1; lo leen p00:595E (10 bytes)
+D 0xA95F 0xA969 tabla_A95D  5 punteros, de la fase 1 a la 5 (0xE241; p00:595B: 0xA95D + 2 x fase; la demo solo pasa por esas, p00:5909); la palabra 0 es 0xFFFF y la que seria la de la fase 6 ya es el principio de la lista de la 1; lo leen p00:595E (10 bytes)
 F 0xA95F w8
-D 0xA969 0xAA4C parejas_A969  parejas [cuenta][valor] de la fase 1 que p00:5951 lee una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (227 bytes)
+D 0xA969 0xAA4C parejas_A969  los mandos de la demo de la fase 1: parejas [cuenta][mandos] que p00:5951 lee una a una (0xE20D es el numero de pareja) y p00:5943 pone en 0xE209/0xE208 durante cuenta cuadros, hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (227 bytes)
 F 0xA969 2
-D 0xAA4C 0xAB7F parejas_AA4C  parejas [cuenta][valor] de la fase 2 que p00:5951 lee una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (307 bytes)
+D 0xAA4C 0xAB7F parejas_AA4C  los mandos de la demo de la fase 2: parejas [cuenta][mandos] que p00:5951 lee una a una (0xE20D es el numero de pareja) y p00:5943 pone en 0xE209/0xE208 durante cuenta cuadros, hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (307 bytes)
 F 0xAA4C 2
-D 0xAB7F 0xAC98 parejas_AB7F  parejas [cuenta][valor] de la fase 3 que p00:5951 lee una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (281 bytes)
+D 0xAB7F 0xAC98 parejas_AB7F  los mandos de la demo de la fase 3: parejas [cuenta][mandos] que p00:5951 lee una a una (0xE20D es el numero de pareja) y p00:5943 pone en 0xE209/0xE208 durante cuenta cuadros, hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (281 bytes)
 F 0xAB7F 2
-D 0xAC98 0xADCB parejas_AC98  parejas [cuenta][valor] de la fase 4 que p00:5951 lee una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (307 bytes)
+D 0xAC98 0xADCB parejas_AC98  los mandos de la demo de la fase 4: parejas [cuenta][mandos] que p00:5951 lee una a una (0xE20D es el numero de pareja) y p00:5943 pone en 0xE209/0xE208 durante cuenta cuadros, hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (307 bytes)
 F 0xAC98 2
-D 0xADCB 0xAF42 parejas_ADCB  parejas [cuenta][valor] de la fase 5 que p00:5951 lee una a una (0xE20D es el numero de pareja; el valor va a 0xE20C) hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (375 bytes)
+D 0xADCB 0xAF42 parejas_ADCB  los mandos de la demo de la fase 5: parejas [cuenta][mandos] que p00:5951 lee una a una (0xE20D es el numero de pareja) y p00:5943 pone en 0xE209/0xE208 durante cuenta cuadros, hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (375 bytes)
 F 0xADCB 2
 D 0xAF42 0xAF62 tabla_AF42  16 punteros a sprites de 64 bytes (p01:65B3: 0xAF42 + 2 x A; p01:65BA los copia con outi a 0x31E0, 8 x 8 bytes); lo leen p01:65B6 (32 bytes)
 F 0xAF42 w8

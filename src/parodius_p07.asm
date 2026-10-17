@@ -84,7 +84,7 @@ L_6067:
 	inc (hl)			;606a
 	ret			;606b
 L_606C:
-	ld hl,0e21fh		;606c
+	ld hl,0e21fh		;606c   ; apunta a la cuenta de 0x3C cuadros del reloj
 	ld (hl),03ch		;606f
 	inc hl			;6071
 	ld (hl),a			;6072
@@ -346,7 +346,7 @@ L_620F:
 L_6211:
 	ld hl,01008h		;6211
 	call L_623D		;6214
-	ld a,(0e203h)		;6217
+	ld a,(0e203h)		;6217   ; lee la cuenta de cuadros del juego
 	and 003h		;621a
 	ret nz			;621c
 	ld hl,0e300h		;621d
@@ -370,7 +370,7 @@ L_6239:
 L_623D:
 	ld a,(0e300h)		;623d
 	call 04085h		;6240   ; hl_mas_a: HL = HL + A
-	ld a,(0e203h)		;6243
+	ld a,(0e203h)		;6243   ; lee la cuenta de cuadros del juego
 	and 003h		;6246
 	ret nz			;6248
 	ld a,c			;6249
@@ -1418,7 +1418,7 @@ L_7CFF:
 	jp L_6067		;7d18
 L_7D1B:
 	call L_62B1		;7d1b
-	ld a,(0e220h)		;7d1e
+	ld a,(0e220h)		;7d1e   ; lee el reloj (BCD), que baja cada 0x3C cuadros
 	and a			;7d21
 	ret nz			;7d22
 	ld a,001h		;7d23
@@ -1440,7 +1440,7 @@ L_7D40:
 	inc hl			;7d44
 	jp 0004dh		;7d45   ; BIOS WRTVRM - Writes data in VRAM
 L_7D48:
-	ld a,(0e220h)		;7d48
+	ld a,(0e220h)		;7d48   ; lee el reloj (BCD), que baja cada 0x3C cuadros
 	and a			;7d4b
 	ret nz			;7d4c
 	jp L_6067		;7d4d
@@ -1590,7 +1590,7 @@ DATA_tiempos_7E27:
 
 
 L_7E33:
-	ld a,(0e203h)		;7e33
+	ld a,(0e203h)		;7e33   ; lee la cuenta de cuadros del juego
 	and 00fh		;7e36
 	ret nz			;7e38
 	ld hl,0e309h		;7e39

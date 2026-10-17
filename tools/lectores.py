@@ -666,12 +666,12 @@ def banco9():
         B.declara(v, q, rachas(v, q), "rachas_%04X" % q, "rachas (p00:4F7F) a la tabla de nombres "
                   "desde 0x18E0, escena %d" % k, "p00:466D")
     for k, q in tabla(v, 0xA95D, range(1, 6), "f", "5 punteros, de la fase 1 a la 5 (0xE241; "
-                      "p00:595B: 0xA95D + 2 x fase); la palabra 0 es 0xFFFF y la que seria la de "
+                      "p00:595B: 0xA95D + 2 x fase; la demo solo pasa por esas, p00:5909); la palabra 0 es 0xFFFF y la que seria la de "
                       "la fase 6 ya es el principio de la lista de la 1", "p00:595E"):
-        B.declara(v, q, parejas_ff(v, q), "parejas_%04X" % q, "parejas [cuenta][valor] de la fase "
-                  "%d que p00:5951 lee una a una (0xE20D es el numero de pareja; el valor va a "
-                  "0xE20C) hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer "
-                  "byte de lo de detras" % k, "p00:5966", F=2)
+        B.declara(v, q, parejas_ff(v, q), "parejas_%04X" % q, "los mandos de la demo de la fase %d: "
+                  "parejas [cuenta][mandos] que p00:5951 lee una a una (0xE20D es el numero de "
+                  "pareja) y p00:5943 pone en 0xE209/0xE208 durante cuenta cuadros, hasta una "
+                  "cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras" % k, "p00:5966", F=2)
     for k, q in tabla(v, 0xAF42, range(16), "s", "16 punteros a sprites de 64 bytes (p01:65B3: "
                       "0xAF42 + 2 x A; p01:65BA los copia con outi a 0x31E0, 8 x 8 bytes)",
                       "p01:65B6"):
@@ -724,11 +724,14 @@ def tabla_fichas(v, t, idx, texto, sitio, texto_ficha, sitio_ficha, recorre=None
 def banco15():
     v = B.Ventana((1, 14, 15))
     B.declara(v, 0xB234, 0xB23C, "por_fase_B234", "un byte por fase (p00:5A67: 0xB234 + fase, "
-              "con A = 0xE241): el tope de 0xE383; las fases 8 y 9 leerian ya los dos primeros "
-              "bytes de la tabla de detras; el 0 no lo lee nadie", "p00:5A6A", F=8)
-    tabla_fichas(v, 0xB23C, FASES, "9 punteros, uno por fase (p00:5A88: 0xB23C + 2 x fase)",
-                 "p00:5A8B", "ficha que p00:5A8F lee empezando por la cuenta (comparada con "
-                 "0xE382 + 1)", "p00:5A8F")
+              "con A = 0xE241): cada cuantos cuadros avanza la animacion de caracteres (0 = "
+              "ninguna); las fases 8 y 9 leerian ya los dos primeros bytes de la tabla de "
+              "detras; el 0 no lo lee nadie", "p00:5A6A", F=8)
+    tabla_fichas(v, 0xB23C, FASES, "9 punteros, uno por fase (p00:5A88: 0xB23C + 2 x fase): la "
+                 "animacion de caracteres", "p00:5A8B", "la animacion de caracteres: [pasos] y "
+                 "una ficha de 10 bytes por paso, [caracter][marcas][8 bytes] (p00:5A85: el bit "
+                 "3 de las marcas elige 0x0000 o 0x2000 y los bits 0-2 los tercios)", "p00:5A8F",
+                 recorre=lambda v, a: a + 1 + 10 * v(a), F=10)
     dirs, _ = palabras_hasta_lo_apuntado(v, 0xB3ED)
     tabla_fichas(v, 0xB3ED, range(len(dirs)), "%d punteros (p00:5BB3/5CC5: 0xB3ED + 2 x A, con A "
                  "= IX+07 o el byte de la lista)" % len(dirs), "p00:5BB6", "ficha que p00:5BB9 "
@@ -904,7 +907,6 @@ def sueltas():
     v15 = B.Ventana((1, 14, 15))
     for a, b, txt in ((0xB1F6, 0xB234, "62 bytes delante de la tabla de 0xB234, con forma de "
                        "coordenadas (pares que se repiten)"),
-                      (0xB392, 0xB3ED, "91 bytes delante de la tabla de 0xB3ED"),
                       (0xB71F, 0xB72F, "4 veces 00 44 45 00, delante de la tabla de 0xB72F"),
                       (0xBBF0, 0xBC00, "16 ceros delante de la tabla de 0xBC00"),
                       (0xBD81, 0xBD91, "16 ceros")):
