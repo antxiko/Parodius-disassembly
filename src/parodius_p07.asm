@@ -15,48 +15,48 @@
 
 
 L_6000:
-	jp L_6027		;6000
+	jp L_6027		;6000   ; la secuencia de 0xE222 = 1: empieza (p00:4B48)
 L_6003:
-	jp L_6048		;6003
+	jp L_6048		;6003   ; y cada cuadro (p00:4B53)
 L_6006:
-	jp L_619C		;6006
+	jp L_619C		;6006   ; antes de los graficos del jefe 3 (p00:447A)
 L_6009:
-	jp L_7C37		;6009
+	jp L_7C37		;6009   ; la secuencia de 0xE222 = 2: empieza (p00:4DA0)
 L_600C:
-	jp L_7C53		;600c
+	jp L_7C53		;600c   ; y cada cuadro (p00:4DAC)
 L_600F:
 	jp 0815eh		;600f   ; empieza_lista3: 0xE3F4 = HL (la lista de 3 bytes), 0xE3F1 = 0, 0xE3F0 = 2
 L_6012:
-	jp 0816bh		;6012
+	jp 0816bh		;6012   ; p08:816B
 L_6015:
-	jp 09bd3h		;6015
+	jp 09bd3h		;6015   ; al poner la pausa (p01:6829): p08:9BD3
 L_6018:
-	jp 09be8h		;6018
+	jp 09be8h		;6018   ; en la pausa, las palabras (p08:9BE8)
 L_601B:
-	jp 09d08h		;601b
+	jp 09d08h		;601b   ; el viaje al sitio secreto (p08:9D08)
 L_601E:
-	jp 09d77h		;601e
+	jp 09d77h		;601e   ; los sitios secretos (p08:9D77)
 L_6021:
-	jp L_61B0		;6021
+	jp L_61B0		;6021   ; p07:61B0
 L_6024:
-	jp L_61C4		;6024
+	jp L_61C4		;6024   ; p07:61C4
 L_6027:
 	call 04f0dh		;6027   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 	call 04314h		;602a   ; sonido_31: pide el sonido 0x31
-	xor a			;602d
+	xor a			;602d   ; 0xE22A = 0
 	ld (0e22ah),a		;602e
-	ld a,001h		;6031
+	ld a,001h		;6031   ; 0xE222 = 1
 	ld (0e222h),a		;6033
-	ld hl,00000h		;6036
+	ld hl,00000h		;6036   ; la escena (0xE223) y el subpaso (0xE224) a 0
 	ld (0e223h),hl		;6039
 	ld hl,00000h		;603c
 	ld (0e216h),hl		;603f   ; guarda la cuenta de interrupciones (16 bits)
-	ld a,099h		;6042
+	ld a,099h		;6042   ; el reloj a 0x99 (p07:606C)
 	call L_606C		;6044
 	ret			;6047
 L_6048:
-	call L_607C		;6048
-	ld bc,(0e223h)		;604b
+	call L_607C		;6048   ; las esperas en segundos (p07:607C)
+	ld bc,(0e223h)		;604b   ; C = la escena, B = el subpaso
 	ld a,c			;604f
 	call 0408fh		;6050   ; despacha: salta a la entrada A de la tabla que va detras del call
 
@@ -74,23 +74,23 @@ DATA_tabla_6053:
 
 
 L_605F:
-	ld hl,0e223h		;605f
+	ld hl,0e223h		;605f   ; la escena siguiente y el subpaso a 0
 	inc (hl)			;6062
 	inc hl			;6063
 	ld (hl),000h		;6064
 	ret			;6066
 L_6067:
-	ld hl,0e224h		;6067
+	ld hl,0e224h		;6067   ; el subpaso siguiente
 	inc (hl)			;606a
 	ret			;606b
 L_606C:
 	ld hl,0e21fh		;606c   ; apunta a la cuenta de 0x3C cuadros del reloj
-	ld (hl),03ch		;606f
+	ld (hl),03ch		;606f   ; 0xE21F = 0x3C
 	inc hl			;6071
-	ld (hl),a			;6072
+	ld (hl),a			;6072   ; 0xE220 = A
 	ret			;6073
 L_6074:
-	ld hl,0e380h		;6074
+	ld hl,0e380h		;6074   ; una espera de A segundos: 0xE380 = 0x3C, 0xE381 = A
 	ld (hl),03ch		;6077
 	inc hl			;6079
 	ld (hl),a			;607a
@@ -108,7 +108,7 @@ L_607C:
 	ld (hl),a			;6088
 	ret			;6089
 L_608A:
-	ld a,b			;608a
+	ld a,b			;608a   ; la escena 0, segun el subpaso
 	call 0408fh		;608b   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -124,43 +124,43 @@ DATA_tabla_608E:
 
 
 L_6096:
-	call 056f9h		;6096
-	ld de,07526h		;6099
+	call 056f9h		;6096   ; 0: los caracteres de 0xA000 (p00:56F9)
+	ld de,07526h		;6099   ; las rachas de 0x7526 en 0x2128 (los colores)
 	ld hl,02128h		;609c
 	call 04f4eh		;609f   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
-	ld hl,00128h		;60a2
+	ld hl,00128h		;60a2   ; 0x488 bytes desde 0x0128 a 0xF0 (p00:4F3D)
 	ld bc,00488h		;60a5
 	ld a,0f0h		;60a8
 	call 04f3dh		;60aa
-	call L_61D8		;60ad
-	ld de,06fb5h		;60b0
+	call L_61D8		;60ad   ; los caracteres a 0 (p07:61D8)
+	ld de,06fb5h		;60b0   ; las rachas de 0x6FB5 a la tabla de nombres
 	ld hl,03800h		;60b3
 	call 04f7fh		;60b6   ; rachas: descomprime las rachas de DE en la VRAM HL
-	jr $-82		;60b9
+	jr $-82		;60b9   ; el subpaso siguiente
 L_60BB:
-	call L_6201		;60bb
+	call L_6201		;60bb   ; 1: la cortinilla aparece (p07:6201)
 	ret nz			;60be
-	jr $-88		;60bf
+	jr $-88		;60bf   ; al acabar, el siguiente
 L_60C1:
-	call L_6182		;60c1
+	call L_6182		;60c1   ; 2: al llegar al tiempo (p07:6182)
 	ret c			;60c4
-	call L_61F7		;60c5
-	jr $-97		;60c8
+	call L_61F7		;60c5   ; desaparece (p07:61F7)
+	jr $-97		;60c8   ; y el siguiente
 L_60CA:
-	call L_622B		;60ca
+	call L_622B		;60ca   ; 3: al acabar (p07:622B), la escena siguiente
 	ret nz			;60cd
 	jr $-111		;60ce
 L_60D0:
-	call L_614F		;60d0
+	call L_614F		;60d0   ; la escena 1: p07:614F
 	ret			;60d3
 L_60D4:
-	call L_614F		;60d4
+	call L_614F		;60d4   ; la 2: p07:614F
 	ret			;60d7
 L_60D8:
-	call L_614F		;60d8
+	call L_614F		;60d8   ; la 3: p07:614F
 	ret			;60db
 L_60DC:
-	ld a,b			;60dc
+	ld a,b			;60dc   ; la escena 4, segun el subpaso (el 0 como las de 1 a 3, p07:615B)
 	call 0408fh		;60dd   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -176,17 +176,17 @@ DATA_tabla_60E0:
 
 
 L_60E6:
-	call L_620F		;60e6
+	call L_620F		;60e6   ; 1: al aparecer (p07:620F), la pantalla de los 5 (p08:9A5B)
 	ret nz			;60e9
 	call 09a5bh		;60ea
 	jp L_6067		;60ed
 L_60F0:
-	call 09aeeh		;60f0
+	call 09aeeh		;60f0   ; 2: p08:9AEE; al llegar al tiempo, la escena siguiente
 	call L_6182		;60f3
 	ret c			;60f6
 	jp L_605F		;60f7
 L_60FA:
-	ld a,b			;60fa
+	ld a,b			;60fa   ; la escena 5, segun el subpaso
 	call 0408fh		;60fb   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -203,37 +203,37 @@ DATA_tabla_60FE:
 
 L_6102:
 	call 04f0dh		;6102   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
-	call 05478h		;6105
-	call 056f9h		;6108
-	ld hl,00008h		;610b
+	call 05478h		;6105   ; p00:5478
+	call 056f9h		;6108   ; los caracteres de 0xA000 (p00:56F9)
+	ld hl,00008h		;610b   ; 0x120 bytes desde 0x0008 a 0xF0
 	ld bc,00120h		;610e
 	ld a,0f0h		;6111
 	call 00056h		;6113   ; BIOS FILVRM - Fills VRAM with value
-	ld de,07526h		;6116
+	ld de,07526h		;6116   ; las rachas de 0x7526 en 0x3128
 	ld hl,03128h		;6119
 	call 04f7fh		;611c   ; rachas: descomprime las rachas de DE en la VRAM HL
-	ld hl,01128h		;611f
+	ld hl,01128h		;611f   ; 0x488 bytes desde 0x1128 a 0xF0
 	ld bc,00488h		;6122
 	ld a,0f0h		;6125
 	call 00056h		;6127   ; BIOS FILVRM - Fills VRAM with value
-	call 054c4h		;612a
-	ld de,07c15h		;612d
+	call 054c4h		;612a   ; p00:54C4
+	ld de,07c15h		;612d   ; la lista de 0x7C15 a la VRAM
 	call 04f5eh		;6130   ; lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
-	ld a,007h		;6133
+	ld a,007h		;6133   ; el letrero 7
 	call L_7C9F		;6135
-	ld a,008h		;6138
+	ld a,008h		;6138   ; 8 segundos de espera
 	call L_6074		;613a
 	jp L_6067		;613d
 L_6140:
 	call L_62B1		;6140   ; el letrero (p07:62B1) y p00:45F5; al llegar al tiempo (p07:6182), 0xE222 = 0 y se acaba
-	call 045f5h		;6143
+	call 045f5h		;6143   ; p00:45F5
 	call L_6182		;6146
 	ret c			;6149
 	xor a			;614a
 	ld (0e222h),a		;614b
 	ret			;614e
 L_614F:
-	ld a,b			;614f
+	ld a,b			;614f   ; segun el subpaso (escenas 1 a 3)
 	call 0408fh		;6150   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -250,25 +250,25 @@ DATA_tabla_6153:
 
 L_615B:
 	call 04f0dh		;615b   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
-	call L_6256		;615e
-	call L_61E4		;6161
-	call L_6298		;6164
+	call L_6256		;615e   ; 0: sus graficos (p07:6256)
+	call L_61E4		;6161   ; los caracteres de 0x1008 a 0 (p07:61E4)
+	call L_6298		;6164   ; y sus rachas (p07:6298)
 	jp L_6067		;6167
 L_616A:
-	call L_620F		;616a
+	call L_620F		;616a   ; 1: la cortinilla aparece
 	ret nz			;616d
 	jp L_6067		;616e
 L_6171:
-	call L_6182		;6171
+	call L_6182		;6171   ; 2: al llegar al tiempo, desaparece
 	ret c			;6174
 	call L_61F7		;6175
 	jp L_6067		;6178
 L_617B:
-	call L_6239		;617b
+	call L_6239		;617b   ; 3: al acabar, la escena siguiente
 	ret nz			;617e
 	jp L_605F		;617f
 L_6182:
-	ld a,(0e223h)		;6182
+	ld a,(0e223h)		;6182   ; acarreo hasta que 0xE216 llegue a la palabra 0x6190 + 2 x escena
 	ld de,06190h		;6185
 	call 044ech		;6188   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,(0e216h)		;618b   ; lee la cuenta de interrupciones (16 bits)
@@ -289,37 +289,37 @@ DATA_tiempos_6190:
 
 
 L_619C:
-	ld de,07526h		;619c
+	ld de,07526h		;619c   ; las rachas de 0x7526 en 0x2130
 	ld hl,02130h		;619f
 	call 04f7fh		;61a2   ; rachas: descomprime las rachas de DE en la VRAM HL
-	ld hl,00130h		;61a5
+	ld hl,00130h		;61a5   ; 0x488 bytes desde 0x0130 a 0xF0
 	ld bc,00488h		;61a8
 	ld a,0f0h		;61ab
 	jp 00056h		;61ad   ; BIOS FILVRM - Fills VRAM with value
 L_61B0:
-	ld de,07526h		;61b0
+	ld de,07526h		;61b0   ; las rachas de 0x7526 en 0x2128 (los tres tercios)
 	ld hl,02128h		;61b3
 	call 04f4eh		;61b6   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
-	ld hl,00008h		;61b9
+	ld hl,00008h		;61b9   ; 0x700 bytes desde 0x0008 a 0xF0 (los tres tercios)
 	ld bc,00700h		;61bc
 	ld a,0f0h		;61bf
 	jp 04f3dh		;61c1
 L_61C4:
-	ld de,07526h		;61c4
+	ld de,07526h		;61c4   ; las rachas de 0x7526 en 0x2928
 	ld hl,02928h		;61c7
 	call 04f7fh		;61ca   ; rachas: descomprime las rachas de DE en la VRAM HL
-	ld hl,00808h		;61cd
+	ld hl,00808h		;61cd   ; 0x700 bytes desde 0x0808 a 0xF0
 	ld bc,00700h		;61d0
 	ld a,0f0h		;61d3
 	jp 00056h		;61d5   ; BIOS FILVRM - Fills VRAM with value
 L_61D8:
-	ld hl,00008h		;61d8
+	ld hl,00008h		;61d8   ; 0x7F8 bytes desde 0x0008 a 0 (los tres tercios)
 	ld bc,007f8h		;61db
 	xor a			;61de
 	call 04f3dh		;61df
 	jr L_61EE		;61e2
 L_61E4:
-	ld hl,01008h		;61e4
+	ld hl,01008h		;61e4   ; 0x7F8 bytes desde 0x1008 a 0
 	ld bc,007f8h		;61e7
 	xor a			;61ea
 	call 00056h		;61eb   ; BIOS FILVRM - Fills VRAM with value
@@ -336,15 +336,15 @@ L_61F7:
 	ld (0e300h),a		;61fd   ; desde la linea 0 (0xE300)
 	ret			;6200
 L_6201:
-	ld c,0f0h		;6201
+	ld c,0f0h		;6201   ; aparece: C = 0xF0 en los tercios 0x0808, 0x0008 y 0x1008
 	ld hl,00808h		;6203
 	call L_623D		;6206
 	ld hl,00008h		;6209
 	call L_623D		;620c
 L_620F:
-	ld c,0f0h		;620f
+	ld c,0f0h		;620f   ; C = 0xF0
 L_6211:
-	ld hl,01008h		;6211
+	ld hl,01008h		;6211   ; en 0x1008
 	call L_623D		;6214
 	ld a,(0e203h)		;6217   ; cada 4 cuadros
 	and 003h		;621a
@@ -355,17 +355,17 @@ L_6211:
 	ld (hl),a			;6222
 	cp 008h		;6223
 	ret nz			;6225
-	xor a			;6226
+	xor a			;6226   ; 0xE301 = 0: acabada
 	ld (0e301h),a		;6227
 	ret			;622a
 L_622B:
-	ld c,000h		;622b
+	ld c,000h		;622b   ; desaparece: C = 0 en 0x0808, 0x0008 y 0x1008
 	ld hl,00808h		;622d
 	call L_623D		;6230
 	ld hl,00008h		;6233
 	call L_623D		;6236
 L_6239:
-	ld c,000h		;6239
+	ld c,000h		;6239   ; C = 0
 	jr L_6211		;623b
 L_623D:
 	ld a,(0e300h)		;623d   ; la linea 0xE300 de los caracteres: cada 4 cuadros, C en 0xD3 de ellos (de 8 en 8 bytes)
@@ -373,28 +373,28 @@ L_623D:
 	ld a,(0e203h)		;6243   ; lee la cuenta de cuadros del juego
 	and 003h		;6246
 	ret nz			;6248
-	ld a,c			;6249
-	ld b,0d3h		;624a
+	ld a,c			;6249   ; A = C
+	ld b,0d3h		;624a   ; B = 0xD3 caracteres
 	ld de,00008h		;624c
 L_624F:
 	call 0004dh		;624f   ; BIOS WRTVRM - Writes data in VRAM
-	add hl,de			;6252
+	add hl,de			;6252   ; 8 bytes mas alla
 	djnz L_624F		;6253
 	ret			;6255
 L_6256:
-	ld a,(0e222h)		;6256
+	ld a,(0e222h)		;6256   ; los graficos de la escena: 0x6311 (0x632F con 0xE222 = 2)
 	cp 002h		;6259
 	ld hl,06311h		;625b
 	jr nz,L_6263		;625e
 	ld hl,0632fh		;6260
 L_6263:
-	ld a,(0e223h)		;6263
+	ld a,(0e223h)		;6263   ; + 6 x escena
 	add a,a			;6266
 	ld b,a			;6267
 	add a,a			;6268
 	add a,b			;6269
 	call 04085h		;626a   ; hl_mas_a: HL = HL + A
-	ld e,(hl)			;626d
+	ld e,(hl)			;626d   ; la lista de caracteres
 	inc hl			;626e
 	ld d,(hl)			;626f
 	inc hl			;6270
@@ -403,9 +403,9 @@ L_6263:
 	push hl			;6274
 	call 048feh		;6275   ; caracteres: la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
 	pop hl			;6278
-	xor a			;6279
+	xor a			;6279   ; 0xF000 = 0: en horizontal
 	ld (0f000h),a		;627a
-	ld e,(hl)			;627d
+	ld e,(hl)			;627d   ; la primera lista de copias
 	inc hl			;627e
 	ld d,(hl)			;627f
 	inc hl			;6280
@@ -414,9 +414,9 @@ L_6263:
 	push hl			;6284
 	call 048b7h		;6285   ; copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
 	pop hl			;6288
-	ld a,001h		;6289
+	ld a,001h		;6289   ; 0xF000 = 1: en vertical
 	ld (0f000h),a		;628b
-	ld e,(hl)			;628e
+	ld e,(hl)			;628e   ; la segunda
 	inc hl			;628f
 	ld d,(hl)			;6290
 	push de			;6291
@@ -424,10 +424,10 @@ L_6263:
 	call 048b7h		;6294   ; copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
 	ret			;6297
 L_6298:
-	ld a,(0e223h)		;6298
+	ld a,(0e223h)		;6298   ; las rachas de la escena (0x62A7 + 2 x escena)
 	ld de,062a7h		;629b
 	call 044ech		;629e   ; palabra_de_de: DE = la palabra DE + 2 x A
-	ld hl,03800h		;62a1
+	ld hl,03800h		;62a1   ; a la tabla de nombres (0x3800)
 	jp 04f7fh		;62a4   ; rachas: descomprime las rachas de DE en la VRAM HL
 
 ; ----------------------------------------------------------------------
@@ -445,10 +445,10 @@ DATA_tabla_62A7:
 L_62B1:
 	ld c,007h		;62b1   ; el letrero, una letra cada 7 cuadros (0xE308)
 L_62B3:
-	ld hl,0e308h		;62b3
+	ld hl,0e308h		;62b3   ; la espera de 0xE308
 	dec (hl)			;62b6
 	ret nz			;62b7
-	ld (hl),c			;62b8
+	ld (hl),c			;62b8   ; 0xE308 = C
 	ld a,(0e300h)		;62b9   ; segun 0xE300: 0 nada, 1 empieza el letrero 0xE301, 2 escribe
 	call 0408fh		;62bc   ; despacha: salta a la entrada A de la tabla que va detras del call
 
@@ -468,11 +468,11 @@ L_62C5:
 	ret			;62c5
 L_62C6:
 	ld a,(0e301h)		;62c6   ; los 4 bytes de 0x7A9D + 4 x 0xE301: 0xE302 el texto y 0xE304 donde va (tabla de nombres)
-	ld hl,07a9dh		;62c9
-	add a,a			;62cc
+	ld hl,07a9dh		;62c9   ; la tabla 0x7A9D
+	add a,a			;62cc   ; x 4
 	add a,a			;62cd
 	call 04085h		;62ce   ; hl_mas_a: HL = HL + A
-	ld de,0e302h		;62d1
+	ld de,0e302h		;62d1   ; 4 bytes a 0xE302-0xE305
 	ld bc,00004h		;62d4
 	ldir		;62d7
 	ld hl,(0e304h)		;62d9   ; 0xE306 = el principio de la linea
@@ -482,16 +482,16 @@ L_62C6:
 	ret			;62e3
 L_62E4:
 	ld hl,(0e302h)		;62e4   ; la letra siguiente de 0xE302: 0xFF acaba, 0xFE otra linea
-	ld a,(hl)			;62e7
+	ld a,(hl)			;62e7   ; la letra
 	inc hl			;62e8
-	ld (0e302h),hl		;62e9
-	cp 0ffh		;62ec
+	ld (0e302h),hl		;62e9   ; 0xE302 + 1
+	cp 0ffh		;62ec   ; 0xFF acaba
 	jr z,L_62FF		;62ee
-	cp 0feh		;62f0
+	cp 0feh		;62f0   ; 0xFE: otra linea
 	jr z,L_6304		;62f2
 	ld hl,(0e304h)		;62f4   ; a la VRAM en 0xE304 y la siguiente
 	call 0004dh		;62f7   ; BIOS WRTVRM - Writes data in VRAM
-	inc hl			;62fa
+	inc hl			;62fa   ; 0xE304 + 1
 	ld (0e304h),hl		;62fb
 	ret			;62fe
 L_62FF:
@@ -500,11 +500,11 @@ L_62FF:
 	ret			;6303
 L_6304:
 	ld hl,(0e306h)		;6304   ; otra linea: 0x40 mas abajo (dos filas) y una espera de 0x20 cuadros
-	ld de,00040h		;6307
+	ld de,00040h		;6307   ; + 0x40
 	add hl,de			;630a
 	ld (0e306h),hl		;630b
 	ld (0e304h),hl		;630e
-	ld a,020h		;6311
+	ld a,020h		;6311   ; 0xE308 = 0x20
 	ld (0e308h),a		;6313
 	ret			;6316
 
@@ -1277,18 +1277,18 @@ DATA_lista_7C15:
 L_7C37:
 	call 04f0dh		;7c37   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 	call 04319h		;7c3a   ; sonido_32: pide el sonido 0x32
-	xor a			;7c3d
+	xor a			;7c3d   ; 0xE22A = 0
 	ld (0e22ah),a		;7c3e
-	ld a,002h		;7c41
+	ld a,002h		;7c41   ; 0xE222 = 2
 	ld (0e222h),a		;7c43
-	ld hl,00000h		;7c46
+	ld hl,00000h		;7c46   ; la escena y el subpaso a 0
 	ld (0e223h),hl		;7c49
-	ld hl,00000h		;7c4c
+	ld hl,00000h		;7c4c   ; 0xE216 = 0
 	ld (0e216h),hl		;7c4f   ; guarda la cuenta de interrupciones (16 bits)
 	ret			;7c52
 L_7C53:
-	call L_607C		;7c53
-	ld bc,(0e223h)		;7c56
+	call L_607C		;7c53   ; las esperas en segundos (p07:607C)
+	ld bc,(0e223h)		;7c56   ; C = la escena, B = el subpaso
 	ld a,c			;7c5a
 	call 0408fh		;7c5b   ; despacha: salta a la entrada A de la tabla que va detras del call
 
@@ -1306,7 +1306,7 @@ DATA_tabla_7C5E:
 
 
 L_7C6A:
-	ld a,b			;7c6a
+	ld a,b			;7c6a   ; segun el subpaso
 	call 0408fh		;7c6b   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -1323,35 +1323,35 @@ DATA_tabla_7C6E:
 
 L_7C72:
 	call 04f0dh		;7c72   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
-	call 05705h		;7c75
-	ld de,07526h		;7c78
+	call 05705h		;7c75   ; los caracteres de 0xA000 en 0x3008 (p00:5705)
+	ld de,07526h		;7c78   ; las rachas de 0x7526 en 0x3128
 	ld hl,03128h		;7c7b
 	call 04f7fh		;7c7e   ; rachas: descomprime las rachas de DE en la VRAM HL
-	ld hl,01008h		;7c81
+	ld hl,01008h		;7c81   ; 0x5C0 bytes desde 0x1008 a 0xF0
 	ld bc,005c0h		;7c84
 	ld a,0f0h		;7c87
 	call 00056h		;7c89   ; BIOS FILVRM - Fills VRAM with value
-	call L_6256		;7c8c
-	ld de,07efbh		;7c8f
+	call L_6256		;7c8c   ; sus graficos (p07:6256)
+	ld de,07efbh		;7c8f   ; las rachas de 0x7EFB a la tabla de nombres
 	ld hl,03800h		;7c92
 	call 04f7fh		;7c95   ; rachas: descomprime las rachas de DE en la VRAM HL
-	xor a			;7c98
+	xor a			;7c98   ; el letrero 0
 	call L_7C9F		;7c99
 	jp L_6067		;7c9c
 L_7C9F:
 	ld l,001h		;7c9f   ; empieza el letrero A
 	ld h,a			;7ca1
 	ld (0e300h),hl		;7ca2   ; 0xE300 = 1, 0xE301 = A y 0xE308 = 1
-	ld a,001h		;7ca5
+	ld a,001h		;7ca5   ; 0xE308 = 1: la primera letra enseguida
 	ld (0e308h),a		;7ca7
 	ret			;7caa
 L_7CAB:
-	call L_62B1		;7cab
-	call L_7E19		;7cae
+	call L_62B1		;7cab   ; 1: el letrero
+	call L_7E19		;7cae   ; al llegar al tiempo (p07:7E19), la escena siguiente
 	ret c			;7cb1
 	jp L_605F		;7cb2
 L_7CB5:
-	ld a,b			;7cb5
+	ld a,b			;7cb5   ; segun el subpaso
 	call 0408fh		;7cb6   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -1368,29 +1368,29 @@ DATA_tabla_7CB9:
 
 L_7CBF:
 	call 04f0dh		;7cbf   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
-	call L_6256		;7cc2
-	call L_7E58		;7cc5
-	ld de,07f50h		;7cc8
+	call L_6256		;7cc2   ; 0: sus graficos (p07:6256)
+	call L_7E58		;7cc5   ; la secuencia de 10 (p07:7E58)
+	ld de,07f50h		;7cc8   ; las rachas de 0x7F50 a la tabla de nombres
 	ld hl,03800h		;7ccb
 	call 04f7fh		;7cce   ; rachas: descomprime las rachas de DE en la VRAM HL
-	ld a,058h		;7cd1
+	ld a,058h		;7cd1   ; el reloj a 0x58
 	call L_606C		;7cd3
 	jp L_6067		;7cd6
 L_7CD9:
 	call L_7E70		;7cd9   ; la secuencia de 0xE310 (p07:7E70); al acabar, el letrero 1 y el subpaso siguiente
-	ld a,(0e310h)		;7cdc
+	ld a,(0e310h)		;7cdc   ; sin acabar (0xE310), nada mas
 	and a			;7cdf
 	ret nz			;7ce0
 	ld a,001h		;7ce1
 	call L_7C9F		;7ce3
 	jp L_6067		;7ce6
 L_7CE9:
-	call L_62B1		;7ce9
-	call L_7E19		;7cec
+	call L_62B1		;7ce9   ; 2: el letrero
+	call L_7E19		;7cec   ; al llegar al tiempo, la escena siguiente
 	ret c			;7cef
 	jp L_605F		;7cf0
 L_7CF3:
-	ld a,b			;7cf3
+	ld a,b			;7cf3   ; segun el subpaso
 	call 0408fh		;7cf4   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -1407,24 +1407,24 @@ DATA_tabla_7CF7:
 
 L_7CFF:
 	call 04f0dh		;7cff   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
-	call L_6256		;7d02
-	ld de,07f51h		;7d05
+	call L_6256		;7d02   ; 0: sus graficos
+	ld de,07f51h		;7d05   ; las rachas de 0x7F51 a la tabla de nombres
 	ld hl,03800h		;7d08
 	call 04f7fh		;7d0b   ; rachas: descomprime las rachas de DE en la VRAM HL
-	ld a,007h		;7d0e
+	ld a,007h		;7d0e   ; el reloj a 7
 	call L_606C		;7d10
-	ld a,002h		;7d13
+	ld a,002h		;7d13   ; el letrero 2
 	call L_7C9F		;7d15
 	jp L_6067		;7d18
 L_7D1B:
-	call L_62B1		;7d1b
+	call L_62B1		;7d1b   ; 1: el letrero; al acabar el reloj:
 	ld a,(0e220h)		;7d1e   ; lee el reloj (BCD), que baja cada 0x3C cuadros
 	and a			;7d21
 	ret nz			;7d22
-	ld a,001h		;7d23
+	ld a,001h		;7d23   ; el reloj a 1
 	call L_606C		;7d25
-	call L_7D33		;7d28
-	ld a,006h		;7d2b
+	call L_7D33		;7d28   ; 4 caracteres en 0x38B6 (p07:7D33)
+	ld a,006h		;7d2b   ; el letrero 6
 	call L_7C9F		;7d2d
 	jp L_6067		;7d30
 L_7D33:
@@ -1442,7 +1442,7 @@ L_7D40:
 L_7D48:
 	ld a,(0e220h)		;7d48   ; lee el reloj (BCD), que baja cada 0x3C cuadros
 	and a			;7d4b
-	ret nz			;7d4c
+	ret nz			;7d4c   ; 2: al acabar el reloj, el subpaso siguiente
 	jp L_6067		;7d4d
 L_7D50:
 	call L_62B1		;7d50   ; el letrero; al llegar al tiempo (p07:7E19), el reloj a 0x12 y la escena siguiente
@@ -1452,7 +1452,7 @@ L_7D50:
 	call L_606C		;7d59
 	jp L_605F		;7d5c
 L_7D5F:
-	ld a,b			;7d5f
+	ld a,b			;7d5f   ; segun el subpaso
 	call 0408fh		;7d60   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -1469,20 +1469,20 @@ DATA_tabla_7D63:
 
 L_7D67:
 	call 04f0dh		;7d67   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
-	call L_6256		;7d6a
-	ld de,07fa8h		;7d6d
+	call L_6256		;7d6a   ; 0: sus graficos
+	ld de,07fa8h		;7d6d   ; las rachas de 0x7FA8 a la tabla de nombres
 	ld hl,03800h		;7d70
 	call 04f7fh		;7d73   ; rachas: descomprime las rachas de DE en la VRAM HL
-	ld a,003h		;7d76
+	ld a,003h		;7d76   ; el letrero 3
 	call L_7C9F		;7d78
 	jp L_6067		;7d7b
 L_7D7E:
-	call L_62B1		;7d7e
+	call L_62B1		;7d7e   ; 1: el letrero; al llegar al tiempo, la escena siguiente
 	call L_7E19		;7d81
 	ret c			;7d84
 	jp L_605F		;7d85
 L_7D88:
-	ld a,b			;7d88
+	ld a,b			;7d88   ; segun el subpaso
 	call 0408fh		;7d89   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -1499,20 +1499,20 @@ DATA_tabla_7D8C:
 
 L_7D90:
 	call 04f0dh		;7d90   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
-	call L_6256		;7d93
-	ld de,07ff6h		;7d96
+	call L_6256		;7d93   ; 0: sus graficos
+	ld de,07ff6h		;7d96   ; las rachas de 0x7FF6 a la tabla de nombres
 	ld hl,03800h		;7d99
 	call 04f7fh		;7d9c   ; rachas: descomprime las rachas de DE en la VRAM HL
-	ld a,004h		;7d9f
+	ld a,004h		;7d9f   ; el letrero 4
 	call L_7C9F		;7da1
 	jp L_6067		;7da4
 L_7DA7:
-	call L_62B1		;7da7
+	call L_62B1		;7da7   ; 1: el letrero; al llegar al tiempo, la escena siguiente
 	call L_7E19		;7daa
 	ret c			;7dad
 	jp L_605F		;7dae
 L_7DB1:
-	ld a,b			;7db1
+	ld a,b			;7db1   ; segun el subpaso
 	call 0408fh		;7db2   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -1529,47 +1529,47 @@ DATA_tabla_7DB5:
 
 L_7DBD:
 	call 04f0dh		;7dbd   ; borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
-	call 056f9h		;7dc0
-	ld de,07526h		;7dc3
+	call 056f9h		;7dc0   ; 0: los caracteres de 0xA000 (p00:56F9)
+	ld de,07526h		;7dc3   ; las rachas de 0x7526 en 0x2928
 	ld hl,02928h		;7dc6
 	call 04f7fh		;7dc9   ; rachas: descomprime las rachas de DE en la VRAM HL
-	ld hl,00928h		;7dcc
+	ld hl,00928h		;7dcc   ; 0x488 bytes desde 0x0928 a 0xF0
 	ld bc,00488h		;7dcf
 	ld a,0f0h		;7dd2
 	call 00056h		;7dd4   ; BIOS FILVRM - Fills VRAM with value
-	ld hl,00808h		;7dd7
+	ld hl,00808h		;7dd7   ; 0x120 bytes desde 0x0808 a 0
 	ld bc,00120h		;7dda
 	xor a			;7ddd
 	call 00056h		;7dde   ; BIOS FILVRM - Fills VRAM with value
-	ld de,07c0bh		;7de1
+	ld de,07c0bh		;7de1   ; la lista de 0x7C0B a la VRAM
 	call 04f5eh		;7de4   ; lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
-	ld a,005h		;7de7
+	ld a,005h		;7de7   ; el letrero 5
 	call L_7C9F		;7de9
 	jp L_6067		;7dec
 L_7DEF:
-	ld c,00fh		;7def
+	ld c,00fh		;7def   ; 1: el letrero, una letra cada 0x0F cuadros
 	call L_62B3		;7df1
 	ld hl,(0e216h)		;7df4   ; lee la cuenta de interrupciones (16 bits)
-	ld de,01a9ah		;7df7
+	ld de,01a9ah		;7df7   ; hasta 0xE216 = 0x1A9A
 	rst 20h			;7dfa
 	ret c			;7dfb
-	xor a			;7dfc
+	xor a			;7dfc   ; 0xE309 = 0 y el subpaso siguiente
 	ld (0e309h),a		;7dfd
 	jp L_6067		;7e00
 L_7E03:
-	call L_7E33		;7e03
+	call L_7E33		;7e03   ; 2: los colores de 0x7E54 (p07:7E33)
 	ret nz			;7e06
 	jp L_6067		;7e07
 L_7E0A:
-	call L_7E19		;7e0a
+	call L_7E19		;7e0a   ; 3: al llegar al tiempo, el scroll a 0
 	ret c			;7e0d
 	ld hl,00000h		;7e0e
 	ld (0e243h),hl		;7e11   ; guarda la posicion del scroll (16 bits)
-	xor a			;7e14
+	xor a			;7e14   ; 0xE222 = 0: se acaba
 	ld (0e222h),a		;7e15
 	ret			;7e18
 L_7E19:
-	ld a,(0e223h)		;7e19
+	ld a,(0e223h)		;7e19   ; acarreo hasta que 0xE216 llegue a la palabra 0x7E27 + 2 x escena
 	ld de,07e27h		;7e1c
 	call 044ech		;7e1f   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,(0e216h)		;7e22   ; lee la cuenta de interrupciones (16 bits)
@@ -1591,20 +1591,20 @@ DATA_tiempos_7E27:
 
 L_7E33:
 	ld a,(0e203h)		;7e33   ; lee la cuenta de cuadros del juego
-	and 00fh		;7e36
+	and 00fh		;7e36   ; cada 16 cuadros
 	ret nz			;7e38
-	ld hl,0e309h		;7e39
+	ld hl,0e309h		;7e39   ; 0xE309 + 1; a la cuarta, Z
 	ld a,(hl)			;7e3c
 	inc (hl)			;7e3d
 	cp 004h		;7e3e
 	ret z			;7e40
-	ld hl,07e54h		;7e41
+	ld hl,07e54h		;7e41   ; el byte 0x7E54 + 0xE309
 	call 04085h		;7e44   ; hl_mas_a: HL = HL + A
 	ld a,(hl)			;7e47
-	ld hl,00808h		;7e48
+	ld hl,00808h		;7e48   ; en 0x120 bytes desde 0x0808
 	ld bc,00120h		;7e4b
 	call 00056h		;7e4e   ; BIOS FILVRM - Fills VRAM with value
-	or 0ffh		;7e51
+	or 0ffh		;7e51   ; NZ
 	ret			;7e53
 
 ; ----------------------------------------------------------------------
@@ -1650,18 +1650,18 @@ DATA_tabla_7E76:
 
 L_7E80:
 	ld hl,08245h		;7e80   ; 0: los graficos de p08:8245 + 6 x 0xE312 (p08:8042), 0x200 bytes de la tabla de nombres a 0 y las rachas de 0x7EE7 + 2 x 0xE312
-	ld a,(0e312h)		;7e83
+	ld a,(0e312h)		;7e83   ; x 6
 	add a,a			;7e86
 	ld c,a			;7e87
 	add a,a			;7e88
 	add a,c			;7e89
 	call 04085h		;7e8a   ; hl_mas_a: HL = HL + A
 	call 08042h		;7e8d   ; copia_escena: copia a 0xE3F4 la ficha de 6 bytes de HL y pone 0xE3F0 = 1
-	ld hl,03800h		;7e90
+	ld hl,03800h		;7e90   ; 0x200 bytes de la tabla de nombres a 0
 	ld bc,00200h		;7e93
 	xor a			;7e96
 	call 00056h		;7e97   ; BIOS FILVRM - Fills VRAM with value
-	ld a,(0e312h)		;7e9a
+	ld a,(0e312h)		;7e9a   ; las rachas de 0x7EE7 + 2 x 0xE312
 	ld de,07ee7h		;7e9d
 	call 044ech		;7ea0   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,03800h		;7ea3

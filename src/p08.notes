@@ -1,16 +1,38 @@
 
 
 # --- A MANO: comentarios escritos leyendo el codigo ---
+C 0x8045 6 bytes
+C 0x804A 0xE3F0 = 1 y 0xE3F1 = 0
 C 0x8051 la escena que aparece, segun 0xE3F1:
+C 0x8055 1: p08:807A
+C 0x8058 2: p08:8097
 C 0x805A 0: los colores a 0 y los dibujos con C = 0xF0
+C 0x805E C = 0
+C 0x8063 0xE3F2 = 1: los dibujos
 C 0x806D sus copias, 0xE3F3 = 1 y el paso siguiente
+C 0x8075 el paso siguiente (0xE3F1)
 C 0x807A 1: los colores con C = 0xE3F3 (cada cuadro gira 3 bits a la izquierda y + 1, hasta 0xFF) y sus copias
+C 0x807B 0xE3F2 = 0: los colores
+C 0x808C hasta 0xFF; entonces el paso siguiente
 C 0x8097 2: los dibujos enteros (C = 0xFF), sus copias, p00:5863 y se acaba (0xE3F0 = 0)
+C 0x8099 0xE3F2 = 1: los dibujos
+C 0x80A4 p00:5863
 C 0x80B0 cada ficha de 6 bytes hasta un 0: los tercios del byte 0 (bit 0 0x1000, bit 1 0x0800, bit 2 0x0000)
+C 0x80B4 un 0 acaba
+C 0x80BC el bit 1
+C 0x80C6 el bit 2
 C 0x80D0 la siguiente
 C 0x80D7 el caracter del byte 3 x 8 en ese tercio
+C 0x80DC x 8
 C 0x80E0 con 0xE3F2 = 0, los colores (0x2000 mas) de las rachas de los bytes 1-2
+C 0x80E6 + 0x2000: los colores
+C 0x80F0 guardando IX
 C 0x80F8 con 0xE3F2 = 1, los dibujos de las rachas de los bytes 4-5
+C 0x8102 guardando IX
+C 0x810A 0xF000 = 0: en horizontal
+C 0x810E las de 0xE3F6
+C 0x8115 0xF000 = 1: en vertical
+C 0x8119 las de 0xE3F8
 C 0x8123 un 0 acaba; con el bit 7, B bytes seguidos; sin el, B veces el mismo
 C 0x812E cada byte AND C al VDP; en los colores, C gira 3 bits por byte
 C 0x8135 en los dibujos (0xE3F2 = 1), C se queda

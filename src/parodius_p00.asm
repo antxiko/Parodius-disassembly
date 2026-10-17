@@ -164,37 +164,37 @@ mira_slots:		; guarda en 0xF0F5 el slot de este cartucho (RSLREG y EXPTBL)
 	ret			;410f
 bancos_1_2_3:		; pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 	push af			;4110
-	ld a,001h		;4111
+	ld a,001h		;4111   ; A = 1
 L_4113:
-	di			;4113
+	di			;4113   ; sin interrupciones
 	push hl			;4114
 	ld hl,0f0f1h		;4115   ; apunta a la copia del banco de 0x6000
 	ld (07000h),a		;4118   ; el mapper: pone en 0x6000 el banco de A
-	ld (hl),a			;411b
+	ld (hl),a			;411b   ; y su copia
 	inc hl			;411c
-	inc a			;411d
+	inc a			;411d   ; el siguiente
 L_411E:
 	ld (09000h),a		;411e   ; el mapper: pone en 0x8000 el banco de A
-	ld (hl),a			;4121
+	ld (hl),a			;4121   ; y su copia
 	inc hl			;4122
-	inc a			;4123
+	inc a			;4123   ; el siguiente
 	ld (0b000h),a		;4124   ; el mapper: pone en 0xA000 el banco de A
-	ld (hl),a			;4127
+	ld (hl),a			;4127   ; y su copia
 	pop hl			;4128
 	pop af			;4129
-	ei			;412a
+	ei			;412a   ; con interrupciones otra vez
 	ret			;412b
 bancos_14_15:		; pone los bancos 14-15 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
 	di			;412c
 	push af			;412d
 	push hl			;412e
-	ld a,00eh		;412f
+	ld a,00eh		;412f   ; A = 14
 	ld hl,0f0f2h		;4131   ; apunta a la copia del banco de 0x8000
-	jr L_411E		;4134
+	jr L_411E		;4134   ; en 0x8000 y 0xA000
 banco_9_en_a000:		; pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
 	di			;4136
 	push af			;4137
-	ld a,009h		;4138
+	ld a,009h		;4138   ; A = 9
 	ld (0b000h),a		;413a   ; el mapper: pone en 0xA000 el banco de A
 	ld (0f0f3h),a		;413d   ; guarda la copia del banco de 0xA000
 	pop af			;4140
@@ -202,19 +202,19 @@ banco_9_en_a000:		; pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
 	ret			;4142
 bancos_11_12_13:		; pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
 	push af			;4143
-	ld a,00bh		;4144
+	ld a,00bh		;4144   ; A = 11
 	jr L_4113		;4146
 bancos_7_8_9:		; pone los bancos 7-8-9 (y su copia en 0xF0F1-3)
 	push af			;4148
-	ld a,007h		;4149
+	ld a,007h		;4149   ; A = 7
 	jr L_4113		;414b
 bancos_12_13:		; pone los bancos 12-13 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
 	di			;414d
 	push af			;414e
-	ld a,00ch		;414f
+	ld a,00ch		;414f   ; A = 12
 	ld (09000h),a		;4151   ; el mapper: pone en 0x8000 el banco de A
 	ld (0f0f2h),a		;4154   ; guarda la copia del banco de 0x8000
-	inc a			;4157
+	inc a			;4157   ; el 13 en 0xA000
 L_4158:
 	ld (0b000h),a		;4158   ; el mapper: pone en 0xA000 el banco de A
 	ld (0f0f3h),a		;415b   ; guarda la copia del banco de 0xA000
@@ -224,16 +224,16 @@ L_4158:
 banco_3_en_a000:		; pone el banco 3 en 0xA000 (y su copia en 0xF0F1-3)
 	di			;4161
 	push af			;4162
-	ld a,003h		;4163
+	ld a,003h		;4163   ; A = 3
 	jr L_4158		;4165
 banco_13_en_a000:		; pone el banco 13 en 0xA000 (y su copia en 0xF0F1-3)
 	di			;4167
 	push af			;4168
-	ld a,00dh		;4169
+	ld a,00dh		;4169   ; A = 13
 	jr L_4158		;416b
 L_416D:
 	ld a,(0e400h)		;416d   ; sale si 0xE400 lleva el bit 7, o si 0xE345 o 0xE34F no son 0
-	and a			;4170
+	and a			;4170   ; tocado, nada
 	ret m			;4171
 	ld a,(0e345h)		;4172   ; lee 1 cuando el jefe ha caido
 	and a			;4175
@@ -244,20 +244,20 @@ L_416D:
 	ld hl,0e302h		;417c   ; 0xE302 cuenta hacia atras antes de volver a mirar
 	ld a,(hl)			;417f
 	and a			;4180
-	jr z,L_4185		;4181
-	dec (hl)			;4183
+	jr z,L_4185		;4181   ; a 0, mira
+	dec (hl)			;4183   ; mientras, - 1
 	ret			;4184
 L_4185:
 	ld a,(0e241h)		;4185   ; BC = la lista de la fase (0x41B6 + 2 x fase): fichas [posicion][sonido]
 	ld de,041b6h		;4188
 	call palabra_de_de		;418b   ; palabra_de_de: DE = la palabra DE + 2 x A
-	ld c,e			;418e
+	ld c,e			;418e   ; BC = la lista
 	ld b,d			;418f
 	ld hl,(0e243h)		;4190   ; HL = el scroll
 L_4193:
 	ld a,(bc)			;4193   ; DE = la posicion de la ficha
 	ld e,a			;4194
-	inc bc			;4195
+	inc bc			;4195   ; DE = la posicion
 	ld a,(bc)			;4196
 	ld d,a			;4197
 	inc bc			;4198
@@ -270,7 +270,7 @@ L_41A1:
 	ld a,(bc)			;41a1   ; A = el sonido de la ficha; si ya suena en el canal 5 del SCC (0xE13B), nada
 	ld hl,0e13bh		;41a2
 	cp (hl)			;41a5
-	ret z			;41a6
+	ret z			;41a6   ; ya suena: nada
 	push af			;41a7
 	call orden_80		;41a8   ; la orden 0x80 y el sonido
 	pop af			;41ab
@@ -278,7 +278,7 @@ L_41A1:
 L_41AF:
 	call orden_81		;41af   ; la orden 0x81 (fundido de salida) y 0xE302 = 0x3C cuadros de espera
 	ld a,03ch		;41b2
-	ld (0e302h),a		;41b4
+	ld (0e302h),a		;41b4   ; 0xE302 = 0x3C
 	ret			;41b7
 
 ; ----------------------------------------------------------------------
@@ -1093,20 +1093,20 @@ L_46FB:
 	ex de,hl			;4704
 nombres_por_rachas:		; la lista de HL: [n][rachas] a la tabla de nombres desde 0x1800 + 8 x n, hasta un 0
 	ld a,(hl)			;4705   ; cada ficha: [n][rachas]; un 0 acaba
-	or a			;4706
+	or a			;4706   ; un 0 acaba
 	ret z			;4707
 	inc hl			;4708
 	ld e,(hl)			;4709   ; DE = las rachas
 	inc hl			;470a
 	ld d,(hl)			;470b
 	inc hl			;470c
-	push hl			;470d
+	push hl			;470d   ; la siguiente, a la pila
 	ld l,a			;470e   ; HL = 0x1800 + 8 x n
 	ld h,000h		;470f
-	add hl,hl			;4711
+	add hl,hl			;4711   ; x 8
 	add hl,hl			;4712
 	add hl,hl			;4713
-	ld bc,01800h		;4714
+	ld bc,01800h		;4714   ; + 0x1800
 	add hl,bc			;4717
 	call rachas		;4718   ; las rachas y la ficha siguiente
 	pop hl			;471b
@@ -1129,59 +1129,59 @@ DATA_filas_471E:
 L_473F:
 	ld ix,0471eh		;473f   ; las filas de 0x471E, la lista de la fase (0x85C1) y las filas de 0x8682 + 2 x fase
 	call copia_filas		;4743   ; copia_filas: la lista de IX: fichas de 4 bytes que copian filas de la tabla de nombres, hasta un tipo 0
-	call L_46FB		;4746
-	ld de,08682h		;4749
+	call L_46FB		;4746   ; y la lista de la fase (p00:46FB)
+	ld de,08682h		;4749   ; la de 0x8682 + 2 x fase
 	ld a,(0e241h)		;474c   ; lee la fase (de 1 a 9)
 	call palabra_de_de		;474f   ; palabra_de_de: DE = la palabra DE + 2 x A
-	push de			;4752
+	push de			;4752   ; IX = esa lista
 	pop ix		;4753
 copia_filas:		; la lista de IX: fichas de 4 bytes que copian filas de la tabla de nombres, hasta un tipo 0
 	ld a,(ix+000h)		;4755   ; cada ficha: [tipo][filas][de][a]; tipo 0 (o mas de 0x80) acaba
 	dec a			;4758
-	ret m			;4759
+	ret m			;4759   ; tipo 0 o de 0x80 en adelante: acaba
 	push af			;475a
 	call z,L_4769		;475b   ; tipo 1: p00:4769 (filas dadas la vuelta); otro: p00:47D9
 	pop af			;475e
 	call nz,L_47D9		;475f
 	ld bc,00004h		;4762   ; la ficha siguiente
-	add ix,bc		;4765
+	add ix,bc		;4765   ; 4 bytes
 	jr copia_filas		;4767
 L_4769:
 	ld a,(ix+001h)		;4769   ; 0xF010 = cuantas filas
 	or a			;476c
-	ret z			;476d
+	ret z			;476d   ; sin filas, nada
 	ld (0f010h),a		;476e
 	ld l,(ix+002h)		;4771   ; 0xF012 = 0x1800 + 8 x de: la fila de origen en la tabla de nombres
-	ld h,000h		;4774
+	ld h,000h		;4774   ; x 8
 	add hl,hl			;4776
 	add hl,hl			;4777
 	add hl,hl			;4778
-	ld bc,01800h		;4779
+	ld bc,01800h		;4779   ; + 0x1800
 	add hl,bc			;477c
 	ld (0f012h),hl		;477d
 	ld l,(ix+003h)		;4780   ; 0xF014 = 0x1800 + 8 x a: la de destino
-	ld h,000h		;4783
+	ld h,000h		;4783   ; x 8
 	add hl,hl			;4785
 	add hl,hl			;4786
 	add hl,hl			;4787
-	add hl,bc			;4788
+	add hl,bc			;4788   ; + 0x1800
 	ld (0f014h),hl		;4789
 L_478C:
 	ld hl,(0f012h)		;478c   ; lee la fila (0x20 bytes) a 0xE500 (LDIRMV)
-	ld de,0e500h		;478f   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
+	ld de,0e500h		;478f   ; a 0xE500 (de paso)
 	ld bc,00020h		;4792
 	call 00059h		;4795   ; BIOS LDIRMV - Block transfers to memory from VRAM
 	call L_47BF		;4798   ; le da la vuelta en 0xE520
 	ld hl,(0f014h)		;479b   ; y la escribe en el destino
-	ld de,0e520h		;479e
+	ld de,0e520h		;479e   ; desde 0xE520 (dada la vuelta)
 	ld bc,00020h		;47a1
 	call copia_a_vram		;47a4   ; copia_a_vram: copia BC bytes de DE a la VRAM HL (LDIRVM)
 	ld bc,00020h		;47a7   ; las dos una fila mas abajo
-	ld hl,(0f012h)		;47aa
+	ld hl,(0f012h)		;47aa   ; + 0x20
 	add hl,bc			;47ad
 	ld (0f012h),hl		;47ae
 	ld hl,(0f014h)		;47b1
-	add hl,bc			;47b4
+	add hl,bc			;47b4   ; + 0x20
 	ld (0f014h),hl		;47b5
 	ld hl,0f010h		;47b8   ; hasta acabar las filas
 	dec (hl)			;47bb
@@ -1190,14 +1190,14 @@ L_478C:
 L_47BF:
 	ld hl,0e500h		;47bf   ; 0xE500-0xE50F al reves en 0xE520-0xE52F, y 0xE510-0xE51F en 0xE530-0xE53F
 	ld de,0e52fh		;47c2
-	ld b,010h		;47c5
+	ld b,010h		;47c5   ; 16 bytes
 	call L_47D2		;47c7
-	ld hl,0e510h		;47ca
+	ld hl,0e510h		;47ca   ; y los otros 16
 	ld de,0e53fh		;47cd
 	ld b,010h		;47d0
 L_47D2:
 	ld a,(hl)			;47d2   ; B bytes de HL hacia atras desde DE
-	ld (de),a			;47d3
+	ld (de),a			;47d3   ; (DE) = (HL)
 	inc hl			;47d4
 	dec de			;47d5
 	djnz L_47D2		;47d6
@@ -1205,30 +1205,30 @@ L_47D2:
 L_47D9:
 	ld a,(ix+001h)		;47d9   ; otro tipo: HL = 0x1800 + 8 x de, DE = 0x1810 + 8 x a, C = filas
 	or a			;47dc
-	ret z			;47dd
+	ret z			;47dd   ; sin filas, nada
 	ld l,(ix+003h)		;47de
 	ld h,000h		;47e1
-	add hl,hl			;47e3
+	add hl,hl			;47e3   ; x 8
 	add hl,hl			;47e4
 	add hl,hl			;47e5
-	ld bc,01810h		;47e6
+	ld bc,01810h		;47e6   ; + 0x1810
 	add hl,bc			;47e9
 	ex de,hl			;47ea
 	ld l,(ix+002h)		;47eb
 	ld h,000h		;47ee
-	add hl,hl			;47f0
+	add hl,hl			;47f0   ; x 8
 	add hl,hl			;47f1
 	add hl,hl			;47f2
-	ld bc,01800h		;47f3
+	ld bc,01800h		;47f3   ; + 0x1800
 	add hl,bc			;47f6
-	ld c,(ix+001h)		;47f7
+	ld c,(ix+001h)		;47f7   ; C = las filas
 	jp L_4FA4		;47fa   ; y p00:4FA4
 L_47FD:
 	call L_488E		;47fd   ; los graficos de la fase y la lista comun de 0x6036
-	ld ix,06036h		;4800
+	ld ix,06036h		;4800   ; IX = 0x6036
 	call caracteres		;4804   ; caracteres: la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
 	ld a,(0e24eh)		;4807   ; HL = la ficha del personaje: 0x65CB + 12 x 0xE24E
-	add a,a			;480a
+	add a,a			;480a   ; x 12
 	add a,a			;480b
 	ld b,a			;480c
 	add a,a			;480d
@@ -1238,21 +1238,21 @@ L_47FD:
 	ld e,(hl)			;4815   ; la primera rachas a los tres tercios desde 0x20B8 (y guardada en 0xF000)
 	inc hl			;4816
 	ld d,(hl)			;4817
-	ld (0f000h),de		;4818
+	ld (0f000h),de		;4818   ; 0xF000 = la primera
 	push hl			;481c
-	ld hl,020b8h		;481d
+	ld hl,020b8h		;481d   ; en 0x20B8 (los colores)
 	call rachas_3		;4820   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 	pop hl			;4823
 	inc hl			;4824   ; la segunda desde 0x00B8
-	ld e,(hl)			;4825
+	ld e,(hl)			;4825   ; la segunda
 	inc hl			;4826
 	ld d,(hl)			;4827
 	push hl			;4828
-	ld hl,000b8h		;4829
+	ld hl,000b8h		;4829   ; en 0x00B8 (los dibujos)
 	call rachas_3		;482c   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 	pop hl			;482f
 	ld a,(0e241h)		;4830   ; en las fases 7 a 9 ademas:
-	cp 007h		;4833
+	cp 007h		;4833   ; por debajo de la fase 7, nada mas
 	ret c			;4835
 	push hl			;4836   ; la primera otra vez en 0x2220, 0x2240, 0x2260 y 0x2280
 	ld de,(0f000h)		;4837
@@ -1261,15 +1261,15 @@ L_47FD:
 	ld de,(0f000h)		;4841
 	ld hl,02240h		;4845
 	call rachas_3		;4848   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
-	ld de,(0f000h)		;484b
+	ld de,(0f000h)		;484b   ; en 0x2260
 	ld hl,02260h		;484f
 	call rachas_3		;4852   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
-	ld de,(0f000h)		;4855
+	ld de,(0f000h)		;4855   ; en 0x2280
 	ld hl,02280h		;4859
 	call rachas_3		;485c   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 	pop hl			;485f
 	inc hl			;4860   ; y las otras cuatro en 0x0220, 0x0240, 0x0260 y 0x0280
-	ld e,(hl)			;4861
+	ld e,(hl)			;4861   ; la tercera
 	inc hl			;4862
 	ld d,(hl)			;4863
 	push hl			;4864
@@ -1277,7 +1277,7 @@ L_47FD:
 	call rachas_3		;4868   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 	pop hl			;486b
 	inc hl			;486c
-	ld e,(hl)			;486d
+	ld e,(hl)			;486d   ; la cuarta
 	inc hl			;486e
 	ld d,(hl)			;486f
 	push hl			;4870
@@ -1285,7 +1285,7 @@ L_47FD:
 	call rachas_3		;4874   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 	pop hl			;4877
 	inc hl			;4878
-	ld e,(hl)			;4879
+	ld e,(hl)			;4879   ; la quinta
 	inc hl			;487a
 	ld d,(hl)			;487b
 	push hl			;487c
@@ -1293,25 +1293,25 @@ L_47FD:
 	call rachas_3		;4880   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 	pop hl			;4883
 	inc hl			;4884
-	ld e,(hl)			;4885
+	ld e,(hl)			;4885   ; la sexta
 	inc hl			;4886
 	ld d,(hl)			;4887
 	ld hl,00280h		;4888
 	jp rachas_3		;488b   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 L_488E:
 	ld a,(0e241h)		;488e   ; la lista de caracteres de la fase (0x5FFE + 2 x fase)
-	ld de,05ffeh		;4891
+	ld de,05ffeh		;4891   ; 0x5FFE
 	call palabra_de_de		;4894   ; palabra_de_de: DE = la palabra DE + 2 x A
-	push de			;4897
+	push de			;4897   ; IX = esa lista
 	pop ix		;4898
 	call caracteres		;489a   ; caracteres: la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
 	xor a			;489d   ; las copias de 0x6010 + 2 x fase dadas la vuelta en horizontal
-	ld (0f000h),a		;489e
-	ld de,06010h		;48a1
+	ld (0f000h),a		;489e   ; 0xF000 = 0: en horizontal
+	ld de,06010h		;48a1   ; 0x6010
 	call L_48AE		;48a4
 	ld hl,0f000h		;48a7   ; y las de 0x6022 + 2 x fase en vertical
-	inc (hl)			;48aa
-	ld de,06022h		;48ab
+	inc (hl)			;48aa   ; 0xF000 = 1: en vertical
+	ld de,06022h		;48ab   ; 0x6022
 L_48AE:
 	ld a,(0e241h)		;48ae   ; IX = la palabra DE + 2 x fase
 	call palabra_de_de		;48b1   ; palabra_de_de: DE = la palabra DE + 2 x A
@@ -1320,7 +1320,7 @@ L_48AE:
 copias_volteadas:		; la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
 	ld a,(ix+000h)		;48b7   ; cada ficha: [de][a][marcas][cuantos]; un 0 acaba
 	and a			;48ba
-	ret z			;48bb
+	ret z			;48bb   ; un 0 acaba
 	ld a,(ix+002h)		;48bc   ; con los bits 6-7 de las marcas distintos de 0, son ellos los cuantos y la ficha es de 3 bytes
 	rlca			;48bf
 	rlca			;48c0
@@ -1328,21 +1328,21 @@ copias_volteadas:		; la lista de IX: copia caracteres de la VRAM dandoles la vue
 	jr nz,L_48D6		;48c3
 	ld l,(ix+003h)		;48c5   ; si no, el cuarto byte
 	ld a,l			;48c8
-	ld (0f003h),a		;48c9
-	call L_48E4		;48cc
-	ld de,00004h		;48cf
+	ld (0f003h),a		;48c9   ; 0xF003 = cuantos
+	call L_48E4		;48cc   ; p00:48E4
+	ld de,00004h		;48cf   ; la ficha siguiente (4 bytes)
 	add ix,de		;48d2
 	jr copias_volteadas		;48d4
 L_48D6:
 	ld l,a			;48d6   ; L = cuantos (los bits 6-7 de las marcas)
-	ld (0f003h),a		;48d7
-	call L_48E4		;48da
+	ld (0f003h),a		;48d7   ; 0xF003 = cuantos
+	call L_48E4		;48da   ; p00:48E4
 	ld de,00003h		;48dd   ; y la ficha siguiente, de 3 bytes
 	add ix,de		;48e0
 	jr copias_volteadas		;48e2
 L_48E4:
 	ld h,000h		;48e4   ; 0xF001 = cuantos x 8 bytes
-	add hl,hl			;48e6
+	add hl,hl			;48e6   ; x 8
 	add hl,hl			;48e7
 	add hl,hl			;48e8
 	ld (0f001h),hl		;48e9
@@ -1350,14 +1350,14 @@ L_48E4:
 	ld a,(0f000h)		;48ef   ; con 0xF000 = 0 les da la vuelta en horizontal; si no, en vertical
 	and a			;48f2
 	push af			;48f3
-	call z,L_4998		;48f4
+	call z,L_4998		;48f4   ; en horizontal (p00:4998)
 	pop af			;48f7
-	call nz,L_4953		;48f8
+	call nz,L_4953		;48f8   ; en vertical (p00:4953)
 	jp L_49B7		;48fb   ; y los escribe donde dice la ficha
 caracteres:		; la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
 	ld a,(ix+000h)		;48fe   ; cada ficha: [tercios][rachas a 0x2000][caracter][rachas a 0x0000]; un 0 acaba
 	and a			;4901
-	ret z			;4902
+	ret z			;4902   ; un 0 acaba
 	rra			;4903   ; bit 0: el tercio de abajo (0x1000)
 	ld de,01000h		;4904
 	call c,L_4925		;4907
@@ -1372,7 +1372,7 @@ caracteres:		; la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 
 	jr caracteres		;4923
 L_4925:
 	ld l,(ix+003h)		;4925   ; HL = 8 x caracter + el tercio
-	ld h,000h		;4928
+	ld h,000h		;4928   ; x 8
 	add hl,hl			;492a
 	add hl,hl			;492b
 	add hl,hl			;492c
@@ -1380,7 +1380,7 @@ L_4925:
 	push hl			;492e
 	ld de,02000h		;492f   ; las rachas de IX+01 a 0x2000 + HL
 	add hl,de			;4932
-	ld e,(ix+001h)		;4933
+	ld e,(ix+001h)		;4933   ; DE = las rachas de los colores
 	ld d,(ix+002h)		;4936
 	push ix		;4939
 	call rachas		;493b   ; rachas: descomprime las rachas de DE en la VRAM HL
@@ -1388,7 +1388,7 @@ L_4925:
 	pop hl			;4940
 	ld de,00000h		;4941   ; y las de IX+04 a HL
 	add hl,de			;4944
-	ld e,(ix+004h)		;4945
+	ld e,(ix+004h)		;4945   ; DE = las de los dibujos
 	ld d,(ix+005h)		;4948
 	push ix		;494b
 	call rachas		;494d   ; rachas: descomprime las rachas de DE en la VRAM HL
@@ -1399,7 +1399,7 @@ L_4953:
 	ld de,0e507h		;4956
 	ld a,(0e221h)		;4959   ; con 0xE221 = 1, en 0xEC00 y 0xEC80
 	or a			;495c
-	jr z,L_4965		;495d
+	jr z,L_4965		;495d   ; sin 0xE221, 0xE500
 	ld hl,0ec00h		;495f
 	ld de,0ec07h		;4962
 L_4965:
@@ -1408,7 +1408,7 @@ L_4965:
 	ld de,0e707h		;496b
 	ld a,(0e221h)		;496e   ; lee 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700
 	or a			;4971
-	jr z,L_497A		;4972
+	jr z,L_497A		;4972   ; sin 0xE221, 0xE700
 	ld hl,0ec80h		;4974
 	ld de,0ec87h		;4977
 L_497A:
@@ -1420,7 +1420,7 @@ L_497F:
 	ld b,004h		;4980   ; intercambia los 4 primeros bytes con los 4 ultimos
 L_4982:
 	ld c,(hl)			;4982   ; cambia el byte de arriba por el de abajo, 4 veces
-	ld a,(de)			;4983
+	ld a,(de)			;4983   ; (HL) <-> (DE)
 	ld (hl),a			;4984
 	ld a,c			;4985
 	ld (de),a			;4986
@@ -1431,28 +1431,28 @@ L_4982:
 	inc hl			;498c
 	inc hl			;498d
 	inc hl			;498e
-	ld a,00ch		;498f
+	ld a,00ch		;498f   ; el siguiente: DE + 0x0C
 	call de_mas_a		;4991   ; de_mas_a: DE = DE + A
 	exx			;4994
-	djnz L_497F		;4995
+	djnz L_497F		;4995   ; los B
 	ret			;4997
 L_4998:
 	ld hl,0e500h		;4998   ; en horizontal: los bits de cada byte al reves (0xE500, o 0xEC00 con 0xE221)
 	ld a,(0e221h)		;499b   ; lee 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700
 	or a			;499e
-	jr z,L_49A4		;499f
+	jr z,L_49A4		;499f   ; sin 0xE221, 0xE500
 	ld hl,0ec00h		;49a1
 L_49A4:
-	ld de,(0f001h)		;49a4
+	ld de,(0f001h)		;49a4   ; DE = los bytes (0xF001)
 L_49A8:
-	ld b,008h		;49a8
+	ld b,008h		;49a8   ; 8 bits
 L_49AA:
 	rr (hl)		;49aa   ; rr / adc: el bit 0 pasa al 7
 	adc a,a			;49ac
 	djnz L_49AA		;49ad
-	ld (hl),a			;49af
+	ld (hl),a			;49af   ; el byte al reves
 	inc hl			;49b0
-	dec de			;49b1
+	dec de			;49b1   ; los DE
 	ld a,d			;49b2
 	or e			;49b3
 	jr nz,L_49A8		;49b4
@@ -1466,25 +1466,25 @@ L_49B7:
 	call nz,L_49D3		;49c8
 	bit 5,(ix+002h)		;49cb   ; bit 5, el de arriba
 	ld de,00000h		;49cf
-	ret z			;49d2
+	ret z			;49d2   ; sin el bit 5, nada
 L_49D3:
 	push ix		;49d3   ; HL = 8 x a + el tercio
 	ld l,(ix+001h)		;49d5
 	ld h,000h		;49d8
-	add hl,hl			;49da
+	add hl,hl			;49da   ; x 8
 	add hl,hl			;49db
 	add hl,hl			;49dc
 	add hl,de			;49dd
 	push hl			;49de
 	ld de,02000h		;49df   ; lo de 0xE500 a 0x2000 + HL
 	add hl,de			;49e2
-	ld de,0e500h		;49e3   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
+	ld de,0e500h		;49e3   ; desde 0xE500 (de paso)
 	ld a,(0e221h)		;49e6   ; lee 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700
 	or a			;49e9
 	jr z,L_49EF		;49ea
 	ld de,0ec00h		;49ec
 L_49EF:
-	ld bc,(0f001h)		;49ef
+	ld bc,(0f001h)		;49ef   ; BC = los bytes
 	call copia_a_vram		;49f3   ; copia_a_vram: copia BC bytes de DE a la VRAM HL (LDIRVM)
 	pop hl			;49f6   ; y lo de 0xE700 a HL
 	ld de,00000h		;49f7

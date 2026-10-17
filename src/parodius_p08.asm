@@ -28,22 +28,22 @@ DATA_rachas_7FF6_cola:
 
 copia_escena:		; copia a 0xE3F4 la ficha de 6 bytes de HL y pone 0xE3F0 = 1
 	ld de,0e3f4h		;8042   ; apunta a la ficha de 6 bytes de la escena (p08:8042)
-	ld bc,00006h		;8045
+	ld bc,00006h		;8045   ; 6 bytes
 	ldir		;8048
-	ld hl,00001h		;804a
+	ld hl,00001h		;804a   ; 0xE3F0 = 1 y 0xE3F1 = 0
 	ld (0e3f0h),hl		;804d   ; guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2) y el byte siguiente (16 bits)
 	ret			;8050
 L_8051:
 	ld a,(0e3f1h)		;8051   ; la escena que aparece, segun 0xE3F1:
 	dec a			;8054
-	jr z,L_807A		;8055
+	jr z,L_807A		;8055   ; 1: p08:807A
 	dec a			;8057
-	jr z,L_8097		;8058
+	jr z,L_8097		;8058   ; 2: p08:8097
 	xor a			;805a   ; 0: los colores a 0 y los dibujos con C = 0xF0
 	ld (0e3f2h),a		;805b
-	ld c,000h		;805e
+	ld c,000h		;805e   ; C = 0
 	call caracteres_e3f4		;8060   ; caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
-	ld a,001h		;8063
+	ld a,001h		;8063   ; 0xE3F2 = 1: los dibujos
 	ld (0e3f2h),a		;8065
 	ld c,0f0h		;8068
 	call caracteres_e3f4		;806a   ; caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
@@ -51,19 +51,19 @@ L_8051:
 	ld a,001h		;8070
 	ld (0e3f3h),a		;8072
 L_8075:
-	ld hl,0e3f1h		;8075
+	ld hl,0e3f1h		;8075   ; el paso siguiente (0xE3F1)
 	inc (hl)			;8078
 	ret			;8079
 L_807A:
 	xor a			;807a   ; 1: los colores con C = 0xE3F3 (cada cuadro gira 3 bits a la izquierda y + 1, hasta 0xFF) y sus copias
-	ld (0e3f2h),a		;807b
+	ld (0e3f2h),a		;807b   ; 0xE3F2 = 0: los colores
 	ld a,(0e3f3h)		;807e
 	ld c,a			;8081
 	call caracteres_e3f4		;8082   ; caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
 	call copias_e3f6		;8085   ; copias_e3f6: las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
 	ld hl,0e3f3h		;8088
 	ld a,(hl)			;808b
-	cp 0ffh		;808c
+	cp 0ffh		;808c   ; hasta 0xFF; entonces el paso siguiente
 	jr z,L_8075		;808e
 	rlca			;8090
 	rlca			;8091
@@ -73,11 +73,11 @@ L_807A:
 	ret			;8096
 L_8097:
 	ld a,001h		;8097   ; 2: los dibujos enteros (C = 0xFF), sus copias, p00:5863 y se acaba (0xE3F0 = 0)
-	ld (0e3f2h),a		;8099
+	ld (0e3f2h),a		;8099   ; 0xE3F2 = 1: los dibujos
 	ld c,0ffh		;809c
 	call caracteres_e3f4		;809e   ; caracteres_e3f4: la lista de caracteres de 0xE3F4 con las rachas de p08:8120
 	call copias_e3f6		;80a1   ; copias_e3f6: las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
-	call 05863h		;80a4
+	call 05863h		;80a4   ; p00:5863
 	xor a			;80a7
 	ld (0e3f0h),a		;80a8   ; guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 	ret			;80ab
@@ -86,14 +86,14 @@ caracteres_e3f4:		; la lista de caracteres de 0xE3F4 con las rachas de p08:8120
 L_80B0:
 	ld a,(ix+000h)		;80b0   ; cada ficha de 6 bytes hasta un 0: los tercios del byte 0 (bit 0 0x1000, bit 1 0x0800, bit 2 0x0000)
 	and a			;80b3
-	ret z			;80b4
+	ret z			;80b4   ; un 0 acaba
 	rra			;80b5
 	ld de,01000h		;80b6
 	call c,L_80D7		;80b9
-	bit 1,(ix+000h)		;80bc
+	bit 1,(ix+000h)		;80bc   ; el bit 1
 	ld de,00800h		;80c0
 	call nz,L_80D7		;80c3
-	bit 2,(ix+000h)		;80c6
+	bit 2,(ix+000h)		;80c6   ; el bit 2
 	ld de,00000h		;80ca
 	call nz,L_80D7		;80cd
 	ld de,00006h		;80d0   ; la siguiente
@@ -102,18 +102,18 @@ L_80B0:
 L_80D7:
 	ld l,(ix+003h)		;80d7   ; el caracter del byte 3 x 8 en ese tercio
 	ld h,000h		;80da
-	add hl,hl			;80dc
+	add hl,hl			;80dc   ; x 8
 	add hl,hl			;80dd
 	add hl,hl			;80de
 	add hl,de			;80df
 	ld a,(0e3f2h)		;80e0   ; con 0xE3F2 = 0, los colores (0x2000 mas) de las rachas de los bytes 1-2
 	dec a			;80e3
 	jr z,L_80F8		;80e4
-	ld de,02000h		;80e6
+	ld de,02000h		;80e6   ; + 0x2000: los colores
 	add hl,de			;80e9
 	ld e,(ix+001h)		;80ea
 	ld d,(ix+002h)		;80ed
-	push ix		;80f0
+	push ix		;80f0   ; guardando IX
 	call rachas_8120		;80f2   ; rachas_8120: rachas de DE a la VRAM sin el 0x80 de otro destino
 	pop ix		;80f5
 	ret			;80f7
@@ -122,18 +122,18 @@ L_80F8:
 	add hl,de			;80fb
 	ld e,(ix+004h)		;80fc
 	ld d,(ix+005h)		;80ff
-	push ix		;8102
+	push ix		;8102   ; guardando IX
 	call rachas_8120		;8104   ; rachas_8120: rachas de DE a la VRAM sin el 0x80 de otro destino
 	pop ix		;8107
 	ret			;8109
 copias_e3f6:		; las dos listas de copias de 0xE3F6 y 0xE3F8 (p00:48B7)
-	xor a			;810a
+	xor a			;810a   ; 0xF000 = 0: en horizontal
 	ld (0f000h),a		;810b
-	ld ix,(0e3f6h)		;810e
+	ld ix,(0e3f6h)		;810e   ; las de 0xE3F6
 	call 048b7h		;8112   ; copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
-	ld hl,0f000h		;8115
+	ld hl,0f000h		;8115   ; 0xF000 = 1: en vertical
 	inc (hl)			;8118
-	ld ix,(0e3f8h)		;8119
+	ld ix,(0e3f8h)		;8119   ; las de 0xE3F8
 	jp 048b7h		;811d   ; copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
 rachas_8120:		; rachas de DE a la VRAM sin el 0x80 de otro destino
 	call 04f1ah		;8120   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)

@@ -32,18 +32,42 @@ C 0x40F1 RSLREG: el slot primario de la pagina 1 (bits 2-3)
 C 0x40FB y EXPTBL (0xFCC1 + slot): si esta expandido, el bit 7
 C 0x4104 el subslot de la pagina 1 en SLTTBL (0xFCC5 + slot), bits 2-3
 C 0x410C el slot entero, como lo pide ENASLT
+C 0x4111 A = 1
+C 0x4113 sin interrupciones
+C 0x411B y su copia
+C 0x411D el siguiente
+C 0x4121 y su copia
+C 0x4123 el siguiente
+C 0x4127 y su copia
+C 0x412A con interrupciones otra vez
+C 0x412F A = 14
+C 0x4134 en 0x8000 y 0xA000
+C 0x4138 A = 9
+C 0x4144 A = 11
+C 0x4149 A = 7
+C 0x414F A = 12
+C 0x4157 el 13 en 0xA000
+C 0x4163 A = 3
+C 0x4169 A = 13
 C 0x416D sale si 0xE400 lleva el bit 7, o si 0xE345 o 0xE34F no son 0
+C 0x4170 tocado, nada
 C 0x417C 0xE302 cuenta hacia atras antes de volver a mirar
+C 0x4181 a 0, mira
+C 0x4183 mientras, - 1
 C 0x4185 BC = la lista de la fase (0x41B6 + 2 x fase): fichas [posicion][sonido]
+C 0x418E BC = la lista
 C 0x4190 HL = el scroll
 C 0x4193 DE = la posicion de la ficha
+C 0x4195 DE = la posicion
 C 0x4199 compara el scroll con ella
 C 0x419A justo en la posicion: p00:41AF
 C 0x419C el scroll por debajo: el sonido de esa ficha
 C 0x419E por encima: la ficha siguiente
 C 0x41A1 A = el sonido de la ficha; si ya suena en el canal 5 del SCC (0xE13B), nada
+C 0x41A6 ya suena: nada
 C 0x41A8 la orden 0x80 y el sonido
 C 0x41AF la orden 0x81 (fundido de salida) y 0xE302 = 0x3C cuadros de espera
+C 0x41B4 0xE302 = 0x3C
 C 0x4441 con 0xE22A distinto de 0 el reloj no corre
 C 0x4446 0xE21F cuenta 0x3C cuadros
 C 0x444D y entonces 0xE220 baja 1 en BCD, hasta 0
@@ -116,67 +140,140 @@ C 0x46E7 la lista de 0x8613 + 2 x fase: rachas a la tabla de nombres
 C 0x46F4 y las copias de filas de 0x86B6
 C 0x46FB la lista de 0x85C1 + 2 x fase
 C 0x4705 cada ficha: [n][rachas]; un 0 acaba
+C 0x4706 un 0 acaba
 C 0x4709 DE = las rachas
+C 0x470D la siguiente, a la pila
 C 0x470E HL = 0x1800 + 8 x n
+C 0x4711 x 8
+C 0x4714 + 0x1800
 C 0x4718 las rachas y la ficha siguiente
 C 0x473F las filas de 0x471E, la lista de la fase (0x85C1) y las filas de 0x8682 + 2 x fase
+C 0x4746 y la lista de la fase (p00:46FB)
+C 0x4749 la de 0x8682 + 2 x fase
+C 0x4752 IX = esa lista
 C 0x4755 cada ficha: [tipo][filas][de][a]; tipo 0 (o mas de 0x80) acaba
+C 0x4759 tipo 0 o de 0x80 en adelante: acaba
 C 0x475B tipo 1: p00:4769 (filas dadas la vuelta); otro: p00:47D9
 C 0x4762 la ficha siguiente
+C 0x4765 4 bytes
 C 0x4769 0xF010 = cuantas filas
+C 0x476D sin filas, nada
 C 0x4771 0xF012 = 0x1800 + 8 x de: la fila de origen en la tabla de nombres
+C 0x4774 x 8
+C 0x4779 + 0x1800
 C 0x4780 0xF014 = 0x1800 + 8 x a: la de destino
+C 0x4783 x 8
+C 0x4788 + 0x1800
 C 0x478C lee la fila (0x20 bytes) a 0xE500 (LDIRMV)
+C 0x478F a 0xE500 (de paso)
 C 0x4798 le da la vuelta en 0xE520
 C 0x479B y la escribe en el destino
+C 0x479E desde 0xE520 (dada la vuelta)
 C 0x47A7 las dos una fila mas abajo
+C 0x47AA + 0x20
+C 0x47B4 + 0x20
 C 0x47B8 hasta acabar las filas
 C 0x47BF 0xE500-0xE50F al reves en 0xE520-0xE52F, y 0xE510-0xE51F en 0xE530-0xE53F
+C 0x47C5 16 bytes
+C 0x47CA y los otros 16
 C 0x47D2 B bytes de HL hacia atras desde DE
+C 0x47D3 (DE) = (HL)
 C 0x47D9 otro tipo: HL = 0x1800 + 8 x de, DE = 0x1810 + 8 x a, C = filas
+C 0x47DD sin filas, nada
+C 0x47E3 x 8
+C 0x47E6 + 0x1810
+C 0x47F0 x 8
+C 0x47F3 + 0x1800
+C 0x47F7 C = las filas
 C 0x47FA y p00:4FA4
 C 0x47FD los graficos de la fase y la lista comun de 0x6036
+C 0x4800 IX = 0x6036
 C 0x4807 HL = la ficha del personaje: 0x65CB + 12 x 0xE24E
+C 0x480A x 12
 C 0x4815 la primera rachas a los tres tercios desde 0x20B8 (y guardada en 0xF000)
+C 0x4818 0xF000 = la primera
+C 0x481D en 0x20B8 (los colores)
 C 0x4824 la segunda desde 0x00B8
+C 0x4825 la segunda
+C 0x4829 en 0x00B8 (los dibujos)
 C 0x4830 en las fases 7 a 9 ademas:
+C 0x4833 por debajo de la fase 7, nada mas
 C 0x4836 la primera otra vez en 0x2220, 0x2240, 0x2260 y 0x2280
+C 0x484B en 0x2260
+C 0x4855 en 0x2280
 C 0x4860 y las otras cuatro en 0x0220, 0x0240, 0x0260 y 0x0280
+C 0x4861 la tercera
+C 0x486D la cuarta
+C 0x4879 la quinta
+C 0x4885 la sexta
 C 0x488E la lista de caracteres de la fase (0x5FFE + 2 x fase)
+C 0x4891 0x5FFE
+C 0x4897 IX = esa lista
 C 0x489D las copias de 0x6010 + 2 x fase dadas la vuelta en horizontal
+C 0x489E 0xF000 = 0: en horizontal
+C 0x48A1 0x6010
 C 0x48A7 y las de 0x6022 + 2 x fase en vertical
+C 0x48AA 0xF000 = 1: en vertical
+C 0x48AB 0x6022
 C 0x48AE IX = la palabra DE + 2 x fase
 C 0x48B7 cada ficha: [de][a][marcas][cuantos]; un 0 acaba
+C 0x48BB un 0 acaba
 C 0x48BC con los bits 6-7 de las marcas distintos de 0, son ellos los cuantos y la ficha es de 3 bytes
 C 0x48C5 si no, el cuarto byte
+C 0x48C9 0xF003 = cuantos
+C 0x48CC p00:48E4
+C 0x48CF la ficha siguiente (4 bytes)
 C 0x48D6 L = cuantos (los bits 6-7 de las marcas)
+C 0x48D7 0xF003 = cuantos
+C 0x48DA p00:48E4
 C 0x48DD y la ficha siguiente, de 3 bytes
 C 0x48E4 0xF001 = cuantos x 8 bytes
+C 0x48E6 x 8
 C 0x48EC los lee de la VRAM: lo de 0x2000 a 0xE500 y lo de 0x0000 a 0xE700
 C 0x48EF con 0xF000 = 0 les da la vuelta en horizontal; si no, en vertical
+C 0x48F4 en horizontal (p00:4998)
+C 0x48F8 en vertical (p00:4953)
 C 0x48FB y los escribe donde dice la ficha
 C 0x48FE cada ficha: [tercios][rachas a 0x2000][caracter][rachas a 0x0000]; un 0 acaba
+C 0x4902 un 0 acaba
 C 0x4903 bit 0: el tercio de abajo (0x1000)
 C 0x490A bit 1: el del medio (0x0800)
 C 0x4914 bit 2: el de arriba (0x0000)
 C 0x491E la ficha siguiente
 C 0x4925 HL = 8 x caracter + el tercio
+C 0x4928 x 8
 C 0x492F las rachas de IX+01 a 0x2000 + HL
+C 0x4933 DE = las rachas de los colores
 C 0x4941 y las de IX+04 a HL
+C 0x4945 DE = las de los dibujos
 C 0x4953 en vertical: las 8 filas de cada caracter al reves, en 0xE500 y en 0xE700
 C 0x4959 con 0xE221 = 1, en 0xEC00 y 0xEC80
+C 0x495D sin 0xE221, 0xE500
 C 0x4965 lo mismo con lo de 0xE700 (0xEC80 con 0xE221)
+C 0x4972 sin 0xE221, 0xE700
 C 0x497A B = cuantos caracteres
 C 0x4980 intercambia los 4 primeros bytes con los 4 ultimos
 C 0x4982 cambia el byte de arriba por el de abajo, 4 veces
+C 0x4983 (HL) <-> (DE)
 C 0x498B y el caracter siguiente (8 bytes mas alla en los dos)
+C 0x498F el siguiente: DE + 0x0C
+C 0x4995 los B
 C 0x4998 en horizontal: los bits de cada byte al reves (0xE500, o 0xEC00 con 0xE221)
+C 0x499F sin 0xE221, 0xE500
+C 0x49A4 DE = los bytes (0xF001)
+C 0x49A8 8 bits
 C 0x49AA rr / adc: el bit 0 pasa al 7
+C 0x49AF el byte al reves
+C 0x49B1 los DE
 C 0x49B7 escribe los caracteres en el destino: bit 3 de las marcas, el tercio de abajo
 C 0x49C1 bit 4, el del medio
 C 0x49CB bit 5, el de arriba
+C 0x49D2 sin el bit 5, nada
 C 0x49D3 HL = 8 x a + el tercio
+C 0x49DA x 8
 C 0x49DF lo de 0xE500 a 0x2000 + HL
+C 0x49E3 desde 0xE500 (de paso)
+C 0x49EF BC = los bytes
 C 0x49F6 y lo de 0xE700 a HL
 C 0x4A11 lee de la VRAM: HL = 8 x de
 C 0x4A1E del tercio de las marcas: bit 2 el de arriba, bit 1 el del medio, si no el de abajo
@@ -1286,7 +1383,6 @@ C 0x4701 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x4743 copia_filas: la lista de IX: fichas de 4 bytes que copian filas de la tabla de nombres, hasta un tipo 0
 C 0x474C lee la fase (de 1 a 9)
 C 0x474F palabra_de_de: DE = la palabra DE + 2 x A
-C 0x478F apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
 C 0x47A4 copia_a_vram: copia BC bytes de DE a la VRAM HL (LDIRVM)
 C 0x4804 caracteres: la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
 C 0x4812 hl_mas_a: HL = HL + A
@@ -1308,7 +1404,6 @@ C 0x494D rachas: descomprime las rachas de DE en la VRAM HL
 C 0x496E lee 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700
 C 0x4991 de_mas_a: DE = DE + A
 C 0x499B lee 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700
-C 0x49E3 apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
 C 0x49E6 lee 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700
 C 0x49F3 copia_a_vram: copia BC bytes de DE a la VRAM HL (LDIRVM)
 C 0x49FE lee 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700

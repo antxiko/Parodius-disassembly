@@ -1,35 +1,200 @@
 
 
 # --- A MANO: comentarios escritos leyendo el codigo ---
+C 0x6000 la secuencia de 0xE222 = 1: empieza (p00:4B48)
+C 0x6003 y cada cuadro (p00:4B53)
+C 0x6006 antes de los graficos del jefe 3 (p00:447A)
+C 0x6009 la secuencia de 0xE222 = 2: empieza (p00:4DA0)
+C 0x600C y cada cuadro (p00:4DAC)
+C 0x6012 p08:816B
+C 0x6015 al poner la pausa (p01:6829): p08:9BD3
+C 0x6018 en la pausa, las palabras (p08:9BE8)
+C 0x601B el viaje al sitio secreto (p08:9D08)
+C 0x601E los sitios secretos (p08:9D77)
+C 0x6021 p07:61B0
+C 0x6024 p07:61C4
+C 0x602D 0xE22A = 0
+C 0x6031 0xE222 = 1
+C 0x6036 la escena (0xE223) y el subpaso (0xE224) a 0
+C 0x6042 el reloj a 0x99 (p07:606C)
+C 0x6048 las esperas en segundos (p07:607C)
+C 0x604B C = la escena, B = el subpaso
+C 0x605F la escena siguiente y el subpaso a 0
+C 0x6067 el subpaso siguiente
+C 0x606F 0xE21F = 0x3C
+C 0x6072 0xE220 = A
+C 0x6074 una espera de A segundos: 0xE380 = 0x3C, 0xE381 = A
 C 0x607C cada 0x3C cuadros (0xE380), 0xE381 baja hasta 0: una espera en segundos
 C 0x6081 0xE380 = 0x3C otra vez
 C 0x6084 0xE381 (los segundos), si no es 0, uno menos
+C 0x608A la escena 0, segun el subpaso
+C 0x6096 0: los caracteres de 0xA000 (p00:56F9)
+C 0x6099 las rachas de 0x7526 en 0x2128 (los colores)
+C 0x60A2 0x488 bytes desde 0x0128 a 0xF0 (p00:4F3D)
+C 0x60AD los caracteres a 0 (p07:61D8)
+C 0x60B0 las rachas de 0x6FB5 a la tabla de nombres
+C 0x60B9 el subpaso siguiente
+C 0x60BB 1: la cortinilla aparece (p07:6201)
+C 0x60BF al acabar, el siguiente
+C 0x60C1 2: al llegar al tiempo (p07:6182)
+C 0x60C5 desaparece (p07:61F7)
+C 0x60C8 y el siguiente
+C 0x60CA 3: al acabar (p07:622B), la escena siguiente
+C 0x60D0 la escena 1: p07:614F
+C 0x60D4 la 2: p07:614F
+C 0x60D8 la 3: p07:614F
+C 0x60DC la escena 4, segun el subpaso (el 0 como las de 1 a 3, p07:615B)
+C 0x60E6 1: al aparecer (p07:620F), la pantalla de los 5 (p08:9A5B)
+C 0x60F0 2: p08:9AEE; al llegar al tiempo, la escena siguiente
+C 0x60FA la escena 5, segun el subpaso
+C 0x6105 p00:5478
+C 0x6108 los caracteres de 0xA000 (p00:56F9)
+C 0x610B 0x120 bytes desde 0x0008 a 0xF0
+C 0x6116 las rachas de 0x7526 en 0x3128
+C 0x611F 0x488 bytes desde 0x1128 a 0xF0
+C 0x612A p00:54C4
+C 0x612D la lista de 0x7C15 a la VRAM
+C 0x6133 el letrero 7
+C 0x6138 8 segundos de espera
 C 0x6140 el letrero (p07:62B1) y p00:45F5; al llegar al tiempo (p07:6182), 0xE222 = 0 y se acaba
+C 0x6143 p00:45F5
+C 0x614F segun el subpaso (escenas 1 a 3)
+C 0x615E 0: sus graficos (p07:6256)
+C 0x6161 los caracteres de 0x1008 a 0 (p07:61E4)
+C 0x6164 y sus rachas (p07:6298)
+C 0x616A 1: la cortinilla aparece
+C 0x6171 2: al llegar al tiempo, desaparece
+C 0x617B 3: al acabar, la escena siguiente
+C 0x6182 acarreo hasta que 0xE216 llegue a la palabra 0x6190 + 2 x escena
+C 0x619C las rachas de 0x7526 en 0x2130
+C 0x61A5 0x488 bytes desde 0x0130 a 0xF0
+C 0x61B0 las rachas de 0x7526 en 0x2128 (los tres tercios)
+C 0x61B9 0x700 bytes desde 0x0008 a 0xF0 (los tres tercios)
+C 0x61C4 las rachas de 0x7526 en 0x2928
+C 0x61CD 0x700 bytes desde 0x0808 a 0xF0
+C 0x61D8 0x7F8 bytes desde 0x0008 a 0 (los tres tercios)
+C 0x61E4 0x7F8 bytes desde 0x1008 a 0
 C 0x61EF la cortinilla desde la linea 0 (0xE300) y 0xE301 = 1: aparece
 C 0x61F7 0xE301 = 2: desaparece
 C 0x61FD desde la linea 0 (0xE300)
+C 0x6201 aparece: C = 0xF0 en los tercios 0x0808, 0x0008 y 0x1008
+C 0x620F C = 0xF0
+C 0x6211 en 0x1008
 C 0x6217 cada 4 cuadros
 C 0x621D la linea siguiente (0xE300); a las 8, 0xE301 = 0
+C 0x6226 0xE301 = 0: acabada
+C 0x622B desaparece: C = 0 en 0x0808, 0x0008 y 0x1008
+C 0x6239 C = 0
 C 0x623D la linea 0xE300 de los caracteres: cada 4 cuadros, C en 0xD3 de ellos (de 8 en 8 bytes)
+C 0x6249 A = C
+C 0x624A B = 0xD3 caracteres
+C 0x6252 8 bytes mas alla
+C 0x6256 los graficos de la escena: 0x6311 (0x632F con 0xE222 = 2)
+C 0x6263 + 6 x escena
+C 0x626D la lista de caracteres
+C 0x6279 0xF000 = 0: en horizontal
+C 0x627D la primera lista de copias
+C 0x6289 0xF000 = 1: en vertical
+C 0x628E la segunda
+C 0x6298 las rachas de la escena (0x62A7 + 2 x escena)
+C 0x62A1 a la tabla de nombres (0x3800)
 C 0x62B1 el letrero, una letra cada 7 cuadros (0xE308)
+C 0x62B3 la espera de 0xE308
+C 0x62B8 0xE308 = C
 C 0x62B9 segun 0xE300: 0 nada, 1 empieza el letrero 0xE301, 2 escribe
 C 0x62C6 los 4 bytes de 0x7A9D + 4 x 0xE301: 0xE302 el texto y 0xE304 donde va (tabla de nombres)
+C 0x62C9 la tabla 0x7A9D
+C 0x62CC x 4
+C 0x62D1 4 bytes a 0xE302-0xE305
 C 0x62D9 0xE306 = el principio de la linea
 C 0x62DF 0xE300 = 2: a escribir
 C 0x62E4 la letra siguiente de 0xE302: 0xFF acaba, 0xFE otra linea
+C 0x62E7 la letra
+C 0x62E9 0xE302 + 1
+C 0x62EC 0xFF acaba
+C 0x62F0 0xFE: otra linea
 C 0x62F4 a la VRAM en 0xE304 y la siguiente
+C 0x62FA 0xE304 + 1
 C 0x6300 acabado: 0xE300 = 0
 C 0x6304 otra linea: 0x40 mas abajo (dos filas) y una espera de 0x20 cuadros
+C 0x6307 + 0x40
+C 0x6311 0xE308 = 0x20
+C 0x7C3D 0xE22A = 0
+C 0x7C41 0xE222 = 2
+C 0x7C46 la escena y el subpaso a 0
+C 0x7C4C 0xE216 = 0
+C 0x7C53 las esperas en segundos (p07:607C)
+C 0x7C56 C = la escena, B = el subpaso
+C 0x7C6A segun el subpaso
+C 0x7C75 los caracteres de 0xA000 en 0x3008 (p00:5705)
+C 0x7C78 las rachas de 0x7526 en 0x3128
+C 0x7C81 0x5C0 bytes desde 0x1008 a 0xF0
+C 0x7C8C sus graficos (p07:6256)
+C 0x7C8F las rachas de 0x7EFB a la tabla de nombres
+C 0x7C98 el letrero 0
 C 0x7C9F empieza el letrero A
 C 0x7CA2 0xE300 = 1, 0xE301 = A y 0xE308 = 1
+C 0x7CA5 0xE308 = 1: la primera letra enseguida
+C 0x7CAB 1: el letrero
+C 0x7CAE al llegar al tiempo (p07:7E19), la escena siguiente
+C 0x7CB5 segun el subpaso
+C 0x7CC2 0: sus graficos (p07:6256)
+C 0x7CC5 la secuencia de 10 (p07:7E58)
+C 0x7CC8 las rachas de 0x7F50 a la tabla de nombres
+C 0x7CD1 el reloj a 0x58
 C 0x7CD9 la secuencia de 0xE310 (p07:7E70); al acabar, el letrero 1 y el subpaso siguiente
+C 0x7CDC sin acabar (0xE310), nada mas
+C 0x7CE9 2: el letrero
+C 0x7CEC al llegar al tiempo, la escena siguiente
+C 0x7CF3 segun el subpaso
+C 0x7D02 0: sus graficos
+C 0x7D05 las rachas de 0x7F51 a la tabla de nombres
+C 0x7D0E el reloj a 7
+C 0x7D13 el letrero 2
+C 0x7D1B 1: el letrero; al acabar el reloj:
+C 0x7D23 el reloj a 1
+C 0x7D28 4 caracteres en 0x38B6 (p07:7D33)
+C 0x7D2B el letrero 6
 C 0x7D33 2 x 2 caracteres (0x83 a 0x86) en la tabla de nombres 0x38B6
 C 0x7D40 A y A + 1 en HL y HL + 1
+C 0x7D4C 2: al acabar el reloj, el subpaso siguiente
 C 0x7D50 el letrero; al llegar al tiempo (p07:7E19), el reloj a 0x12 y la escena siguiente
+C 0x7D5F segun el subpaso
+C 0x7D6A 0: sus graficos
+C 0x7D6D las rachas de 0x7FA8 a la tabla de nombres
+C 0x7D76 el letrero 3
+C 0x7D7E 1: el letrero; al llegar al tiempo, la escena siguiente
+C 0x7D88 segun el subpaso
+C 0x7D93 0: sus graficos
+C 0x7D96 las rachas de 0x7FF6 a la tabla de nombres
+C 0x7D9F el letrero 4
+C 0x7DA7 1: el letrero; al llegar al tiempo, la escena siguiente
+C 0x7DB1 segun el subpaso
+C 0x7DC0 0: los caracteres de 0xA000 (p00:56F9)
+C 0x7DC3 las rachas de 0x7526 en 0x2928
+C 0x7DCC 0x488 bytes desde 0x0928 a 0xF0
+C 0x7DD7 0x120 bytes desde 0x0808 a 0
+C 0x7DE1 la lista de 0x7C0B a la VRAM
+C 0x7DE7 el letrero 5
+C 0x7DEF 1: el letrero, una letra cada 0x0F cuadros
+C 0x7DF7 hasta 0xE216 = 0x1A9A
+C 0x7DFC 0xE309 = 0 y el subpaso siguiente
+C 0x7E03 2: los colores de 0x7E54 (p07:7E33)
+C 0x7E0A 3: al llegar al tiempo, el scroll a 0
+C 0x7E14 0xE222 = 0: se acaba
+C 0x7E19 acarreo hasta que 0xE216 llegue a la palabra 0x7E27 + 2 x escena
+C 0x7E36 cada 16 cuadros
+C 0x7E39 0xE309 + 1; a la cuarta, Z
+C 0x7E41 el byte 0x7E54 + 0xE309
+C 0x7E48 en 0x120 bytes desde 0x0808
+C 0x7E51 NZ
 C 0x7E58 los caracteres (0x0008, 0x7F8 bytes, dos tercios) a 0
 C 0x7E64 0xE311 y 0xE312 a 0 y la secuencia en marcha (0xE310 = 1)
 C 0x7E70 segun 0xE311 (tabla de detras):
 C 0x7E80 0: los graficos de p08:8245 + 6 x 0xE312 (p08:8042), 0x200 bytes de la tabla de nombres a 0 y las rachas de 0x7EE7 + 2 x 0xE312
+C 0x7E83 x 6
+C 0x7E90 0x200 bytes de la tabla de nombres a 0
+C 0x7E9A las rachas de 0x7EE7 + 2 x 0xE312
 C 0x7EA9 el paso siguiente (0xE311)
 C 0x7EAE 1: p08:8051 hasta que 0xE3F0 sea 0; luego un segundo de espera
 C 0x7EBD 2: al acabar la espera
