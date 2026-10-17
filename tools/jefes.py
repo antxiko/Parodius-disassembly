@@ -3,8 +3,8 @@
 
 Un jefe es una ficha de 0x20 bytes en 0xE980 (el 5 tiene otra en 0xE9A0). El
 byte 0 es el tipo; 0x6203 + (tipo & 0x0F) dice cuantas piezas tiene, y la
-lista 0x61FB (0x61FE para la segunda ficha) da, para cada una, el sitio de la
-ficha donde acaba su posicion: la x baja un byte antes y la y baja tres antes
+lista 0x61FB (0x61FE para la segunda ficha) da, para cada una, el sitio
+(contado desde 0xE980, tambien en la segunda) donde acaba su posicion: la x baja un byte antes y la y baja tres antes
 (con sus bytes altos detras; si no son 0, la pieza no cabe entera). El numero
 de la pieza va en la ficha + 7, + 8 y + 9 (con el bit 7, no se pinta).
 Cada pieza es la entrada n de la tabla p09:B362: [alto][ancho] y las filas de
@@ -51,7 +51,7 @@ def colocadas(ram):
             n = ram[ficha + 7 + i]
             if n & 0x80:
                 continue
-            hl = ficha + v(lista + i)
+            hl = 0xE980 + v(lista + i)          # p01:60E2: siempre desde 0xE980
             if ram[hl] or ram[hl - 2]:          # p01:613F: no cabe entera
                 continue
             y, x = ram[hl - 3], ram[hl - 1]

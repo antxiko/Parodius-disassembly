@@ -61,6 +61,7 @@ FINAL = [32, 36, 38, 42, 46, 50, 52, 56, 60, 64, 84, 100, 114, 132, 140]
 JEFES = {1: ("partida1", ["f1_j%02d" % k for k in range(4, 36, 2)]),
          3: ("partida1", ["f2_j%02d" % k for k in range(13, 37, 2)]),
          4: ("partida1", ["f3_j%02d" % k for k in range(11, 36, 2)]),
+         5: ("jefe5", ["f4_j%02d" % k for k in range(3, 28)]),
          6: ("fase5", ["f5_j%02d" % k for k in range(4, 30, 2)]),
          7: ("fase6", ["f6_j%02d" % k for k in range(4, 24, 2)])}
 
