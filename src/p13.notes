@@ -79,21 +79,21 @@ D 0xB94D 0xB953 trio_B94D  tres punteros de la fase 6, al llegar el scroll a 0x1
 F 0xB94D w6
 D 0xB953 0xB960 caracteres_B953  lista de caracteres (p00:4AB6 -> 48FE) del trio 0xB947; se solapan 3 bloques: (copias_B95F B95F-B960) (copias_B95F B95F-B960); lo leen p00:4AB6, p00:4AC6 (13 bytes)
 D 0xB960 0xB96D caracteres_B960  lista de caracteres (p00:4AB6 -> 48FE) del trio 0xB94D; se solapan 3 bloques: (copias_B96C B96C-B96D) (copias_B96C B96C-B96D); lo leen p00:4AB6, p00:4AC6 (13 bytes)
-D 0xB96D 0xB977 tabla_B96D  5 punteros, uno por escena (0xE24E de 0 a 4): rachas a la tabla de nombres (0x1800) (p00:44EC: 0xB96D + 2 x indice); lo leen p00:46A1 (10 bytes)
+D 0xB96D 0xB977 tabla_B96D  5 punteros, uno por personaje (0xE24E de 0 a 4): rachas a la tabla de nombres (0x1800) (p00:44EC: 0xB96D + 2 x indice); lo leen p00:46A1 (10 bytes)
 F 0xB96D w8
-D 0xB977 0xBA21 rachas_B977  rachas a la tabla de nombres (0x1800) de la escena 0; lo leen p00:46A1 (170 bytes)
-D 0xBA21 0xBAC3 rachas_BA21  rachas a la tabla de nombres (0x1800) de la escena 1; lo leen p00:46A1 (162 bytes)
-D 0xBAC3 0xBB77 rachas_BAC3  rachas a la tabla de nombres (0x1800) de la escena 2; lo leen p00:46A1 (180 bytes)
-D 0xBB77 0xBC32 rachas_BB77  rachas a la tabla de nombres (0x1800) de la escena 3; lo leen p00:46A1 (187 bytes)
-D 0xBC32 0xBCB5 rachas_BC32  rachas a la tabla de nombres (0x1800) de la escena 4; lo leen p00:46A1 (131 bytes)
+D 0xB977 0xBA21 rachas_B977  rachas a la tabla de nombres (0x1800) de la personaje 0; lo leen p00:46A1 (170 bytes)
+D 0xBA21 0xBAC3 rachas_BA21  rachas a la tabla de nombres (0x1800) de la personaje 1; lo leen p00:46A1 (162 bytes)
+D 0xBAC3 0xBB77 rachas_BAC3  rachas a la tabla de nombres (0x1800) de la personaje 2; lo leen p00:46A1 (180 bytes)
+D 0xBB77 0xBC32 rachas_BB77  rachas a la tabla de nombres (0x1800) de la personaje 3; lo leen p00:46A1 (187 bytes)
+D 0xBC32 0xBCB5 rachas_BC32  rachas a la tabla de nombres (0x1800) de la personaje 4; lo leen p00:46A1 (131 bytes)
 D 0xBCB5 0xBD2D rachas_BCB5  rachas a la VRAM (p00:4F7F: <0x80 repite, 0x80 destino, >0x80 copia, 0 acaba); lo leen p00:450A (120 bytes)
-D 0xBD2D 0xBD37 tabla_BD2D  5 punteros, uno por escena (0xE24E de 0 a 4): rachas a la tabla de nombres (0x1800) (p00:44EC: 0xBD2D + 2 x indice); lo leen p00:46CF (10 bytes)
+D 0xBD2D 0xBD37 tabla_BD2D  5 punteros, uno por personaje (0xE24E de 0 a 4): rachas a la tabla de nombres (0x1800) (p00:44EC: 0xBD2D + 2 x indice); lo leen p00:46CF (10 bytes)
 F 0xBD2D w8
-D 0xBD37 0xBDA6 rachas_BD37  rachas a la tabla de nombres (0x1800) de la escena 0; lo leen p00:46CF (111 bytes)
-D 0xBDA6 0xBE13 rachas_BDA6  rachas a la tabla de nombres (0x1800) de la escena 1; lo leen p00:46CF (109 bytes)
-D 0xBE13 0xBE8F rachas_BE13  rachas a la tabla de nombres (0x1800) de la escena 2; lo leen p00:46CF (124 bytes)
-D 0xBE8F 0xBF04 rachas_BE8F  rachas a la tabla de nombres (0x1800) de la escena 3; lo leen p00:46CF (117 bytes)
-D 0xBF04 0xBF72 rachas_BF04  rachas a la tabla de nombres (0x1800) de la escena 4; lo leen p00:46CF (110 bytes)
+D 0xBD37 0xBDA6 rachas_BD37  rachas a la tabla de nombres (0x1800) de la personaje 0; lo leen p00:46CF (111 bytes)
+D 0xBDA6 0xBE13 rachas_BDA6  rachas a la tabla de nombres (0x1800) de la personaje 1; lo leen p00:46CF (109 bytes)
+D 0xBE13 0xBE8F rachas_BE13  rachas a la tabla de nombres (0x1800) de la personaje 2; lo leen p00:46CF (124 bytes)
+D 0xBE8F 0xBF04 rachas_BE8F  rachas a la tabla de nombres (0x1800) de la personaje 3; lo leen p00:46CF (117 bytes)
+D 0xBF04 0xBF72 rachas_BF04  rachas a la tabla de nombres (0x1800) de la personaje 4; lo leen p00:46CF (110 bytes)
 D 0xBF72 0xC000 relleno_ff  142 bytes a 0xFF hasta el final del banco: relleno; lo leen nadie (142 bytes)
 F 0xBF72 16
 # --- fin de los bloques de bloques.py ---

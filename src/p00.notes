@@ -64,7 +64,7 @@ C 0x44EC HL = DE + 2 x A
 C 0x44F3 HL = HL + 2 x A
 C 0x44F8 DE = la palabra que hay en HL
 C 0x4501 con 11-12-13, las rachas de 0xBCB5 a la tabla de nombres (0x1800)
-C 0x4511 con 11-12-13, las rachas de la escena (0xB96D + 2 x 0xE24E) a 0x1800
+C 0x4511 con 11-12-13, las rachas del personaje (0xB96D + 2 x 0xE24E) a 0x1800
 C 0x4526 y con 0xE400 = 2, p00:46C3
 C 0x452F BC = -BC
 C 0x4537 E = 0xE404 y D = 0xE406
@@ -92,25 +92,25 @@ C 0x45FD al dar la vuelta, 0xE383 sube de 0 a 9
 C 0x4608 A = el byte 0x4617 + 0xE383
 C 0x460E y FILVRM llena con el 0x40 bytes de la VRAM desde 0x0D08
 C 0x4621 con el 9 en 0xA000, p00:56AD
-C 0x4627 con 11-12-13, los graficos de la escena (p00:4639)
+C 0x4627 con 11-12-13, los graficos del personaje (p00:4639)
 C 0x462D con el 9, los de p00:4642
 C 0x4633 y con 1-2-3, p00:5863
-C 0x4639 caracteres y rachas de la escena, tabla de nombres y filas
-C 0x4642 solo en las escenas 0 a 3
-C 0x4648 HL = la ficha 0xA488 + 4 x escena: dos punteros
+C 0x4639 caracteres y rachas del personaje, tabla de nombres y filas
+C 0x4642 solo en los personajes 0 a 3
+C 0x4648 HL = la ficha 0xA488 + 4 x personaje: dos punteros
 C 0x4650 las primeras rachas a los tres tercios desde 0x20D8
 C 0x465B las segundas desde 0x00D8
-C 0x4661 y las de 0xA53B + 2 x escena a la tabla de nombres desde 0x18E0
-C 0x4670 la tabla de nombres de la escena y las rachas de 0x86B7 (0x18C0)
+C 0x4661 y las de 0xA53B + 2 x personaje a la tabla de nombres desde 0x18E0
+C 0x4670 la tabla de nombres del personaje y las rachas de 0x86B7 (0x18C0)
 C 0x4676 lo mismo con 11-12-13
-C 0x467F las rachas de la escena (p00:469E) con 11-12-13
-C 0x4688 con 0xE436 = 5: las rachas de 0xBCB5 y la lista de la escena
+C 0x467F las rachas del personaje (p00:469E) con 11-12-13
+C 0x4688 con 0xE436 = 5: las rachas de 0xBCB5 y la lista del personaje
 C 0x4697 con 0xE400 = 2, p00:46BA
-C 0x469E las rachas de 0xB96D + 2 x escena a la tabla de nombres
-C 0x46AD la lista de 0x8941 + 2 x escena: rachas a la tabla de nombres
-C 0x46BA la lista y las rachas de 0xBD2D + 2 x escena
+C 0x469E las rachas de 0xB96D + 2 x personaje a la tabla de nombres
+C 0x46AD la lista de 0x8941 + 2 x personaje: rachas a la tabla de nombres
+C 0x46BA la lista y las rachas de 0xBD2D + 2 x personaje
 C 0x46C3 salvo con 0xE436 = 5
-C 0x46CC las rachas de 0xBD2D + 2 x escena a 0x1800
+C 0x46CC las rachas de 0xBD2D + 2 x personaje a 0x1800
 C 0x46DE las rachas de 0x86B7 a la tabla de nombres desde 0x18C0
 C 0x46E7 la lista de 0x8613 + 2 x fase: rachas a la tabla de nombres
 C 0x46F4 y las copias de filas de 0x86B6
@@ -136,7 +136,7 @@ C 0x47D2 B bytes de HL hacia atras desde DE
 C 0x47D9 otro tipo: HL = 0x1800 + 8 x de, DE = 0x1810 + 8 x a, C = filas
 C 0x47FA y p00:4FA4
 C 0x47FD los graficos de la fase y la lista comun de 0x6036
-C 0x4807 HL = la ficha de la escena: 0x65CB + 12 x 0xE24E
+C 0x4807 HL = la ficha del personaje: 0x65CB + 12 x 0xE24E
 C 0x4815 la primera rachas a los tres tercios desde 0x20B8 (y guardada en 0xF000)
 C 0x4824 la segunda desde 0x00B8
 C 0x4830 en las fases 7 a 9 ademas:
@@ -303,8 +303,8 @@ C 0x4FDF o 0xE235-0xF01F (sin tocar los puntos del primero)
 C 0x4FEC 0xE215 = 0
 C 0x4FF0 0xE240/0xE241 = los dos bytes de 0x5024
 C 0x4FFB la siguiente vida a los 0x0010 (BCD) de 0xE247
-C 0x5005 en partida de dos, la escena de 0xE226 y los 0x40 bytes de 0xE240 copiados a 0xE280
-C 0x501D la escena = 0xE225
+C 0x5005 en partida de dos, el personaje de 0xE226 y los 0x40 bytes de 0xE240 copiados a 0xE280
+C 0x501D el personaje = 0xE225
 C 0x5026 una franja de la tabla de nombres a 0 por cada cuadro de 0xE204
 C 0x502A Z/positivo mientras quede cuenta; negativo al acabar
 C 0x502B HL = 0x3800 + (cuenta xor 0x1F): la columna
@@ -455,7 +455,7 @@ C 0x5790 y luego repinta toda la fase: graficos, mapa, marcador y lo de cada ban
 C 0x57BA otra vez la otra ranura
 C 0x57C4 sin acarreo
 C 0x57C8 p03:655C y, con 0xE436, p03:6542
-C 0x57D3 los graficos de la escena, de 0xE340 y los trios de p00:4A72 si ya toca
+C 0x57D3 los graficos del personaje, de 0xE340 y los trios de p00:4A72 si ya toca
 C 0x57F8 con 0xE341 de 5 en adelante, el trio de 0x62F4
 C 0x5801 en la fase 1, el trio de 0xB947 si el scroll ya paso de 0x100
 C 0x5811 en la fase 6, el de 0xB94D si ya paso de 0x1D6
@@ -474,7 +474,7 @@ C 0x58C6 A = fase - 1 + B, sin pasar de 0x0F
 C 0x58D2 la mitad con 0xE22C
 C 0x58FB la demo: mandos a 0, 0xE213 = 1
 C 0x5909 la fase de 0xE206, que va de la 1 a la 5 y vuelve a la 1
-C 0x5919 la escena = fase - 1
+C 0x5919 el personaje = fase - 1
 C 0x591E 0xE20B = 1: la primera pareja enseguida
 C 0x5931 el scroll en 0x20 y la fase a punto
 C 0x593D la demo, cada cuadro: 0xE20B cuenta los cuadros de la pareja
@@ -956,7 +956,7 @@ C 0x44E6 de_mas_a: DE = DE + A
 C 0x44FC hl_mas_a: HL = HL + A
 C 0x450A rachas: descomprime las rachas de DE en la VRAM HL
 C 0x450D bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
-C 0x4514 lee la escena (de 0 a 4)
+C 0x4514 lee el personaje (de 0 a 4; se elige en p01:64C7)
 C 0x451A palabra_de_de: DE = la palabra DE + 2 x A
 C 0x4520 rachas: descomprime las rachas de DE en la VRAM HL
 C 0x4523 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
@@ -965,6 +965,7 @@ C 0x454F guarda el azar (p00:4547 le suma 3 x A)
 C 0x4580 lee la fase (de 1 a 9)
 C 0x4583 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x458A de_mas_a: DE = DE + A
+C 0x45B0 guarda la dificultad (16 bits; el byte alto en 0xE268): sube con cada fase y con algunas casillas, hasta 0x0F00
 C 0x45C7 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0x460B byte_de_hl: A = el byte HL + A
 C 0x464C palabra_de_de: DE = la palabra DE + 2 x A
@@ -989,7 +990,6 @@ C 0x46ED palabra_de_de: DE = la palabra DE + 2 x A
 C 0x46F1 nombres_por_rachas: la lista de HL: [n][rachas] a la tabla de nombres desde 0x1800 + 8 x n, hasta un 0
 C 0x46F8 copia_filas: la lista de IX: fichas de 4 bytes que copian filas de la tabla de nombres, hasta un tipo 0
 C 0x4701 palabra_de_de: DE = la palabra DE + 2 x A
-C 0x4718 rachas: descomprime las rachas de DE en la VRAM HL
 C 0x4743 copia_filas: la lista de IX: fichas de 4 bytes que copian filas de la tabla de nombres, hasta un tipo 0
 C 0x474C lee la fase (de 1 a 9)
 C 0x474F palabra_de_de: DE = la palabra DE + 2 x A
@@ -1036,11 +1036,13 @@ C 0x4B76 guarda el paso del juego (p00:4AE9 lo despacha)
 C 0x4B7B guarda la cuenta de cuadros del paso en curso
 C 0x4B83 guarda la cuenta de cuadros del paso en curso
 C 0x4B8C despacha: salta a la entrada A de la tabla que va detras del call
+C 0x4BA1 guarda 1 si elige el segundo jugador
 C 0x4BCF palabra_de_de: DE = la palabra DE + 2 x A
 C 0x4BD7 lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
 C 0x4BDA borra_lista: borra lo que pintaria la lista de DE (C = 0)
 C 0x4BEF sonido_30: pide el sonido 0x30
 C 0x4BFE guarda el subpaso del paso en curso
+C 0x4C0D apunta a 1 si elige el segundo jugador
 C 0x4C17 guarda el subpaso del paso en curso
 C 0x4C1C guarda la cuenta de cuadros del paso en curso
 C 0x4C25 guarda la cuenta de cuadros del paso en curso
@@ -1089,9 +1091,10 @@ C 0x4F52 rachas: descomprime las rachas de DE en la VRAM HL
 C 0x4FA9 de_mas_a: DE = DE + A
 C 0x4FF3 apunta a las vidas (BCD)
 C 0x4FFE guarda los puntos de la siguiente vida (BCD, hasta 0xE249) y el byte siguiente (16 bits)
-C 0x500F guarda la escena (de 0 a 4)
+C 0x500C lee el personaje del segundo jugador
+C 0x500F guarda el personaje (de 0 a 4; se elige en p01:64C7)
 C 0x5012 apunta a las vidas (BCD)
-C 0x5020 guarda la escena (de 0 a 4)
+C 0x5020 guarda el personaje (de 0 a 4; se elige en p01:64C7)
 C 0x5033 lee el paso del juego (p00:4AE9 lo despacha)
 C 0x5088 guarda el record (4 bytes BCD, hasta 0xE234) y el byte siguiente (16 bits)
 C 0x50E4 sonido_23: pide el sonido 0x23
@@ -1122,6 +1125,7 @@ C 0x5267 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x5289 de_mas_a: DE = DE + A
 C 0x52B7 hl_mas_a: HL = HL + A
 C 0x5302 lee la posicion del scroll (16 bits)
+C 0x5388 guarda la casilla encendida de la barra de 7 (0 ninguna)
 C 0x5394 sonido_24: pide el sonido 0x24
 C 0x5399 sonido_43: pide el sonido 0x43
 C 0x539E despacha: salta a la entrada A de la tabla que va detras del call
@@ -1159,6 +1163,7 @@ C 0x56CB puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fi
 C 0x56DA de_mas_a: DE = DE + A
 C 0x5724 bancos_7_8_9: pone los bancos 7-8-9 (y su copia en 0xF0F1-3)
 C 0x573D guarda el reloj (BCD), que baja cada 0x3C cuadros
+C 0x575E apunta a las 7 casillas de la barra (0xFF la que ya no se puede pedir)
 C 0x5796 vecino_c0b: llama al 0x8000 del cartucho de la otra ranura (0xF0F4) con C = 0x0B y la cabecera PARO en 0xF000
 C 0x57AE en_p09_bdb7: con el 9 en 0xA000 llama a p09:BDB7 y vuelve a 1-2-3
 C 0x57F2 lee la fase (de 1 a 9)
@@ -1174,10 +1179,12 @@ C 0x588D bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 C 0x5896 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x5899 lee la posicion del scroll (16 bits)
 C 0x58A2 guarda la posicion del scroll (16 bits)
+C 0x58DC guarda la dificultad (16 bits; el byte alto en 0xE268): sube con cada fase y con algunas casillas, hasta 0x0F00
 C 0x58FC guarda los mandos (el joystick 1 y las filas 4 y 8 del teclado)
 C 0x590D guarda la fase (de 1 a 9)
-C 0x591B guarda la escena (de 0 a 4)
+C 0x591B guarda el personaje (de 0 a 4; se elige en p01:64C7)
 C 0x5925 guarda la cuenta de cuadros del juego
+C 0x592E guarda la casilla encendida de la barra de 7 (0 ninguna)
 C 0x5934 guarda la posicion del scroll (16 bits)
 C 0x5948 guarda los mandos (el joystick 1 y las filas 4 y 8 del teclado)
 C 0x594B guarda los mandos recien pulsados

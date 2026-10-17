@@ -143,40 +143,40 @@ DATA_rachas_A3AA:
 	defb 070h,030h,070h,0a3h,030h,030h,070h,0b0h,0f0h,050h,050h,003h,040h,000h	; a47a  p0p.00p..PP.@.
 
 ; ----------------------------------------------------------------------
-; DATOS escena9_A488: 2 punteros de la escena 0 (0xE24E): rachas a los tres
-;   tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x escena); lo leen
-;   p00:464C (4 bytes)
+; DATOS personaje9_A488: 2 punteros del personaje 0 (0xE24E): rachas a los
+;   tres tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x personaje); lo
+;   leen p00:464C (4 bytes)
 ;   0xa488..0xa48c  (4 bytes)
-DATA_escena9_A488:
+DATA_personaje9_A488:
 	defw 0a498h,0a4f4h	; a488  -> DATA_rachas_A498 DATA_rachas_A4F4
 
 ; ----------------------------------------------------------------------
-; DATOS escena9_A48C: 2 punteros de la escena 1 (0xE24E): rachas a los tres
-;   tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x escena); lo leen
-;   p00:464C (4 bytes)
+; DATOS personaje9_A48C: 2 punteros del personaje 1 (0xE24E): rachas a los
+;   tres tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x personaje); lo
+;   leen p00:464C (4 bytes)
 ;   0xa48c..0xa490  (4 bytes)
-DATA_escena9_A48C:
+DATA_personaje9_A48C:
 	defw 0a4afh,0a505h	; a48c  -> DATA_rachas_A4AF DATA_rachas_A505
 
 ; ----------------------------------------------------------------------
-; DATOS escena9_A490: 2 punteros de la escena 2 (0xE24E): rachas a los tres
-;   tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x escena); lo leen
-;   p00:464C (4 bytes)
+; DATOS personaje9_A490: 2 punteros del personaje 2 (0xE24E): rachas a los
+;   tres tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x personaje); lo
+;   leen p00:464C (4 bytes)
 ;   0xa490..0xa494  (4 bytes)
-DATA_escena9_A490:
+DATA_personaje9_A490:
 	defw 0a4c6h,0a519h	; a490  -> DATA_rachas_A4C6 DATA_rachas_A519
 
 ; ----------------------------------------------------------------------
-; DATOS escena9_A494: 2 punteros de la escena 3 (0xE24E): rachas a los tres
-;   tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x escena); lo leen
-;   p00:464C (4 bytes)
+; DATOS personaje9_A494: 2 punteros del personaje 3 (0xE24E): rachas a los
+;   tres tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x personaje); lo
+;   leen p00:464C (4 bytes)
 ;   0xa494..0xa498  (4 bytes)
-DATA_escena9_A494:
+DATA_personaje9_A494:
 	defw 0a4ddh,0a52ah	; a494  -> DATA_rachas_A4DD DATA_rachas_A52A
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_A498: rachas (p00:4F7F) a los tres tercios desde 0x20D8
-;   (p00:4F4E), escena 0; lo leen p00:4653 (23 bytes)
+;   (p00:4F4E), personaje 0; lo leen p00:4653 (23 bytes)
 ;   0xa498..0xa4af  (23 bytes)
 DATA_rachas_A498:
 	defb 083h,00ch,0beh,00ch,007h,000h,083h,00ch,0beh,00ch,006h,000h,083h,00ch,0beh,00ch	; a498  ................
@@ -184,7 +184,7 @@ DATA_rachas_A498:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_A4AF: rachas (p00:4F7F) a los tres tercios desde 0x20D8
-;   (p00:4F4E), escena 1; lo leen p00:4653 (23 bytes)
+;   (p00:4F4E), personaje 1; lo leen p00:4653 (23 bytes)
 ;   0xa4af..0xa4c6  (23 bytes)
 DATA_rachas_A4AF:
 	defb 083h,09ch,0fah,09ch,007h,000h,083h,09ch,0fah,09ch,006h,000h,083h,09ch,0fah,09ch	; a4af  ................
@@ -192,7 +192,7 @@ DATA_rachas_A4AF:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_A4C6: rachas (p00:4F7F) a los tres tercios desde 0x20D8
-;   (p00:4F4E), escena 2; lo leen p00:4653 (23 bytes)
+;   (p00:4F4E), personaje 2; lo leen p00:4653 (23 bytes)
 ;   0xa4c6..0xa4dd  (23 bytes)
 DATA_rachas_A4C6:
 	defb 083h,0cch,0eeh,066h,007h,000h,083h,0cch,0eeh,066h,006h,000h,083h,0cch,0eeh,066h	; a4c6  ...f.....f.....f
@@ -200,7 +200,7 @@ DATA_rachas_A4C6:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_A4DD: rachas (p00:4F7F) a los tres tercios desde 0x20D8
-;   (p00:4F4E), escena 3; lo leen p00:4653 (23 bytes)
+;   (p00:4F4E), personaje 3; lo leen p00:4653 (23 bytes)
 ;   0xa4dd..0xa4f4  (23 bytes)
 DATA_rachas_A4DD:
 	defb 083h,020h,0eeh,020h,007h,000h,083h,020h,0eeh,020h,006h,000h,083h,020h,0eeh,020h	; a4dd  . . ... . ... .
@@ -208,7 +208,7 @@ DATA_rachas_A4DD:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_A4F4: rachas (p00:4F7F) a los tres tercios desde 0x00D8
-;   (p00:4F4E), escena 0; lo leen p00:4653 (17 bytes)
+;   (p00:4F4E), personaje 0; lo leen p00:4653 (17 bytes)
 ;   0xa4f4..0xa505  (17 bytes)
 DATA_rachas_A4F4:
 	defb 081h,050h,009h,040h,081h,050h,008h,040h,081h,050h,009h,040h,083h,050h,040h,040h	; a4f4  .P.@.P.@.P.@.P@@
@@ -216,7 +216,7 @@ DATA_rachas_A4F4:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_A505: rachas (p00:4F7F) a los tres tercios desde 0x00D8
-;   (p00:4F4E), escena 1; lo leen p00:4653 (20 bytes)
+;   (p00:4F4E), personaje 1; lo leen p00:4653 (20 bytes)
 ;   0xa505..0xa519  (20 bytes)
 DATA_rachas_A505:
 	defb 082h,090h,080h,008h,060h,082h,090h,080h,007h,060h,082h,090h,080h,008h,060h,083h	; a505  ....`....`....`.
@@ -224,7 +224,7 @@ DATA_rachas_A505:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_A519: rachas (p00:4F7F) a los tres tercios desde 0x00D8
-;   (p00:4F4E), escena 2; lo leen p00:4653 (17 bytes)
+;   (p00:4F4E), personaje 2; lo leen p00:4653 (17 bytes)
 ;   0xa519..0xa52a  (17 bytes)
 DATA_rachas_A519:
 	defb 081h,0f0h,009h,0a0h,081h,0f0h,008h,0a0h,081h,0f0h,009h,0a0h,083h,0f0h,0a0h,0a0h	; a519  ................
@@ -232,22 +232,22 @@ DATA_rachas_A519:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_A52A: rachas (p00:4F7F) a los tres tercios desde 0x00D8
-;   (p00:4F4E), escena 3; lo leen p00:4653 (17 bytes)
+;   (p00:4F4E), personaje 3; lo leen p00:4653 (17 bytes)
 ;   0xa52a..0xa53b  (17 bytes)
 DATA_rachas_A52A:
 	defb 081h,0f0h,009h,0e0h,081h,0f0h,008h,0e0h,081h,0f0h,009h,0e0h,083h,0f0h,0e0h,0e0h	; a52a  ................
 	defb 000h	; a53a
 
 ; ----------------------------------------------------------------------
-; DATOS tabla_A53B: 4 punteros, uno por escena (0xE24E de 0 a 3): rachas a la
-;   tabla de nombres desde 0x18E0 (p00:4664); lo leen p00:4667 (8 bytes)
+; DATOS tabla_A53B: 4 punteros, uno por personaje (0xE24E de 0 a 3): rachas a
+;   la tabla de nombres desde 0x18E0 (p00:4664); lo leen p00:4667 (8 bytes)
 ;   0xa53b..0xa543  (8 bytes)
 DATA_tabla_A53B:
 	defw 0a543h,0a56ah,0a589h,0a5b6h	; a53b  -> DATA_rachas_A543 DATA_rachas_A56A DATA_rachas_A589 DATA_rachas_A5B6
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_A543: rachas (p00:4F7F) a la tabla de nombres desde 0x18E0,
-;   escena 0; lo leen p00:466D (39 bytes)
+;   personaje 0; lo leen p00:466D (39 bytes)
 ;   0xa543..0xa56a  (39 bytes)
 DATA_rachas_A543:
 	defb 08ah,0eeh,0e4h,0eeh,011h,01fh,000h,015h,0e5h,009h,032h,006h,000h,003h,0e0h,00eh	; a543  ..........2.....
@@ -256,7 +256,7 @@ DATA_rachas_A543:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_A56A: rachas (p00:4F7F) a la tabla de nombres desde 0x18E0,
-;   escena 1; lo leen p00:466D (31 bytes)
+;   personaje 1; lo leen p00:466D (31 bytes)
 ;   0xa56a..0xa589  (31 bytes)
 DATA_rachas_A56A:
 	defb 08ah,000h,010h,020h,018h,060h,01ch,0feh,038h,0c6h,0f7h,00fh,000h,081h,080h,006h	; a56a  ... .`..8.......
@@ -264,7 +264,7 @@ DATA_rachas_A56A:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_A589: rachas (p00:4F7F) a la tabla de nombres desde 0x18E0,
-;   escena 2; lo leen p00:466D (45 bytes)
+;   personaje 2; lo leen p00:466D (45 bytes)
 ;   0xa589..0xa5b6  (45 bytes)
 DATA_rachas_A589:
 	defb 08ah,00ch,07fh,080h,06dh,0deh,07fh,008h,008h,01ch,01fh,007h,000h,085h,080h,040h	; a589  ....m..........@
@@ -273,7 +273,7 @@ DATA_rachas_A589:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_A5B6: rachas (p00:4F7F) a la tabla de nombres desde 0x18E0,
-;   escena 3; lo leen p00:466D (40 bytes)
+;   personaje 3; lo leen p00:466D (40 bytes)
 ;   0xa5b6..0xa5de  (40 bytes)
 DATA_rachas_A5B6:
 	defb 089h,0a0h,051h,03fh,051h,0a0h,010h,010h,038h,03eh,008h,000h,083h,080h,0e0h,080h	; a5b6  ..Q?Q...8>......

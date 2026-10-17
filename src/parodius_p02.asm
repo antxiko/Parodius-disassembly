@@ -780,7 +780,7 @@ L_84A1:
 	ldir		;84b5
 L_84B7:
 	ld hl,084cah		;84b7
-	ld a,(0e24eh)		;84ba   ; lee la escena (de 0 a 4)
+	ld a,(0e24eh)		;84ba   ; lee el personaje (de 0 a 4; se elige en p01:64C7)
 	add a,a			;84bd
 	call 04085h		;84be   ; hl_mas_a: HL = HL + A
 	ld de,0e408h		;84c1
@@ -1031,7 +1031,7 @@ L_8667:
 	dec (hl)			;866a
 	jr z,L_868F		;866b
 L_866D:
-	ld a,(0e24eh)		;866d   ; lee la escena (de 0 a 4)
+	ld a,(0e24eh)		;866d   ; lee el personaje (de 0 a 4; se elige en p01:64C7)
 	ld hl,08694h		;8670
 	dec a			;8673
 	jr nz,L_8679		;8674
@@ -1100,7 +1100,7 @@ L_86C5:
 	ld a,(0e400h)		;86da
 	cp 002h		;86dd
 	jr nz,L_86EE		;86df
-	ld a,(0e24eh)		;86e1   ; lee la escena (de 0 a 4)
+	ld a,(0e24eh)		;86e1   ; lee el personaje (de 0 a 4; se elige en p01:64C7)
 	cp 004h		;86e4
 	ld a,008h		;86e6
 	jr nz,L_86EC		;86e8
@@ -1175,7 +1175,7 @@ L_872D:
 	ld (0e274h),a		;874a
 	ld a,008h		;874d
 	ld (0e408h),a		;874f
-	ld a,(0e24eh)		;8752   ; lee la escena (de 0 a 4)
+	ld a,(0e24eh)		;8752   ; lee el personaje (de 0 a 4; se elige en p01:64C7)
 	dec a			;8755
 	ld a,01fh		;8756
 	jr nz,L_875C		;8758
@@ -1848,7 +1848,7 @@ L_8C43:
 	ret			;8c49
 L_8C4A:
 	push hl			;8c4a
-	ld a,(0e268h)		;8c4b
+	ld a,(0e268h)		;8c4b   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	ld hl,08c5ch		;8c4e
 	call 04085h		;8c51   ; hl_mas_a: HL = HL + A
 	ld a,(0e203h)		;8c54   ; lee la cuenta de cuadros del juego
@@ -2181,7 +2181,7 @@ L_8EDC:
 	add a,008h		;8edd
 	ld e,a			;8edf
 L_8EE0:
-	ld a,(0e268h)		;8ee0
+	ld a,(0e268h)		;8ee0   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	add a,a			;8ee3
 	add a,050h		;8ee4
 	cp 060h		;8ee6
@@ -2970,7 +2970,7 @@ L_951C:
 	jr nz,L_951C		;953b
 	ret			;953d
 L_953E:
-	ld a,(0e268h)		;953e
+	ld a,(0e268h)		;953e   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	add a,a			;9541
 	sub 026h		;9542
 	neg		;9544
@@ -3100,7 +3100,7 @@ L_961C:
 	dec a			;961f
 	jr z,L_9645		;9620
 	call L_9656		;9622
-	ld a,(0e268h)		;9625
+	ld a,(0e268h)		;9625   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	cp 004h		;9628
 	call nc,L_8EAB		;962a
 	ld a,(ix+004h)		;962d
@@ -3209,7 +3209,7 @@ L_96FD:
 L_9713:
 	inc (ix+001h)		;9713
 	res 3,(ix+010h)		;9716
-	ld a,(0e268h)		;971a
+	ld a,(0e268h)		;971a   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	rra			;971d
 	rra			;971e
 	and 003h		;971f
@@ -3273,7 +3273,7 @@ L_977F:
 	ld (ix+01ch),a		;978a
 	ret			;978d
 L_978E:
-	ld a,(0e268h)		;978e
+	ld a,(0e268h)		;978e   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	rra			;9791
 	rra			;9792
 	and 003h		;9793
@@ -3312,7 +3312,7 @@ L_97A3:
 	xor a			;97c1
 L_97C2:
 	ld (ix+028h),a		;97c2
-	ld a,(0e268h)		;97c5
+	ld a,(0e268h)		;97c5   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	cp 008h		;97c8
 	ld hl,0ff00h		;97ca
 	ld de,0fe00h		;97cd
@@ -3326,7 +3326,7 @@ L_97D4:
 	jp L_8D04		;97dd
 L_97E0:
 	call L_9813		;97e0
-	ld a,(0e268h)		;97e3
+	ld a,(0e268h)		;97e3   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	cp 004h		;97e6
 	call nc,L_8EAB		;97e8
 	ld de,0fa00h		;97eb
@@ -3454,7 +3454,7 @@ L_98D7:
 	jr z,L_98E7		;98dc
 	cp 002h		;98de
 	ret nz			;98e0
-	ld a,(0e268h)		;98e1
+	ld a,(0e268h)		;98e1   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	cp 008h		;98e4
 	ret c			;98e6
 L_98E7:
@@ -3486,7 +3486,7 @@ L_9918:
 	dec (ix+002h)		;991e
 L_9921:
 	call L_99EF		;9921
-	ld a,(0e268h)		;9924
+	ld a,(0e268h)		;9924   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	cp 008h		;9927
 	call nc,L_8EAB		;9929
 	ld a,(ix+001h)		;992c
@@ -3650,7 +3650,7 @@ L_9A33:
 	jp L_8CD4		;9a4c
 L_9A4F:
 	call L_9B47		;9a4f
-	ld a,(0e268h)		;9a52
+	ld a,(0e268h)		;9a52   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	cp 004h		;9a55
 	call nc,L_8EAB		;9a57
 	ld a,(ix+001h)		;9a5a
@@ -3761,7 +3761,7 @@ L_9B21:
 	jr z,L_9B2E		;9b29
 	ld de,0fe80h		;9b2b
 L_9B2E:
-	ld a,(0e268h)		;9b2e
+	ld a,(0e268h)		;9b2e   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	cp 008h		;9b31
 	ret c			;9b33
 	ld hl,0fe80h		;9b34
@@ -3974,7 +3974,7 @@ L_9CB5:
 	res 4,(ix+010h)		;9cd3
 	ld hl,0e980h		;9cd7
 	res 7,(hl)		;9cda
-	ld a,(0e268h)		;9cdc
+	ld a,(0e268h)		;9cdc   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	add a,a			;9cdf
 	add a,0b0h		;9ce0
 	call L_8C82		;9ce2
@@ -4088,7 +4088,7 @@ L_9DB5:
 	ld (ix+00fh),a		;9dba
 	jp L_9B86		;9dbd
 L_9DC0:
-	ld a,(0e268h)		;9dc0
+	ld a,(0e268h)		;9dc0   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	rra			;9dc3
 	and 007h		;9dc4
 	add a,(ix+00dh)		;9dc6
@@ -4097,7 +4097,7 @@ L_9DC0:
 	ld h,a			;9dcf
 	ld a,(0e406h)		;9dd0
 	ld l,a			;9dd3
-	ld a,(0e268h)		;9dd4
+	ld a,(0e268h)		;9dd4   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	add a,a			;9dd7
 	add a,a			;9dd8
 	add a,030h		;9dd9
@@ -4155,7 +4155,7 @@ L_9E49:
 	call L_8C43		;9e49
 	xor a			;9e4c
 	ld (ix+01eh),a		;9e4d
-	ld a,(0e268h)		;9e50
+	ld a,(0e268h)		;9e50   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	cp 008h		;9e53
 	ld hl,0fa00h		;9e55
 	ld de,00180h		;9e58
@@ -4179,7 +4179,7 @@ L_9E7E:
 	ld a,(ix+001h)		;9e7e
 	dec a			;9e81
 	jr z,L_9EB1		;9e82
-	ld a,(0e268h)		;9e84
+	ld a,(0e268h)		;9e84   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	cp 00ch		;9e87
 	call nc,L_8EAB		;9e89
 	ld a,(ix+006h)		;9e8c

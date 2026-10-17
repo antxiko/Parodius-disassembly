@@ -507,53 +507,53 @@ DATA_rachas_659D:
 	defb 050h,008h,000h,082h,070h,050h,008h,000h,082h,070h,050h,010h,0f0h,000h	; 65bd  P...pP...pP...
 
 ; ----------------------------------------------------------------------
-; DATOS escena_65CB: 6 punteros de la escena 0 (0xE24E): rachas a los tres
+; DATOS personaje_65CB: 6 punteros del personaje 0 (0xE24E): rachas a los tres
 ;   tercios en 0x20B8, 0x00B8 y, desde la fase 7, la primera otra vez en
 ;   0x2220-0x2280 y las otras cuatro en 0x0220-0x0280 (p00:4807-488B); lo leen
 ;   p00:480F (12 bytes)
 ;   0x65cb..0x65d7  (12 bytes)
-DATA_escena_65CB:
+DATA_personaje_65CB:
 	defw 0666ch,06809h,06823h,0683dh,06857h,06871h	; 65cb
 
 ; ----------------------------------------------------------------------
-; DATOS escena_65D7: 6 punteros de la escena 1 (0xE24E): rachas a los tres
+; DATOS personaje_65D7: 6 punteros del personaje 1 (0xE24E): rachas a los tres
 ;   tercios en 0x20B8, 0x00B8 y, desde la fase 7, la primera otra vez en
 ;   0x2220-0x2280 y las otras cuatro en 0x0220-0x0280 (p00:4807-488B); lo leen
 ;   p00:480F (12 bytes)
 ;   0x65d7..0x65e3  (12 bytes)
-DATA_escena_65D7:
+DATA_personaje_65D7:
 	defw 06629h,066ffh,06718h,06731h,0674ah,06763h	; 65d7
 
 ; ----------------------------------------------------------------------
-; DATOS escena_65E3: 6 punteros de la escena 2 (0xE24E): rachas a los tres
+; DATOS personaje_65E3: 6 punteros del personaje 2 (0xE24E): rachas a los tres
 ;   tercios en 0x20B8, 0x00B8 y, desde la fase 7, la primera otra vez en
 ;   0x2220-0x2280 y las otras cuatro en 0x0220-0x0280 (p00:4807-488B); lo leen
 ;   p00:480F (12 bytes)
 ;   0x65e3..0x65ef  (12 bytes)
-DATA_escena_65E3:
+DATA_personaje_65E3:
 	defw 0664ah,06778h,06796h,067b6h,067d4h,067f2h	; 65e3
 
 ; ----------------------------------------------------------------------
-; DATOS escena_65EF: 6 punteros de la escena 3 (0xE24E): rachas a los tres
+; DATOS personaje_65EF: 6 punteros del personaje 3 (0xE24E): rachas a los tres
 ;   tercios en 0x20B8, 0x00B8 y, desde la fase 7, la primera otra vez en
 ;   0x2220-0x2280 y las otras cuatro en 0x0220-0x0280 (p00:4807-488B); lo leen
 ;   p00:480F (12 bytes)
 ;   0x65ef..0x65fb  (12 bytes)
-DATA_escena_65EF:
+DATA_personaje_65EF:
 	defw 06607h,066b0h,066c0h,066d0h,066e0h,066f0h	; 65ef
 
 ; ----------------------------------------------------------------------
-; DATOS escena_65FB: 6 punteros de la escena 4 (0xE24E): rachas a los tres
+; DATOS personaje_65FB: 6 punteros del personaje 4 (0xE24E): rachas a los tres
 ;   tercios en 0x20B8, 0x00B8 y, desde la fase 7, la primera otra vez en
 ;   0x2220-0x2280 y las otras cuatro en 0x0220-0x0280 (p00:4807-488B); lo leen
 ;   p00:480F (12 bytes)
 ;   0x65fb..0x6607  (12 bytes)
-DATA_escena_65FB:
+DATA_personaje_65FB:
 	defw 0668eh,06881h,068a3h,068c5h,068e7h,06909h	; 65fb
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_6607: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   0 de la escena 3; lo leen p00:4820 (34 bytes)
+;   0 del personaje 3; lo leen p00:4820 (34 bytes)
 ;   0x6607..0x6629  (34 bytes)
 DATA_rachas_6607:
 	defb 0a0h,07fh,03fh,03fh,036h,037h,038h,037h,030h,0ffh,0ffh,003h,093h,0f3h,023h,0f3h	; 6607  ..??67870.....#.
@@ -562,7 +562,7 @@ DATA_rachas_6607:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_6629: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   0 de la escena 1; lo leen p00:4820 (33 bytes)
+;   0 del personaje 1; lo leen p00:4820 (33 bytes)
 ;   0x6629..0x664a  (33 bytes)
 DATA_rachas_6629:
 	defb 003h,000h,09dh,006h,00fh,007h,00fh,006h,000h,000h,018h,070h,0fch,038h,0ceh,0f4h	; 6629  ...........p.8..
@@ -571,7 +571,7 @@ DATA_rachas_6629:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_664A: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   0 de la escena 2; lo leen p00:4820 (34 bytes)
+;   0 del personaje 2; lo leen p00:4820 (34 bytes)
 ;   0x664a..0x666c  (34 bytes)
 DATA_rachas_664A:
 	defb 0a0h,000h,004h,020h,011h,003h,047h,00eh,01fh,080h,000h,0f0h,0f8h,0dch,0bch,05ch	; 664a  ... ..G........\
@@ -580,7 +580,7 @@ DATA_rachas_664A:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_666C: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   0 de la escena 0; lo leen p00:4820 (34 bytes)
+;   0 del personaje 0; lo leen p00:4820 (34 bytes)
 ;   0x666c..0x668e  (34 bytes)
 DATA_rachas_666C:
 	defb 0a0h,00fh,01dh,00fh,010h,03fh,03ch,038h,03eh,0f0h,008h,0f0h,008h,0fch,01ch,09ch	; 666c  .....?<8>.......
@@ -589,7 +589,7 @@ DATA_rachas_666C:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_668E: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   0 de la escena 4; lo leen p00:4820 (34 bytes)
+;   0 del personaje 4; lo leen p00:4820 (34 bytes)
 ;   0x668e..0x66b0  (34 bytes)
 DATA_rachas_668E:
 	defb 0a0h,000h,080h,060h,077h,038h,010h,023h,0a7h,000h,001h,006h,0eeh,01ch,008h,0c4h	; 668e  ...`w8.#........
@@ -598,42 +598,42 @@ DATA_rachas_668E:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_66B0: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   1 de la escena 3; lo leen p00:4820 (16 bytes)
+;   1 del personaje 3; lo leen p00:4820 (16 bytes)
 ;   0x66b0..0x66c0  (16 bytes)
 DATA_rachas_66B0:
 	defb 002h,0f6h,006h,096h,008h,0f9h,006h,096h,082h,086h,088h,006h,0f9h,002h,0f8h,000h	; 66b0  ................
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_66C0: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   2 de la escena 3; lo leen p00:4820 (16 bytes)
+;   2 del personaje 3; lo leen p00:4820 (16 bytes)
 ;   0x66c0..0x66d0  (16 bytes)
 DATA_rachas_66C0:
 	defb 002h,0f8h,006h,0a8h,008h,0fah,006h,0a8h,082h,098h,099h,006h,0fah,002h,0f9h,000h	; 66c0  ................
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_66D0: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   3 de la escena 3; lo leen p00:4820 (16 bytes)
+;   3 del personaje 3; lo leen p00:4820 (16 bytes)
 ;   0x66d0..0x66e0  (16 bytes)
 DATA_rachas_66D0:
 	defb 002h,0fch,006h,0c3h,008h,0f3h,006h,0c3h,082h,0c2h,022h,006h,0f3h,002h,0f2h,000h	; 66d0  ..........".....
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_66E0: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   4 de la escena 3; lo leen p00:4820 (16 bytes)
+;   4 del personaje 3; lo leen p00:4820 (16 bytes)
 ;   0x66e0..0x66f0  (16 bytes)
 DATA_rachas_66E0:
 	defb 002h,0f4h,006h,074h,008h,0f7h,006h,074h,082h,054h,055h,006h,0f7h,002h,0f5h,000h	; 66e0  ...t...t.TU.....
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_66F0: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   5 de la escena 3; lo leen p00:4820 (15 bytes)
+;   5 del personaje 3; lo leen p00:4820 (15 bytes)
 ;   0x66f0..0x66ff  (15 bytes)
 DATA_rachas_66F0:
 	defb 002h,0f0h,006h,0e0h,008h,0feh,006h,0e0h,002h,000h,006h,0feh,002h,0f0h,000h	; 66f0  ...............
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_66FF: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   1 de la escena 1; lo leen p00:4820 (25 bytes)
+;   1 del personaje 1; lo leen p00:4820 (25 bytes)
 ;   0x66ff..0x6718  (25 bytes)
 DATA_rachas_66FF:
 	defb 007h,0f0h,081h,0e0h,004h,090h,002h,080h,081h,090h,003h,080h,089h,060h,066h,076h	; 66ff  .............`fv
@@ -641,7 +641,7 @@ DATA_rachas_66FF:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_6718: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   2 de la escena 1; lo leen p00:4820 (25 bytes)
+;   2 del personaje 1; lo leen p00:4820 (25 bytes)
 ;   0x6718..0x6731  (25 bytes)
 DATA_rachas_6718:
 	defb 007h,0f0h,081h,0e0h,004h,0b0h,002h,0a0h,081h,0b0h,003h,0a0h,089h,090h,099h,097h	; 6718  ................
@@ -649,7 +649,7 @@ DATA_rachas_6718:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_6731: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   3 de la escena 1; lo leen p00:4820 (25 bytes)
+;   3 del personaje 1; lo leen p00:4820 (25 bytes)
 ;   0x6731..0x674a  (25 bytes)
 DATA_rachas_6731:
 	defb 007h,0f0h,081h,0e0h,004h,030h,002h,020h,081h,030h,003h,020h,089h,0c0h,0cch,0c7h	; 6731  .....0. .0. ....
@@ -657,7 +657,7 @@ DATA_rachas_6731:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_674A: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   4 de la escena 1; lo leen p00:4820 (25 bytes)
+;   4 del personaje 1; lo leen p00:4820 (25 bytes)
 ;   0x674a..0x6763  (25 bytes)
 DATA_rachas_674A:
 	defb 007h,0f0h,081h,0e0h,004h,070h,002h,050h,081h,070h,003h,050h,089h,040h,044h,074h	; 674a  .....p.P.p.P.@Dt
@@ -665,7 +665,7 @@ DATA_rachas_674A:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_6763: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   5 de la escena 1; lo leen p00:4820 (21 bytes)
+;   5 del personaje 1; lo leen p00:4820 (21 bytes)
 ;   0x6763..0x6778  (21 bytes)
 DATA_rachas_6763:
 	defb 00ch,0f0h,002h,0e0h,089h,0f0h,0e0h,0f0h,0f0h,0e0h,0eeh,0e7h,070h,040h,003h,0e0h	; 6763  ............p@..
@@ -673,7 +673,7 @@ DATA_rachas_6763:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_6778: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   1 de la escena 2; lo leen p00:4820 (30 bytes)
+;   1 del personaje 2; lo leen p00:4820 (30 bytes)
 ;   0x6778..0x6796  (30 bytes)
 DATA_rachas_6778:
 	defb 005h,0f1h,084h,0a1h,091h,091h,0f1h,003h,0a1h,002h,0f1h,086h,0a1h,091h,0a1h,0f1h	; 6778  ................
@@ -681,7 +681,7 @@ DATA_rachas_6778:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_6796: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   2 de la escena 2; lo leen p00:4820 (32 bytes)
+;   2 del personaje 2; lo leen p00:4820 (32 bytes)
 ;   0x6796..0x67b6  (32 bytes)
 DATA_rachas_6796:
 	defb 003h,0f0h,082h,0b0h,0f0h,003h,0b0h,002h,0f0h,084h,0a0h,0b0h,0b0h,0f0h,003h,0b0h	; 6796  ................
@@ -689,7 +689,7 @@ DATA_rachas_6796:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_67B6: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   3 de la escena 2; lo leen p00:4820 (30 bytes)
+;   3 del personaje 2; lo leen p00:4820 (30 bytes)
 ;   0x67b6..0x67d4  (30 bytes)
 DATA_rachas_67B6:
 	defb 005h,0f0h,084h,020h,0c0h,0c0h,0f0h,003h,020h,002h,0f0h,086h,020h,0c0h,020h,0f0h	; 67b6  ... .... ... . .
@@ -697,7 +697,7 @@ DATA_rachas_67B6:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_67D4: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   4 de la escena 2; lo leen p00:4820 (30 bytes)
+;   4 del personaje 2; lo leen p00:4820 (30 bytes)
 ;   0x67d4..0x67f2  (30 bytes)
 DATA_rachas_67D4:
 	defb 005h,0f0h,084h,050h,040h,040h,0f0h,003h,050h,002h,0f0h,086h,050h,040h,050h,0f0h	; 67d4  ...P@@..P...P@P.
@@ -705,7 +705,7 @@ DATA_rachas_67D4:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_67F2: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   5 de la escena 2; lo leen p00:4820 (23 bytes)
+;   5 del personaje 2; lo leen p00:4820 (23 bytes)
 ;   0x67f2..0x6809  (23 bytes)
 DATA_rachas_67F2:
 	defb 005h,0f0h,003h,0e0h,081h,0f0h,003h,0e0h,002h,0f0h,003h,0e0h,003h,0f0h,003h,0e0h	; 67f2  ................
@@ -713,7 +713,7 @@ DATA_rachas_67F2:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_6809: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   1 de la escena 0; lo leen p00:4820 (26 bytes)
+;   1 del personaje 0; lo leen p00:4820 (26 bytes)
 ;   0x6809..0x6823  (26 bytes)
 DATA_rachas_6809:
 	defb 002h,0f1h,08eh,0e1h,081h,081h,091h,0a1h,091h,0f1h,0f1h,0e1h,061h,061h,081h,091h	; 6809  ............aa..
@@ -721,7 +721,7 @@ DATA_rachas_6809:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_6823: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   2 de la escena 0; lo leen p00:4820 (26 bytes)
+;   2 del personaje 0; lo leen p00:4820 (26 bytes)
 ;   0x6823..0x683d  (26 bytes)
 DATA_rachas_6823:
 	defb 002h,0f0h,08eh,0e0h,0b0h,0b0h,0a0h,0f0h,0a0h,0f0h,0f0h,0e0h,080h,080h,090h,0a0h	; 6823  ................
@@ -729,7 +729,7 @@ DATA_rachas_6823:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_683D: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   3 de la escena 0; lo leen p00:4820 (26 bytes)
+;   3 del personaje 0; lo leen p00:4820 (26 bytes)
 ;   0x683d..0x6857  (26 bytes)
 DATA_rachas_683D:
 	defb 002h,0f0h,08eh,0e0h,020h,020h,030h,0a0h,030h,0f0h,0f0h,0e0h,0c0h,0c0h,020h,030h	; 683d  ....  0.0..... 0
@@ -737,7 +737,7 @@ DATA_rachas_683D:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_6857: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   4 de la escena 0; lo leen p00:4820 (26 bytes)
+;   4 del personaje 0; lo leen p00:4820 (26 bytes)
 ;   0x6857..0x6871  (26 bytes)
 DATA_rachas_6857:
 	defb 002h,0f0h,08eh,0e0h,050h,050h,070h,0f0h,070h,0f0h,0f0h,0e0h,040h,040h,050h,070h	; 6857  ....PPp.p...@@Pp
@@ -745,14 +745,14 @@ DATA_rachas_6857:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_6871: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   5 de la escena 0; lo leen p00:4820 (16 bytes)
+;   5 del personaje 0; lo leen p00:4820 (16 bytes)
 ;   0x6871..0x6881  (16 bytes)
 DATA_rachas_6871:
 	defb 002h,0f0h,003h,0e0h,005h,0f0h,004h,0e0h,082h,0f0h,0e0h,007h,0f0h,009h,0e0h,000h	; 6871  ................
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_6881: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   1 de la escena 4; lo leen p00:4820 (34 bytes)
+;   1 del personaje 4; lo leen p00:4820 (34 bytes)
 ;   0x6881..0x68a3  (34 bytes)
 DATA_rachas_6881:
 	defb 0a0h,000h,0f0h,0e0h,0f0h,0e0h,060h,080h,090h,090h,0f0h,0e0h,0f0h,0e0h,060h,080h	; 6881  ......`.......`.
@@ -761,7 +761,7 @@ DATA_rachas_6881:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_68A3: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   2 de la escena 4; lo leen p00:4820 (34 bytes)
+;   2 del personaje 4; lo leen p00:4820 (34 bytes)
 ;   0x68a3..0x68c5  (34 bytes)
 DATA_rachas_68A3:
 	defb 002h,0f0h,09eh,0e0h,0f0h,0e0h,090h,0a0h,0b0h,0f0h,0f0h,0e0h,0f0h,0e0h,090h,0a0h	; 68a3  ................
@@ -770,7 +770,7 @@ DATA_rachas_68A3:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_68C5: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   3 de la escena 4; lo leen p00:4820 (34 bytes)
+;   3 del personaje 4; lo leen p00:4820 (34 bytes)
 ;   0x68c5..0x68e7  (34 bytes)
 DATA_rachas_68C5:
 	defb 002h,0f0h,09eh,0e0h,0f0h,0e0h,0c0h,020h,030h,030h,0f0h,0e0h,0f0h,0e0h,0c0h,020h	; 68c5  ....... 00.....
@@ -779,7 +779,7 @@ DATA_rachas_68C5:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_68E7: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   4 de la escena 4; lo leen p00:4820 (34 bytes)
+;   4 del personaje 4; lo leen p00:4820 (34 bytes)
 ;   0x68e7..0x6909  (34 bytes)
 DATA_rachas_68E7:
 	defb 002h,0f0h,09eh,0e0h,0f0h,0e0h,040h,050h,070h,070h,0f0h,0e0h,0f0h,0e0h,040h,050h	; 68e7  ......@Ppp....@P
@@ -788,7 +788,7 @@ DATA_rachas_68E7:
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_6909: rachas (p00:4F7F) a los tres tercios (p00:4F4E), puntero
-;   5 de la escena 4; lo leen p00:4820 (27 bytes)
+;   5 del personaje 4; lo leen p00:4820 (27 bytes)
 ;   0x6909..0x6924  (27 bytes)
 DATA_rachas_6909:
 	defb 002h,0f0h,083h,0e0h,0f0h,0e0h,005h,0f0h,083h,0e0h,0f0h,0e0h,006h,0f0h,083h,0e0h	; 6909  ................

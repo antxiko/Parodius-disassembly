@@ -198,7 +198,7 @@ L_A14C:
 	ld h,a			;a152
 	ld a,(0e406h)		;a153
 	ld l,a			;a156
-	ld a,(0e268h)		;a157
+	ld a,(0e268h)		;a157   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	ld b,a			;a15a
 	add a,a			;a15b
 	add a,b			;a15c
@@ -256,7 +256,7 @@ L_A1AB:
 L_A1B7:
 	ld (ix+02bh),003h		;a1b7
 	ld (ix+029h),008h		;a1bb
-	ld a,(0e268h)		;a1bf
+	ld a,(0e268h)		;a1bf   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	cp 006h		;a1c2
 	ld de,0fa00h		;a1c4
 	jr nc,L_A1CB		;a1c7
@@ -467,7 +467,7 @@ L_A379:
 	ld h,(ix+026h)		;a37c
 	jp 09e33h		;a37f
 L_A382:
-	ld a,(0e268h)		;a382
+	ld a,(0e268h)		;a382   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	add a,a			;a385
 	add a,060h		;a386
 	jp 08c82h		;a388
@@ -475,7 +475,7 @@ L_A38B:
 	ld a,001h		;a38b
 	ld (0e8d3h),a		;a38d
 	ld d,001h		;a390
-	ld a,(0e268h)		;a392
+	ld a,(0e268h)		;a392   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	add a,a			;a395
 	add a,090h		;a396
 	ld (0e8d1h),a		;a398
@@ -1005,7 +1005,7 @@ L_A772:
 	ld a,(0e24ah)		;a772
 	or a			;a775
 	ret z			;a776
-	ld a,(0e268h)		;a777
+	ld a,(0e268h)		;a777   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	cp 00ch		;a77a
 	ret c			;a77c
 	ld a,(0e331h)		;a77d   ; lee el azar (p00:4547 le suma 3 x A)
@@ -1227,7 +1227,7 @@ L_A8E3:
 	scf			;a8f3
 	ret			;a8f4
 L_A8F5:
-	ld a,(0e24eh)		;a8f5   ; lee la escena (de 0 a 4)
+	ld a,(0e24eh)		;a8f5   ; lee el personaje (de 0 a 4; se elige en p01:64C7)
 	add a,a			;a8f8
 	add a,a			;a8f9
 	ld hl,0a916h		;a8fa
@@ -1266,7 +1266,7 @@ DATA_resto_A916:
 
 
 L_A92A:
-	ld a,(0e24eh)		;a92a   ; lee la escena (de 0 a 4)
+	ld a,(0e24eh)		;a92a   ; lee el personaje (de 0 a 4; se elige en p01:64C7)
 	add a,a			;a92d
 	add a,a			;a92e
 	ld hl,0a946h		;a92f
@@ -2503,7 +2503,7 @@ L_B263:
 	ld (ix+01ch),a		;b268
 	ret			;b26b
 L_B26C:
-	ld a,(0e268h)		;b26c
+	ld a,(0e268h)		;b26c   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	add a,a			;b26f
 	neg		;b270
 	add a,c			;b272
@@ -2644,7 +2644,7 @@ L_B34D:
 	ret nz			;b350
 L_B351:
 	ld (ix+009h),030h		;b351
-	ld a,(0e268h)		;b355
+	ld a,(0e268h)		;b355   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	rra			;b358
 	and 007h		;b359
 	add a,004h		;b35b
@@ -2653,7 +2653,7 @@ L_B351:
 	and 038h		;b363
 	add a,008h		;b365
 	ld b,a			;b367
-	ld a,(0e268h)		;b368
+	ld a,(0e268h)		;b368   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	neg		;b36b
 	add a,b			;b36d
 	ld (ix+01fh),a		;b36e
@@ -3168,7 +3168,7 @@ L_B6C3:
 L_B6CC:
 	ld (ix+01ah),b		;b6cc
 L_B6CF:
-	ld a,(0e268h)		;b6cf
+	ld a,(0e268h)		;b6cf   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	add a,a			;b6d2
 	add a,040h		;b6d3
 	ld (ix+01eh),a		;b6d5
@@ -3446,7 +3446,7 @@ L_B8BD:
 	ld (ix+01ah),008h		;b8c1
 	ret			;b8c5
 L_B8C6:
-	ld a,(0e268h)		;b8c6
+	ld a,(0e268h)		;b8c6   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	rra			;b8c9
 	rra			;b8ca
 	and 003h		;b8cb
@@ -3858,7 +3858,7 @@ L_BB9E:
 	ld a,006h		;bba5
 L_BBA7:
 	ld (ix+01bh),a		;bba7
-	ld a,(0e268h)		;bbaa
+	ld a,(0e268h)		;bbaa   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	add a,a			;bbad
 	neg		;bbae
 	add a,040h		;bbb0
@@ -4018,7 +4018,7 @@ L_BCCE:
 	ld (ix+01ch),a		;bcd3
 	ret			;bcd6
 L_BCD7:
-	ld a,(0e268h)		;bcd7
+	ld a,(0e268h)		;bcd7   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	rra			;bcda
 	and 007h		;bcdb
 	ld b,a			;bcdd
@@ -4036,7 +4036,7 @@ L_BCE7:
 	ret			;bcee
 L_BCEF:
 	call L_BD06		;bcef
-	ld a,(0e268h)		;bcf2
+	ld a,(0e268h)		;bcf2   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	rra			;bcf5
 	rra			;bcf6
 	and 003h		;bcf7
@@ -4400,7 +4400,7 @@ L_BF66:
 	ret nz			;bf6d
 L_BF6E:
 	ld (ix+01bh),00bh		;bf6e
-	ld a,(0e268h)		;bf72
+	ld a,(0e268h)		;bf72   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	neg		;bf75
 	add a,038h		;bf77
 	ld (ix+016h),a		;bf79

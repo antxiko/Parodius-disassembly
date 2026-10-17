@@ -816,8 +816,8 @@ L_4501:
 	call bancos_1_2_3		;450d   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 	ret			;4510
 L_4511:
-	call bancos_11_12_13		;4511   ; con 11-12-13, las rachas de la escena (0xB96D + 2 x 0xE24E) a 0x1800
-	ld a,(0e24eh)		;4514   ; lee la escena (de 0 a 4)
+	call bancos_11_12_13		;4511   ; con 11-12-13, las rachas del personaje (0xB96D + 2 x 0xE24E) a 0x1800
+	ld a,(0e24eh)		;4514   ; lee el personaje (de 0 a 4; se elige en p01:64C7)
 	ld de,0b96dh		;4517
 	call palabra_de_de		;451a   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,01800h		;451d
@@ -918,7 +918,7 @@ L_45A4:
 	jr c,L_45B0		;45ab
 	ld hl,00f00h		;45ad
 L_45B0:
-	ld (0e267h),hl		;45b0
+	ld (0e267h),hl		;45b0   ; guarda la dificultad (16 bits; el byte alto en 0xE268): sube con cada fase y con algunas casillas, hasta 0x0F00
 	ret			;45b3
 L_45B4:
 	ld e,000h		;45b4   ; o sube C x 0x100 (la mitad con 0xE22C)
@@ -993,21 +993,21 @@ DATA_resto_4617:
 L_4621:
 	call banco_9_en_a000		;4621   ; con el 9 en 0xA000, p00:56AD
 	call L_56AD		;4624
-	call bancos_11_12_13		;4627   ; con 11-12-13, los graficos de la escena (p00:4639)
+	call bancos_11_12_13		;4627   ; con 11-12-13, los graficos del personaje (p00:4639)
 	call L_4639		;462a
 	call banco_9_en_a000		;462d   ; con el 9, los de p00:4642
 	call L_4642		;4630
 	call bancos_1_2_3		;4633   ; y con 1-2-3, p00:5863
 	jp L_5863		;4636
 L_4639:
-	call L_47FD		;4639   ; caracteres y rachas de la escena, tabla de nombres y filas
+	call L_47FD		;4639   ; caracteres y rachas del personaje, tabla de nombres y filas
 	call L_4670		;463c
 	jp L_473F		;463f
 L_4642:
-	ld a,(0e24eh)		;4642   ; solo en las escenas 0 a 3
+	ld a,(0e24eh)		;4642   ; solo en los personajes 0 a 3
 	cp 004h		;4645
 	ret nc			;4647
-	ld de,0a488h		;4648   ; HL = la ficha 0xA488 + 4 x escena: dos punteros
+	ld de,0a488h		;4648   ; HL = la ficha 0xA488 + 4 x personaje: dos punteros
 	add a,a			;464b
 	call palabra_de_de		;464c   ; palabra_de_de: DE = la palabra DE + 2 x A
 	push hl			;464f
@@ -1020,24 +1020,24 @@ L_4642:
 	ld d,(hl)			;465a
 	ld hl,000d8h		;465b   ; las segundas desde 0x00D8
 	call rachas_3		;465e   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
-	ld a,(0e24eh)		;4661   ; y las de 0xA53B + 2 x escena a la tabla de nombres desde 0x18E0
+	ld a,(0e24eh)		;4661   ; y las de 0xA53B + 2 x personaje a la tabla de nombres desde 0x18E0
 	ld de,0a53bh		;4664
 	call palabra_de_de		;4667   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,018e0h		;466a
 	jp rachas		;466d   ; rachas: descomprime las rachas de DE en la VRAM HL
 L_4670:
-	call L_4688		;4670   ; la tabla de nombres de la escena y las rachas de 0x86B7 (0x18C0)
+	call L_4688		;4670   ; la tabla de nombres del personaje y las rachas de 0x86B7 (0x18C0)
 	jp L_46DE		;4673
 L_4676:
 	call bancos_11_12_13		;4676   ; lo mismo con 11-12-13
 	call L_4688		;4679
 	jp bancos_1_2_3		;467c   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 L_467F:
-	call bancos_11_12_13		;467f   ; las rachas de la escena (p00:469E) con 11-12-13
+	call bancos_11_12_13		;467f   ; las rachas del personaje (p00:469E) con 11-12-13
 	call L_469E		;4682
 	jp bancos_1_2_3		;4685   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 L_4688:
-	ld a,(0e436h)		;4688   ; con 0xE436 = 5: las rachas de 0xBCB5 y la lista de la escena
+	ld a,(0e436h)		;4688   ; con 0xE436 = 5: las rachas de 0xBCB5 y la lista del personaje
 	cp 005h		;468b
 	jr nz,L_4697		;468d
 	call L_4501		;468f
@@ -1048,19 +1048,19 @@ L_4697:
 	cp 002h		;469a
 	jr z,L_46BA		;469c
 L_469E:
-	ld a,(0e24eh)		;469e   ; las rachas de 0xB96D + 2 x escena a la tabla de nombres
+	ld a,(0e24eh)		;469e   ; las rachas de 0xB96D + 2 x personaje a la tabla de nombres
 	ld de,0b96dh		;46a1
 	call palabra_de_de		;46a4   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,01800h		;46a7
 	call rachas		;46aa   ; rachas: descomprime las rachas de DE en la VRAM HL
 L_46AD:
-	ld a,(0e24eh)		;46ad   ; la lista de 0x8941 + 2 x escena: rachas a la tabla de nombres
+	ld a,(0e24eh)		;46ad   ; la lista de 0x8941 + 2 x personaje: rachas a la tabla de nombres
 	ld de,08941h		;46b0
 	call palabra_de_de		;46b3   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ex de,hl			;46b6
 	jp nombres_por_rachas		;46b7   ; nombres_por_rachas: la lista de HL: [n][rachas] a la tabla de nombres desde 0x1800 + 8 x n, hasta un 0
 L_46BA:
-	call L_46AD		;46ba   ; la lista y las rachas de 0xBD2D + 2 x escena
+	call L_46AD		;46ba   ; la lista y las rachas de 0xBD2D + 2 x personaje
 	call L_46C3		;46bd
 	jp bancos_11_12_13		;46c0   ; bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
 L_46C3:
@@ -1068,7 +1068,7 @@ L_46C3:
 	cp 005h		;46c6
 	ret z			;46c8
 	call bancos_11_12_13		;46c9   ; bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
-	ld a,(0e24eh)		;46cc   ; las rachas de 0xBD2D + 2 x escena a 0x1800
+	ld a,(0e24eh)		;46cc   ; las rachas de 0xBD2D + 2 x personaje a 0x1800
 	ld de,0bd2dh		;46cf
 	call palabra_de_de		;46d2   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,01800h		;46d5
@@ -1108,7 +1108,7 @@ nombres_por_rachas:		; la lista de HL: [n][rachas] a la tabla de nombres desde 0
 	add hl,hl			;4713
 	ld bc,01800h		;4714
 	add hl,bc			;4717
-	call rachas		;4718   ; rachas: descomprime las rachas de DE en la VRAM HL
+	call rachas		;4718   ; las rachas y la ficha siguiente
 	pop hl			;471b
 	jr nombres_por_rachas		;471c
 
@@ -1227,7 +1227,7 @@ L_47FD:
 	call L_488E		;47fd   ; los graficos de la fase y la lista comun de 0x6036
 	ld ix,06036h		;4800
 	call caracteres		;4804   ; caracteres: la lista de caracteres de IX (fichas de 6 bytes: rachas a 0x2000 y a 0x0000)
-	ld a,(0e24eh)		;4807   ; HL = la ficha de la escena: 0x65CB + 12 x 0xE24E
+	ld a,(0e24eh)		;4807   ; HL = la ficha del personaje: 0x65CB + 12 x 0xE24E
 	add a,a			;480a
 	add a,a			;480b
 	ld b,a			;480c
@@ -1740,7 +1740,7 @@ DATA_tabla_4B8F:
 L_4B9D:
 	call sonido_2F		;4b9d   ; el sonido 0x2F y 0xE21D, 0xE229 y 0xE22B a 0
 	xor a			;4ba0
-	ld (0e21dh),a		;4ba1
+	ld (0e21dh),a		;4ba1   ; guarda 1 si elige el segundo jugador
 	ld (0e229h),a		;4ba4
 	xor a			;4ba7
 	ld (0e22bh),a		;4ba8
@@ -1802,7 +1802,7 @@ L_4C02:
 	ld a,(0e202h)		;4c06   ; con el bit 5 de 0xE202 y 0xE21D a 0, 0xE21D = 1 y el subpaso 2
 	and 020h		;4c09
 	jr z,L_4C20		;4c0b
-	ld hl,0e21dh		;4c0d
+	ld hl,0e21dh		;4c0d   ; apunta a 1 si elige el segundo jugador
 	ld a,(hl)			;4c10
 	and a			;4c11
 	jr nz,L_4C20		;4c12
@@ -2387,18 +2387,18 @@ L_4FE5:
 	ld (0e247h),hl		;4ffe   ; guarda los puntos de la siguiente vida (BCD, hasta 0xE249) y el byte siguiente (16 bits)
 	xor a			;5001
 	ld (0e249h),a		;5002
-	ld a,(0e202h)		;5005   ; en partida de dos, la escena de 0xE226 y los 0x40 bytes de 0xE240 copiados a 0xE280
+	ld a,(0e202h)		;5005   ; en partida de dos, el personaje de 0xE226 y los 0x40 bytes de 0xE240 copiados a 0xE280
 	and 020h		;5008
 	jr z,L_501D		;500a
-	ld a,(0e226h)		;500c
-	ld (0e24eh),a		;500f   ; guarda la escena (de 0 a 4)
+	ld a,(0e226h)		;500c   ; lee el personaje del segundo jugador
+	ld (0e24eh),a		;500f   ; guarda el personaje (de 0 a 4; se elige en p01:64C7)
 	ld hl,0e240h		;5012   ; apunta a las vidas (BCD)
 	ld de,0e280h		;5015
 	ld bc,00040h		;5018
 	ldir		;501b
 L_501D:
-	ld a,(0e225h)		;501d   ; la escena = 0xE225
-	ld (0e24eh),a		;5020   ; guarda la escena (de 0 a 4)
+	ld a,(0e225h)		;501d   ; el personaje = 0xE225
+	ld (0e24eh),a		;5020   ; guarda el personaje (de 0 a 4; se elige en p01:64C7)
 	ret			;5023
 
 ; ----------------------------------------------------------------------
@@ -2950,7 +2950,7 @@ L_5361:
 	jp sonido_4E		;5384
 L_5387:
 	xor a			;5387   ; 0xE24D = 0 y vuelve por p01:6578
-	ld (0e24dh),a		;5388
+	ld (0e24dh),a		;5388   ; guarda la casilla encendida de la barra de 7 (0 ninguna)
 	ld hl,06578h		;538b
 	push hl			;538e
 	ld a,c			;538f   ; el sonido 0x43 con C = 6, el 0x24 con los demas
@@ -3474,7 +3474,7 @@ L_5756:
 	ld hl,0e430h		;5756   ; 0xE430-0xE433 y 0xE250-0xE256 a 0, y 0xE401, 0xE402, 0xE40B, 0xE410 y 0xE420
 	ld b,004h		;5759
 	call L_5776		;575b
-	ld hl,0e250h		;575e
+	ld hl,0e250h		;575e   ; apunta a las 7 casillas de la barra (0xFF la que ya no se puede pedir)
 	ld b,007h		;5761
 	call L_5776		;5763
 	ld (0e401h),a		;5766   ; y 0xE401, 0xE402, 0xE40B, 0xE410 y 0xE420 a 0
@@ -3532,7 +3532,7 @@ L_57C8:
 	ret z			;57cf
 	jp 06542h		;57d0
 L_57D3:
-	call L_467F		;57d3   ; los graficos de la escena, de 0xE340 y los trios de p00:4A72 si ya toca
+	call L_467F		;57d3   ; los graficos del personaje, de 0xE340 y los trios de p00:4A72 si ya toca
 	ld a,(0e436h)		;57d6
 	cp 005h		;57d9
 	call z,L_4501		;57db
@@ -3663,7 +3663,7 @@ L_58CF:
 	srl h		;58d8
 	rr l		;58da
 L_58DC:
-	ld (0e267h),hl		;58dc
+	ld (0e267h),hl		;58dc   ; guarda la dificultad (16 bits; el byte alto en 0xE268): sube con cada fase y con algunas casillas, hasta 0x0F00
 L_58DF:
 	ret			;58df
 
@@ -3698,16 +3698,16 @@ L_58FB:
 	ld a,001h		;5916
 L_5918:
 	ld (hl),a			;5918
-	ld a,b			;5919   ; la escena = fase - 1
+	ld a,b			;5919   ; el personaje = fase - 1
 	dec a			;591a
-	ld (0e24eh),a		;591b   ; guarda la escena (de 0 a 4)
+	ld (0e24eh),a		;591b   ; guarda el personaje (de 0 a 4; se elige en p01:64C7)
 	ld hl,00001h		;591e   ; 0xE20B = 1: la primera pareja enseguida
 	ld (0e20bh),hl		;5921
 	xor a			;5924
 	ld (0e203h),a		;5925   ; guarda la cuenta de cuadros del juego
 	ld (0e20dh),a		;5928
 	ld (0e24ah),a		;592b
-	ld (0e24dh),a		;592e
+	ld (0e24dh),a		;592e   ; guarda la casilla encendida de la barra de 7 (0 ninguna)
 	ld hl,00020h		;5931   ; el scroll en 0x20 y la fase a punto
 	ld (0e243h),hl		;5934   ; guarda la posicion del scroll (16 bits)
 	call L_5727		;5937

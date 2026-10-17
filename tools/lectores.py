@@ -402,7 +402,8 @@ def sonido():
 # Lo que cargan en la VRAM las rutinas del banco 0 al cambiar de fase, con
 # 11-12-13 puestos (p00:4143). Dos indices: 0xE241, la fase (de 1 a 9: las
 # tablas que se leen con p00:44EC empiezan en la entrada 1; la 0 no es un
-# puntero), y 0xE24E (de 0 a 4), que p00:4807 lee por fichas de 12 bytes.
+# puntero), y 0xE24E (de 0 a 4), el personaje que se elige en p01:64C7, que p00:4807 lee
+# por fichas de 12 bytes.
 #
 #   p00:48FE  lista de caracteres: fichas de 6 bytes [tercios][a lo hi]
 #             [caracter][b lo hi]; las rachas de a van a 0x2000 + 8 x
@@ -466,7 +467,7 @@ def tabla(v, t, idx, nom, texto, sitio):
 
 
 FASES = range(1, 10)            # 0xE241
-ESCENAS = range(0, 5)           # 0xE24E
+PERSONAJES = range(0, 5)        # 0xE24E, el que se elige en p01:64C7
 
 
 def graficos():
@@ -486,17 +487,17 @@ def graficos():
                           "%s de la fase %d (p00:48B7)" % (que, k), sitio)
     B.declara(v, 0x6036, lista_caracteres(v, 0x6036, "p00:4800"), "caracteres_6036",
               "lista de caracteres comun a todas las fases (p00:4800)", "p00:4800")
-    # p00:4807: 0x65CB + 12 x escena, seis rachas a los tres tercios.
-    for e in ESCENAS:
+    # p00:4807: 0x65CB + 12 x personaje, seis rachas a los tres tercios.
+    for e in PERSONAJES:
         f = 0x65CB + 12 * e
-        B.declara(v, f, f + 12, "escena_%04X" % f, "6 punteros de la escena %d (0xE24E): rachas "
+        B.declara(v, f, f + 12, "personaje_%04X" % f, "6 punteros del personaje %d (0xE24E): rachas "
                   "a los tres tercios en 0x20B8, 0x00B8 y, desde la fase 7, la primera otra vez "
                   "en 0x2220-0x2280 y las otras cuatro en 0x0220-0x0280 (p00:4807-488B)" % e,
                   "p00:480F", F="w6")
         for j in range(6):
             q = v.w(f + 2 * j)
             B.declara(v, q, rachas(v, q), "rachas_%04X" % q, "rachas (p00:4F7F) a los tres "
-                      "tercios (p00:4F4E), puntero %d de la escena %d" % (j, e), "p00:4820")
+                      "tercios (p00:4F4E), puntero %d del personaje %d" % (j, e), "p00:4820")
     # p00:44AB: tres punteros (caracteres, copias, copias) por 0xE340 en
     # 0x62C4 + 6 x n (n de 1 a 7; p00:4483), y la de 0x62F4 (p00:445B).
     for n in range(1, 9):
@@ -512,13 +513,13 @@ def graficos():
             B.declara(v, q, lista_copias(v, q), "copias_%04X" % q,
                       "lista de copias (p00:44C3/44D2 -> 48B7) del trio 0x%04X" % f, "p00:44C3")
     # p00:469E-474F: la tabla de nombres.
-    for t, idx, que, sitio in ((0xB96D, ESCENAS, "rachas", "p00:46A1"),
-                               (0xBD2D, ESCENAS, "rachas", "p00:46CF"),
-                               (0x8941, ESCENAS, "nombres", "p00:46B0"),
+    for t, idx, que, sitio in ((0xB96D, PERSONAJES, "rachas", "p00:46A1"),
+                               (0xBD2D, PERSONAJES, "rachas", "p00:46CF"),
+                               (0x8941, PERSONAJES, "nombres", "p00:46B0"),
                                (0x8613, FASES, "nombres", "p00:46EA"),
                                (0x85C1, FASES, "nombres", "p00:46FE"),
                                (0x8682, FASES, "filas", "p00:4749")):
-        ix = "escena (0xE24E de 0 a 4)" if idx is ESCENAS else "fase (0xE241 de 1 a 9)"
+        ix = "personaje (0xE24E de 0 a 4)" if idx is PERSONAJES else "fase (0xE241 de 1 a 9)"
         txt = {"rachas": "rachas a la tabla de nombres (0x1800)",
                "nombres": "lista de rachas a la tabla de nombres (p00:4705)",
                "filas": "lista de copias de filas de la tabla de nombres (p00:4755)"}[que]
@@ -610,7 +611,7 @@ def mapa():
 # ------------------------------------------------------------- el banco 9
 #
 # Con el 9 en 0xA000 (p00:4136): copias de tamano fijo a la VRAM, tablas por
-# escena (0xE24E de 0 a 3: p00:4642 sale si es 4) y por fase, y sprites.
+# personaje (0xE24E de 0 a 3: p00:4642 sale si es 4) y por fase, y sprites.
 
 def lista_bytes(v, a):
     """p00:56D0: bytes hasta uno con el bit 7 (`and a / ret m`)."""
@@ -654,17 +655,17 @@ def banco9():
               ["p00:54A6", "p00:54C7"], F=28)
     for e in range(4):
         f = 0xA488 + 4 * e
-        B.declara(v, f, f + 4, "escena9_%04X" % f, "2 punteros de la escena %d (0xE24E): rachas "
-                  "a los tres tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x escena)" % e,
+        B.declara(v, f, f + 4, "personaje9_%04X" % f, "2 punteros del personaje %d (0xE24E): rachas "
+                  "a los tres tercios en 0x20D8 y 0x00D8 (p00:4648: 0xA488 + 4 x personaje)" % e,
                   "p00:464C", F="w2")
         for j, dst in enumerate((0x20D8, 0x00D8)):
             q = v.w(f + 2 * j)
             B.declara(v, q, rachas(v, q), "rachas_%04X" % q, "rachas (p00:4F7F) a los tres "
-                      "tercios desde 0x%04X (p00:4F4E), escena %d" % (dst, e), "p00:4653")
-    for k, q in tabla(v, 0xA53B, range(4), "e", "4 punteros, uno por escena (0xE24E de 0 a 3): "
+                      "tercios desde 0x%04X (p00:4F4E), personaje %d" % (dst, e), "p00:4653")
+    for k, q in tabla(v, 0xA53B, range(4), "e", "4 punteros, uno por personaje (0xE24E de 0 a 3): "
                       "rachas a la tabla de nombres desde 0x18E0 (p00:4664)", "p00:4667"):
         B.declara(v, q, rachas(v, q), "rachas_%04X" % q, "rachas (p00:4F7F) a la tabla de nombres "
-                  "desde 0x18E0, escena %d" % k, "p00:466D")
+                  "desde 0x18E0, personaje %d" % k, "p00:466D")
     for k, q in tabla(v, 0xA95D, range(1, 6), "f", "5 punteros, de la fase 1 a la 5 (0xE241; "
                       "p00:595B: 0xA95D + 2 x fase; la demo solo pasa por esas, p00:5909); la palabra 0 es 0xFFFF y la que seria la de "
                       "la fase 6 ya es el principio de la lista de la 1", "p00:595E"):

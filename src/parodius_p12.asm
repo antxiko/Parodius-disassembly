@@ -433,7 +433,7 @@ DATA_rachas_86B7:
 	defb 004h,0a8h,0c0h,0b8h,060h,06ch,002h,000h,000h,000h	; 8937  ....`l....
 
 ; ----------------------------------------------------------------------
-; DATOS tabla_8941: 5 punteros, uno por escena (0xE24E de 0 a 4): lista de
+; DATOS tabla_8941: 5 punteros, uno por personaje (0xE24E de 0 a 4): lista de
 ;   rachas a la tabla de nombres (p00:4705) (p00:44EC: 0x8941 + 2 x indice);
 ;   lo leen p00:46B0 (10 bytes)
 ;   0x8941..0x894b  (10 bytes)
@@ -442,35 +442,35 @@ DATA_tabla_8941:
 
 ; ----------------------------------------------------------------------
 ; DATOS nombres_894B: lista de rachas a la tabla de nombres (p00:4705) de la
-;   escena 0; lo leen p00:46B0 (13 bytes)
+;   personaje 0; lo leen p00:46B0 (13 bytes)
 ;   0x894b..0x8958  (13 bytes)
 DATA_nombres_894B:
 	defb 040h,0cfh,0b5h,044h,0f1h,0b5h,048h,012h,0b6h,04ch,034h,0b6h,000h	; 894b  @..D..H..L4..
 
 ; ----------------------------------------------------------------------
 ; DATOS nombres_8958: lista de rachas a la tabla de nombres (p00:4705) de la
-;   escena 1; lo leen p00:46B0 (13 bytes)
+;   personaje 1; lo leen p00:46B0 (13 bytes)
 ;   0x8958..0x8965  (13 bytes)
 DATA_nombres_8958:
 	defb 040h,0b7h,0b7h,044h,01fh,0b7h,048h,0d8h,0b7h,04ch,092h,0b6h,000h	; 8958  @..D..H..L...
 
 ; ----------------------------------------------------------------------
 ; DATOS nombres_8965: lista de rachas a la tabla de nombres (p00:4705) de la
-;   escena 2; lo leen p00:46B0 (13 bytes)
+;   personaje 2; lo leen p00:46B0 (13 bytes)
 ;   0x8965..0x8972  (13 bytes)
 DATA_nombres_8965:
 	defb 040h,074h,0b7h,044h,036h,0b7h,048h,01fh,0b7h,04ch,096h,0b7h,000h	; 8965  @t.D6.H..L...
 
 ; ----------------------------------------------------------------------
 ; DATOS nombres_8972: lista de rachas a la tabla de nombres (p00:4705) de la
-;   escena 3; lo leen p00:46B0 (13 bytes)
+;   personaje 3; lo leen p00:46B0 (13 bytes)
 ;   0x8972..0x897f  (13 bytes)
 DATA_nombres_8972:
 	defb 040h,037h,0b8h,044h,058h,0b8h,048h,0a1h,0b6h,04ch,0f1h,0b5h,000h	; 8972  @7.DX.H..L...
 
 ; ----------------------------------------------------------------------
 ; DATOS nombres_897F: lista de rachas a la tabla de nombres (p00:4705) de la
-;   escena 4; lo leen p00:46B0 (13 bytes)
+;   personaje 4; lo leen p00:46B0 (13 bytes)
 ;   0x897f..0x898c  (13 bytes)
 DATA_nombres_897F:
 	defb 040h,075h,0b8h,044h,0f1h,0b5h,048h,097h,0b8h,04ch,0b9h,0b8h,000h	; 897f  @u.D..H..L...

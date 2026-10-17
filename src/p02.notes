@@ -74,7 +74,7 @@ C 0x8457 de_mas_a: DE = DE + A
 C 0x8461 de_mas_a: DE = DE + A
 C 0x848B lee la fase (de 1 a 9)
 C 0x8491 lee la posicion del scroll (16 bits)
-C 0x84BA lee la escena (de 0 a 4)
+C 0x84BA lee el personaje (de 0 a 4; se elige en p01:64C7)
 C 0x84BE hl_mas_a: HL = HL + A
 C 0x84FB lee los mandos (el joystick 1 y las filas 4 y 8 del teclado)
 C 0x853E lee la fase (de 1 a 9)
@@ -88,12 +88,12 @@ C 0x85BE sonido_09: pide el sonido 0x09
 C 0x85C8 lee los mandos (el joystick 1 y las filas 4 y 8 del teclado)
 C 0x8603 hl_mas_a: HL = HL + A
 C 0x8659 lee la cuenta de cuadros del juego
-C 0x866D lee la escena (de 0 a 4)
+C 0x866D lee el personaje (de 0 a 4; se elige en p01:64C7)
 C 0x8681 hl_mas_a: HL = HL + A
 C 0x86CA apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
-C 0x86E1 lee la escena (de 0 a 4)
+C 0x86E1 lee el personaje (de 0 a 4; se elige en p01:64C7)
 C 0x8718 lee la cuenta de cuadros del juego
-C 0x8752 lee la escena (de 0 a 4)
+C 0x8752 lee el personaje (de 0 a 4; se elige en p01:64C7)
 C 0x8762 orden_80: la orden 0x80 al motor (p04:619D)
 C 0x8765 sonido_0A: pide el sonido 0x0A
 C 0x8768 lee la fase (de 1 a 9)
@@ -107,6 +107,7 @@ C 0x8B38 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al es
 C 0x8B9F de_mas_a: DE = DE + A
 C 0x8BCD de_mas_a: DE = DE + A
 C 0x8BE8 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x8C4B lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x8C51 hl_mas_a: HL = HL + A
 C 0x8C54 lee la cuenta de cuadros del juego
 C 0x8CEA menos_de: DE = -DE
@@ -117,6 +118,7 @@ C 0x8E06 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al es
 C 0x8E3B de_mas_a: DE = DE + A
 C 0x8E50 apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
 C 0x8E7C apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
+C 0x8EE0 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x8EFE apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
 C 0x8F91 menos_de: DE = -DE
 C 0x8FA3 menos_de: DE = -DE
@@ -132,36 +134,51 @@ C 0x9363 menos_de: DE = -DE
 C 0x9387 menos_de: DE = -DE
 C 0x93FB lee la cuenta de cuadros del juego
 C 0x9410 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x953E lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x95E0 lee la cuenta de cuadros del juego
 C 0x95EE lee el final del recorrido del mapa (16 bits)
 C 0x95F7 lee la posicion del scroll (16 bits)
+C 0x9625 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x9668 lee la cuenta de cuadros del juego
 C 0x9670 menos_hl: HL = -HL
 C 0x96F7 menos_de: DE = -DE
+C 0x971A lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x9724 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x972E menos_de: DE = -DE
 C 0x977F lee la cuenta de cuadros del juego
+C 0x978E lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x9798 byte_de_hl: A = el byte HL + A
+C 0x97C5 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
+C 0x97E3 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x97FC menos_de: DE = -DE
 C 0x980D menos_de: DE = -DE
 C 0x9867 menos_hl: HL = -HL
 C 0x9871 menos_de: DE = -DE
 C 0x98C4 menos_de: DE = -DE
+C 0x98E1 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x98EF lee la cuenta de cuadros del juego
 C 0x990F menos_de: DE = -DE
+C 0x9924 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x9955 menos_de: DE = -DE
 C 0x9A24 byte_de_hl: A = el byte HL + A
+C 0x9A52 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x9A9E menos_de: DE = -DE
 C 0x9AAC menos_de: DE = -DE
+C 0x9B2E lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x9B55 apunta a el slot del cartucho vecino (0xFF si no hay)
 C 0x9BA3 menos_de: DE = -DE
 C 0x9BD6 menos_de: DE = -DE
 C 0x9C2D despacha: salta a la entrada A de la tabla que va detras del call
+C 0x9CDC lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x9D63 hl_mas_a: HL = HL + A
+C 0x9DC0 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
+C 0x9DD4 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x9E38 menos_de: DE = -DE
 C 0x9E43 menos_de: DE = -DE
+C 0x9E50 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x9E68 menos_hl: HL = -HL
 C 0x9E75 menos_de: DE = -DE
+C 0x9E84 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x9EAE sonido_15: pide el sonido 0x15
 C 0x9F36 sonido_1D: pide el sonido 0x1D
 C 0x9F55 menos_hl: HL = -HL

@@ -948,16 +948,16 @@ DATA_caracteres_B960:
 	defb 007h,086h,0a9h,04ah,0dch,0ach,007h,0b8h,0a9h,09ch,00ch,0adh,000h	; b960  ...J.........
 
 ; ----------------------------------------------------------------------
-; DATOS tabla_B96D: 5 punteros, uno por escena (0xE24E de 0 a 4): rachas a la
-;   tabla de nombres (0x1800) (p00:44EC: 0xB96D + 2 x indice); lo leen
+; DATOS tabla_B96D: 5 punteros, uno por personaje (0xE24E de 0 a 4): rachas a
+;   la tabla de nombres (0x1800) (p00:44EC: 0xB96D + 2 x indice); lo leen
 ;   p00:46A1 (10 bytes)
 ;   0xb96d..0xb977  (10 bytes)
 DATA_tabla_B96D:
 	defw 0b977h,0ba21h,0bac3h,0bb77h,0bc32h	; b96d
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_B977: rachas a la tabla de nombres (0x1800) de la escena 0; lo
-;   leen p00:46A1 (170 bytes)
+; DATOS rachas_B977: rachas a la tabla de nombres (0x1800) de la personaje 0;
+;   lo leen p00:46A1 (170 bytes)
 ;   0xb977..0xba21  (170 bytes)
 DATA_rachas_B977:
 	defb 0a9h,007h,01ch,030h,000h,003h,00fh,01fh,03ch,07bh,03fh,03fh,00fh,013h,077h,0e6h	; b977  ...0....<{??..w.
@@ -973,8 +973,8 @@ DATA_rachas_B977:
 	defb 002h,003h,005h,085h,00eh,031h,046h,0b8h,00eh,000h	; ba17  .....1F...
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_BA21: rachas a la tabla de nombres (0x1800) de la escena 1; lo
-;   leen p00:46A1 (162 bytes)
+; DATOS rachas_BA21: rachas a la tabla de nombres (0x1800) de la personaje 1;
+;   lo leen p00:46A1 (162 bytes)
 ;   0xba21..0xbac3  (162 bytes)
 DATA_rachas_BA21:
 	defb 004h,000h,088h,020h,038h,03fh,03ch,03bh,018h,00ch,007h,008h,000h,088h,07ch,09ah	; ba21  ... 8?<.......|.
@@ -990,8 +990,8 @@ DATA_rachas_BA21:
 	defb 000h,000h	; bac1
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_BAC3: rachas a la tabla de nombres (0x1800) de la escena 2; lo
-;   leen p00:46A1 (180 bytes)
+; DATOS rachas_BAC3: rachas a la tabla de nombres (0x1800) de la personaje 2;
+;   lo leen p00:46A1 (180 bytes)
 ;   0xbac3..0xbb77  (180 bytes)
 DATA_rachas_BAC3:
 	defb 0a0h,00eh,03fh,07fh,0ffh,0ffh,0fch,01ch,034h,032h,038h,00ch,01fh,067h,0f8h,0dfh	; bac3  ..?.....428..g..
@@ -1008,8 +1008,8 @@ DATA_rachas_BAC3:
 	defb 00bh,076h,00ch,000h	; bb73
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_BB77: rachas a la tabla de nombres (0x1800) de la escena 3; lo
-;   leen p00:46A1 (187 bytes)
+; DATOS rachas_BB77: rachas a la tabla de nombres (0x1800) de la personaje 3;
+;   lo leen p00:46A1 (187 bytes)
 ;   0xbb77..0xbc32  (187 bytes)
 DATA_rachas_BB77:
 	defb 0a6h,020h,033h,019h,02dh,032h,03ch,031h,00ch,01bh,074h,00ch,095h,0eah,0a5h,0aah	; bb77  . 3.-2<1..t.....
@@ -1026,8 +1026,8 @@ DATA_rachas_BB77:
 	defb 01eh,042h,0beh,008h,048h,0beh,047h,080h,000h,000h,000h	; bc27  .B..H.G....
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_BC32: rachas a la tabla de nombres (0x1800) de la escena 4; lo
-;   leen p00:46A1 (131 bytes)
+; DATOS rachas_BC32: rachas a la tabla de nombres (0x1800) de la personaje 4;
+;   lo leen p00:46A1 (131 bytes)
 ;   0xbc32..0xbcb5  (131 bytes)
 DATA_rachas_BC32:
 	defb 002h,000h,003h,030h,088h,03ah,01bh,0f8h,076h,02fh,079h,010h,00eh,009h,000h,087h	; bc32  ...0.:..v/y.....
@@ -1055,16 +1055,16 @@ DATA_rachas_BCB5:
 	defb 080h,054h,0abh,094h,080h,003h,000h,000h	; bd25  .T......
 
 ; ----------------------------------------------------------------------
-; DATOS tabla_BD2D: 5 punteros, uno por escena (0xE24E de 0 a 4): rachas a la
-;   tabla de nombres (0x1800) (p00:44EC: 0xBD2D + 2 x indice); lo leen
+; DATOS tabla_BD2D: 5 punteros, uno por personaje (0xE24E de 0 a 4): rachas a
+;   la tabla de nombres (0x1800) (p00:44EC: 0xBD2D + 2 x indice); lo leen
 ;   p00:46CF (10 bytes)
 ;   0xbd2d..0xbd37  (10 bytes)
 DATA_tabla_BD2D:
 	defw 0bd37h,0bda6h,0be13h,0be8fh,0bf04h	; bd2d
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_BD37: rachas a la tabla de nombres (0x1800) de la escena 0; lo
-;   leen p00:46CF (111 bytes)
+; DATOS rachas_BD37: rachas a la tabla de nombres (0x1800) de la personaje 0;
+;   lo leen p00:46CF (111 bytes)
 ;   0xbd37..0xbda6  (111 bytes)
 DATA_rachas_BD37:
 	defb 094h,007h,01fh,03fh,03fh,079h,07eh,07fh,07ch,07bh,03fh,03fh,00fh,013h,077h,0e6h	; bd37  ...??y~.|{??..w.
@@ -1076,8 +1076,8 @@ DATA_rachas_BD37:
 	defb 000h,0f0h,0fch,0fah,004h,0f1h,087h,001h,0f1h,00ah,00ch,0f0h,000h,000h,000h	; bd97  ...............
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_BDA6: rachas a la tabla de nombres (0x1800) de la escena 1; lo
-;   leen p00:46CF (109 bytes)
+; DATOS rachas_BDA6: rachas a la tabla de nombres (0x1800) de la personaje 1;
+;   lo leen p00:46CF (109 bytes)
 ;   0xbda6..0xbe13  (109 bytes)
 DATA_rachas_BDA6:
 	defb 004h,000h,08ah,020h,038h,0bfh,0bfh,07fh,01fh,05fh,057h,088h,007h,006h,000h,088h	; bda6  ... 8...._W.....
@@ -1089,8 +1089,8 @@ DATA_rachas_BDA6:
 	defb 0c1h,0fah,07ch,0beh,01eh,02eh,047h,00bh,001h,002h,005h,000h,000h	; be06  ..|...G......
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_BE13: rachas a la tabla de nombres (0x1800) de la escena 2; lo
-;   leen p00:46CF (124 bytes)
+; DATOS rachas_BE13: rachas a la tabla de nombres (0x1800) de la personaje 2;
+;   lo leen p00:46CF (124 bytes)
 ;   0xbe13..0xbe8f  (124 bytes)
 DATA_rachas_BE13:
 	defb 095h,00eh,03fh,07fh,0ffh,0ffh,0feh,01eh,03ah,039h,03ch,00fh,01fh,067h,0f8h,0dfh	; be13  ..?.....:9<..g..
@@ -1103,8 +1103,8 @@ DATA_rachas_BE13:
 	defb 0ech,00dh,0eah,0e8h,0eah,00dh,0ech,0f4h,004h,0f8h,070h,000h	; be83  ..........p.
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_BE8F: rachas a la tabla de nombres (0x1800) de la escena 3; lo
-;   leen p00:46CF (117 bytes)
+; DATOS rachas_BE8F: rachas a la tabla de nombres (0x1800) de la personaje 3;
+;   lo leen p00:46CF (117 bytes)
 ;   0xbe8f..0xbf04  (117 bytes)
 DATA_rachas_BE8F:
 	defb 0a6h,036h,03bh,01dh,02dh,032h,03ch,031h,00ch,01bh,074h,00ch,095h,0eah,0a5h,0aah	; be8f  .6..-2<1..t.....
@@ -1117,8 +1117,8 @@ DATA_rachas_BE8F:
 	defb 05eh,02eh,014h,000h,000h	; beff
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_BF04: rachas a la tabla de nombres (0x1800) de la escena 4; lo
-;   leen p00:46CF (110 bytes)
+; DATOS rachas_BF04: rachas a la tabla de nombres (0x1800) de la personaje 4;
+;   lo leen p00:46CF (110 bytes)
 ;   0xbf04..0xbf72  (110 bytes)
 DATA_rachas_BF04:
 	defb 002h,000h,003h,030h,088h,03ah,01bh,0f8h,076h,02fh,079h,010h,00eh,009h,000h,087h	; bf04  ...0.:..v/y.....
