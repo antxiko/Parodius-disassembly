@@ -24,7 +24,7 @@ C 0x60DA cada pieza: A = su byte en DE; HL = 0xE980 + el desplazamiento de la li
 C 0x60E6 con el 9 en 0xA000
 C 0x60E9 C con el bit 0 pinta (p01:60FD); sin el, borra (p01:6136)
 C 0x60F3 y vuelve a 1-2-3
-C 0x60FD con el bit 7 nada; la ficha A de 0xB362, p03:66C3 si cabe
+C 0x60FD con el bit 7 nada; la ficha A de 0xB362, p01:66C3 si cabe
 C 0x6106 DE = la ficha A de 0xB362: C, B = sus dos primeros bytes
 C 0x6116 con 0xE340 y 0xE980, y 0xE340 distinto de 2
 C 0x6119 sin piezas, nada
@@ -33,7 +33,7 @@ C 0x6123 con 0xE340 = 4 p01:61B2; con 3 p01:6198
 C 0x612E y borra las piezas (C = 0) y p00:52FE
 C 0x6130 p01:60B1 con C = 0
 C 0x6133 y p00:52FE
-C 0x6136 con el bit 7 nada; la ficha A de 0xB362, p03:66A8 si cabe
+C 0x6136 con el bit 7 nada; la ficha A de 0xB362, p01:66A8 si cabe
 C 0x6137 con el bit 7, nada
 C 0x613B no cabe, nada
 C 0x613C la borra (p01:66A8)

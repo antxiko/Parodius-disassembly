@@ -176,7 +176,7 @@ L_60DA:
 	djnz L_60DA		;60fa
 	ret			;60fc
 L_60FD:
-	and a			;60fd   ; con el bit 7 nada; la ficha A de 0xB362, p03:66C3 si cabe
+	and a			;60fd   ; con el bit 7 nada; la ficha A de 0xB362, p01:66C3 si cabe
 	ret m			;60fe
 	call L_6106		;60ff
 	ret c			;6102
@@ -208,7 +208,7 @@ L_6116:
 	call L_60B1		;6130   ; p01:60B1 con C = 0
 	jp 052feh		;6133   ; y p00:52FE
 L_6136:
-	and a			;6136   ; con el bit 7 nada; la ficha A de 0xB362, p03:66A8 si cabe
+	and a			;6136   ; con el bit 7 nada; la ficha A de 0xB362, p01:66A8 si cabe
 	ret m			;6137   ; con el bit 7, nada
 	call L_6106		;6138
 	ret c			;613b   ; no cabe, nada

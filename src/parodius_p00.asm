@@ -1782,7 +1782,7 @@ DATA_resto_4BDD:
 
 
 L_4BE5:
-	call L_5026		;4be5   ; cuando p00:5026 da negativo: sin 0xE22B, el sonido 0x30 y p03:6375
+	call L_5026		;4be5   ; cuando p00:5026 da negativo: sin 0xE22B, el sonido 0x30 y p01:6375
 	ret p			;4be8
 	ld a,(0e22bh)		;4be9
 	and a			;4bec
@@ -1797,7 +1797,7 @@ L_4BF8:
 	ld (0e201h),a		;4bfe   ; guarda el subpaso del paso en curso
 	ret			;4c01
 L_4C02:
-	call 064a8h		;4c02   ; p03:64A8; si da NZ:
+	call 064a8h		;4c02   ; p01:64A8; si da NZ:
 	ret z			;4c05
 	ld a,(0e202h)		;4c06   ; con el bit 5 de 0xE202 y 0xE21D a 0, 0xE21D = 1 y el subpaso 2
 	and 020h		;4c09
@@ -1824,7 +1824,7 @@ L_4C2E:
 	call lista_a_vram		;4c31   ; lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
 	jp L_4B86		;4c34
 L_4C37:
-	ld a,(0e208h)		;4c37   ; con los bits 4-5 de 0xE208, el sonido 0x30, p03:6375 y el subpaso 3
+	ld a,(0e208h)		;4c37   ; con los bits 4-5 de 0xE208, el sonido 0x30, p01:6375 y el subpaso 3
 	and 030h		;4c3a
 	ret z			;4c3c
 	call sonido_30		;4c3d   ; sonido_30: pide el sonido 0x30
@@ -1884,7 +1884,7 @@ L_4CA3:
 	ld (0e204h),a		;4ca3   ; guarda la cuenta de cuadros del paso en curso
 	jp L_4B86		;4ca6
 L_4CA9:
-	call 06702h		;4ca9   ; p03:6702; con 0xE215 a 0 espera a que 0xE213 vuelva a 0
+	call 06702h		;4ca9   ; p01:6702; con 0xE215 a 0 espera a que 0xE213 vuelva a 0
 	ld a,(0e215h)		;4cac
 	and a			;4caf
 	jr nz,L_4CB9		;4cb0
@@ -1920,7 +1920,7 @@ L_4CE7:
 	ld a,(0e241h)		;4ce7   ; de la fase 7 en adelante, la fase y el scroll de p00:4D01
 	sub 007h		;4cea
 	call nc,L_4D01		;4cec
-	xor a			;4cef   ; 0xE436 = 0, p03:69FB, p03:655C y p00:50EA
+	xor a			;4cef   ; 0xE436 = 0, p01:69FB, p01:655C y p00:50EA
 	ld (0e436h),a		;4cf0   ; guarda el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	call 069fbh		;4cf3
 	call 0655ch		;4cf6
@@ -2386,14 +2386,14 @@ L_4FE5:
 	ld hl,00010h		;4ffb   ; la siguiente vida a los 0x0010 (BCD) de 0xE247
 	ld (0e247h),hl		;4ffe   ; guarda los puntos de la siguiente vida (BCD, hasta 0xE249) y el byte siguiente (16 bits)
 	xor a			;5001
-	ld (0e249h),a		;5002
+	ld (0e249h),a		;5002   ; 0xE249 = 0
 	ld a,(0e202h)		;5005   ; en partida de dos, el personaje de 0xE226 y los 0x40 bytes de 0xE240 copiados a 0xE280
-	and 020h		;5008
+	and 020h		;5008   ; sin partida de dos (bit 5), p00:501D
 	jr z,L_501D		;500a
 	ld a,(0e226h)		;500c   ; lee el personaje del segundo jugador
 	ld (0e24eh),a		;500f   ; guarda el personaje (de 0 a 4; se elige en p01:64C7)
 	ld hl,0e240h		;5012   ; apunta a las vidas (BCD)
-	ld de,0e280h		;5015
+	ld de,0e280h		;5015   ; a 0xE280, 0x40 bytes
 	ld bc,00040h		;5018
 	ldir		;501b
 L_501D:
@@ -2419,7 +2419,7 @@ L_5026:
 	dec (hl)			;5029
 	ret m			;502a   ; Z/positivo mientras quede cuenta; negativo al acabar
 	ld a,(hl)			;502b   ; HL = 0x3800 + (cuenta xor 0x1F): la columna
-	ld h,038h		;502c
+	ld h,038h		;502c   ; H = 0x38
 	xor 01fh		;502e
 	ld l,a			;5030
 	ld b,016h		;5031   ; 0x16 filas (0x18 en los pasos 0 a 3)
@@ -2428,37 +2428,37 @@ L_5026:
 	jr nc,L_503C		;5038
 	ld b,018h		;503a
 L_503C:
-	xor a			;503c
+	xor a			;503c   ; A = 0
 	ld de,00020h		;503d
 L_5040:
 	call 0004dh		;5040   ; BIOS WRTVRM - Writes data in VRAM
-	add hl,de			;5043
+	add hl,de			;5043   ; + 0x20: la fila siguiente
 	djnz L_5040		;5044
 L_5046:
 	ld hl,03b00h		;5046   ; los 32 sprites fuera de la pantalla: 0xE0 en 0x3B00-0x3B7F
-	ld a,0e0h		;5049
+	ld a,0e0h		;5049   ; y = 0xE0
 	ld bc,00080h		;504b
 	call 00056h		;504e   ; BIOS FILVRM - Fills VRAM with value
-	xor a			;5051
+	xor a			;5051   ; A = 0
 	ret			;5052
 L_5053:
 	ld a,(0e202h)		;5053   ; suma DE (BCD) a los puntos, solo con el bit 6 de 0xE202 puesto
 	add a,a			;5056
-	ret p			;5057
+	ret p			;5057   ; sin el bit 6, nada
 	call L_505E		;5058   ; y pinta los puntos y el record
 	jp L_5105		;505b
 L_505E:
 	ld hl,0e23bh		;505e   ; HL = los puntos del primero (0xE23B) o del segundo (0xE236)
-	jr nc,L_5065		;5061
+	jr nc,L_5065		;5061   ; con el bit 7 (el segundo), 0xE236
 	ld l,036h		;5063
 L_5065:
 	ld a,(hl)			;5065   ; suma en BCD byte a byte
-	add a,e			;5066
+	add a,e			;5066   ; + E
 	daa			;5067
 	ld (hl),a			;5068
 	inc l			;5069   ; el byte siguiente con el acarreo
 	ld a,(hl)			;506a
-	adc a,d			;506b
+	adc a,d			;506b   ; + D
 	daa			;506c
 	ld (hl),a			;506d
 	inc hl			;506e   ; y los dos de arriba
@@ -2482,7 +2482,7 @@ L_5065:
 	ld (hl),a			;5084
 	ld hl,09999h		;5085
 	ld (0e231h),hl		;5088   ; guarda el record (4 bytes BCD, hasta 0xE234) y el byte siguiente (16 bits)
-	ld (0e233h),hl		;508b
+	ld (0e233h),hl		;508b   ; 0xE233 = 0x9999
 	ret			;508e
 L_508F:
 	ex de,hl			;508f   ; compara con la siguiente vida (0xE249 hacia abajo)
@@ -2490,7 +2490,7 @@ L_508F:
 	ld a,(de)			;5093
 	cp (hl)			;5094
 	jr c,L_50B7		;5095
-	dec e			;5097
+	dec e			;5097   ; el byte de antes
 	dec l			;5098
 	ld a,(de)			;5099
 	cp (hl)			;509a
@@ -2501,12 +2501,12 @@ L_508F:
 	cp (hl)			;50a0
 	jr c,L_50B7		;50a1
 	ld a,(hl)			;50a3   ; la pasa: la siguiente, 0x10 (BCD) mas arriba
-	add a,010h		;50a4
+	add a,010h		;50a4   ; + 0x10
 	daa			;50a6
 	ld (hl),a			;50a7
 	inc l			;50a8
 	ld a,(hl)			;50a9
-	adc a,000h		;50aa
+	adc a,000h		;50aa   ; con el acarreo
 	daa			;50ac
 	ld (hl),a			;50ad
 	inc l			;50ae
@@ -2518,24 +2518,24 @@ L_508F:
 L_50B7:
 	ld a,(0e202h)		;50b7   ; si los puntos pasan del record (0xE234 hacia abajo), los copia
 	add a,a			;50ba
-	ld hl,0e23eh		;50bb
+	ld hl,0e23eh		;50bb   ; los puntos del primero (0xE23E) o del segundo (0xE239)
 	jr nc,L_50C2		;50be
 	ld l,039h		;50c0
 L_50C2:
-	ld b,004h		;50c2
-	ld de,0e234h		;50c4
+	ld b,004h		;50c2   ; 4 bytes
+	ld de,0e234h		;50c4   ; DE = el record
 	ld c,l			;50c7
 L_50C8:
 	ld a,(de)			;50c8   ; de arriba abajo: si el record es menor, se copian los puntos
 	sub (hl)			;50c9
-	jr c,L_50D2		;50ca
+	jr c,L_50D2		;50ca   ; menor: se copian (p00:50D2)
 	ret nz			;50cc   ; si es mayor, se queda
-	dec l			;50cd
+	dec l			;50cd   ; igual: el siguiente
 	dec e			;50ce
 	djnz L_50C8		;50cf
 	ret			;50d1
 L_50D2:
-	ld l,c			;50d2
+	ld l,c			;50d2   ; los 4 bytes de los puntos al record
 	ld bc,00004h		;50d3
 	ld e,034h		;50d6
 	lddr		;50d8
@@ -2543,39 +2543,39 @@ L_50D2:
 L_50DB:
 	ld hl,0e240h		;50db   ; las vidas + 1 en BCD (hasta 99), el sonido 0x23 y se pintan
 	ld a,(hl)			;50de
-	add a,001h		;50df
+	add a,001h		;50df   ; + 1
 	daa			;50e1
-	ret c			;50e2
+	ret c			;50e2   ; en 99, nada
 	ld (hl),a			;50e3
 	call sonido_23		;50e4   ; sonido_23: pide el sonido 0x23
-	jp L_5127		;50e7
+	jp L_5127		;50e7   ; y se pintan (p00:5127)
 L_50EA:
 	ld de,0691ch		;50ea   ; el marcador: las listas de 0x691C y 0x692F (0x6934 con el segundo jugador)
 	call lista_a_vram		;50ed   ; lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
 	ld a,(0e202h)		;50f0   ; lee las marcas de la partida: bit 7 el segundo jugador, bit 5 partida de dos
 	ld de,0692fh		;50f3
 	add a,a			;50f6
-	jr nc,L_50FC		;50f7
+	jr nc,L_50FC		;50f7   ; con el bit 7 (el segundo), 0x6934
 	ld de,06934h		;50f9
 L_50FC:
 	call lista_a_vram		;50fc   ; lista_a_vram: la lista de DE a la VRAM ([destino] y bytes, 0xFE otro destino, 0xFF acaba)
 	call 06578h		;50ff   ; p01:6578 y las vidas
-	call L_5127		;5102
+	call L_5127		;5102   ; las vidas (p00:5127)
 L_5105:
 	ld de,0e234h		;5105   ; el record (0xE234) en 0x3AF6
-	ld hl,03af6h		;5108
+	ld hl,03af6h		;5108   ; en 0x3AF6
 	call L_511C		;510b
 	ld a,(0e202h)		;510e   ; y los puntos (0xE23E o 0xE239) en 0x3AE9
-	ld hl,03ae9h		;5111
+	ld hl,03ae9h		;5111   ; en 0x3AE9
 	ld de,0e23eh		;5114
 	add a,a			;5117
-	jr nc,L_511C		;5118
+	jr nc,L_511C		;5118   ; el segundo (0xE239)
 	ld e,039h		;511a
 L_511C:
 	ld b,005h		;511c   ; B = 5 bytes BCD, dos cifras por byte
 	call puerto_vdp		;511e   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 	exx			;5121
-	ld a,c			;5122
+	ld a,c			;5122   ; C = el puerto
 	exx			;5123
 	ld c,a			;5124
 	jr L_5153		;5125
@@ -2583,17 +2583,17 @@ L_5127:
 	ld hl,03ae3h		;5127   ; las vidas en 0x3AE3: una o dos cifras
 	ld de,0e240h		;512a   ; apunta a las vidas (BCD)
 	ld a,(de)			;512d
-	ld b,001h		;512e
+	ld b,001h		;512e   ; B = 1
 	and 0f0h		;5130   ; con una cifra, el caracter 0 delante
-	jr nz,L_5141		;5132
+	jr nz,L_5141		;5132   ; dos cifras: p00:5141
 	call puerto_vdp		;5134   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 	exx			;5137
 	ld a,c			;5138
 	exx			;5139
 	ld c,a			;513a
-	xor a			;513b
+	xor a			;513b   ; 0
 	out (c),a		;513c
-	inc hl			;513e
+	inc hl			;513e   ; la siguiente
 	jr L_5153		;513f
 L_5141:
 	call puerto_vdp		;5141   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
@@ -2603,45 +2603,45 @@ L_5141:
 	ld c,a			;5147
 L_5148:
 	ld a,(de)			;5148   ; la cifra alta: el caracter 0x32 + cifra
-	rra			;5149
+	rra			;5149   ; / 16
 	rra			;514a
 	rra			;514b
 	rra			;514c
 	and 00fh		;514d
 	add a,032h		;514f
-	out (c),a		;5151
+	out (c),a		;5151   ; al VDP
 L_5153:
 	ld a,(de)			;5153   ; la baja
 	and 00fh		;5154
-	add a,032h		;5156
+	add a,032h		;5156   ; + 0x32
 	out (c),a		;5158
-	dec de			;515a
+	dec de			;515a   ; el byte de antes
 	djnz L_5148		;515b
 	ret			;515d
 L_515E:
 	ld c,(hl)			;515e   ; intercambia B bytes de HL y DE
 	ld a,(de)			;515f
-	ld (hl),a			;5160
+	ld (hl),a			;5160   ; (HL) = (DE)
 	ld a,c			;5161
-	ld (de),a			;5162
+	ld (de),a			;5162   ; (DE) = el de HL
 	inc hl			;5163
 	inc de			;5164
 	djnz L_515E		;5165
 	ret			;5167
 L_5168:
 	ld a,l			;5168   ; A = (L / 16) con los 3 bits bajos de H
-	rra			;5169
+	rra			;5169   ; / 16
 	rra			;516a
 	rra			;516b
 	rra			;516c
-	rr h		;516d
+	rr h		;516d   ; con los 3 bits bajos de H
 	rra			;516f
 	rr h		;5170
 	rra			;5172
 	rr h		;5173
 	ld l,h			;5175   ; L = H / 8 (la columna) y H = 0xED + (A & 3): la fila
-	and 003h		;5176
-	add a,0edh		;5178
+	and 003h		;5176   ; & 3
+	add a,0edh		;5178   ; + 0xED
 	ld h,a			;517a
 	ret			;517b
 menos_de:		; DE = -DE
@@ -2666,25 +2666,25 @@ L_518C:
 	xor a			;518c   ; pinta de golpe las 0x20 columnas del mapa que caen en la pantalla
 	ld (0f004h),a		;518d   ; el scroll 0x1F columnas atras
 	ld hl,(0e243h)		;5190   ; lee la posicion del scroll (16 bits)
-	ld de,0001fh		;5193
+	ld de,0001fh		;5193   ; DE = 0x1F
 	sbc hl,de		;5196
 	ld (0e243h),hl		;5198   ; guarda la posicion del scroll (16 bits)
 	ld hl,0ed00h		;519b   ; 0xF000 = 0xED00: donde va cada columna
 	ld (0f000h),hl		;519e
-	ld b,020h		;51a1
+	ld b,020h		;51a1   ; B = 0x20 columnas
 L_51A3:
 	push bc			;51a3   ; cada columna: el mapa (con 14-15) y p00:5F3F, p01:6296, p01:6CCA, p01:621F
 	call bancos_14_15		;51a4   ; bancos_14_15: pone los bancos 14-15 en 0x8000-0xA000 (y su copia en 0xF0F1-3)
 	call pinta_mapa		;51a7   ; pinta_mapa: las columnas del mapa de la fase (p14:7FFE) que caen en el scroll, bloque a bloque
 	call bancos_1_2_3		;51aa   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
-	call L_5F3F		;51ad
-	call 06296h		;51b0
-	call 06ccah		;51b3
-	call 0621fh		;51b6
+	call L_5F3F		;51ad   ; lo que aparece (p00:5F3F)
+	call 06296h		;51b0   ; p01:6296
+	call 06ccah		;51b3   ; p01:6CCA
+	call 0621fh		;51b6   ; p01:621F
 	ld hl,(0f000h)		;51b9   ; la columna siguiente
 	inc hl			;51bc
 	ld (0f000h),hl		;51bd
-	ld hl,0f004h		;51c0
+	ld hl,0f004h		;51c0   ; 0xF004 + 8 (la x)
 	ld a,(hl)			;51c3
 	add a,008h		;51c4
 	ld (hl),a			;51c6
@@ -2706,7 +2706,7 @@ L_51E2:
 	ld (0e320h),a		;51e3   ; guarda 1 si el scroll avanzo este cuadro
 	ld (0e327h),a		;51e6   ; guarda 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	ld a,(0e436h)		;51e9   ; con 0xE436 = 3 nada
-	cp 003h		;51ec
+	cp 003h		;51ec   ; con el efecto 3, nada
 	ret z			;51ee
 	ld de,(0e325h)		;51ef   ; con el scroll en 0xE325 o mas alla, 0xE327 = 1
 	ld hl,(0e243h)		;51f3   ; lee la posicion del scroll (16 bits)
@@ -2720,7 +2720,7 @@ L_51FF:
 	ld a,(de)			;5202
 	rlca			;5203
 	ld (de),a			;5204
-	and 001h		;5205
+	and 001h		;5205   ; el bit que sale
 	ret z			;5207
 	inc hl			;5208   ; el scroll uno mas y 0xE320 = 1
 	ld (0e243h),hl		;5209   ; guarda la posicion del scroll (16 bits)
@@ -2728,13 +2728,13 @@ L_51FF:
 	ld (0e320h),a		;520e   ; guarda 1 si el scroll avanzo este cuadro
 	ld hl,0ed01h		;5211   ; 0xED00: corre una columna a la izquierda las 0x16 filas (0x1F bytes cada una)
 	ld de,0ed00h		;5214   ; apunta a el escenario en la RAM: 0x16 filas de 0x20 caracteres
-	ld b,016h		;5217
+	ld b,016h		;5217   ; B = 0x16 filas
 L_5219:
 	push bc			;5219
-	ld bc,0001fh		;521a
+	ld bc,0001fh		;521a   ; 0x1F bytes
 	ldir		;521d
 	pop bc			;521f
-	inc hl			;5220
+	inc hl			;5220   ; la fila siguiente
 	inc de			;5221
 	djnz L_5219		;5222
 	ld hl,0ed1fh		;5224   ; y la columna nueva va a 0xED1F
@@ -2743,30 +2743,30 @@ pinta_mapa:		; las columnas del mapa de la fase (p14:7FFE) que caen en el scroll
 	ld hl,(0e243h)		;522a   ; fuera del recorrido (0xE321-0xE323), p00:52AF
 	ld de,(0e323h)		;522d   ; lee el final del recorrido del mapa (16 bits)
 	rst 20h			;5231
-	ccf			;5232
+	ccf			;5232   ; pasado el final: p00:52AF
 	jp c,L_52AF		;5233
 	ld de,(0e321h)		;5236   ; lee el principio del recorrido del mapa (16 bits)
 	and a			;523a
 	sbc hl,de		;523b
-	jp c,L_52AF		;523d
+	jp c,L_52AF		;523d   ; antes del principio: p00:52AF
 	push hl			;5240   ; DE = el mapa de la fase (0x7FFE + 2 x fase)
 	ld de,07ffeh		;5241
 	ld a,(0e241h)		;5244   ; lee la fase (de 1 a 9)
 	call palabra_de_de		;5247   ; palabra_de_de: DE = la palabra DE + 2 x A
 	pop hl			;524a
 	ld a,l			;524b   ; la columna del mapa: (scroll - inicio) / 4, por 6 bytes
-	srl h		;524c
+	srl h		;524c   ; / 2 (16 bits)
 	rra			;524e
-	and 0feh		;524f
+	and 0feh		;524f   ; par
 	ld l,a			;5251
 	ld c,l			;5252
 	ld b,h			;5253
-	add hl,hl			;5254
+	add hl,hl			;5254   ; x 3
 	add hl,bc			;5255
-	add hl,de			;5256
-	ld (0f002h),hl		;5257
+	add hl,de			;5256   ; + el mapa
+	ld (0f002h),hl		;5257   ; 0xF002 = la columna
 	ld hl,(0f000h)		;525a   ; HL = donde se escribe (0xF000); 6 bloques de alto
-	ld b,006h		;525d
+	ld b,006h		;525d   ; B = 6
 L_525F:
 	push bc			;525f
 	push hl			;5260
@@ -2775,32 +2775,32 @@ L_525F:
 	call palabra_de_de		;5267   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,(0f002h)		;526a   ; A = el bloque que toca
 	ld a,(hl)			;526d
-	inc hl			;526e
+	inc hl			;526e   ; el siguiente
 	ld (0f002h),hl		;526f
 	sub 004h		;5272   ; del 0 al 3, los comunes de 0x92B4
-	jr nc,L_527B		;5274
+	jr nc,L_527B		;5274   ; del 4 en adelante, los de la fase
 	add a,004h		;5276
 	ld de,092b4h		;5278
 L_527B:
 	ld l,a			;527b   ; DE = el bloque x 16
 	ld h,000h		;527c
-	add hl,hl			;527e
+	add hl,hl			;527e   ; x 16
 	add hl,hl			;527f
 	add hl,hl			;5280
 	add hl,hl			;5281
 	add hl,de			;5282
 	ex de,hl			;5283
 	ld a,(0e243h)		;5284   ; + (scroll & 3): la columna del bloque (de 4)
-	and 003h		;5287
+	and 003h		;5287   ; & 3
 	call de_mas_a		;5289   ; de_mas_a: DE = DE + A
 	pop hl			;528c
 	dec b			;528d   ; el ultimo bloque solo pone dos filas (0x16 = 5 x 4 + 2)
-	ld bc,00020h		;528e
+	ld bc,00020h		;528e   ; BC = 0x20
 	jr z,L_52A1		;5291
 	ld a,(de)			;5293   ; cuatro filas: un byte cada 4 del bloque, una fila cada 0x20
-	ld (hl),a			;5294
+	ld (hl),a			;5294   ; a su sitio
 	add hl,bc			;5295
-	inc de			;5296
+	inc de			;5296   ; 4 bytes mas alla
 	inc de			;5297
 	inc de			;5298
 	inc de			;5299
@@ -2823,50 +2823,50 @@ L_52A1:
 	ld (hl),a			;52a9
 	add hl,bc			;52aa
 	pop bc			;52ab   ; el bloque siguiente (6 en total)
-	djnz L_525F		;52ac
+	djnz L_525F		;52ac   ; los 6
 	ret			;52ae
 L_52AF:
 	ld a,(0e243h)		;52af   ; fuera del recorrido: una columna de la tabla de 0x5341 (scroll & 0x1F)
-	and 01fh		;52b2
+	and 01fh		;52b2   ; & 0x1F
 	ld hl,05341h		;52b4
 	call hl_mas_a		;52b7   ; hl_mas_a: HL = HL + A
-	ld c,(hl)			;52ba
+	ld c,(hl)			;52ba   ; C = la fila
 	ld a,c			;52bb
 	ex af,af'			;52bc
 	ld b,016h		;52bd   ; C = la fila donde va la marca; las demas a 0
-	ld de,00020h		;52bf
-	ld hl,(0f000h)		;52c2
+	ld de,00020h		;52bf   ; DE = 0x20
+	ld hl,(0f000h)		;52c2   ; HL = 0xF000
 L_52C5:
 	xor a			;52c5
-	dec c			;52c6
+	dec c			;52c6   ; en la fila C
 	jr nz,L_52CE		;52c7
 	ex af,af'			;52c9   ; la marca: 0x24 o 0x25 segun el bit 0
-	and 001h		;52ca
+	and 001h		;52ca   ; el bit 0 de la tabla
 	add a,024h		;52cc
 L_52CE:
-	ld (hl),a			;52ce
+	ld (hl),a			;52ce   ; a su sitio
 	add hl,de			;52cf
-	djnz L_52C5		;52d0
+	djnz L_52C5		;52d0   ; las 0x16
 	ret			;52d2
 L_52D3:
 	ld a,(0e203h)		;52d3   ; cada dos cuadros, dos bytes de la tabla de 0x5339
-	and 006h		;52d6
+	and 006h		;52d6   ; & 6: de 2 en 2
 	ld hl,05339h		;52d8
 	ld e,a			;52db
 	ld d,000h		;52dc
 	add hl,de			;52de
-	ld c,(hl)			;52df
+	ld c,(hl)			;52df   ; C = el primero
 	inc hl			;52e0
-	ld b,(hl)			;52e1
+	ld b,(hl)			;52e1   ; B = el segundo
 	ld hl,02122h		;52e2   ; y con ellos (and 0xE242) en 0x2122 y 0x212B de los tres tercios
 	call L_52EC		;52e5
-	ld c,b			;52e8
-	ld hl,0212bh		;52e9
+	ld c,b			;52e8   ; C = B
+	ld hl,0212bh		;52e9   ; en 0x212B
 L_52EC:
 	ld a,(0e242h)		;52ec   ; el mismo byte en HL, HL + 0x800 y HL + 0x1000 (WRTVRM)
-	and c			;52ef
+	and c			;52ef   ; and C
 	call 0004dh		;52f0   ; BIOS WRTVRM - Writes data in VRAM
-	ld de,00800h		;52f3
+	ld de,00800h		;52f3   ; + 0x800
 	add hl,de			;52f6
 	call 0004dh		;52f7   ; BIOS WRTVRM - Writes data in VRAM
 	add hl,de			;52fa
@@ -2874,38 +2874,38 @@ L_52EC:
 L_52FE:
 	ld ix,05341h		;52fe   ; llena 0xED00 de marcas 0x24/0x25 segun la tabla de 0x5341
 	ld a,(0e243h)		;5302   ; lee la posicion del scroll (16 bits)
-	sub 01fh		;5305
-	and 01fh		;5307
+	sub 01fh		;5305   ; - 0x1F: la columna de la izquierda
+	and 01fh		;5307   ; & 0x1F
 	ld e,a			;5309
 	ld d,000h		;530a
-	add ix,de		;530c
-	sub 020h		;530e
+	add ix,de		;530c   ; IX = la tabla + eso
+	sub 020h		;530e   ; C = 0x20 - eso: lo que queda de la tabla
 	neg		;5310
 	ld c,a			;5312
 	ld de,0ed00h		;5313   ; 0x20 columnas
-	ld b,020h		;5316
+	ld b,020h		;5316   ; B = 0x20
 L_5318:
 	push de			;5318
 	ld a,(ix+000h)		;5319   ; la fila de esa columna: (byte - 1) x 32
 	ld l,a			;531c
-	dec l			;531d
+	dec l			;531d   ; byte - 1
 	ld h,000h		;531e
-	add hl,hl			;5320
+	add hl,hl			;5320   ; x 32
 	add hl,hl			;5321
 	add hl,hl			;5322
 	add hl,hl			;5323
 	add hl,hl			;5324
-	add hl,de			;5325
-	and 001h		;5326
+	add hl,de			;5325   ; + la columna
+	and 001h		;5326   ; el bit 0: 0x24 o 0x25
 	add a,024h		;5328
-	ld (hl),a			;532a
+	ld (hl),a			;532a   ; en su sitio
 	dec c			;532b   ; cuando se acaba la tabla vuelve a empezar
 	jr nz,L_5332		;532c
 	ld ix,05341h		;532e
 L_5332:
 	pop de			;5332
-	inc de			;5333
-	inc ix		;5334
+	inc de			;5333   ; la columna siguiente
+	inc ix		;5334   ; y el byte siguiente
 	djnz L_5318		;5336
 	ret			;5338
 
@@ -2934,35 +2934,35 @@ L_5361:
 	ret z			;536b
 	ld hl,0e274h		;536c   ; D = 0xE274 (y lo pone a 0)
 	ld d,(hl)			;536f
-	ld (hl),000h		;5370
+	ld (hl),000h		;5370   ; 0xE274 = 0
 	ld a,(0e24dh)		;5372   ; C = 0xE24D: sin nada, sale
 	or a			;5375
 	ret z			;5376
 	ld c,a			;5377
-	ld b,000h		;5378
+	ld b,000h		;5378   ; BC = C
 	ld hl,0e24fh		;537a   ; el byte 0xE24F + C: si no es 0, el sonido 0x4E (si D era 1)
-	add hl,bc			;537d
+	add hl,bc			;537d   ; + C
 	ld a,(hl)			;537e
 	and a			;537f
-	jr z,L_5387		;5380
-	dec d			;5382
+	jr z,L_5387		;5380   ; con 0, se usa (p00:5387)
+	dec d			;5382   ; si D era 1, el sonido 0x4E
 	ret nz			;5383
 	jp sonido_4E		;5384
 L_5387:
 	xor a			;5387   ; 0xE24D = 0 y vuelve por p01:6578
 	ld (0e24dh),a		;5388   ; guarda la casilla encendida de la barra de 7 (0 ninguna)
-	ld hl,06578h		;538b
+	ld hl,06578h		;538b   ; vuelve por p01:6578 (la barra)
 	push hl			;538e
 	ld a,c			;538f   ; el sonido 0x43 con C = 6, el 0x24 con los demas
-	cp 006h		;5390
+	cp 006h		;5390   ; la 6: el sonido 0x43
 	jr z,L_5399		;5392
 	call sonido_24		;5394   ; sonido_24: pide el sonido 0x24
-	jr L_539C		;5397
+	jr L_539C		;5397   ; p00:539C
 L_5399:
 	call sonido_43		;5399   ; sonido_43: pide el sonido 0x43
 L_539C:
 	ld a,c			;539c   ; y la entrada C - 1 de la tabla de detras
-	dec a			;539d
+	dec a			;539d   ; C - 1
 	call despacha		;539e   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -2981,48 +2981,48 @@ DATA_tabla_53A1:
 L_53AF:
 	ld hl,0e402h		;53af   ; 0xE402 + 1; al llegar a 7, la marca 0 de 0xE250
 	ld a,(hl)			;53b2
-	inc a			;53b3
+	inc a			;53b3   ; + 1
 	ld (hl),a			;53b4
-	cp 007h		;53b5
+	cp 007h		;53b5   ; hasta 7
 	ret c			;53b7
-	ld c,000h		;53b8
+	ld c,000h		;53b8   ; la marca 0 (p00:5426)
 	jr L_5426		;53ba
 L_53BC:
 	call L_4598		;53bc   ; p00:4598 y 0xE433 + 1; al llegar a 2, la marca 1
 	ld hl,0e433h		;53bf
-	ld a,(hl)			;53c2
+	ld a,(hl)			;53c2   ; 0xE433 + 1
 	inc a			;53c3
 	ld (hl),a			;53c4
-	cp 002h		;53c5
+	cp 002h		;53c5   ; hasta 2
 	ret c			;53c7
-	ld c,001h		;53c8
+	ld c,001h		;53c8   ; la marca 1
 	jr L_5426		;53ca
 L_53CC:
 	xor a			;53cc   ; 0xE432 y 0xE253 a 0, 0xE430 y 0xE431 a 1, y la marca 2
-	ld (0e432h),a		;53cd
-	ld (0e253h),a		;53d0
+	ld (0e432h),a		;53cd   ; 0xE432 = 0
+	ld (0e253h),a		;53d0   ; 0xE253 = 0
 	inc a			;53d3
-	ld (0e430h),a		;53d4
-	ld (0e431h),a		;53d7
-	ld c,002h		;53da
+	ld (0e430h),a		;53d4   ; 0xE430 = 1
+	ld (0e431h),a		;53d7   ; 0xE431 = 1
+	ld c,002h		;53da   ; la marca 2
 	jr L_5426		;53dc
 L_53DE:
 	call L_4598		;53de   ; p00:4598, 0xE430/0xE431/0xE252 a 0 y 0xE432 + 1; al llegar a 2, la marca 3
-	xor a			;53e1
-	ld (0e430h),a		;53e2
-	ld (0e431h),a		;53e5
-	ld (0e252h),a		;53e8
+	xor a			;53e1   ; A = 0
+	ld (0e430h),a		;53e2   ; 0xE430 = 0
+	ld (0e431h),a		;53e5   ; 0xE431 = 0
+	ld (0e252h),a		;53e8   ; 0xE252 = 0
 	ld hl,0e432h		;53eb   ; 0xE432 + 1
 	ld a,(hl)			;53ee
 	inc a			;53ef
 	ld (hl),a			;53f0
-	cp 002h		;53f1
+	cp 002h		;53f1   ; hasta 2
 	ret c			;53f3
-	ld c,003h		;53f4
+	ld c,003h		;53f4   ; la marca 3
 	jr L_5426		;53f6
 L_53F8:
 	call 08610h		;53f8   ; p02:8610, p00:4598 y 0xE40B + 1; al llegar a 2, la marca 4
-	call L_4598		;53fb
+	call L_4598		;53fb   ; p00:4598
 	ld hl,0e40bh		;53fe
 	ld a,(hl)			;5401
 	inc a			;5402
@@ -3466,7 +3466,7 @@ L_5732:
 	jr z,L_574A		;5747
 	inc (hl)			;5749
 L_574A:
-	call 084a1h		;574a   ; p02:84A1, p03:69FB, p03:655C y el marcador
+	call 084a1h		;574a   ; p02:84A1, p01:69FB, p01:655C y el marcador
 	call 069fbh		;574d
 	call 0655ch		;5750
 	jp L_50EA		;5753
@@ -3526,7 +3526,7 @@ L_57C6:
 	scf			;57c6
 	ret			;57c7
 L_57C8:
-	call 0655ch		;57c8   ; p03:655C y, con 0xE436, p03:6542
+	call 0655ch		;57c8   ; p01:655C y, con 0xE436, p01:6542
 	ld a,(0e436h)		;57cb   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	and a			;57ce
 	ret z			;57cf
@@ -3721,7 +3721,7 @@ L_5943:
 	or 010h		;5946
 	ld (0e209h),a		;5948   ; guarda los mandos (el joystick 1 y las filas 4 y 8 del teclado)
 	ld (0e208h),a		;594b   ; guarda los mandos recien pulsados
-	jp 06702h		;594e   ; y p03:6702
+	jp 06702h		;594e   ; y p01:6702
 L_5951:
 	inc hl			;5951   ; la pareja siguiente de 0xA95D + 2 x fase (0xE20D es su numero)
 	inc hl			;5952
@@ -3985,61 +3985,61 @@ L_5AEF:
 	ret			;5b01
 L_5B02:
 	cp 009h		;5b02   ; segun el tipo (IX+00): 9 nada; 2, 4, 6-8 p00:5BA3; 0xD p00:5DD2; 0xE p00:5E50
-	ret z			;5b04
+	ret z			;5b04   ; el 9: nada
 	cp 002h		;5b05
-	jr z,L_5B31		;5b07
+	jr z,L_5B31		;5b07   ; 2 y 4: p00:5BA3
 	cp 004h		;5b09
 	jr z,L_5B31		;5b0b
 	cp 005h		;5b0d   ; tipos 5 y 0xB: p00:5B43
 	jr z,L_5B43		;5b0f
 	cp 00bh		;5b11
-	jr z,L_5B43		;5b13
+	jr z,L_5B43		;5b13   ; el 0x0B
 	cp 00ch		;5b15   ; tipo 0xC: p00:5B50
 	jr z,L_5B50		;5b17
-	cp 00dh		;5b19
+	cp 00dh		;5b19   ; el 0x0D: p00:5DD2
 	jr z,L_5B37		;5b1b
-	cp 00eh		;5b1d
+	cp 00eh		;5b1d   ; el 0x0E: p00:5E50
 	jr z,L_5B3D		;5b1f
 	sub 006h		;5b21   ; los de tipo 10 llaman antes a p00:5C97; los demas sin IX+06 no se pintan
-	cp 003h		;5b23
+	cp 003h		;5b23   ; 6 a 8: p00:5BA3
 	jr c,L_5B31		;5b25
-	cp 004h		;5b27
+	cp 004h		;5b27   ; el 0x0A: antes p00:5C97
 	call z,L_5C97		;5b29
-	ld a,(ix+006h)		;5b2c
+	ld a,(ix+006h)		;5b2c   ; sin x (IX+06), nada
 	or a			;5b2f
 	ret z			;5b30
 L_5B31:
 	push bc			;5b31
-	call L_5BA3		;5b32
+	call L_5BA3		;5b32   ; su dibujo (p00:5BA3)
 	pop bc			;5b35
 	ret			;5b36
 L_5B37:
 	push bc			;5b37
-	call L_5DD2		;5b38
+	call L_5DD2		;5b38   ; p00:5DD2
 	pop bc			;5b3b
 	ret			;5b3c
 L_5B3D:
 	push bc			;5b3d
-	call L_5E50		;5b3e
+	call L_5E50		;5b3e   ; p00:5E50
 	pop bc			;5b41
 	ret			;5b42
 L_5B43:
-	ld a,(ix+006h)		;5b43   ; tipos 5 y 0xB: con IX+06, o con el bit 7 de 0xE242
+	ld a,(ix+006h)		;5b43   ; tipos 5 y 0xB: con IX+06, o sin el bit 7 de 0xE242
 	or a			;5b46
-	jr nz,L_5B31		;5b47
+	jr nz,L_5B31		;5b47   ; con x, se pinta
 L_5B49:
-	ld a,(0e242h)		;5b49
+	ld a,(0e242h)		;5b49   ; sin x: solo sin el bit 7 de 0xE242
 	rla			;5b4c
 	jr nc,L_5B31		;5b4d
 	ret			;5b4f
 L_5B50:
 	ld a,001h		;5b50   ; tipo 0xC: 0xF000 = 1 y el dibujo 0x1F
 	ld (0f000h),a		;5b52
-	ld a,(ix+006h)		;5b55
+	ld a,(ix+006h)		;5b55   ; sin x: p00:5B49
 	or a			;5b58
 	jr z,L_5B49		;5b59
 	push bc			;5b5b
-	ld a,01fh		;5b5c
+	ld a,01fh		;5b5c   ; el dibujo 0x1F (p00:5BB3)
 	call L_5BB3		;5b5e
 	pop bc			;5b61
 	ret			;5b62
@@ -4049,14 +4049,14 @@ L_5B63:
 	jp bancos_1_2_3		;5b69   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 L_5B6C:
 	ld ix,0e900h		;5b6c   ; apunta a las 8 fichas de 0x10 bytes que se pintan en el escenario
-	ld b,008h		;5b70
-	ld a,0ffh		;5b72
+	ld b,008h		;5b70   ; B = 8
+	ld a,0ffh		;5b72   ; 0xF000 = 0xFF: pintar
 	ld (0f000h),a		;5b74
 L_5B77:
 	ld a,(ix+000h)		;5b77   ; cada ficha con algo dentro
 	or a			;5b7a
-	call nz,L_5B86		;5b7b
-	ld de,00010h		;5b7e
+	call nz,L_5B86		;5b7b   ; con algo dentro, p00:5B86
+	ld de,00010h		;5b7e   ; 0x10 bytes
 	add ix,de		;5b81
 	djnz L_5B77		;5b83
 	ret			;5b85
@@ -4065,42 +4065,42 @@ L_5B86:
 	ret z			;5b88
 	cp 006h		;5b89   ; tipo 6: p00:5C70
 	jp z,L_5C70		;5b8b
-	cp 00dh		;5b8e
+	cp 00dh		;5b8e   ; el 0x0D: p00:5D1F
 	jp z,L_5D1F		;5b90
-	cp 00eh		;5b93
+	cp 00eh		;5b93   ; el 0x0E: p00:5D25
 	jp z,L_5D25		;5b95
-	cp 00ah		;5b98
+	cp 00ah		;5b98   ; el 0x0A: antes p00:5C97
 	call z,L_5C97		;5b9a
 	push bc			;5b9d
-	call L_5BA3		;5b9e
+	call L_5BA3		;5b9e   ; su dibujo (p00:5BA3)
 	pop bc			;5ba1
 	ret			;5ba2
 L_5BA3:
 	ld a,(ix+000h)		;5ba3   ; tipo 2: p00:5BEB; tipo 8: p00:5C1E; los demas, su dibujo IX+07
 	cp 002h		;5ba6
-	jp z,L_5BEB		;5ba8
+	jp z,L_5BEB		;5ba8   ; el 2: p00:5BEB
 	cp 008h		;5bab
-	jp z,L_5C1E		;5bad
-	ld a,(ix+007h)		;5bb0
+	jp z,L_5C1E		;5bad   ; el 8: p00:5C1E
+	ld a,(ix+007h)		;5bb0   ; A = su dibujo (IX+07)
 L_5BB3:
 	ld hl,0b3edh		;5bb3   ; DE = el dibujo A (palabra 0xB3ED + 2 x A); B, C = ancho y alto (IX+09/0A)
 	call palabra_de_hl		;5bb6   ; palabra_de_hl: DE = la palabra HL + 2 x A
-	ld b,(ix+009h)		;5bb9
+	ld b,(ix+009h)		;5bb9   ; B = el ancho, C = el alto
 	ld c,(ix+00ah)		;5bbc
 	ld l,(ix+004h)		;5bbf   ; HL = la posicion (IX+04, IX+06)
 	ld h,(ix+006h)		;5bc2
 	ld a,(0f000h)		;5bc5   ; con 0xF000 = 0, p00:5D01
 	or a			;5bc8
 	jp z,L_5D01		;5bc9
-	ld a,(ix+006h)		;5bcc   ; por debajo de 0xB8, p03:66C3
+	ld a,(ix+006h)		;5bcc   ; por debajo de 0xB8, p01:66C3
 	cp 0b8h		;5bcf
-	jp nc,066c3h		;5bd1
+	jp nc,066c3h		;5bd1   ; de 0xB8 en adelante, recortado (p01:66C3)
 	call L_5168		;5bd4   ; HL = su sitio en el bufer de 0xED00
-	ex de,hl			;5bd7
-	ld a,c			;5bd8
+	ex de,hl			;5bd7   ; DE = su sitio
+	ld a,c			;5bd8   ; A = las filas
 L_5BD9:
 	push de			;5bd9   ; copia el dibujo fila a fila (0x20 por fila)
-	ld c,(ix+009h)		;5bda
+	ld c,(ix+009h)		;5bda   ; el ancho
 	ld b,000h		;5bdd
 	ldir		;5bdf
 	pop de			;5be1
@@ -4108,25 +4108,25 @@ L_5BD9:
 	ex de,hl			;5be4
 	add hl,bc			;5be5
 	ex de,hl			;5be6
-	dec a			;5be7
+	dec a			;5be7   ; las filas
 	jr nz,L_5BD9		;5be8
 	ret			;5bea
 L_5BEB:
 	ld l,(ix+004h)		;5beb   ; tipo 2: un rectangulo de IX+09 x IX+0A con un solo caracter
 	ld h,(ix+006h)		;5bee
-	ld b,(ix+009h)		;5bf1
+	ld b,(ix+009h)		;5bf1   ; B = el ancho, C = el alto
 	ld c,(ix+00ah)		;5bf4
-	call L_5168		;5bf7
-	ld a,(0f000h)		;5bfa   ; con 0xF000 = 0xFF, el caracter 0
+	call L_5168		;5bf7   ; HL = su sitio en el bufer
+	ld a,(0f000h)		;5bfa   ; sin 0xF000 = 0xFF (al borrar), el caracter 0
 	inc a			;5bfd
 	ld a,000h		;5bfe
 	jr nz,L_5C0D		;5c00
 	ld a,(0e203h)		;5c02   ; si no, IX+07 o IX+07 + 1 segun el bit 1 de la cuenta de cuadros
-	rra			;5c05
+	rra			;5c05   ; con el bit 1 de la cuenta
 	rra			;5c06
 	ld a,(ix+007h)		;5c07
 	jr nc,L_5C0D		;5c0a
-	inc a			;5c0c
+	inc a			;5c0c   ; + 1
 L_5C0D:
 	ld b,(ix+009h)		;5c0d   ; llena la fila y pasa a la siguiente
 	push hl			;5c10
@@ -4135,18 +4135,18 @@ L_5C11:
 	inc hl			;5c12
 	djnz L_5C11		;5c13
 	pop hl			;5c15
-	ld de,00020h		;5c16
+	ld de,00020h		;5c16   ; + 0x20
 	add hl,de			;5c19
-	dec c			;5c1a
+	dec c			;5c1a   ; C filas
 	jr nz,L_5C0D		;5c1b
 	ret			;5c1d
 L_5C1E:
 	ld l,(ix+004h)		;5c1e   ; tipo 8: una linea de IX+0A caracteres en la direccion IX+0B (1, 2 o 3)
-	ld h,(ix+006h)		;5c21
-	ld a,(ix+00bh)		;5c24   ; con la direccion 2, empieza abajo
+	ld h,(ix+006h)		;5c21   ; H = la x
+	ld a,(ix+00bh)		;5c24   ; con la direccion 2, empieza a la derecha: la x + 8 x (largo - 1)
 	cp 002h		;5c27
 	jr nz,L_5C34		;5c29
-	ld a,(ix+00ah)		;5c2b
+	ld a,(ix+00ah)		;5c2b   ; (el largo - 1) x 8
 	dec a			;5c2e
 	add a,a			;5c2f
 	add a,a			;5c30
@@ -4155,29 +4155,29 @@ L_5C1E:
 	ld h,a			;5c33
 L_5C34:
 	call L_5168		;5c34
-	ld a,(0f000h)		;5c37   ; con 0xF000 = 0xFF, el caracter 0; si no, IX+07
+	ld a,(0f000h)		;5c37   ; con 0xF000 = 0xFF, IX+07; al borrar, el caracter 0
 	inc a			;5c3a
-	ld c,(ix+007h)		;5c3b
+	ld c,(ix+007h)		;5c3b   ; C = el caracter IX+07
 	jr z,L_5C42		;5c3e
 	ld c,000h		;5c40
 L_5C42:
-	ld b,(ix+00ah)		;5c42
+	ld b,(ix+00ah)		;5c42   ; B = el largo
 	ld a,(ix+00bh)		;5c45   ; el paso: +1 (direccion 1), +0x1F (2) o +0x21 (3)
 	ld de,00001h		;5c48
-	dec a			;5c4b
+	dec a			;5c4b   ; la direccion 1: + 1
 	jr z,L_5C57		;5c4c
 	ld de,0001fh		;5c4e
-	dec a			;5c51
+	dec a			;5c51   ; la 2: + 0x1F
 	jr z,L_5C57		;5c52
-	ld de,00021h		;5c54
+	ld de,00021h		;5c54   ; la 3: + 0x21
 L_5C57:
 	call L_5C5E		;5c57
-	add hl,de			;5c5a
+	add hl,de			;5c5a   ; el siguiente
 	djnz L_5C57		;5c5b
 	ret			;5c5d
 L_5C5E:
 	ld (hl),c			;5c5e   ; el caracter y, en diagonal, el de al lado (uno menos)
-	ld a,(ix+00bh)		;5c5f
+	ld a,(ix+00bh)		;5c5f   ; con la direccion 1, solo ese
 	dec a			;5c62
 	ret z			;5c63
 	inc hl			;5c64
@@ -4194,14 +4194,14 @@ L_5C6A:
 	ret			;5c6f
 L_5C70:
 	push bc			;5c70   ; tipo 6: una columna de IX+0A: 0x9A arriba, 0x9B en medio y 0x9C abajo
-	ld b,(ix+00ah)		;5c71
+	ld b,(ix+00ah)		;5c71   ; B = el alto
 	ld l,(ix+004h)		;5c74
 	ld h,(ix+006h)		;5c77
-	call L_5168		;5c7a
+	call L_5168		;5c7a   ; su sitio (p00:5168)
 	ld (hl),09ah		;5c7d   ; 0x9A arriba
 	ld de,00020h		;5c7f
 	add hl,de			;5c82
-	ld a,b			;5c83
+	ld a,b			;5c83   ; alto - 2 de 0x9B
 	sub 002h		;5c84
 	ld b,a			;5c86
 	call nz,L_5C8E		;5c87
@@ -4216,8 +4216,8 @@ L_5C8E:
 	ret			;5c96
 L_5C97:
 	push bc			;5c97   ; las 4 piezas de 0xE3EB por la tabla de 0x5CE1
-	ld b,004h		;5c98
-	ld hl,0e3ebh		;5c9a
+	ld b,004h		;5c98   ; B = 4
+	ld hl,0e3ebh		;5c9a   ; 0xE3EB
 	call L_5CA2		;5c9d
 	pop bc			;5ca0
 	ret			;5ca1
@@ -4236,10 +4236,10 @@ L_5CA2:
 	pop hl			;5cb5
 	inc hl			;5cb6
 	inc hl			;5cb7
-	ld c,060h		;5cb8
+	ld c,060h		;5cb8   ; C = 0x60
 	call L_5CC3		;5cba
 	pop hl			;5cbd
-	inc hl			;5cbe
+	inc hl			;5cbe   ; la siguiente
 	pop bc			;5cbf
 	djnz L_5CA2		;5cc0
 	ret			;5cc2
@@ -4251,15 +4251,15 @@ L_5CC3:
 	pop hl			;5ccb
 	inc hl			;5ccc
 	ld a,(hl)			;5ccd
-	add a,(ix+006h)		;5cce
+	add a,(ix+006h)		;5cce   ; + IX+06 (la x); si se sale, nada
 	ret c			;5cd1
-	ld h,a			;5cd2
+	ld h,a			;5cd2   ; H = esa x, L = C
 	ld l,c			;5cd3
-	ld bc,0010ch		;5cd4   ; BC = 0x010C; p03:66C3 con 0xF000 = 0xFF, p03:66A8 si no
+	ld bc,0010ch		;5cd4   ; BC = 0x010C; p01:66C3 con 0xF000 = 0xFF, p01:66A8 si no
 	ld a,(0f000h)		;5cd7
 	inc a			;5cda
-	jp z,066c3h		;5cdb
-	jp 066a8h		;5cde
+	jp z,066c3h		;5cdb   ; con 0xFF, lo copia (p01:66C3)
+	jp 066a8h		;5cde   ; si no, lo borra (p01:66A8)
 
 ; ----------------------------------------------------------------------
 ; DATOS resto_5CE1: lo apuntan con el banco puesto p00:5CA7 (0x5CE1); el
@@ -4276,53 +4276,53 @@ DATA_resto_5CE1:
 
 
 L_5D01:
-	ld a,(ix+006h)		;5d01   ; borra el objeto: por debajo de 0xB8, p03:66A8
+	ld a,(ix+006h)		;5d01   ; borra el objeto: por debajo de 0xB8, p01:66A8
 	cp 0b8h		;5d04
-	jp nc,066a8h		;5d06
-	call L_5168		;5d09
+	jp nc,066a8h		;5d06   ; de 0xB8 en adelante, recortado (p01:66A8)
+	call L_5168		;5d09   ; su sitio
 L_5D0C:
 	ld b,(ix+009h)		;5d0c   ; IX+09 caracteres a 0 por fila, IX+0A filas
 	push hl			;5d0f
-	xor a			;5d10
+	xor a			;5d10   ; 0
 L_5D11:
 	ld (hl),a			;5d11
 	inc hl			;5d12
 	djnz L_5D11		;5d13
 	pop hl			;5d15
-	ld a,020h		;5d16
+	ld a,020h		;5d16   ; + 0x20
 	call hl_mas_a		;5d18   ; hl_mas_a: HL = HL + A
-	dec c			;5d1b
+	dec c			;5d1b   ; C filas
 	jr nz,L_5D0C		;5d1c
 	ret			;5d1e
 L_5D1F:
 	push bc			;5d1f
-	call L_5D83		;5d20
+	call L_5D83		;5d20   ; p00:5D83
 	pop bc			;5d23
 	ret			;5d24
 L_5D25:
 	push bc			;5d25
-	call L_5E38		;5d26
+	call L_5E38		;5d26   ; p00:5E38
 	pop bc			;5d29
 	ret			;5d2a
 L_5D2B:
-	ld (ix+00dh),0ffh		;5d2b   ; IX+0D = 0xFF, IX+0C = 4 y la x de 0xE387
-	ld (ix+00ch),004h		;5d2f
-	ld a,(0e387h)		;5d33
+	ld (ix+00dh),0ffh		;5d2b   ; IX+0D = 0xFF, IX+0C = 4 y la y de 0xE387
+	ld (ix+00ch),004h		;5d2f   ; IX+0C = 4
+	ld a,(0e387h)		;5d33   ; la y de 0xE387
 	ld (ix+004h),a		;5d36
 	ret			;5d39
 L_5D3A:
 	ld a,(ix+001h)		;5d3a   ; segun IX+01: con 0 la x (IX+06) baja 8 cada cuadro y IX+0C crece, hasta x = 0x40
 	dec a			;5d3d
-	jr z,L_5D5B		;5d3e
+	jr z,L_5D5B		;5d3e   ; 1: p00:5D5B
 	dec a			;5d40
-	jr z,L_5D66		;5d41
-	ld a,(0e387h)		;5d43   ; la x de 0xE387 y IX+0C + 1
+	jr z,L_5D66		;5d41   ; 2: p00:5D66
+	ld a,(0e387h)		;5d43   ; la y de 0xE387 e IX+0C + 1
 	ld (ix+004h),a		;5d46
-	inc (ix+00ch)		;5d49
-	ld a,(ix+006h)		;5d4c
+	inc (ix+00ch)		;5d49   ; IX+0C + 1
+	ld a,(ix+006h)		;5d4c   ; x - 8
 	sub 008h		;5d4f
 	ld (ix+006h),a		;5d51
-	cp 041h		;5d54
+	cp 041h		;5d54   ; hasta 0x41
 	ret nc			;5d56
 L_5D57:
 	inc (ix+001h)		;5d57   ; IX+01 + 1
@@ -4330,13 +4330,13 @@ L_5D57:
 L_5D5B:
 	ld a,(ix+006h)		;5d5b   ; 1: la x baja 8 hasta 0
 	sub 008h		;5d5e
-	ld (ix+006h),a		;5d60
+	ld (ix+006h),a		;5d60   ; a 0, el paso siguiente
 	ret nz			;5d63
 	jr L_5D57		;5d64
 L_5D66:
 	dec (ix+00ch)		;5d66   ; 2: IX+0C baja y al llegar a 0 la ficha se libera
 	ret nz			;5d69
-	ld (ix+000h),000h		;5d6a
+	ld (ix+000h),000h		;5d6a   ; se libera
 	ret			;5d6e
 
 ; ----------------------------------------------------------------------
@@ -4355,20 +4355,20 @@ DATA_resto_5D6F:
 
 L_5D83:
 	ld l,(ix+004h)		;5d83   ; la columna de caracteres de 0x5D7F de IX+0C de alto
-	ld h,(ix+006h)		;5d86
+	ld h,(ix+006h)		;5d86   ; L = la y, H = la x
 	call L_5168		;5d89
-	ld a,(ix+001h)		;5d8c
+	ld a,(ix+001h)		;5d8c   ; con IX+01, p00:5DB6
 	or a			;5d8f
 	jr nz,L_5DB6		;5d90
-	ld b,(ix+00ch)		;5d92
+	ld b,(ix+00ch)		;5d92   ; B = IX+0C
 	call L_5DB9		;5d95
 	ld l,(ix+004h)		;5d98   ; y con IX+01 = 0, los 4 x 4 de 0x5D6F en x = 0xD0
-	ld h,0d0h		;5d9b
+	ld h,0d0h		;5d9b   ; x = 0xD0
 	call L_5168		;5d9d
 	ex de,hl			;5da0
-	ld hl,05d6fh		;5da1
+	ld hl,05d6fh		;5da1   ; HL = 0x5D6F
 	exx			;5da4
-	ld b,004h		;5da5
+	ld b,004h		;5da5   ; 4 filas de 4
 L_5DA7:
 	exx			;5da7
 	ld bc,00004h		;5da8
@@ -4376,94 +4376,94 @@ L_5DA7:
 	ld a,01ch		;5dad
 	call de_mas_a		;5daf   ; de_mas_a: DE = DE + A
 	exx			;5db2
-	djnz L_5DA7		;5db3
+	djnz L_5DA7		;5db3   ; las 4
 	ret			;5db5
 L_5DB6:
 	ld b,(ix+00ch)		;5db6
 L_5DB9:
 	ld c,004h		;5db9   ; 4 filas, cada una de un caracter de 0x5D7F repetido B veces
 	ex de,hl			;5dbb
-	ld hl,05d7fh		;5dbc
+	ld hl,05d7fh		;5dbc   ; HL = 0x5D7F
 L_5DBF:
 	push de			;5dbf
 	push bc			;5dc0
-	ld a,(hl)			;5dc1
+	ld a,(hl)			;5dc1   ; su caracter
 L_5DC2:
 	ld (de),a			;5dc2
 	inc de			;5dc3
-	djnz L_5DC2		;5dc4
+	djnz L_5DC2		;5dc4   ; B veces
 	inc hl			;5dc6
 	pop bc			;5dc7
 	pop de			;5dc8
 	ld a,020h		;5dc9   ; la fila siguiente del escenario (0x20)
 	call de_mas_a		;5dcb   ; de_mas_a: DE = DE + A
-	dec c			;5dce
+	dec c			;5dce   ; las 4
 	jr nz,L_5DBF		;5dcf
 	ret			;5dd1
 L_5DD2:
 	ld l,(ix+004h)		;5dd2   ; 0x80 bytes del escenario (4 filas) a 0 desde x = 0 a la altura IX+04
-	ld h,000h		;5dd5
+	ld h,000h		;5dd5   ; x = 0
 	call L_5168		;5dd7
-	ld d,h			;5dda
+	ld d,h			;5dda   ; DE = HL + 1
 	ld e,l			;5ddb
 	inc de			;5ddc
-	ld bc,0007fh		;5ddd
+	ld bc,0007fh		;5ddd   ; 0x80 bytes
 	ld (hl),000h		;5de0
 	ldir		;5de2
 	ret			;5de4
 L_5DE5:
 	ld (ix+00dh),0ffh		;5de5   ; IX+0D = 0xFF, IX+0C = 2
-	ld (ix+00ch),002h		;5de9
+	ld (ix+00ch),002h		;5de9   ; IX+0C = 2
 L_5DED:
-	ld a,(ix+00bh)		;5ded   ; la x = 0xE387 + 16 x IX+0B
-	add a,a			;5df0
+	ld a,(ix+00bh)		;5ded   ; la y = 0xE387 + 16 x IX+0B
+	add a,a			;5df0   ; x 16
 	add a,a			;5df1
 	add a,a			;5df2
 	add a,a			;5df3
 	ld b,a			;5df4
-	ld a,(0e387h)		;5df5
+	ld a,(0e387h)		;5df5   ; + 0xE387
 	add a,b			;5df8
 	ld (ix+004h),a		;5df9
 	ret			;5dfc
 L_5DFD:
 	ld a,(ix+001h)		;5dfd   ; segun IX+01: con 0 la x baja 16 cada cuadro e IX+0C + 2, hasta x = 0x90
 	dec a			;5e00
-	jr z,L_5E22		;5e01
+	jr z,L_5E22		;5e01   ; 1: p00:5E22
 	dec a			;5e03
-	jr z,L_5E2C		;5e04
-	call L_5DED		;5e06   ; la x de 0xE387 + 16 x IX+0B
-	inc (ix+00ch)		;5e09
+	jr z,L_5E2C		;5e04   ; 2: p00:5E2C
+	call L_5DED		;5e06   ; la y de 0xE387 + 16 x IX+0B
+	inc (ix+00ch)		;5e09   ; IX+0C + 2
 	inc (ix+00ch)		;5e0c
-	call L_5E19		;5e0f
-	cp 091h		;5e12
+	call L_5E19		;5e0f   ; x - 0x10
+	cp 091h		;5e12   ; hasta 0x91
 	ret nc			;5e14
 L_5E15:
-	inc (ix+001h)		;5e15
+	inc (ix+001h)		;5e15   ; IX+01 + 1
 	ret			;5e18
 L_5E19:
-	ld a,(ix+006h)		;5e19
+	ld a,(ix+006h)		;5e19   ; x - 0x10; acarreo al pasar de 0
 	sub 010h		;5e1c
 	ld (ix+006h),a		;5e1e
 	ret			;5e21
 L_5E22:
 	call L_5E19		;5e22   ; 1: la x baja hasta 0
 	ret nc			;5e25
-	ld (ix+006h),000h		;5e26
+	ld (ix+006h),000h		;5e26   ; x = 0
 	jr L_5E15		;5e2a
 L_5E2C:
 	dec (ix+00ch)		;5e2c   ; 2: IX+0C baja de 2 en 2 y la ficha se libera
 	dec (ix+00ch)		;5e2f
 	ret nz			;5e32
-	ld (ix+000h),000h		;5e33
+	ld (ix+000h),000h		;5e33   ; se libera
 	ret			;5e37
 L_5E38:
 	ld l,(ix+004h)		;5e38   ; una fila de IX+0C caracteres 0x74/0x75 (cambia cada cuadro)
 	ld h,(ix+006h)		;5e3b
 	call L_5168		;5e3e
 	ld a,(0e203h)		;5e41   ; lee la cuenta de cuadros del juego
-	and 001h		;5e44
+	and 001h		;5e44   ; 0x74 o 0x75
 	add a,074h		;5e46
-	ld b,(ix+00ch)		;5e48
+	ld b,(ix+00ch)		;5e48   ; B = IX+0C
 L_5E4B:
 	ld (hl),a			;5e4b
 	inc hl			;5e4c
@@ -4471,49 +4471,49 @@ L_5E4B:
 	ret			;5e4f
 L_5E50:
 	ld l,(ix+004h)		;5e50   ; una fila del escenario (0x20 bytes) a 0 desde x = 0 a la altura IX+04
-	ld h,000h		;5e53
+	ld h,000h		;5e53   ; x = 0
 	call L_5168		;5e55
 	ld d,h			;5e58
 	ld e,l			;5e59
 	inc de			;5e5a
-	ld bc,0001fh		;5e5b
+	ld bc,0001fh		;5e5b   ; 0x20 bytes
 	ld (hl),000h		;5e5e
 	ldir		;5e60
 	ret			;5e62
 L_5E63:
 	ld de,00010h		;5e63   ; las 9 fichas de 0xE800 a los sprites de 0xEB58
 	exx			;5e66
-	ld de,0eb58h		;5e67
-	ld b,009h		;5e6a
+	ld de,0eb58h		;5e67   ; DE = 0xEB58
+	ld b,009h		;5e6a   ; B = 9
 	ld ix,0e800h		;5e6c   ; apunta a los disparos de los enemigos: 9 fichas de 0x10 bytes, hacia el jugador (p02:8EDC)
 L_5E70:
 	ld a,(ix+000h)		;5e70   ; vacia: 0xE0 (fuera); con el bit 7, se deja como esta
 	and a			;5e73
-	jr z,L_5E94		;5e74
-	jp m,L_5E97		;5e76
+	jr z,L_5E94		;5e74   ; libre: fuera
+	jp m,L_5E97		;5e76   ; con el bit 7, se deja
 	ld a,(ix+004h)		;5e79   ; [y][x][dibujo][color] de IX+04, IX+06, IX+0B, IX+0C
 	ld (de),a			;5e7c
 	inc e			;5e7d
-	ld a,(ix+006h)		;5e7e
+	ld a,(ix+006h)		;5e7e   ; la x
 	ld (de),a			;5e81
 	inc e			;5e82
-	ld a,(ix+00bh)		;5e83
+	ld a,(ix+00bh)		;5e83   ; el dibujo IX+0B
 	ld (de),a			;5e86
 	inc e			;5e87
-	ld a,(ix+00ch)		;5e88
+	ld a,(ix+00ch)		;5e88   ; el color IX+0C
 	ld (de),a			;5e8b
 	inc e			;5e8c
 L_5E8D:
 	exx			;5e8d
-	add ix,de		;5e8e
+	add ix,de		;5e8e   ; la siguiente (0x10 bytes)
 	exx			;5e90
 	djnz L_5E70		;5e91
 	ret			;5e93
 L_5E94:
-	ld a,0e0h		;5e94
+	ld a,0e0h		;5e94   ; y = 0xE0
 	ld (de),a			;5e96
 L_5E97:
-	inc e			;5e97
+	inc e			;5e97   ; 4 bytes mas alla
 	inc e			;5e98
 	inc e			;5e99
 	inc e			;5e9a
@@ -4524,8 +4524,8 @@ L_5E9E:
 	jp bancos_1_2_3		;5ea4   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 L_5EA7:
 	ld de,0eb28h		;5ea7   ; las 12 fichas de 0xE500 a los sprites de 0xEB28 (todos fuera antes)
-	ld b,00ch		;5eaa
-	ld a,0e0h		;5eac
+	ld b,00ch		;5eaa   ; B = 12
+	ld a,0e0h		;5eac   ; y = 0xE0 en los 12
 L_5EAE:
 	ld (de),a			;5eae
 	inc e			;5eaf
@@ -4534,20 +4534,20 @@ L_5EAE:
 	inc e			;5eb2
 	djnz L_5EAE		;5eb3
 	ld ix,0e500h		;5eb5   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
-	ld de,0eb28h		;5eb9
-	ld b,00ch		;5ebc
+	ld de,0eb28h		;5eb9   ; DE = 0xEB28
+	ld b,00ch		;5ebc   ; B = 12
 L_5EBE:
 	push bc			;5ebe
 	bit 7,(ix+00bh)		;5ebf   ; solo las que llevan el bit 7 de IX+0B
 	jr z,L_5ED0		;5ec3
 	ld a,(ix+00bh)		;5ec5   ; con el bit 0, en el escenario (p00:5EF0); sin el, un sprite
 	rra			;5ec8
-	jr nc,L_5ED9		;5ec9
+	jr nc,L_5ED9		;5ec9   ; sin el bit 0: un sprite (p00:5ED9)
 	exx			;5ecb
-	call L_5EF0		;5ecc
+	call L_5EF0		;5ecc   ; en el escenario (p00:5EF0)
 	exx			;5ecf
 L_5ED0:
-	ld bc,00040h		;5ed0
+	ld bc,00040h		;5ed0   ; la siguiente (0x40 bytes)
 	add ix,bc		;5ed3
 	pop bc			;5ed5
 	djnz L_5EBE		;5ed6
@@ -4556,156 +4556,156 @@ L_5ED9:
 	ld a,(ix+004h)		;5ed9   ; [y][x][dibujo][color] de IX+04, IX+06, IX+1C, IX+1D
 	ld (de),a			;5edc
 	inc e			;5edd
-	ld a,(ix+006h)		;5ede
+	ld a,(ix+006h)		;5ede   ; la x
 	ld (de),a			;5ee1
 	inc e			;5ee2
-	ld a,(ix+01ch)		;5ee3
+	ld a,(ix+01ch)		;5ee3   ; el dibujo IX+1C
 	ld (de),a			;5ee6
 	inc e			;5ee7
-	ld a,(ix+01dh)		;5ee8
+	ld a,(ix+01dh)		;5ee8   ; el color IX+1D
 	ld (de),a			;5eeb
 	inc e			;5eec
 	jp L_5ED0		;5eed   ; la ficha siguiente
 L_5EF0:
 	ld a,(ix+004h)		;5ef0   ; fuera de la pantalla (y >= 0xB8 o x >= 0xF8) no se pinta
-	ld l,a			;5ef3
+	ld l,a			;5ef3   ; L = la y
 	cp 0b8h		;5ef4
 	ret nc			;5ef6
 	ld a,(ix+006h)		;5ef7
-	ld h,a			;5efa
+	ld h,a			;5efa   ; H = la x
 	cp 0f8h		;5efb
 	ret nc			;5efd
-	call L_5168		;5efe
+	call L_5168		;5efe   ; su sitio (p00:5168)
 	ex de,hl			;5f01
 	push de			;5f02
 	ld hl,0b72fh		;5f03   ; el dibujo IX+1C de la tabla de 0xB72F: 2 x 2 caracteres
 	ld a,(ix+01ch)		;5f06
 	call palabra_de_hl		;5f09   ; palabra_de_hl: DE = la palabra HL + 2 x A
 	ex de,hl			;5f0c
-	ld bc,00202h		;5f0d
+	ld bc,00202h		;5f0d   ; BC = 0x0202: 2 x 2
 	pop de			;5f10
 	xor a			;5f11   ; recortado por la izquierda si la x no llega a 2 columnas
-	sub (ix+006h)		;5f12
-	jr nz,L_5F19		;5f15
+	sub (ix+006h)		;5f12   ; 0 - x
+	jr nz,L_5F19		;5f15   ; con x = 0, 0xF8
 	ld a,0f8h		;5f17
 L_5F19:
 	rra			;5f19   ; C = las columnas que caben (x / 8), hasta 2
 	rra			;5f1a
 	rra			;5f1b
 	and 01fh		;5f1c
-	cp c			;5f1e
+	cp c			;5f1e   ; como mucho C
 	jr nc,L_5F22		;5f1f
 	ld c,a			;5f21
 L_5F22:
 	push bc			;5f22   ; cada fila: C caracteres y la siguiente, 0x20 mas alla
 	ld a,c			;5f23
-	ld b,000h		;5f24
+	ld b,000h		;5f24   ; C caracteres
 	ldir		;5f26
 	sub 002h		;5f28   ; si se recorto, el dibujo salta lo que no se pinta
 	jr z,L_5F33		;5f2a
-	neg		;5f2c
+	neg		;5f2c   ; lo que no cabe
 	add a,l			;5f2e
 	ld l,a			;5f2f
 	jr nc,L_5F33		;5f30
 	inc h			;5f32
 L_5F33:
 	pop bc			;5f33   ; DE = la fila siguiente del escenario
-	ld a,020h		;5f34
+	ld a,020h		;5f34   ; 0x20 - C
 	sub c			;5f36
 	add a,e			;5f37
 	ld e,a			;5f38
 	jr nc,L_5F3C		;5f39
 	inc d			;5f3b
 L_5F3C:
-	djnz L_5F22		;5f3c
+	djnz L_5F22		;5f3c   ; las 2 filas
 	ret			;5f3e
 L_5F3F:
 	call L_5F5B		;5f3f   ; todas las fichas que ya tocan por el scroll (p00:5F5B), una tras otra
-	jr z,L_5F3F		;5f42
-	ret c			;5f44
-	ld hl,0e8e7h		;5f45
+	jr z,L_5F3F		;5f42   ; creada: la siguiente
+	ret c			;5f44   ; aun no llega: para
+	ld hl,0e8e7h		;5f45   ; pasada: la salta (0xE8E7 + 1)
 	inc (hl)			;5f48
 	jr L_5F3F		;5f49
 L_5F4B:
 	ld a,(0e320h)		;5f4b   ; con 0xE320, lo mismo con 0xF004 = 0xF8
 	and a			;5f4e
-	ret z			;5f4f
-	ld a,0f8h		;5f50
+	ret z			;5f4f   ; sin scroll, nada
+	ld a,0f8h		;5f50   ; 0xF004 = 0xF8 (la x)
 	ld (0f004h),a		;5f52
 L_5F55:
-	call L_5F5B		;5f55
+	call L_5F5B		;5f55   ; cada una que toca
 	jr z,L_5F55		;5f58
 	ret			;5f5a
 L_5F5B:
 	call bancos_14_15		;5f5b   ; con 14-15, la ficha 0xE8E7 de la lista de la fase (0xB7C3)
 	ld a,(0e8e7h)		;5f5e
-	ld de,0b7c3h		;5f61
-	call L_457F		;5f64
+	ld de,0b7c3h		;5f61   ; 0xB7C3
+	call L_457F		;5f64   ; p00:457F
 	call bancos_1_2_3		;5f67   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 	ret nz			;5f6a   ; no ha llegado su posicion: NZ
 	ld hl,0e8e7h		;5f6b   ; llega: 0xE8E7 + 1 y p01:6B66
 	inc (hl)			;5f6e
 	ex af,af'			;5f6f
-	call 06b66h		;5f70
+	call 06b66h		;5f70   ; p01:6B66: con acarreo, nada
 	ret nc			;5f73
 	ex af,af'			;5f74
 	ld b,c			;5f75   ; el dato: los 5 bits bajos x 8 son la y, los dos altos el tipo
 	ld a,c			;5f76
-	and 01fh		;5f77
-	add a,a			;5f79
+	and 01fh		;5f77   ; & 0x1F
+	add a,a			;5f79   ; x 8
 	add a,a			;5f7a
 	add a,a			;5f7b
 	ld e,a			;5f7c
-	ld a,(0f004h)		;5f7d
+	ld a,(0f004h)		;5f7d   ; D = 0xF004
 	ld d,a			;5f80
 	ld a,c			;5f81
-	rlca			;5f82
+	rlca			;5f82   ; los bits 6-7: C
 	rlca			;5f83
 	and 003h		;5f84
 	ld c,a			;5f86
 	ld a,002h		;5f87   ; y p02:8B28 con A = 2: crea lo que toca
 	call 08b28h		;5f89
-	xor a			;5f8c
+	xor a			;5f8c   ; Z
 	ret			;5f8d
 L_5F8E:
 	ld (ix+028h),000h		;5f8e   ; IX+28 = 0, p01:6020 y la cuenta de IX+0E
-	call 06020h		;5f92
-	sra a		;5f95
+	call 06020h		;5f92   ; p01:6020
+	sra a		;5f95   ; / 2
 	ld c,a			;5f97
-	ld a,(0e8e7h)		;5f98
+	ld a,(0e8e7h)		;5f98   ; 0xE8E7 & 3
 	and 003h		;5f9b
 	add a,c			;5f9d
-	ld (ix+00eh),a		;5f9e
+	ld (ix+00eh),a		;5f9e   ; IX+0E = A
 	ld c,(ix+00fh)		;5fa1   ; IX+29 = 0, 1, 2 o 3 segun los bits 5 y 6-7 de IX+0F
 	ld b,000h		;5fa4
-	bit 5,c		;5fa6
+	bit 5,c		;5fa6   ; con el bit 5, B = 2
 	jr z,L_5FAC		;5fa8
 	ld b,002h		;5faa
 L_5FAC:
 	ld a,c			;5fac
-	and 0c0h		;5fad
+	and 0c0h		;5fad   ; sin los bits 6-7, B + 1
 	jr nz,L_5FB2		;5faf
 	inc b			;5fb1
 L_5FB2:
 	ld a,b			;5fb2
-	ld (ix+029h),a		;5fb3
+	ld (ix+029h),a		;5fb3   ; IX+29 = B
 	ld (ix+010h),00bh		;5fb6   ; IX+10 = 0x0B y el dibujo
-	ld c,000h		;5fba
+	ld c,000h		;5fba   ; C = 0
 	jr L_5FDC		;5fbc
 L_5FBE:
 	ld e,(ix+004h)		;5fbe   ; la direccion hacia el jugador (p02:8FAB) en 0xE8DA
-	ld d,(ix+006h)		;5fc1
-	call 08fabh		;5fc4
+	ld d,(ix+006h)		;5fc1   ; E = la y, D = la x
+	call 08fabh		;5fc4   ; p02:8FAB
 	ld a,(0e8dah)		;5fc7   ; lee la direccion hacia el jugador (0-0xFF)
-	cp 080h		;5fca
+	cp 080h		;5fca   ; de 0x80 en adelante, en positivo
 	jr c,L_5FD0		;5fcc
 	neg		;5fce
 L_5FD0:
 	ld c,002h		;5fd0   ; C = 2 si |0xE8DA| < 0x30, 1 si < 0x50 y 0 si no: el dibujo segun la direccion
-	sub 030h		;5fd2
+	sub 030h		;5fd2   ; - 0x30
 	jr c,L_5FDC		;5fd4
 	dec c			;5fd6
-	sub 020h		;5fd7
+	sub 020h		;5fd7   ; - 0x20
 	jr c,L_5FDC		;5fd9
 	dec c			;5fdb
 L_5FDC:
@@ -4721,7 +4721,7 @@ L_5FEB:
 	ld a,(ix+00eh)		;5fee
 	and 003h		;5ff1
 	ret nz			;5ff3
-	call L_5FBE		;5ff4
+	call L_5FBE		;5ff4   ; p00:5FBE
 	ld a,(0e8dah)		;5ff7   ; lee la direccion hacia el jugador (0-0xFF)
 	bit 1,(ix+029h)		;5ffa
 	jr nz,$+9		;5ffe
