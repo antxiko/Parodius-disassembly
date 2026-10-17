@@ -1081,11 +1081,10 @@ L_4705:
 	jr L_4705		;471c
 
 ; ----------------------------------------------------------------------
-; DATOS resto_471E: lo apuntan con el banco puesto p00:473F (0x471E); el
-;   tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen
+; DATOS filas_471E: lista de copias de filas (p00:4755) de p00:473F; lo leen
 ;   p00:473F (33 bytes)
 ;   0x471e..0x473f  (33 bytes)
-DATA_resto_471E:
+DATA_filas_471E:
 	defb 002h,003h,050h,05ch,001h,003h,050h,068h,002h,003h,068h,074h,001h,001h,080h,084h	; 471e  ..P\..Ph..ht....
 	defb 002h,001h,088h,08ch,001h,001h,088h,090h,002h,001h,090h,094h,002h,002h,0b0h,0b8h	; 472e  ................
 	defb 000h	; 473e

@@ -1,5 +1,35 @@
 
 # --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
-D 0x8000 0xA000 resto_8000  lo apuntan con el banco puesto p00:411E (0x9000), p00:5264 (0x92A0), p00:5278 (0x92B4); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:411E, p00:5264, p00:5278 (8192 bytes)
-F 0x8000 16
+D 0x8000 0x8012 mapas  9 punteros, uno por fase (0xE241 de 1 a 9): el mapa de cada fase (p00:5241: 0x7FFE + 2 x fase); lo leen p00:5247 (18 bytes)
+F 0x8000 w9
+D 0x8012 0x81C2 mapa_8012  mapa de la fase 1: columnas de 6 bloques, 72 columnas, las que cubre el recorrido (p09:BB86); lo leen p00:526D (432 bytes)
+F 0x8012 6
+D 0x81C2 0x8432 mapa_81C2  mapa de la fase 2: columnas de 6 bloques, 104 columnas, las que cubre el recorrido (p09:BB86); lo leen p00:526D (624 bytes)
+F 0x81C2 6
+D 0x8432 0x8642 mapa_8432  mapa de la fase 3: columnas de 6 bloques, 88 columnas, las que cubre el recorrido (p09:BB86); lo leen p00:526D (528 bytes)
+F 0x8432 6
+D 0x8642 0x8822 mapa_8642  mapa de la fase 4: columnas de 6 bloques, 80 columnas, las que cubre el recorrido (p09:BB86); lo leen p00:526D (480 bytes)
+F 0x8642 6
+D 0x8822 0x8A02 mapa_8822  mapa de la fase 5: columnas de 6 bloques, 80 columnas, las que cubre el recorrido (p09:BB86); lo leen p00:526D (480 bytes)
+F 0x8822 6
+D 0x8A02 0x8C72 mapa_8A02  mapa de la fase 6: columnas de 6 bloques, 104 columnas, las que cubre el recorrido (p09:BB86); lo leen p00:526D (624 bytes)
+F 0x8A02 6
+D 0x8C72 0x8DF2 mapa_8C72  mapa de la fase 7: columnas de 6 bloques, 64 columnas, las que cubre el recorrido (p09:BB86); lo leen p00:526D (384 bytes)
+F 0x8C72 6
+D 0x8DF2 0x9002 mapa_8DF2  mapa de la fase 8: columnas de 6 bloques, 88 columnas, las que cubre el recorrido (p09:BB86); lo leen p00:526D (528 bytes)
+F 0x8DF2 6
+D 0x9002 0x92A2 mapa_9002  mapa de la fase 9: columnas de 6 bloques, 112 columnas, las que cubre el recorrido (p09:BB86); lo leen p00:526D (672 bytes)
+F 0x9002 6
+D 0x92A2 0x92B4 bloques_por_fase  9 punteros, uno por fase: los bloques de 4 x 4 caracteres de cada fase (p00:5264: 0x92A0 + 2 x fase); lo leen p00:5267 (18 bytes)
+F 0x92A2 w9
+D 0x92B4 0x92F4 bloques_comunes  los bloques 0 a 3, comunes a todas las fases: 16 bytes cada uno, cuatro filas de cuatro caracteres (p00:5278); lo leen p00:5278 (64 bytes)
+F 0x92B4 16
+D 0x92F4 0x9604 bloques_92F4  los 49 bloques de la fase 1 (del 4 al 52 del mapa): 16 bytes cada uno, cuatro filas de cuatro caracteres; lo leen p00:5282 (784 bytes)
+F 0x92F4 16
+D 0x9604 0x9964 bloques_9604  los 54 bloques de la fase 2 (del 4 al 57 del mapa): 16 bytes cada uno, cuatro filas de cuatro caracteres; lo leen p00:5282 (864 bytes)
+F 0x9604 16
+D 0x9964 0x9BE4 bloques_9964  los 40 bloques de la fase 3 (del 4 al 43 del mapa): 16 bytes cada uno, cuatro filas de cuatro caracteres; lo leen p00:5282 (640 bytes)
+F 0x9964 16
+D 0x9BE4 0xA000 bloques_9BE4  los 71 bloques de la fase 4 (del 4 al 74 del mapa): 16 bytes cada uno, cuatro filas de cuatro caracteres (sigue en el banco 15, en 0xA000); lo leen p00:5282 (1052 bytes)
+F 0x9BE4 16
 # --- fin de los bloques de bloques.py ---

@@ -1,5 +1,6 @@
 
 # --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
+D 0x471E 0x473F filas_471E  lista de copias de filas (p00:4755) de p00:473F; lo leen p00:473F (33 bytes)
 D 0x4AEC 0x4AFE tabla_4AEC  9 destinos del despachador p00:408F (call en p00:4AE9, el indice en A): 4AFE, 4B28, 4B35, 4B8B, 4C5E, 4CA9, 4CC9, 4D1F, 4D92; lo leen p00:4AE9 (18 bytes)
 F 0x4AEC w8
 D 0x4B39 0x4B41 tabla_4B39  4 destinos del despachador p00:408F (call en p00:4B36, el indice en A): 4B41, 4B50, 4B61, 4B6D; lo leen p00:4B36 (8 bytes)
@@ -12,8 +13,6 @@ D 0x4000 0x402E resto_4000  lo apuntan con el banco puesto p00:4E67 (0x4000), p0
 F 0x4000 16
 D 0x4617 0x4621 resto_4617  lo apuntan con el banco puesto p00:4608 (0x4617); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:4608 (10 bytes)
 F 0x4617 16
-D 0x471E 0x473F resto_471E  lo apuntan con el banco puesto p00:473F (0x471E); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:473F (33 bytes)
-F 0x471E 16
 D 0x4BDD 0x4BE5 resto_4BDD  lo apuntan con el banco puesto p00:4BC9 (0x4BDD); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:4BC9 (8 bytes)
 F 0x4BDD 16
 D 0x4D16 0x4D19 resto_4D16  lo apuntan con el banco puesto p00:4D01 (0x4D16); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:4D01 (3 bytes)

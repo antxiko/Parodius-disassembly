@@ -1,10 +1,16 @@
 
 # --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
+D 0xA000 0xA054 bloques_9BE4_cola  los 71 bloques de la fase 4 (del 4 al 74 del mapa): 16 bytes cada uno, cuatro filas de cuatro caracteres (sigue del banco 14); lo leen p00:5282 (84 bytes)
+F 0xA000 16
+D 0xA054 0xA1E4 bloques_A054  los 25 bloques de la fase 5 (del 4 al 28 del mapa): 16 bytes cada uno, cuatro filas de cuatro caracteres; lo leen p00:5282 (400 bytes)
+F 0xA054 16
+D 0xA1E4 0xA704 bloques_A1E4  los 82 bloques de la fase 6 (del 4 al 85 del mapa): 16 bytes cada uno, cuatro filas de cuatro caracteres; lo leen p00:5282 (1312 bytes)
+F 0xA1E4 16
+D 0xA704 0xB094 bloques_A704  los 153 bloques de la fases 7, 8, 9 (del 4 al 156 del mapa): 16 bytes cada uno, cuatro filas de cuatro caracteres; lo leen p00:5282 (2448 bytes)
+F 0xA704 16
 D 0xB094 0xB1F6 rachas_d_B094  [destino en la VRAM] y rachas (p00:4F79 -> p00:4F7F); lo leen p00:5989 (354 bytes)
 D 0xBD91 0xC000 relleno_ff  623 bytes a 0xFF hasta el final del banco: relleno; lo leen nadie (623 bytes)
 F 0xBD91 16
-D 0xA000 0xB094 resto_A000  lo apuntan con el banco puesto p00:4124 (0xB000); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:4124 (4244 bytes)
-F 0xA000 16
 D 0xB1F6 0xBD91 resto_B1F6  lo apuntan con el banco puesto p00:5A67 (0xB234), p00:5A88 (0xB23C), p00:5BB3 (0xB3ED), p00:5CC5 (0xB3ED), p00:5F03 (0xB72F), p00:5F61 (0xB7C3); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:5A67, p00:5A88, p00:5BB3, p00:5CC5, p00:5F03, p00:5F61 (2971 bytes)
 F 0xB1F6 16
 # --- fin de los bloques de bloques.py ---

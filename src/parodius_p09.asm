@@ -14,8 +14,8 @@
 ;   (0xA000), p00:56D7 (0xA068), p00:571B (0xA070), p00:54A6 (0xA140),
 ;   p00:54C7 (0xA140); el tamano es lo que hay hasta lo siguiente, no sale de
 ;   recorrerlo; lo leen p00:56BE, p00:570B, p00:56D7, p00:571B, p00:54A6,
-;   p00:54C7 (7168 bytes)
-;   0xa000..0xbc00  (7168 bytes)
+;   p00:54C7 (7052 bytes)
+;   0xa000..0xbb8c  (7052 bytes)
 DATA_resto_A000:
 	defb 000h,01ch,022h,063h,063h,063h,022h,01ch,000h,018h,038h,018h,018h,018h,018h,07eh	; a000  .."ccc"...8....~
 	defb 000h,03eh,063h,003h,00eh,03ch,070h,07fh,000h,03eh,063h,003h,00eh,003h,063h,03eh	; a010  .>c..<p..>c...c>
@@ -457,14 +457,32 @@ DATA_resto_A000:
 	defb 000h,0c5h,089h,08ah,0c7h,000h,0d5h,05eh,0e4h,000h,0cbh,000h,0c9h,0cah,000h,000h	; bb50  .......^........
 	defb 0e6h,001h,001h,0c6h,001h,001h,096h,001h,001h,0c5h,003h,005h,000h,000h,000h,000h	; bb60  ................
 	defb 000h,000h,06eh,04eh,04fh,050h,032h,071h,033h,05ah,072h,003h,005h,0b3h,0b4h,0b5h	; bb70  ..nNOP2q3Zr.....
-	defb 0b6h,0b7h,0b8h,0b9h,000h,0bah,0bbh,0bch,0bdh,000h,0beh,072h,040h,000h,060h,001h	; bb80  ...........r@.`.
-	defb 01ch,001h,040h,000h,0e0h,001h,0bfh,001h,040h,000h,0a0h,001h,09fh,001h,040h,000h	; bb90  ..@.....@.....@.
-	defb 080h,001h,07fh,001h,060h,000h,0a0h,001h,0bfh,001h,040h,000h,0e0h,001h,0dfh,001h	; bba0  ....`.....@.....
-	defb 020h,000h,020h,001h,03fh,001h,020h,000h,080h,001h,09fh,001h,020h,000h,0e0h,001h	; bbb0   . .?. ..... ...
-	defb 0ffh,001h,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bbc0  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bbd0  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bbe0  ................
-	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bbf0  ................
+	defb 0b6h,0b7h,0b8h,0b9h,000h,0bah,0bbh,0bch,0bdh,000h,0beh,072h	; bb80  ...........r
+
+; ----------------------------------------------------------------------
+; DATOS recorridos: 6 bytes por fase (0xE241 de 1 a 9): donde empieza y donde
+;   acaba el mapa (palabras que p00:5885 copia a 0xE321 y 0xE323) y otra
+;   palabra que va a 0xE325 (p00:587F: 0xBB86 + 6 x fase); lo leen p00:5882
+;   (54 bytes)
+;   0xbb8c..0xbbc2  (54 bytes)
+DATA_recorridos:
+	defb 040h,000h,060h,001h,01ch,001h	; bb8c
+	defb 040h,000h,0e0h,001h,0bfh,001h	; bb92
+	defb 040h,000h,0a0h,001h,09fh,001h	; bb98
+	defb 040h,000h,080h,001h,07fh,001h	; bb9e
+	defb 060h,000h,0a0h,001h,0bfh,001h	; bba4
+	defb 040h,000h,0e0h,001h,0dfh,001h	; bbaa
+	defb 020h,000h,020h,001h,03fh,001h	; bbb0
+	defb 020h,000h,080h,001h,09fh,001h	; bbb6
+	defb 020h,000h,0e0h,001h,0ffh,001h	; bbbc
+
+; ----------------------------------------------------------------------
+; DATOS sin identificar  0xbbc2..0xbc00  (62 bytes)
+DATA_BBC2:
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bbc2  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bbd2  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bbe2  ................
+	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bbf2  ..............
 
 ; ======================================================================
 ; CODIGO 0xbc00..0xbc6d  (109 bytes)

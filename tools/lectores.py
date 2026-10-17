@@ -397,6 +397,205 @@ def sonido():
     return todos
 
 
+# ---------------------------------------------------------- los graficos
+#
+# Lo que cargan en la VRAM las rutinas del banco 0 al cambiar de fase, con
+# 11-12-13 puestos (p00:4143). Dos indices: 0xE241, la fase (de 1 a 9: las
+# tablas que se leen con p00:44EC empiezan en la entrada 1; la 0 no es un
+# puntero), y 0xE24E (de 0 a 4), que p00:4807 lee por fichas de 12 bytes.
+#
+#   p00:48FE  lista de caracteres: fichas de 6 bytes [tercios][a lo hi]
+#             [caracter][b lo hi]; las rachas de a van a 0x2000 + 8 x
+#             caracter y las de b a 0x0000 + 8 x caracter, en cada tercio
+#             marcado (bit 0: 0x1000, bit 1: 0x0800, bit 2: 0x0000); un 0
+#             en el primer byte acaba.
+#   p00:48B7  lista de copias VRAM -> VRAM: fichas de 4 bytes, o de 3 si los
+#             dos bits altos del tercer byte no son cero; 0 acaba.
+#   p00:4705  lista de rachas a la tabla de nombres: [n][puntero lo hi], las
+#             rachas van a 0x1800 + 8 x n; 0 acaba.
+#   p00:4755  lista de copias de la tabla de nombres: fichas de 4 bytes
+#             [tipo][n][de][a]; tipo 1 copia n filas dandoles la vuelta
+#             (p00:4769), otro tipo las copia tal cual (p00:47D9); un tipo 0
+#             (o > 0x80: `dec a / ret m`) acaba.
+
+def lista_caracteres(v, a, sitio):
+    """p00:48FE: fichas de 6 bytes hasta un 0; declara las rachas de cada una."""
+    ini = a
+    k = 0
+    while v(a) != 0:
+        for q, que in ((v.w(a + 1), "a 0x2000"), (v.w(a + 4), "a 0x0000")):
+            B.declara(v, q, rachas(v, q), "rachas_%04X" % q,
+                      "rachas (p00:4F7F) que van %s + 8 x caracter desde el %d, ficha %d de la "
+                      "lista de caracteres 0x%04X (p00:4925)" % (que, v(a + 3), k, ini), sitio)
+        a += 6
+        k += 1
+    return a + 1
+
+
+def lista_copias(v, a):
+    """p00:48B7: fichas de 4 bytes (3 si (ix+2) >> 6 no es cero) hasta un 0."""
+    while v(a) != 0:
+        a += 3 if (v(a + 2) >> 6) else 4
+    return a + 1
+
+
+def lista_nombres(v, a, sitio):
+    """p00:4705: [n][puntero] hasta un 0; declara las rachas."""
+    ini = a
+    while v(a) != 0:
+        q = v.w(a + 1)
+        B.declara(v, q, rachas(v, q), "rachas_%04X" % q,
+                  "rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8 x %d, de la lista "
+                  "0x%04X (p00:4705)" % (v(a), ini), sitio)
+        a += 3
+    return a + 1
+
+
+def lista_filas(v, a):
+    """p00:4755: fichas de 4 bytes hasta un tipo 0 o > 0x80."""
+    while 0 < v(a) <= 0x80:
+        a += 4
+    return a + 1
+
+
+def tabla(v, t, idx, nom, texto, sitio):
+    """Declara la tabla de palabras t (entradas idx) y devuelve los punteros."""
+    a, b = t + 2 * min(idx), t + 2 * max(idx) + 2
+    B.declara(v, a, b, "tabla_%04X" % t, texto, sitio, F="w8")
+    return [(k, v.w(t + 2 * k)) for k in idx]
+
+
+FASES = range(1, 10)            # 0xE241
+ESCENAS = range(0, 5)           # 0xE24E
+
+
+def graficos():
+    v = B.Ventana((11, 12, 13))
+    # p00:488E: por fase, lista de caracteres (0x5FFE + 2 x fase) y dos de
+    # copias (0x6010 y 0x6022 + 2 x fase).
+    for t, que, sitio, f in ((0x5FFE, "lista de caracteres", "p00:4891", "car"),
+                             (0x6010, "lista de copias (0xF000 = 0)", "p00:48A1", "cop"),
+                             (0x6022, "lista de copias (0xF000 = 1)", "p00:48AB", "cop")):
+        for k, q in tabla(v, t, FASES, "fase", "9 punteros, uno por fase (0xE241 de 1 a 9): "
+                          "su %s (p00:44EC: 0x%04X + 2 x fase)" % (que, t), sitio):
+            if f == "car":
+                B.declara(v, q, lista_caracteres(v, q, sitio), "caracteres_%04X" % q,
+                          "lista de caracteres de la fase %d (p00:48FE)" % k, sitio)
+            else:
+                B.declara(v, q, lista_copias(v, q), "copias_%04X" % q,
+                          "%s de la fase %d (p00:48B7)" % (que, k), sitio)
+    B.declara(v, 0x6036, lista_caracteres(v, 0x6036, "p00:4800"), "caracteres_6036",
+              "lista de caracteres comun a todas las fases (p00:4800)", "p00:4800")
+    # p00:4807: 0x65CB + 12 x escena, seis rachas a los tres tercios.
+    for e in ESCENAS:
+        f = 0x65CB + 12 * e
+        B.declara(v, f, f + 12, "escena_%04X" % f, "6 punteros de la escena %d (0xE24E): rachas "
+                  "a los tres tercios en 0x20B8, 0x00B8 y, desde la fase 7, la primera otra vez "
+                  "en 0x2220-0x2280 y las otras cuatro en 0x0220-0x0280 (p00:4807-488B)" % e,
+                  "p00:480F", F="w6")
+        for j in range(6):
+            q = v.w(f + 2 * j)
+            B.declara(v, q, rachas(v, q), "rachas_%04X" % q, "rachas (p00:4F7F) a los tres "
+                      "tercios (p00:4F4E), puntero %d de la escena %d" % (j, e), "p00:4820")
+    # p00:44AB: tres punteros (caracteres, copias, copias) por 0xE340 en
+    # 0x62C4 + 6 x n (n de 1 a 7; p00:4483), y la de 0x62F4 (p00:445B).
+    for n in range(1, 9):
+        f = 0x62C4 + 6 * n
+        B.declara(v, f, f + 6, "trio_%04X" % f, "tres punteros: lista de caracteres y dos de "
+                  "copias (p00:44AB), %s" % ("de 0xE340 = %d (p00:4483: 0x62C4 + 6 x n)" % n
+                                             if n < 8 else "la que pone p00:445B"),
+                  "p00:4483" if n < 8 else "p00:445B", F="w6")
+        a, b, c = v.w(f), v.w(f + 2), v.w(f + 4)
+        B.declara(v, a, lista_caracteres(v, a, "p00:44B3"), "caracteres_%04X" % a,
+                  "lista de caracteres (p00:44B3 -> 48FE) del trio 0x%04X" % f, "p00:44B3")
+        for q in (b, c):
+            B.declara(v, q, lista_copias(v, q), "copias_%04X" % q,
+                      "lista de copias (p00:44C3/44D2 -> 48B7) del trio 0x%04X" % f, "p00:44C3")
+    # p00:469E-474F: la tabla de nombres.
+    for t, idx, que, sitio in ((0xB96D, ESCENAS, "rachas", "p00:46A1"),
+                               (0xBD2D, ESCENAS, "rachas", "p00:46CF"),
+                               (0x8941, ESCENAS, "nombres", "p00:46B0"),
+                               (0x8613, FASES, "nombres", "p00:46EA"),
+                               (0x85C1, FASES, "nombres", "p00:46FE"),
+                               (0x8682, FASES, "filas", "p00:4749")):
+        ix = "escena (0xE24E de 0 a 4)" if idx is ESCENAS else "fase (0xE241 de 1 a 9)"
+        txt = {"rachas": "rachas a la tabla de nombres (0x1800)",
+               "nombres": "lista de rachas a la tabla de nombres (p00:4705)",
+               "filas": "lista de copias de filas de la tabla de nombres (p00:4755)"}[que]
+        for k, q in tabla(v, t, idx, que, "%d punteros, uno por %s: %s (p00:44EC: 0x%04X + 2 x "
+                          "indice)" % (len(idx), ix, txt, t), sitio):
+            if que == "rachas":
+                fin = rachas(v, q)
+            elif que == "nombres":
+                fin = lista_nombres(v, q, sitio)
+            else:
+                fin = lista_filas(v, q)
+            B.declara(v, q, fin, "%s_%04X" % (que, q), "%s de la %s %d" % (txt, ix.split()[0], k),
+                      sitio)
+    B.declara(v, 0x86B6, lista_filas(v, 0x86B6), "filas_86B6", "lista de copias de filas "
+              "(p00:4755) que p00:46F4 pone detras de la de la fase", "p00:46F4")
+    v0 = B.Ventana((1, 2, 3))
+    B.declara(v0, 0x471E, lista_filas(v0, 0x471E), "filas_471E", "lista de copias de filas "
+              "(p00:4755) de p00:473F", "p00:473F")
+
+
+# ------------------------------------------------------------- el mapa
+#
+# p00:522A saca de p14:7FFE + 2 x fase (0xE241) el mapa de la fase, con 14 y
+# 15 puestos en 0x8000-0xBFFF (p00:412C). Cada byte es un bloque de 4 x 4
+# caracteres: del 0 al 3 los comunes de p14:92B4 (p00:5278), del 4 en
+# adelante los de la fase, que saca de p14:92A0 + 2 x fase (p00:5264). Un
+# bloque son 16 bytes, cuatro filas de cuatro. Cada columna del mapa son 6
+# bytes (6 bloques de alto, p00:525D). El recorrido va de 0xE321 a 0xE323,
+# que p00:587F copia de p09:BB86 (6 bytes por fase): la columna es
+# (0xE243 - 0xE321) / 4, y solo se lee mientras 0xE243 < 0xE323.
+
+def mapa():
+    m = B.Ventana((1, 14, 15))
+    r = B.Ventana((1, 2, 9))
+    ps = {s: m.w(0x7FFE + 2 * s) for s in FASES}
+    bl = {s: m.w(0x92A0 + 2 * s) for s in FASES}
+    B.declara(m, 0x8000, 0x8012, "mapas", "9 punteros, uno por fase (0xE241 de 1 a 9): el "
+              "mapa de cada fase (p00:5241: 0x7FFE + 2 x fase)", "p00:5247", F="w9")
+    B.declara(m, 0x92A2, 0x92B4, "bloques_por_fase", "9 punteros, uno por fase: los bloques "
+              "de 4 x 4 caracteres de cada fase (p00:5264: 0x92A0 + 2 x fase)", "p00:5267", F="w9")
+    B.declara(m, 0x92B4, 0x92F4, "bloques_comunes", "los bloques 0 a 3, comunes a todas las "
+              "fases: 16 bytes cada uno, cuatro filas de cuatro caracteres (p00:5278)",
+              "p00:5278", F=16)
+    B.declara(r, 0xBB8C, 0xBB8C + 6 * 9, "recorridos", "6 bytes por fase (0xE241 de 1 a 9): "
+              "donde empieza y donde acaba el mapa (palabras que p00:5885 copia a 0xE321 y "
+              "0xE323) y otra palabra que va a 0xE325 (p00:587F: 0xBB86 + 6 x fase)",
+              "p00:5882", F=6)
+    fines = sorted(set(ps.values()) | {0x92A2})
+    usa = {}
+    for p in sorted(set(ps.values())):
+        fs = [s for s in FASES if ps[s] == p]
+        leido = 0
+        for s in fs:
+            ini, fin = r.w(0xBB86 + 6 * s), r.w(0xBB88 + 6 * s)
+            leido = max(leido, ((fin - 1 - ini) // 4 + 1) * 6)
+        nom = "fase%s %s" % ("s" if len(fs) > 1 else "", ", ".join(str(s) for s in fs))
+        sig = fines[fines.index(p) + 1]
+        B.declara(m, p, p + leido, "mapa_%04X" % p,
+                  "mapa de la %s: columnas de 6 bloques, %d columnas, las que cubre el "
+                  "recorrido (p09:BB86)" % (nom, leido // 6), "p00:526D", F=6)
+        if p + leido < sig:
+            B.declara(m, p + leido, sig, "mapa_%04X_cola" % p,
+                      "%d bytes detras del mapa de la %s, donde ya no llega el recorrido: "
+                      "SIN LECTOR a la vista" % (sig - p - leido, nom), "nadie", F=6)
+        for s in fs:
+            usa.setdefault(bl[s], []).append((s, max(m(a) for a in range(p, p + leido))))
+    for b, xs in sorted(usa.items()):
+        n = max(x for _, x in xs) - 3
+        fs = sorted(s for s, _ in xs)
+        nom = "fase%s %s" % ("s" if len(fs) > 1 else "", ", ".join(str(s) for s in fs))
+        B.declara(m, b, b + 16 * n, "bloques_%04X" % b,
+                  "los %d bloques de la %s (del 4 al %d del mapa): 16 bytes cada uno, "
+                  "cuatro filas de cuatro caracteres" % (n, nom, n + 3), "p00:5282", F=16)
+
+
 def todo():
     automaticos()
     sonido()
+    graficos()
+    mapa()
