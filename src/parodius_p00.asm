@@ -709,7 +709,7 @@ L_4456:
 	call bancos_11_12_13		;4458   ; bancos_11_12_13: pone los bancos 11-12-13 (y su copia en 0xF0F1-3)
 	ld hl,062f4h		;445b
 	call trio_graficos		;445e   ; trio_graficos: los tres punteros de HL: lista de caracteres y dos de copias
-	call L_46E7		;4461   ; y la tabla de nombres de la fase (p00:46E7)
+	call L_46E7		;4461   ; y los dibujos de sprite de la fase (p00:46E7)
 	call bancos_1_2_3		;4464   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 	pop ix		;4467
 	jr L_449D		;4469   ; y borra 0xE500-0xE8FF
@@ -732,7 +732,7 @@ L_447D:
 	add a,b			;4489
 	call hl_mas_a		;448a   ; hl_mas_a: HL = HL + A
 	call trio_graficos		;448d   ; trio_graficos: los tres punteros de HL: lista de caracteres y dos de copias
-	ld a,(0e340h)		;4490   ; y, salvo con 0xE340 = 3, la tabla de nombres de la fase
+	ld a,(0e340h)		;4490   ; y, salvo con 0xE340 = 3, los dibujos de sprite de la fase
 	cp 003h		;4493
 	call nz,L_46E7		;4495
 	call bancos_1_2_3		;4498   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
@@ -809,7 +809,7 @@ byte_de_hl:		; A = el byte HL + A
 	ld a,(hl)			;44ff
 	ret			;4500
 L_4501:
-	call bancos_11_12_13		;4501   ; con 11-12-13, las rachas de 0xBCB5 a la tabla de nombres (0x1800)
+	call bancos_11_12_13		;4501   ; con 11-12-13, las rachas de 0xBCB5 a los dibujos de sprite (0x1800)
 	ld de,0bcb5h		;4504
 	ld hl,01800h		;4507
 	call rachas		;450a   ; rachas: descomprime las rachas de DE en la VRAM HL
@@ -1000,7 +1000,7 @@ L_4621:
 	call bancos_1_2_3		;4633   ; y con 1-2-3, p00:5863
 	jp L_5863		;4636
 L_4639:
-	call L_47FD		;4639   ; caracteres y rachas del personaje, tabla de nombres y filas
+	call L_47FD		;4639   ; caracteres y rachas del personaje, sus dibujos de sprite y las copias volteadas
 	call L_4670		;463c
 	jp L_473F		;463f
 L_4642:
@@ -1020,13 +1020,13 @@ L_4642:
 	ld d,(hl)			;465a
 	ld hl,000d8h		;465b   ; las segundas desde 0x00D8
 	call rachas_3		;465e   ; rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
-	ld a,(0e24eh)		;4661   ; y las de 0xA53B + 2 x personaje a la tabla de nombres desde 0x18E0
+	ld a,(0e24eh)		;4661   ; y las de 0xA53B + 2 x personaje a los dibujos de sprite desde 0x18E0
 	ld de,0a53bh		;4664
 	call palabra_de_de		;4667   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,018e0h		;466a
 	jp rachas		;466d   ; rachas: descomprime las rachas de DE en la VRAM HL
 L_4670:
-	call L_4688		;4670   ; la tabla de nombres del personaje y las rachas de 0x86B7 (0x18C0)
+	call L_4688		;4670   ; los dibujos de sprite del personaje y las rachas de 0x86B7 (0x18C0)
 	jp L_46DE		;4673
 L_4676:
 	call bancos_11_12_13		;4676   ; lo mismo con 11-12-13
@@ -1048,17 +1048,17 @@ L_4697:
 	cp 002h		;469a
 	jr z,L_46BA		;469c
 L_469E:
-	ld a,(0e24eh)		;469e   ; las rachas de 0xB96D + 2 x personaje a la tabla de nombres
+	ld a,(0e24eh)		;469e   ; las rachas de 0xB96D + 2 x personaje a los dibujos de sprite (0x1800)
 	ld de,0b96dh		;46a1
 	call palabra_de_de		;46a4   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ld hl,01800h		;46a7
 	call rachas		;46aa   ; rachas: descomprime las rachas de DE en la VRAM HL
 L_46AD:
-	ld a,(0e24eh)		;46ad   ; la lista de 0x8941 + 2 x personaje: rachas a la tabla de nombres
+	ld a,(0e24eh)		;46ad   ; la lista de 0x8941 + 2 x personaje: rachas a los dibujos de sprite
 	ld de,08941h		;46b0
 	call palabra_de_de		;46b3   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ex de,hl			;46b6
-	jp nombres_por_rachas		;46b7   ; nombres_por_rachas: la lista de HL: [n][rachas] a la tabla de nombres desde 0x1800 + 8 x n, hasta un 0
+	jp nombres_por_rachas		;46b7   ; nombres_por_rachas: la lista de HL: [n][rachas] a los dibujos de sprite desde 0x1800 + 8 x n, hasta un 0
 L_46BA:
 	call L_46AD		;46ba   ; la lista y las rachas de 0xBD2D + 2 x personaje
 	call L_46C3		;46bd
@@ -1075,23 +1075,23 @@ L_46C3:
 	call rachas		;46d8   ; rachas: descomprime las rachas de DE en la VRAM HL
 	jp bancos_1_2_3		;46db   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 L_46DE:
-	ld de,086b7h		;46de   ; las rachas de 0x86B7 a la tabla de nombres desde 0x18C0
+	ld de,086b7h		;46de   ; las rachas de 0x86B7 a los dibujos de sprite desde 0x18C0
 	ld hl,018c0h		;46e1
 	jp rachas		;46e4   ; rachas: descomprime las rachas de DE en la VRAM HL
 L_46E7:
-	ld a,(0e241h)		;46e7   ; la lista de 0x8613 + 2 x fase: rachas a la tabla de nombres
+	ld a,(0e241h)		;46e7   ; la lista de 0x8613 + 2 x fase: rachas a los dibujos de sprite
 	ld de,08613h		;46ea
 	call palabra_de_de		;46ed   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ex de,hl			;46f0
-	call nombres_por_rachas		;46f1   ; nombres_por_rachas: la lista de HL: [n][rachas] a la tabla de nombres desde 0x1800 + 8 x n, hasta un 0
+	call nombres_por_rachas		;46f1   ; nombres_por_rachas: la lista de HL: [n][rachas] a los dibujos de sprite desde 0x1800 + 8 x n, hasta un 0
 	ld ix,086b6h		;46f4   ; y las copias de filas de 0x86B6
-	jp copia_filas		;46f8   ; copia_filas: la lista de IX: fichas de 4 bytes que copian filas de la tabla de nombres, hasta un tipo 0
+	jp copia_filas		;46f8   ; copia_filas: la lista de IX: fichas [tipo][cuantos][de][a] que copian dibujos de sprite de 16 x 16 (0x20 bytes) volteados, hasta un tipo 0
 L_46FB:
 	ld a,(0e241h)		;46fb   ; la lista de 0x85C1 + 2 x fase
 	ld de,085c1h		;46fe
 	call palabra_de_de		;4701   ; palabra_de_de: DE = la palabra DE + 2 x A
 	ex de,hl			;4704
-nombres_por_rachas:		; la lista de HL: [n][rachas] a la tabla de nombres desde 0x1800 + 8 x n, hasta un 0
+nombres_por_rachas:		; la lista de HL: [n][rachas] a los dibujos de sprite desde 0x1800 + 8 x n, hasta un 0
 	ld a,(hl)			;4705   ; cada ficha: [n][rachas]; un 0 acaba
 	or a			;4706   ; un 0 acaba
 	ret z			;4707
@@ -1128,14 +1128,14 @@ DATA_filas_471E:
 
 L_473F:
 	ld ix,0471eh		;473f   ; las filas de 0x471E, la lista de la fase (0x85C1) y las filas de 0x8682 + 2 x fase
-	call copia_filas		;4743   ; copia_filas: la lista de IX: fichas de 4 bytes que copian filas de la tabla de nombres, hasta un tipo 0
+	call copia_filas		;4743   ; copia_filas: la lista de IX: fichas [tipo][cuantos][de][a] que copian dibujos de sprite de 16 x 16 (0x20 bytes) volteados, hasta un tipo 0
 	call L_46FB		;4746   ; y la lista de la fase (p00:46FB)
 	ld de,08682h		;4749   ; la de 0x8682 + 2 x fase
 	ld a,(0e241h)		;474c   ; lee la fase (de 1 a 9)
 	call palabra_de_de		;474f   ; palabra_de_de: DE = la palabra DE + 2 x A
 	push de			;4752   ; IX = esa lista
 	pop ix		;4753
-copia_filas:		; la lista de IX: fichas de 4 bytes que copian filas de la tabla de nombres, hasta un tipo 0
+copia_filas:		; la lista de IX: fichas [tipo][cuantos][de][a] que copian dibujos de sprite de 16 x 16 (0x20 bytes) volteados, hasta un tipo 0
 	ld a,(ix+000h)		;4755   ; cada ficha: [tipo][filas][de][a]; tipo 0 (o mas de 0x80) acaba
 	dec a			;4758
 	ret m			;4759   ; tipo 0 o de 0x80 en adelante: acaba
@@ -1151,7 +1151,7 @@ L_4769:
 	or a			;476c
 	ret z			;476d   ; sin filas, nada
 	ld (0f010h),a		;476e
-	ld l,(ix+002h)		;4771   ; 0xF012 = 0x1800 + 8 x de: la fila de origen en la tabla de nombres
+	ld l,(ix+002h)		;4771   ; 0xF012 = 0x1800 + 8 x de: el dibujo de sprite de origen (16 x 16, 0x20 bytes)
 	ld h,000h		;4774   ; x 8
 	add hl,hl			;4776
 	add hl,hl			;4777
@@ -1159,7 +1159,7 @@ L_4769:
 	ld bc,01800h		;4779   ; + 0x1800
 	add hl,bc			;477c
 	ld (0f012h),hl		;477d
-	ld l,(ix+003h)		;4780   ; 0xF014 = 0x1800 + 8 x a: la de destino
+	ld l,(ix+003h)		;4780   ; 0xF014 = 0x1800 + 8 x a: el de destino
 	ld h,000h		;4783   ; x 8
 	add hl,hl			;4785
 	add hl,hl			;4786
@@ -1167,7 +1167,7 @@ L_4769:
 	add hl,bc			;4788   ; + 0x1800
 	ld (0f014h),hl		;4789
 L_478C:
-	ld hl,(0f012h)		;478c   ; lee la fila (0x20 bytes) a 0xE500 (LDIRMV)
+	ld hl,(0f012h)		;478c   ; lee el dibujo (0x20 bytes) a 0xE500 (LDIRMV)
 	ld de,0e500h		;478f   ; a 0xE500 (de paso)
 	ld bc,00020h		;4792
 	call 00059h		;4795   ; BIOS LDIRMV - Block transfers to memory from VRAM
@@ -1176,14 +1176,14 @@ L_478C:
 	ld de,0e520h		;479e   ; desde 0xE520 (dada la vuelta)
 	ld bc,00020h		;47a1
 	call copia_a_vram		;47a4   ; copia_a_vram: copia BC bytes de DE a la VRAM HL (LDIRVM)
-	ld bc,00020h		;47a7   ; las dos una fila mas abajo
+	ld bc,00020h		;47a7   ; los dos 0x20 bytes mas alla: el dibujo siguiente
 	ld hl,(0f012h)		;47aa   ; + 0x20
 	add hl,bc			;47ad
 	ld (0f012h),hl		;47ae
 	ld hl,(0f014h)		;47b1
 	add hl,bc			;47b4   ; + 0x20
 	ld (0f014h),hl		;47b5
-	ld hl,0f010h		;47b8   ; hasta acabar las filas
+	ld hl,0f010h		;47b8   ; hasta acabar los dibujos
 	dec (hl)			;47bb
 	jr nz,L_478C		;47bc
 	ret			;47be

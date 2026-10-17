@@ -446,7 +446,7 @@ def lista_nombres(v, a, sitio):
     while v(a) != 0:
         q = v.w(a + 1)
         B.declara(v, q, rachas(v, q), "rachas_%04X" % q,
-                  "rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8 x %d, de la lista "
+                  "rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 + 8 x %d, de la lista "
                   "0x%04X (p00:4705)" % (v(a), ini), sitio)
         a += 3
     return a + 1
@@ -520,9 +520,9 @@ def graficos():
                                (0x85C1, FASES, "nombres", "p00:46FE"),
                                (0x8682, FASES, "filas", "p00:4749")):
         ix = "personaje (0xE24E de 0 a 4)" if idx is PERSONAJES else "fase (0xE241 de 1 a 9)"
-        txt = {"rachas": "rachas a la tabla de nombres (0x1800)",
-               "nombres": "lista de rachas a la tabla de nombres (p00:4705)",
-               "filas": "lista de copias de filas de la tabla de nombres (p00:4755)"}[que]
+        txt = {"rachas": "rachas a los dibujos de sprite (0x1800)",
+               "nombres": "lista de rachas a los dibujos de sprite (p00:4705)",
+               "filas": "lista de copias volteadas de dibujos de sprite (p00:4755)"}[que]
         for k, q in tabla(v, t, idx, que, "%d punteros, uno por %s: %s (p00:44EC: 0x%04X + 2 x "
                           "indice)" % (len(idx), ix, txt, t), sitio):
             if que == "rachas":
@@ -663,8 +663,8 @@ def banco9():
             B.declara(v, q, rachas(v, q), "rachas_%04X" % q, "rachas (p00:4F7F) a los tres "
                       "tercios desde 0x%04X (p00:4F4E), personaje %d" % (dst, e), "p00:4653")
     for k, q in tabla(v, 0xA53B, range(4), "e", "4 punteros, uno por personaje (0xE24E de 0 a 3): "
-                      "rachas a la tabla de nombres desde 0x18E0 (p00:4664)", "p00:4667"):
-        B.declara(v, q, rachas(v, q), "rachas_%04X" % q, "rachas (p00:4F7F) a la tabla de nombres "
+                      "rachas a los dibujos de sprite desde 0x18E0 (p00:4664)", "p00:4667"):
+        B.declara(v, q, rachas(v, q), "rachas_%04X" % q, "rachas (p00:4F7F) a los dibujos de sprite "
                   "desde 0x18E0, personaje %d" % k, "p00:466D")
     for k, q in tabla(v, 0xA95D, range(1, 6), "f", "5 punteros, de la fase 1 a la 5 (0xE241; "
                       "p00:595B: 0xA95D + 2 x fase; la demo solo pasa por esas, p00:5909); la palabra 0 es 0xFFFF y la que seria la de "

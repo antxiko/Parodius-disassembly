@@ -1023,7 +1023,7 @@ L_864F:
 	ld a,(0e203h)		;8659   ; lee la cuenta de cuadros del juego
 	and 008h		;865c   ; el dibujo 0 u 8 (0xE407)
 	ld (0e407h),a		;865e
-	add a,004h		;8661   ; y el color 4 o 0x0C (0xE409)
+	add a,004h		;8661   ; y el dibujo del segundo sprite 4 o 0x0C (0xE409)
 	ld (0e409h),a		;8663
 	ret			;8666
 L_8667:

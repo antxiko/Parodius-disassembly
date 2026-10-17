@@ -867,7 +867,7 @@ L_6578:
 	or a			;6584
 	ret nz			;6585
 L_6586:
-	ld a,(0e436h)		;6586   ; el sprite: con 0xE436, el 0xE436 + 7
+	ld a,(0e436h)		;6586   ; el letrero: con 0xE436, el 0xE436 + 7
 	and a			;6589
 	jr z,L_6590		;658a
 	add a,007h		;658c
@@ -890,7 +890,7 @@ L_6590:
 L_65A6:
 	xor a			;65a6
 L_65A7:
-	ld hl,031e0h		;65a7   ; con el 9 en 0xA000, el sprite A de 0xAF42 (64 bytes) en 0x31E0
+	ld hl,031e0h		;65a7   ; con el 9 en 0xA000, el letrero A de 0xAF42 (8 caracteres, 64 bytes) en los dibujos 0x31E0 (0x3C-0x43)
 	push af			;65aa
 	call 04136h		;65ab   ; banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
 	call 04f1ah		;65ae   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)

@@ -240,13 +240,13 @@ DATA_rachas_A52A:
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_A53B: 4 punteros, uno por personaje (0xE24E de 0 a 3): rachas a
-;   la tabla de nombres desde 0x18E0 (p00:4664); lo leen p00:4667 (8 bytes)
+;   los dibujos de sprite desde 0x18E0 (p00:4664); lo leen p00:4667 (8 bytes)
 ;   0xa53b..0xa543  (8 bytes)
 DATA_tabla_A53B:
 	defw 0a543h,0a56ah,0a589h,0a5b6h	; a53b  -> DATA_rachas_A543 DATA_rachas_A56A DATA_rachas_A589 DATA_rachas_A5B6
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_A543: rachas (p00:4F7F) a la tabla de nombres desde 0x18E0,
+; DATOS rachas_A543: rachas (p00:4F7F) a los dibujos de sprite desde 0x18E0,
 ;   personaje 0; lo leen p00:466D (39 bytes)
 ;   0xa543..0xa56a  (39 bytes)
 DATA_rachas_A543:
@@ -255,7 +255,7 @@ DATA_rachas_A543:
 	defb 004h,000h,081h,0c0h,007h,000h,000h	; a563
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_A56A: rachas (p00:4F7F) a la tabla de nombres desde 0x18E0,
+; DATOS rachas_A56A: rachas (p00:4F7F) a los dibujos de sprite desde 0x18E0,
 ;   personaje 1; lo leen p00:466D (31 bytes)
 ;   0xa56a..0xa589  (31 bytes)
 DATA_rachas_A56A:
@@ -263,7 +263,7 @@ DATA_rachas_A56A:
 	defb 000h,08ah,010h,020h,018h,060h,01ch,0feh,010h,010h,038h,03eh,016h,000h,000h	; a57a  ... .`....8>...
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_A589: rachas (p00:4F7F) a la tabla de nombres desde 0x18E0,
+; DATOS rachas_A589: rachas (p00:4F7F) a los dibujos de sprite desde 0x18E0,
 ;   personaje 2; lo leen p00:466D (45 bytes)
 ;   0xa589..0xa5b6  (45 bytes)
 DATA_rachas_A589:
@@ -272,7 +272,7 @@ DATA_rachas_A589:
 	defb 000h,088h,080h,040h,080h,0c0h,080h,000h,000h,080h,006h,000h,000h	; a5a9  ...@.........
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_A5B6: rachas (p00:4F7F) a la tabla de nombres desde 0x18E0,
+; DATOS rachas_A5B6: rachas (p00:4F7F) a los dibujos de sprite desde 0x18E0,
 ;   personaje 3; lo leen p00:466D (40 bytes)
 ;   0xa5b6..0xa5de  (40 bytes)
 DATA_rachas_A5B6:

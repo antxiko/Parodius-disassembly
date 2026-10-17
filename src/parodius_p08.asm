@@ -106,7 +106,7 @@ L_80D7:
 	add hl,hl			;80dd
 	add hl,hl			;80de
 	add hl,de			;80df
-	ld a,(0e3f2h)		;80e0   ; con 0xE3F2 = 0, los colores (0x2000 mas) de las rachas de los bytes 1-2
+	ld a,(0e3f2h)		;80e0   ; con 0xE3F2 = 0, los dibujos (0x2000 mas) de las rachas de los bytes 1-2
 	dec a			;80e3
 	jr z,L_80F8		;80e4
 	ld de,02000h		;80e6   ; + 0x2000: los colores
@@ -118,7 +118,7 @@ L_80D7:
 	pop ix		;80f5
 	ret			;80f7
 L_80F8:
-	ld de,00000h		;80f8   ; con 0xE3F2 = 1, los dibujos de las rachas de los bytes 4-5
+	ld de,00000h		;80f8   ; con 0xE3F2 = 1, los colores de las rachas de los bytes 4-5
 	add hl,de			;80fb
 	ld e,(ix+004h)		;80fc
 	ld d,(ix+005h)		;80ff
@@ -148,13 +148,13 @@ L_8123:
 	jr z,L_8145		;812b
 	ld b,a			;812d
 L_812E:
-	ld a,(de)			;812e   ; cada byte AND C al VDP; en los colores, C gira 3 bits por byte
+	ld a,(de)			;812e   ; cada byte AND C al VDP; en los dibujos, C gira 3 bits por byte
 	and c			;812f
 	inc de			;8130
 	exx			;8131
 	out (c),a		;8132
 	exx			;8134
-	ld a,(0e3f2h)		;8135   ; en los dibujos (0xE3F2 = 1), C se queda
+	ld a,(0e3f2h)		;8135   ; en los colores (0xE3F2 = 1), C se queda
 	and a			;8138
 	jr nz,L_8141		;8139
 	rrc c		;813b
@@ -172,7 +172,7 @@ L_8147:
 	out (c),a		;8149
 	exx			;814b
 	ex af,af'			;814c
-	ld a,(0e3f2h)		;814d   ; en los colores, C gira 3 bits
+	ld a,(0e3f2h)		;814d   ; en los dibujos, C gira 3 bits
 	and a			;8150
 	jr nz,L_8159		;8151
 	rrc c		;8153

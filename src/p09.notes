@@ -152,12 +152,12 @@ D 0xA4F4 0xA505 rachas_A4F4  rachas (p00:4F7F) a los tres tercios desde 0x00D8 (
 D 0xA505 0xA519 rachas_A505  rachas (p00:4F7F) a los tres tercios desde 0x00D8 (p00:4F4E), personaje 1; lo leen p00:4653 (20 bytes)
 D 0xA519 0xA52A rachas_A519  rachas (p00:4F7F) a los tres tercios desde 0x00D8 (p00:4F4E), personaje 2; lo leen p00:4653 (17 bytes)
 D 0xA52A 0xA53B rachas_A52A  rachas (p00:4F7F) a los tres tercios desde 0x00D8 (p00:4F4E), personaje 3; lo leen p00:4653 (17 bytes)
-D 0xA53B 0xA543 tabla_A53B  4 punteros, uno por personaje (0xE24E de 0 a 3): rachas a la tabla de nombres desde 0x18E0 (p00:4664); lo leen p00:4667 (8 bytes)
+D 0xA53B 0xA543 tabla_A53B  4 punteros, uno por personaje (0xE24E de 0 a 3): rachas a los dibujos de sprite desde 0x18E0 (p00:4664); lo leen p00:4667 (8 bytes)
 F 0xA53B w8
-D 0xA543 0xA56A rachas_A543  rachas (p00:4F7F) a la tabla de nombres desde 0x18E0, personaje 0; lo leen p00:466D (39 bytes)
-D 0xA56A 0xA589 rachas_A56A  rachas (p00:4F7F) a la tabla de nombres desde 0x18E0, personaje 1; lo leen p00:466D (31 bytes)
-D 0xA589 0xA5B6 rachas_A589  rachas (p00:4F7F) a la tabla de nombres desde 0x18E0, personaje 2; lo leen p00:466D (45 bytes)
-D 0xA5B6 0xA5DE rachas_A5B6  rachas (p00:4F7F) a la tabla de nombres desde 0x18E0, personaje 3; lo leen p00:466D (40 bytes)
+D 0xA543 0xA56A rachas_A543  rachas (p00:4F7F) a los dibujos de sprite desde 0x18E0, personaje 0; lo leen p00:466D (39 bytes)
+D 0xA56A 0xA589 rachas_A56A  rachas (p00:4F7F) a los dibujos de sprite desde 0x18E0, personaje 1; lo leen p00:466D (31 bytes)
+D 0xA589 0xA5B6 rachas_A589  rachas (p00:4F7F) a los dibujos de sprite desde 0x18E0, personaje 2; lo leen p00:466D (45 bytes)
+D 0xA5B6 0xA5DE rachas_A5B6  rachas (p00:4F7F) a los dibujos de sprite desde 0x18E0, personaje 3; lo leen p00:466D (40 bytes)
 D 0xA95F 0xA969 tabla_A95D  5 punteros, de la fase 1 a la 5 (0xE241; p00:595B: 0xA95D + 2 x fase; la demo solo pasa por esas, p00:5909); la palabra 0 es 0xFFFF y la que seria la de la fase 6 ya es el principio de la lista de la 1; lo leen p00:595E (10 bytes)
 F 0xA95F w8
 D 0xA969 0xAA4C parejas_A969  los mandos de la demo de la fase 1: parejas [cuenta][mandos] que p00:5951 lee una a una (0xE20D es el numero de pareja) y p00:5943 pone en 0xE209/0xE208 durante cuenta cuadros, hasta una cuenta 0xFF; el valor que lee tras el 0xFF es el primer byte de lo de detras; lo leen p00:5966 (227 bytes)

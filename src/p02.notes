@@ -322,7 +322,7 @@ C 0x864A el dibujo del jugador y el de las otras dos
 C 0x864F con el jugador vivo, el dibujo y el color cambian cada 8 cuadros
 C 0x8654 sin jugador, nada
 C 0x865C el dibujo 0 u 8 (0xE407)
-C 0x8661 y el color 4 o 0x0C (0xE409)
+C 0x8661 y el dibujo del segundo sprite 4 o 0x0C (0xE409)
 C 0x8667 con el bit 7 (tocado): 0xE300 cuenta; al acabar, p02:868F
 C 0x866A 0xE300 - 1
 C 0x866D el dibujo de la tabla 0x8694 (0x8698 con el personaje 1) segun la cuenta

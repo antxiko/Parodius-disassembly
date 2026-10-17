@@ -24,22 +24,22 @@ C 0x80C6 el bit 2
 C 0x80D0 la siguiente
 C 0x80D7 el caracter del byte 3 x 8 en ese tercio
 C 0x80DC x 8
-C 0x80E0 con 0xE3F2 = 0, los colores (0x2000 mas) de las rachas de los bytes 1-2
+C 0x80E0 con 0xE3F2 = 0, los dibujos (0x2000 mas) de las rachas de los bytes 1-2
 C 0x80E6 + 0x2000: los colores
 C 0x80F0 guardando IX
-C 0x80F8 con 0xE3F2 = 1, los dibujos de las rachas de los bytes 4-5
+C 0x80F8 con 0xE3F2 = 1, los colores de las rachas de los bytes 4-5
 C 0x8102 guardando IX
 C 0x810A 0xF000 = 0: en horizontal
 C 0x810E las de 0xE3F6
 C 0x8115 0xF000 = 1: en vertical
 C 0x8119 las de 0xE3F8
 C 0x8123 un 0 acaba; con el bit 7, B bytes seguidos; sin el, B veces el mismo
-C 0x812E cada byte AND C al VDP; en los colores, C gira 3 bits por byte
-C 0x8135 en los dibujos (0xE3F2 = 1), C se queda
+C 0x812E cada byte AND C al VDP; en los dibujos, C gira 3 bits por byte
+C 0x8135 en los colores (0xE3F2 = 1), C se queda
 C 0x8141 los B bytes y la racha siguiente
 C 0x8145 el mismo byte B veces, AND C
 C 0x8147 AND C al VDP
-C 0x814D en los colores, C gira 3 bits
+C 0x814D en los dibujos, C gira 3 bits
 C 0x8159 B veces y la racha siguiente
 C 0x816B la lista que desaparece (0xE3F0 = 2), segun 0xE3F1:
 C 0x8177 0: los dibujos con 0xF0 (0xE3F3)

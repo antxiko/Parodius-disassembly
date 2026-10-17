@@ -232,7 +232,7 @@ DATA_rachas_84F0:
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_85C1: 9 punteros, uno por fase (0xE241 de 1 a 9): lista de
-;   rachas a la tabla de nombres (p00:4705) (p00:44EC: 0x85C1 + 2 x indice);
+;   rachas a los dibujos de sprite (p00:4705) (p00:44EC: 0x85C1 + 2 x indice);
 ;   lo leen p00:46FE (18 bytes)
 ;   0x85c3..0x85d5  (18 bytes)
 DATA_tabla_85C1:
@@ -240,49 +240,49 @@ DATA_tabla_85C1:
 	defw 0860bh	; 85d3  -> DATA_nombres_860B
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_85D5: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_85D5: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   fase 1; lo leen p00:46FE (13 bytes)
 ;   0x85d5..0x85e2  (13 bytes)
 DATA_nombres_85D5:
 	defb 0cch,08ch,089h,0e0h,0ach,089h,0f0h,0dah,089h,0c8h,031h,08dh,000h	; 85d5  ..........1..
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_85E2: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_85E2: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   fase 2; lo leen p00:46FE (7 bytes)
 ;   0x85e2..0x85e9  (7 bytes)
 DATA_nombres_85E2:
 	defb 0d0h,01ch,08ah,0c0h,04dh,08dh,000h	; 85e2
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_85E9: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_85E9: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   fase 3; lo leen p00:46FE (7 bytes)
 ;   0x85e9..0x85f0  (7 bytes)
 DATA_nombres_85E9:
 	defb 0e0h,05eh,08ah,0ech,09fh,08ah,000h	; 85e9
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_85F0: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_85F0: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   fase 4; lo leen p00:46FE (10 bytes)
 ;   0x85f0..0x85fa  (10 bytes)
 DATA_nombres_85F0:
 	defb 0e8h,000h,08bh,0f0h,042h,08bh,0e0h,0a3h,08dh,000h	; 85f0  ....B.....
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_85FA: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_85FA: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   fase 5; lo leen p00:46FE (10 bytes)
 ;   0x85fa..0x8604  (10 bytes)
 DATA_nombres_85FA:
 	defb 0c0h,084h,08bh,0d0h,0c3h,08bh,0d8h,0f8h,08bh,000h	; 85fa  ..........
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_8604: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_8604: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   fase 6; lo leen p00:46FE (7 bytes)
 ;   0x8604..0x860b  (7 bytes)
 DATA_nombres_8604:
 	defb 0e8h,066h,08eh,0f8h,033h,08ch,000h	; 8604
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_860B: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_860B: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   fase 7; lo leen p00:46FE (10 bytes)
 ;   0x860b..0x8615  (10 bytes)
 DATA_nombres_860B:
@@ -290,7 +290,7 @@ DATA_nombres_860B:
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_8613: 9 punteros, uno por fase (0xE241 de 1 a 9): lista de
-;   rachas a la tabla de nombres (p00:4705) (p00:44EC: 0x8613 + 2 x indice);
+;   rachas a los dibujos de sprite (p00:4705) (p00:44EC: 0x8613 + 2 x indice);
 ;   lo leen p00:46EA (18 bytes)
 ;   0x8615..0x8627  (18 bytes)
 DATA_tabla_8613:
@@ -298,42 +298,42 @@ DATA_tabla_8613:
 	defw 08683h	; 8625
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_8627: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_8627: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   fase 1; lo leen p00:46EA (16 bytes)
 ;   0x8627..0x8637  (16 bytes)
 DATA_nombres_8627:
 	defb 0c8h,075h,08ch,030h,050h,0b6h,034h,0f1h,0b5h,038h,072h,0b6h,03ch,092h,0b6h,000h	; 8627  .u.0P.4..8r.<...
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_8637: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_8637: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   fase 2; lo leen p00:46EA (13 bytes)
 ;   0x8637..0x8644  (13 bytes)
 DATA_nombres_8637:
 	defb 030h,0a1h,0b6h,034h,0c2h,0b6h,038h,0dch,0b6h,03ch,092h,0b6h,000h	; 8637  0..4..8..<...
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_8644: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_8644: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   fase 3; lo leen p00:46EA (16 bytes)
 ;   0x8644..0x8654  (16 bytes)
 DATA_nombres_8644:
 	defb 0d0h,095h,08ch,030h,054h,0b7h,034h,0f8h,0b7h,038h,019h,0b8h,03ch,092h,0b6h,000h	; 8644  ...0T.4..8..<...
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_8654: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_8654: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   fase 4; lo leen p00:46EA (16 bytes)
 ;   0x8654..0x8664  (16 bytes)
 DATA_nombres_8654:
 	defb 0d8h,029h,08eh,030h,0cfh,0b5h,034h,0feh,0b6h,038h,0feh,0b6h,03ch,01fh,0b7h,000h	; 8654  .).0..4..8..<...
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_8664: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_8664: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   fase 5; lo leen p00:46EA (16 bytes)
 ;   0x8664..0x8674  (16 bytes)
 DATA_nombres_8664:
 	defb 0e8h,0d7h,08ch,030h,036h,0b7h,034h,054h,0b7h,038h,092h,0b6h,03ch,0f1h,0b5h,000h	; 8664  ...06.4T.8..<...
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_8674: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_8674: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   fase 6; se solapan 4 bloques: (nombres_8683 8683-8684) (nombres_8683
 ;   8683-8684) (nombres_8683 8683-8684); lo leen p00:46EA (16 bytes)
 ;   0x8674..0x8684  (16 bytes)
@@ -342,7 +342,7 @@ DATA_nombres_8674:
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_8682: 9 punteros, uno por fase (0xE241 de 1 a 9): lista de
-;   copias de filas de la tabla de nombres (p00:4755) (p00:44EC: 0x8682 + 2 x
+;   copias volteadas de dibujos de sprite (p00:4755) (p00:44EC: 0x8682 + 2 x
 ;   indice); lo leen p00:4749 (18 bytes)
 ;   0x8684..0x8696  (18 bytes)
 DATA_tabla_8682:
@@ -350,28 +350,28 @@ DATA_tabla_8682:
 	defw 086b6h	; 8694  -> DATA_filas_86B6
 
 ; ----------------------------------------------------------------------
-; DATOS filas_8696: lista de copias de filas de la tabla de nombres (p00:4755)
+; DATOS filas_8696: lista de copias volteadas de dibujos de sprite (p00:4755)
 ;   de la fase 1; lo leen p00:4749 (5 bytes)
 ;   0x8696..0x869b  (5 bytes)
 DATA_filas_8696:
 	defb 002h,002h,0e0h,0e8h,000h	; 8696
 
 ; ----------------------------------------------------------------------
-; DATOS filas_869B: lista de copias de filas de la tabla de nombres (p00:4755)
+; DATOS filas_869B: lista de copias volteadas de dibujos de sprite (p00:4755)
 ;   de la fase 2; lo leen p00:4749 (5 bytes)
 ;   0x869b..0x86a0  (5 bytes)
 DATA_filas_869B:
 	defb 002h,002h,0d0h,0d8h,000h	; 869b
 
 ; ----------------------------------------------------------------------
-; DATOS filas_86A0: lista de copias de filas de la tabla de nombres (p00:4755)
+; DATOS filas_86A0: lista de copias volteadas de dibujos de sprite (p00:4755)
 ;   de la fase 3; lo leen p00:4749 (5 bytes)
 ;   0x86a0..0x86a5  (5 bytes)
 DATA_filas_86A0:
 	defb 001h,001h,0e4h,0e8h,000h	; 86a0
 
 ; ----------------------------------------------------------------------
-; DATOS filas_86A5: lista de copias de filas de la tabla de nombres (p00:4755)
+; DATOS filas_86A5: lista de copias volteadas de dibujos de sprite (p00:4755)
 ;   de la fase 5; lo leen p00:4749 (17 bytes)
 ;   0x86a5..0x86b6  (17 bytes)
 DATA_filas_86A5:
@@ -379,7 +379,7 @@ DATA_filas_86A5:
 	defb 000h	; 86b5
 
 ; ----------------------------------------------------------------------
-; DATOS filas_86B6: lista de copias de filas de la tabla de nombres (p00:4755)
+; DATOS filas_86B6: lista de copias volteadas de dibujos de sprite (p00:4755)
 ;   de la fase 4; lo leen p00:4749, p00:46F4 (1 bytes)
 ;   0x86b6..0x86b7  (1 bytes)
 DATA_filas_86B6:
@@ -434,58 +434,58 @@ DATA_rachas_86B7:
 
 ; ----------------------------------------------------------------------
 ; DATOS tabla_8941: 5 punteros, uno por personaje (0xE24E de 0 a 4): lista de
-;   rachas a la tabla de nombres (p00:4705) (p00:44EC: 0x8941 + 2 x indice);
+;   rachas a los dibujos de sprite (p00:4705) (p00:44EC: 0x8941 + 2 x indice);
 ;   lo leen p00:46B0 (10 bytes)
 ;   0x8941..0x894b  (10 bytes)
 DATA_tabla_8941:
 	defw 0894bh,08958h,08965h,08972h,0897fh	; 8941
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_894B: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_894B: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   personaje 0; lo leen p00:46B0 (13 bytes)
 ;   0x894b..0x8958  (13 bytes)
 DATA_nombres_894B:
 	defb 040h,0cfh,0b5h,044h,0f1h,0b5h,048h,012h,0b6h,04ch,034h,0b6h,000h	; 894b  @..D..H..L4..
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_8958: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_8958: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   personaje 1; lo leen p00:46B0 (13 bytes)
 ;   0x8958..0x8965  (13 bytes)
 DATA_nombres_8958:
 	defb 040h,0b7h,0b7h,044h,01fh,0b7h,048h,0d8h,0b7h,04ch,092h,0b6h,000h	; 8958  @..D..H..L...
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_8965: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_8965: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   personaje 2; lo leen p00:46B0 (13 bytes)
 ;   0x8965..0x8972  (13 bytes)
 DATA_nombres_8965:
 	defb 040h,074h,0b7h,044h,036h,0b7h,048h,01fh,0b7h,04ch,096h,0b7h,000h	; 8965  @t.D6.H..L...
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_8972: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_8972: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   personaje 3; lo leen p00:46B0 (13 bytes)
 ;   0x8972..0x897f  (13 bytes)
 DATA_nombres_8972:
 	defb 040h,037h,0b8h,044h,058h,0b8h,048h,0a1h,0b6h,04ch,0f1h,0b5h,000h	; 8972  @7.DX.H..L...
 
 ; ----------------------------------------------------------------------
-; DATOS nombres_897F: lista de rachas a la tabla de nombres (p00:4705) de la
+; DATOS nombres_897F: lista de rachas a los dibujos de sprite (p00:4705) de la
 ;   personaje 4; lo leen p00:46B0 (13 bytes)
 ;   0x897f..0x898c  (13 bytes)
 DATA_nombres_897F:
 	defb 040h,075h,0b8h,044h,0f1h,0b5h,048h,097h,0b8h,04ch,0b9h,0b8h,000h	; 897f  @u.D..H..L...
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_898C: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 204, de la lista 0x85D5 (p00:4705); lo leen p00:46FE (32 bytes)
+; DATOS rachas_898C: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 204, de la lista 0x85D5 (p00:4705); lo leen p00:46FE (32 bytes)
 ;   0x898c..0x89ac  (32 bytes)
 DATA_rachas_898C:
 	defb 086h,007h,01fh,03fh,07ch,070h,0f0h,004h,0e0h,08ch,0f0h,070h,07ch,03fh,01fh,007h	; 898c  ...?|p.....p|?..
 	defb 0e0h,0f8h,0fch,03eh,00eh,00fh,004h,007h,086h,00fh,00eh,03eh,0fch,0f8h,0e0h,000h	; 899c  ...>.......>....
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_89AC: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 224, de la lista 0x85D5 (p00:4705); lo leen p00:46FE (46 bytes)
+; DATOS rachas_89AC: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 224, de la lista 0x85D5 (p00:4705); lo leen p00:46FE (46 bytes)
 ;   0x89ac..0x89da  (46 bytes)
 DATA_rachas_89AC:
 	defb 004h,000h,088h,001h,01dh,007h,00bh,00dh,007h,002h,003h,008h,000h,088h,0c0h,0a0h	; 89ac  ................
@@ -493,8 +493,8 @@ DATA_rachas_89AC:
 	defb 008h,000h,088h,0e0h,0d0h,0d0h,0f8h,0c0h,0c0h,000h,060h,004h,000h,000h	; 89cc  ..........`...
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_89DA: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 240, de la lista 0x85D5 (p00:4705); lo leen p00:46FE (66 bytes)
+; DATOS rachas_89DA: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 240, de la lista 0x85D5 (p00:4705); lo leen p00:46FE (66 bytes)
 ;   0x89da..0x8a1c  (66 bytes)
 DATA_rachas_89DA:
 	defb 0c0h,03bh,056h,06fh,0aah,06ch,028h,010h,081h,077h,0fbh,0cch,083h,020h,010h,013h	; 89da  ..Vo.l(..w... ..
@@ -504,8 +504,8 @@ DATA_rachas_89DA:
 	defb 000h,000h	; 8a1a
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8A1C: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 208, de la lista 0x85E2 (p00:4705); lo leen p00:46FE (66 bytes)
+; DATOS rachas_8A1C: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 208, de la lista 0x85E2 (p00:4705); lo leen p00:46FE (66 bytes)
 ;   0x8a1c..0x8a5e  (66 bytes)
 DATA_rachas_8A1C:
 	defb 0c0h,000h,00fh,02fh,0edh,02dh,0efh,020h,0edh,02fh,0e0h,02fh,000h,0ffh,000h,0eah	; 8a1c  .../.-. ././....
@@ -515,8 +515,8 @@ DATA_rachas_8A1C:
 	defb 0b3h,000h	; 8a5c
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8A5E: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 224, de la lista 0x85E9 (p00:4705); lo leen p00:46FE (65 bytes)
+; DATOS rachas_8A5E: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 224, de la lista 0x85E9 (p00:4705); lo leen p00:46FE (65 bytes)
 ;   0x8a5e..0x8a9f  (65 bytes)
 DATA_rachas_8A5E:
 	defb 091h,07fh,010h,03fh,010h,07fh,010h,03dh,0bdh,0bdh,03dh,000h,07fh,010h,03fh,010h	; 8a5e  ...?...=..=...?.
@@ -526,8 +526,8 @@ DATA_rachas_8A5E:
 	defb 000h	; 8a9e
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8A9F: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 236, de la lista 0x85E9 (p00:4705); lo leen p00:46FE (97 bytes)
+; DATOS rachas_8A9F: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 236, de la lista 0x85E9 (p00:4705); lo leen p00:46FE (97 bytes)
 ;   0x8a9f..0x8b00  (97 bytes)
 DATA_rachas_8A9F:
 	defb 08eh,000h,061h,077h,02fh,01fh,03ch,03bh,07bh,075h,074h,068h,028h,028h,008h,003h	; 8a9f  ..aw/.<.{uth((..
@@ -539,8 +539,8 @@ DATA_rachas_8A9F:
 	defb 000h	; 8aff
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8B00: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 232, de la lista 0x85F0 (p00:4705); lo leen p00:46FE (66 bytes)
+; DATOS rachas_8B00: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 232, de la lista 0x85F0 (p00:4705); lo leen p00:46FE (66 bytes)
 ;   0x8b00..0x8b42  (66 bytes)
 DATA_rachas_8B00:
 	defb 0afh,003h,006h,00fh,00bh,01fh,01fh,07fh,0ffh,0dfh,0ffh,0b7h,09dh,077h,00dh,002h	; 8b00  .............w..
@@ -550,8 +550,8 @@ DATA_rachas_8B00:
 	defb 000h,000h	; 8b40
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8B42: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 240, de la lista 0x85F0 (p00:4705); lo leen p00:46FE (66 bytes)
+; DATOS rachas_8B42: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 240, de la lista 0x85F0 (p00:4705); lo leen p00:46FE (66 bytes)
 ;   0x8b42..0x8b84  (66 bytes)
 DATA_rachas_8B42:
 	defb 0c0h,000h,003h,00fh,01ch,038h,035h,063h,067h,03eh,067h,063h,035h,038h,01ch,00fh	; 8b42  .....85cg>gc58..
@@ -561,8 +561,8 @@ DATA_rachas_8B42:
 	defb 0e0h,000h	; 8b82
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8B84: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 192, de la lista 0x85FA (p00:4705); lo leen p00:46FE (63 bytes)
+; DATOS rachas_8B84: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 192, de la lista 0x85FA (p00:4705); lo leen p00:46FE (63 bytes)
 ;   0x8b84..0x8bc3  (63 bytes)
 DATA_rachas_8B84:
 	defb 005h,000h,0abh,01fh,07fh,07fh,0f8h,000h,000h,0d0h,0e8h,077h,078h,01fh,018h,034h	; 8b84  ...........wx..4
@@ -571,8 +571,8 @@ DATA_rachas_8B84:
 	defb 08dh,080h,0bfh,000h,0c0h,0f0h,0d0h,0e8h,068h,068h,0a8h,070h,0f0h,0c0h,000h	; 8bb4  ........hh.p...
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8BC3: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 208, de la lista 0x85FA (p00:4705); lo leen p00:46FE (53 bytes)
+; DATOS rachas_8BC3: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 208, de la lista 0x85FA (p00:4705); lo leen p00:46FE (53 bytes)
 ;   0x8bc3..0x8bf8  (53 bytes)
 DATA_rachas_8BC3:
 	defb 002h,000h,084h,00eh,03fh,07fh,07fh,004h,0ffh,083h,06fh,072h,01fh,006h,000h,08ah	; 8bc3  ....?.....or....
@@ -581,8 +581,8 @@ DATA_rachas_8BC3:
 	defb 070h,080h,004h,000h,000h	; 8bf3
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8BF8: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 216, de la lista 0x85FA (p00:4705); lo leen p00:46FE (59 bytes)
+; DATOS rachas_8BF8: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 216, de la lista 0x85FA (p00:4705); lo leen p00:46FE (59 bytes)
 ;   0x8bf8..0x8c33  (59 bytes)
 DATA_rachas_8BF8:
 	defb 08dh,0f8h,0cch,0eeh,0f7h,073h,0bdh,05eh,02dh,017h,00bh,005h,002h,001h,007h,000h	; 8bf8  .....s.^-.......
@@ -591,8 +591,8 @@ DATA_rachas_8BF8:
 	defb 0d0h,084h,050h,0d0h,050h,050h,004h,0d0h,002h,050h,000h	; 8c28  ..P.PP...P.
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8C33: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 248, de la lista 0x8604 (p00:4705); lo leen p00:46FE (66 bytes)
+; DATOS rachas_8C33: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 248, de la lista 0x8604 (p00:4705); lo leen p00:46FE (66 bytes)
 ;   0x8c33..0x8c75  (66 bytes)
 DATA_rachas_8C33:
 	defb 0b4h,000h,001h,00fh,03fh,07fh,07fh,05fh,07fh,0fdh,0bfh,07ah,08dh,0b0h,041h,00ah	; 8c33  ....?.._...z..A.
@@ -602,16 +602,16 @@ DATA_rachas_8C33:
 	defb 0f0h,000h	; 8c73
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8C75: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 200, de la lista 0x8627 (p00:4705); lo leen p00:46EA (32 bytes)
+; DATOS rachas_8C75: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 200, de la lista 0x8627 (p00:4705); lo leen p00:46EA (32 bytes)
 ;   0x8c75..0x8c95  (32 bytes)
 DATA_rachas_8C75:
 	defb 08dh,000h,030h,020h,003h,058h,014h,00bh,004h,005h,004h,005h,003h,001h,004h,000h	; 8c75  ..0 .X..........
 	defb 081h,080h,004h,000h,08ah,0c0h,020h,010h,018h,03ch,0f4h,02ch,0b8h,070h,000h,000h	; 8c85  ...... ..<.,.p..
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8C95: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 208, de la lista 0x8644 (p00:4705); lo leen p00:46EA (66 bytes)
+; DATOS rachas_8C95: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 208, de la lista 0x8644 (p00:4705); lo leen p00:46EA (66 bytes)
 ;   0x8c95..0x8cd7  (66 bytes)
 DATA_rachas_8C95:
 	defb 0c0h,007h,01fh,01fh,03fh,03bh,03fh,03dh,01dh,01dh,007h,008h,01bh,01dh,01eh,007h	; 8c95  ....?.?=........
@@ -621,8 +621,8 @@ DATA_rachas_8C95:
 	defb 0eeh,000h	; 8cd5
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8CD7: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 232, de la lista 0x8664 (p00:4705); lo leen p00:46EA (90 bytes)
+; DATOS rachas_8CD7: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 232, de la lista 0x8664 (p00:4705); lo leen p00:46EA (90 bytes)
 ;   0x8cd7..0x8d31  (90 bytes)
 DATA_rachas_8CD7:
 	defb 004h,000h,086h,005h,02eh,0b7h,01eh,007h,003h,009h,000h,082h,080h,060h,004h,0e0h	; 8cd7  .............`..
@@ -633,16 +633,16 @@ DATA_rachas_8CD7:
 	defb 000h,082h,0c0h,0e0h,004h,0f0h,082h,0e0h,0c0h,000h	; 8d27  ..........
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8D31: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 200, de la lista 0x85D5 (p00:4705); lo leen p00:46FE (28 bytes)
+; DATOS rachas_8D31: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 200, de la lista 0x85D5 (p00:4705); lo leen p00:46FE (28 bytes)
 ;   0x8d31..0x8d4d  (28 bytes)
 DATA_rachas_8D31:
 	defb 003h,000h,08ah,003h,00fh,00bh,017h,017h,01fh,017h,00fh,00fh,003h,006h,000h,083h	; 8d31  ................
 	defb 0c0h,0f0h,0f0h,004h,0f8h,002h,0f0h,081h,0c0h,003h,000h,000h	; 8d41  ............
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8D4D: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 192, de la lista 0x85E2 (p00:4705); lo leen p00:46FE (86 bytes)
+; DATOS rachas_8D4D: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 192, de la lista 0x85E2 (p00:4705); lo leen p00:46FE (86 bytes)
 ;   0x8d4d..0x8da3  (86 bytes)
 DATA_rachas_8D4D:
 	defb 003h,000h,08ah,01dh,03eh,0f7h,0f5h,0f3h,0edh,09ah,0fah,07ch,01ah,006h,000h,002h	; 8d4d  ....>......|....
@@ -653,8 +653,8 @@ DATA_rachas_8D4D:
 	defb 0ffh,0f6h,080h,0f8h,0dch,000h	; 8d9d
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8DA3: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 224, de la lista 0x85F0 (p00:4705); lo leen p00:46FE (57 bytes)
+; DATOS rachas_8DA3: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 224, de la lista 0x85F0 (p00:4705); lo leen p00:46FE (57 bytes)
 ;   0x8da3..0x8ddc  (57 bytes)
 DATA_rachas_8DA3:
 	defb 09fh,000h,003h,01ch,063h,09dh,06ch,064h,000h,000h,064h,06ch,09dh,063h,01ch,003h	; 8da3  ....c.ld..dl.c..
@@ -663,15 +663,15 @@ DATA_rachas_8DA3:
 	defb 0f9h,0b6h,0b6h,0f9h,006h,0f8h,004h,000h,000h	; 8dd3  .........
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8DDC: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 80, de la lista 0x860B (p00:4705); lo leen p00:46FE (12 bytes)
+; DATOS rachas_8DDC: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 80, de la lista 0x860B (p00:4705); lo leen p00:46FE (12 bytes)
 ;   0x8ddc..0x8de8  (12 bytes)
 DATA_rachas_8DDC:
 	defb 088h,000h,020h,070h,030h,000h,002h,007h,003h,018h,000h,000h	; 8ddc  .. p0.......
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8DE8: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 224, de la lista 0x8674 (p00:4705); lo leen p00:46EA (65 bytes)
+; DATOS rachas_8DE8: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 224, de la lista 0x8674 (p00:4705); lo leen p00:46EA (65 bytes)
 ;   0x8de8..0x8e29  (65 bytes)
 DATA_rachas_8DE8:
 	defb 002h,000h,002h,00fh,08ah,017h,03dh,03ah,03dh,03ah,01eh,006h,00fh,007h,001h,004h	; 8de8  ......=:=:......
@@ -681,8 +681,8 @@ DATA_rachas_8DE8:
 	defb 000h	; 8e28
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8E29: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 216, de la lista 0x8654 (p00:4705); lo leen p00:46EA (61 bytes)
+; DATOS rachas_8E29: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 216, de la lista 0x8654 (p00:4705); lo leen p00:46EA (61 bytes)
 ;   0x8e29..0x8e66  (61 bytes)
 DATA_rachas_8E29:
 	defb 002h,000h,089h,01eh,03fh,02fh,02fh,027h,013h,009h,004h,003h,008h,000h,08ah,0c0h	; 8e29  ....?//'........
@@ -691,8 +691,8 @@ DATA_rachas_8E29:
 	defb 0f4h,0f4h,0e4h,0c8h,090h,022h,0c0h,000h,000h,040h,000h,000h,000h	; 8e59  ....."...@...
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8E66: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 232, de la lista 0x8604 (p00:4705); lo leen p00:46FE (65 bytes)
+; DATOS rachas_8E66: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 232, de la lista 0x8604 (p00:4705); lo leen p00:46FE (65 bytes)
 ;   0x8e66..0x8ea7  (65 bytes)
 DATA_rachas_8E66:
 	defb 002h,000h,08ch,007h,01dh,017h,01bh,03eh,029h,027h,03eh,00eh,01bh,019h,00fh,004h	; 8e66  .......>)'>.....
@@ -702,8 +702,8 @@ DATA_rachas_8E66:
 	defb 000h	; 8ea6
 
 ; ----------------------------------------------------------------------
-; DATOS rachas_8EA7: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8
-;   x 192, de la lista 0x860B (p00:4705); lo leen p00:46FE (141 bytes)
+; DATOS rachas_8EA7: rachas (p00:4F7F) a los dibujos de sprite desde 0x1800 +
+;   8 x 192, de la lista 0x860B (p00:4705); lo leen p00:46FE (141 bytes)
 ;   0x8ea7..0x8f34  (141 bytes)
 DATA_rachas_8EA7:
 	defb 083h,000h,04ah,0cah,003h,04ah,081h,044h,00ah,000h,086h,0c0h,0a0h,0a0h,0c0h,080h	; 8ea7  ..J..J.D........
