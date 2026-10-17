@@ -673,7 +673,9 @@ C 0x618C palabra_de_hl: DE = la palabra HL + 2 x A
 C 0x61AC hl_mas_a: HL = HL + A
 C 0x61E2 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 C 0x6214 palabra_de_de: DE = la palabra DE + 2 x A
+C 0x623B lee 1 si el scroll avanzo este cuadro
 C 0x628C bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
+C 0x62C3 lee sube cada vez que se acaba la fase 6
 C 0x632F despacha: salta a la entrada A de la tabla que va detras del call
 C 0x6351 lee la fase (de 1 a 9)
 C 0x6357 palabra_de_de: DE = la palabra DE + 2 x A
@@ -702,6 +704,7 @@ C 0x6502 sonido_28: pide el sonido 0x28
 C 0x6533 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x656A puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 C 0x657B puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
+C 0x6581 lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 C 0x65AB banco_9_en_a000: pone el banco 9 en 0xA000 (y su copia en 0xF0F1-3)
 C 0x65AE puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 C 0x65B6 palabra_de_de: DE = la palabra DE + 2 x A
@@ -726,6 +729,7 @@ C 0x682C orden_88: la orden 0x88 al motor: guarda los canales 3-4 y calla el SCC
 C 0x6846 lee la dificultad (16 bits; el byte alto en 0xE268): sube con cada fase y con algunas casillas, hasta 0x0F00
 C 0x6852 guarda la dificultad (16 bits; el byte alto en 0xE268): sube con cada fase y con algunas casillas, hasta 0x0F00
 C 0x6858 guarda la posicion del scroll (16 bits)
+C 0x6868 apunta a sube cada vez que se acaba la fase 6
 C 0x6888 guarda la fase (de 1 a 9)
 C 0x6897 apunta a la fase (de 1 a 9)
 C 0x68A4 guarda la posicion del scroll (16 bits)
@@ -739,6 +743,7 @@ C 0x6B54 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x6B75 palabra_de_hl: DE = la palabra HL + 2 x A
 C 0x6B78 lee la posicion del scroll (16 bits)
 C 0x6B87 de_mas_a: DE = DE + A
+C 0x6BE6 lee 1 si el scroll avanzo este cuadro
 C 0x6BFF bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 C 0x6C09 lee la posicion del scroll (16 bits)
 C 0x6C29 bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
@@ -766,6 +771,7 @@ C 0x6F80 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x6F87 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 C 0x6F92 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 C 0x6F99 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x6FD0 lee 1 si el scroll avanzo este cuadro
 C 0x7088 palabra_de_hl: DE = la palabra HL + 2 x A
 C 0x70E4 palabra_de_hl: DE = la palabra HL + 2 x A
 C 0x7111 lee la cuenta de cuadros del juego
@@ -850,6 +856,7 @@ C 0x73FC sube el alto de la ficha en caracteres
 C 0x73FF lee el alto de la ficha en caracteres
 C 0x7410 baja una cuenta de cuadros de la ficha
 C 0x7413 lee una cuenta de cuadros de la ficha
+C 0x7420 lee la x del jugador
 C 0x7423 compara con la x de la ficha
 C 0x742D lee la variante de la ficha (0xF011 al crearla)
 C 0x7437 lee el alto de la ficha en caracteres
@@ -981,6 +988,7 @@ C 0x79A0 guarda una cuenta de cuadros de la ficha
 C 0x79A8 el ancho de la ficha en caracteres = 0x04
 C 0x79AC el alto de la ficha en caracteres = 0x02
 C 0x79B4 el dibujo de la ficha (p00:5BB0) = 0x1D
+C 0x79C1 lee la x del jugador
 C 0x79C4 compara con la x de la ficha
 C 0x79C8 sube el paso de la ficha
 C 0x79D4 lee la y de la ficha
@@ -1009,6 +1017,7 @@ C 0x7B4A lee los mandos (el joystick 1 y las filas 4 y 8 del teclado)
 C 0x7B51 apunta a los cuadros con el boton 1 pulsado (a 0x0F dispara otra vez)
 C 0x7B5C apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0x7BAF apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
+C 0x7BB5 lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 C 0x7C25 lee el tipo de la ficha (0: libre)
 C 0x7D04 sonido_05: pide el sonido 0x05
 C 0x7D4A apunta a los disparos del jugador (9 fichas de 0x10, IY)
@@ -1017,4 +1026,5 @@ C 0x7D91 lee el personaje (de 0 a 4; se elige en p01:64C7)
 C 0x7D94 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x7DDB sonido_03: pide el sonido 0x03
 C 0x7E2C sonido_04: pide el sonido 0x04
+C 0x7EF3 lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 # --- fin de las anotaciones de anota.py ---

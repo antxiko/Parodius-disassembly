@@ -381,7 +381,7 @@ L_6233:
 	call L_620B		;6233   ; con 0xE320, lo mismo con 0xF004 = 0xF8
 	ret c			;6236
 	ld (0f010h),de		;6237
-	ld a,(0e320h)		;623b
+	ld a,(0e320h)		;623b   ; lee 1 si el scroll avanzo este cuadro
 	and a			;623e
 	ret z			;623f
 	ld a,0f8h		;6240
@@ -465,7 +465,7 @@ L_62B2:
 L_62BF:
 	bit 7,c		;62bf   ; con el bit 7 de C, solo si 0xE24A
 	jr z,L_62C8		;62c1
-	ld a,(0e24ah)		;62c3
+	ld a,(0e24ah)		;62c3   ; lee sube cada vez que se acaba la fase 6
 	or a			;62c6
 	ret z			;62c7
 L_62C8:
@@ -863,7 +863,7 @@ L_6578:
 	ld hl,03ac1h		;6578   ; la barra de 7 casillas en 0x3AC1
 	call 04f1ah		;657b   ; puerto_vdp: C' = el puerto de datos del VDP (0x0007 de la BIOS) tras fijar la direccion (0x0053)
 	call L_65C9		;657e   ; las casillas (p01:65C9); con 0xE436, nada mas
-	ld a,(0e436h)		;6581
+	ld a,(0e436h)		;6581   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	or a			;6584
 	ret nz			;6585
 L_6586:
@@ -1269,7 +1269,7 @@ L_6852:
 	cp 006h		;6862
 	jr c,L_6894		;6864
 	jr nz,L_687B		;6866   ; fase 6: 0xE24A + 1, 0xE215 = 1 y 0xE270-0xE272 a 0
-	ld hl,0e24ah		;6868
+	ld hl,0e24ah		;6868   ; apunta a sube cada vez que se acaba la fase 6
 	inc (hl)			;686b
 	ld a,001h		;686c
 	ld (0e215h),a		;686e
@@ -1737,7 +1737,7 @@ L_6BE0:
 	ld a,(0e3e6h)		;6be0   ; con 0xE3E6, una vez cada 64 cuadros; si no, solo con 0xE320
 	and a			;6be3
 	jr nz,L_6BED		;6be4
-	ld a,(0e320h)		;6be6
+	ld a,(0e320h)		;6be6   ; lee 1 si el scroll avanzo este cuadro
 	and a			;6be9
 	ret z			;6bea
 	jr L_6BF5		;6beb
@@ -2397,7 +2397,7 @@ L_6FC1:
 	ret			;6fcc
 L_6FCD:
 	call L_6FE0		;6fcd   ; p01:6FE0 y, al avanzar el scroll, IX+03 8 menos; al salirse, se libera
-	ld a,(0e320h)		;6fd0
+	ld a,(0e320h)		;6fd0   ; lee 1 si el scroll avanzo este cuadro
 	and a			;6fd3
 	ret z			;6fd4
 	ld a,(ix+003h)		;6fd5
@@ -3020,7 +3020,7 @@ L_7407:
 	ret nz			;741b
 	call L_6B66		;741c
 	ret nc			;741f
-	ld a,(0e406h)		;7420
+	ld a,(0e406h)		;7420   ; lee la x del jugador
 	cp (ix+006h)		;7423   ; compara con la x de la ficha
 	ret nc			;7426
 	ld a,(ix+006h)		;7427   ; una del tipo 5 desde su punta (x - 8)
@@ -3794,7 +3794,7 @@ L_79B9:
 	jr z,L_79CC		;79bd
 	dec a			;79bf
 	ret z			;79c0
-	ld a,(0e406h)		;79c1
+	ld a,(0e406h)		;79c1   ; lee la x del jugador
 	cp (ix+006h)		;79c4   ; compara con la x de la ficha
 	ret c			;79c7
 L_79C8:
@@ -4061,7 +4061,7 @@ L_7BAC:
 	ld de,0e400h		;7baf   ; apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	rst 20h			;7bb2
 	jr nz,L_7BBC		;7bb3
-	ld a,(0e436h)		;7bb5
+	ld a,(0e436h)		;7bb5   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	cp 002h		;7bb8
 	jr z,L_7BCC		;7bba
 L_7BBC:
@@ -4534,7 +4534,7 @@ L_7EC8:
 	inc l			;7eef
 	ld (hl),000h		;7ef0
 	inc l			;7ef2
-	ld a,(0e436h)		;7ef3
+	ld a,(0e436h)		;7ef3   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	cp 008h		;7ef6
 	ld a,001h		;7ef8
 	jr z,L_7EFD		;7efa

@@ -86,14 +86,19 @@ C 0x816B lee el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
 C 0x8177 lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
 C 0x81B4 lee la ficha de 6 bytes de la escena (p08:8042) y el byte siguiente (16 bits)
 C 0x81F3 guarda el paso de la escena de p08:8042 (1) o de la lista de p08:815E (2)
-C 0x820B apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
-C 0x8218 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
-C 0x8220 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+C 0x820B apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
+C 0x8218 apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
+C 0x8220 apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
+C 0x9A5C guarda 1 si el scroll avanzo este cuadro
 C 0x9A63 guarda el principio del recorrido del mapa (16 bits)
 C 0x9A77 apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 C 0x9A84 apunta a los atributos de sprite en la RAM (32 x 4; 0xE0 fuera de la pantalla)
 C 0x9AEB rachas: descomprime las rachas de DE en la VRAM HL
+C 0x9AF1 lee 1 si el scroll avanzo este cuadro
 C 0x9AF4 despacha: salta a la entrada A de la tabla que va detras del call
+C 0x9B0D guarda 1 si el scroll avanzo este cuadro
+C 0x9B17 apunta a 1 si el scroll avanzo este cuadro
+C 0x9B39 guarda 1 si el scroll avanzo este cuadro
 C 0x9B3E guarda el principio del recorrido del mapa (16 bits)
 C 0x9B53 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x9B59 rachas: descomprime las rachas de DE en la VRAM HL
@@ -120,6 +125,8 @@ C 0x9D86 hl_mas_a: HL = HL + A
 C 0x9D90 byte_de_hl: A = el byte HL + A
 C 0x9D9B hl_mas_a: HL = HL + A
 C 0x9DA3 lee la posicion del scroll (16 bits)
+C 0x9DB4 lee la x del jugador
+C 0x9DBD lee la y del jugador
 C 0x9DCA lee la fase (de 1 a 9)
 C 0x9DD1 hl_mas_a: HL = HL + A
 C 0x9DDF hl_mas_a: HL = HL + A

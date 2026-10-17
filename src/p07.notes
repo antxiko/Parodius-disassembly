@@ -129,7 +129,11 @@ C 0x618B lee la cuenta de interrupciones (16 bits)
 C 0x61A2 rachas: descomprime las rachas de DE en la VRAM HL
 C 0x61B6 rachas_3: las rachas de DE en la VRAM HL, en los tres tercios
 C 0x61CA rachas: descomprime las rachas de DE en la VRAM HL
+C 0x61EF guarda la cuenta de cuadros del jugador tocado
+C 0x61FD guarda la cuenta de cuadros del jugador tocado
 C 0x6217 lee la cuenta de cuadros del juego
+C 0x621D apunta a la cuenta de cuadros del jugador tocado
+C 0x623D lee la cuenta de cuadros del jugador tocado
 C 0x6240 hl_mas_a: HL = HL + A
 C 0x6243 lee la cuenta de cuadros del juego
 C 0x626A hl_mas_a: HL = HL + A
@@ -138,8 +142,11 @@ C 0x6285 copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles 
 C 0x6294 copias_volteadas: la lista de IX: copia caracteres de la VRAM dandoles la vuelta, en horizontal con 0xF000 = 0 o en vertical con 1
 C 0x629E palabra_de_de: DE = la palabra DE + 2 x A
 C 0x62A4 rachas: descomprime las rachas de DE en la VRAM HL
+C 0x62B9 lee la cuenta de cuadros del jugador tocado
 C 0x62BC despacha: salta a la entrada A de la tabla que va detras del call
 C 0x62CE hl_mas_a: HL = HL + A
+C 0x62DF apunta a la cuenta de cuadros del jugador tocado
+C 0x6300 guarda la cuenta de cuadros del jugador tocado
 C 0x7C37 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 C 0x7C3A sonido_32: pide el sonido 0x32
 C 0x7C4F guarda la cuenta de interrupciones (16 bits)
@@ -148,6 +155,7 @@ C 0x7C6B despacha: salta a la entrada A de la tabla que va detras del call
 C 0x7C72 borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 C 0x7C7E rachas: descomprime las rachas de DE en la VRAM HL
 C 0x7C95 rachas: descomprime las rachas de DE en la VRAM HL
+C 0x7CA2 guarda la cuenta de cuadros del jugador tocado y el byte siguiente (16 bits)
 C 0x7CB6 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x7CBF borra_nombres: borra la tabla de nombres (0x3800, 0x300 bytes) con FILVRM
 C 0x7CCE rachas: descomprime las rachas de DE en la VRAM HL

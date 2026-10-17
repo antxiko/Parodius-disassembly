@@ -193,10 +193,10 @@ L_A12B:
 	ld (ix+017h),001h		;a147   ; bit 0: acelera en y; bit 1: acelera en x = 0x01
 	ret			;a14b
 L_A14C:
-	ld a,(0e404h)		;a14c
+	ld a,(0e404h)		;a14c   ; lee la y del jugador
 	call L_A16C		;a14f
 	ld h,a			;a152
-	ld a,(0e406h)		;a153
+	ld a,(0e406h)		;a153   ; lee la x del jugador
 	ld l,a			;a156
 	ld a,(0e268h)		;a157   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	ld b,a			;a15a
@@ -244,8 +244,8 @@ L_A198:
 	ld e,(ix+004h)		;a198   ; lee la y
 	ld d,(ix+006h)		;a19b   ; lee la x
 	call 08f4bh		;a19e
-	ld de,(0e8d6h)		;a1a1
-	ld hl,(0e8d4h)		;a1a5
+	ld de,(0e8d6h)		;a1a1   ; lee la velocidad en x calculada (16 bits)
+	ld hl,(0e8d4h)		;a1a5   ; lee la velocidad en y calculada (16 bits)
 	jp 08cdeh		;a1a8
 L_A1AB:
 	ld a,(ix+006h)		;a1ab   ; lee la x
@@ -478,7 +478,7 @@ L_A38B:
 	ld a,(0e268h)		;a392   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	add a,a			;a395
 	add a,090h		;a396
-	ld (0e8d1h),a		;a398
+	ld (0e8d1h),a		;a398   ; guarda la rapidez del disparo que se calcula
 	ld a,(ix+00fh)		;a39b
 	cp 006h		;a39e
 	jr nc,L_A3AE		;a3a0
@@ -503,9 +503,9 @@ L_A3B7:
 	ld a,c			;a3ba
 	ld (0e8d9h),a		;a3bb
 	call 08f53h		;a3be
-	ld de,(0e8d6h)		;a3c1
+	ld de,(0e8d6h)		;a3c1   ; lee la velocidad en x calculada (16 bits)
 	call 08cbah		;a3c5
-	ld de,(0e8d4h)		;a3c8
+	ld de,(0e8d4h)		;a3c8   ; lee la velocidad en y calculada (16 bits)
 	jp 08cb3h		;a3cc
 L_A3CF:
 	res 2,(ix+010h)		;a3cf   ; pone a cero el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
@@ -655,7 +655,7 @@ L_A4CF:
 	ret nz			;a4d5
 	inc (ix+001h)		;a4d6
 	ld (ix+002h),0ffh		;a4d9
-	ld a,(0e404h)		;a4dd
+	ld a,(0e404h)		;a4dd   ; lee la y del jugador
 	sub (ix+004h)		;a4e0   ; le resta la y
 	ld b,000h		;a4e3
 	jr nc,L_A4EB		;a4e5
@@ -883,7 +883,7 @@ L_A66D:
 	jr c,L_A66D		;a67d
 	jp 0426fh		;a67f   ; sonido_10: pide el sonido 0x10
 L_A682:
-	ld ix,0e500h		;a682   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+	ld ix,0e500h		;a682   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
 	ld bc,00c10h		;a686
 L_A689:
 	push bc			;a689
@@ -1002,7 +1002,7 @@ L_A76B:
 	ld (iy+000h),000h		;a76b
 	jp 042e2h		;a76f   ; sonido_27: pide el sonido 0x27
 L_A772:
-	ld a,(0e24ah)		;a772
+	ld a,(0e24ah)		;a772   ; lee sube cada vez que se acaba la fase 6
 	or a			;a775
 	ret z			;a776
 	ld a,(0e268h)		;a777   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
@@ -1232,11 +1232,11 @@ L_A8F5:
 	add a,a			;a8f9
 	ld hl,0a916h		;a8fa
 	call 04085h		;a8fd   ; hl_mas_a: HL = HL + A
-	ld a,(0e404h)		;a900
+	ld a,(0e404h)		;a900   ; lee la y del jugador
 	add a,(hl)			;a903
 	ld e,a			;a904
 	inc hl			;a905
-	ld a,(0e406h)		;a906
+	ld a,(0e406h)		;a906   ; lee la x del jugador
 	add a,(hl)			;a909
 	ld d,a			;a90a
 	inc hl			;a90b
@@ -1271,11 +1271,11 @@ L_A92A:
 	add a,a			;a92e
 	ld hl,0a946h		;a92f
 	call 04085h		;a932   ; hl_mas_a: HL = HL + A
-	ld a,(0e404h)		;a935
+	ld a,(0e404h)		;a935   ; lee la y del jugador
 	add a,(hl)			;a938
 	ld e,a			;a939
 	inc hl			;a93a
-	ld a,(0e406h)		;a93b
+	ld a,(0e406h)		;a93b   ; lee la x del jugador
 	add a,(hl)			;a93e
 	ld d,a			;a93f
 	inc hl			;a940
@@ -1304,7 +1304,7 @@ L_A95A:
 	dec a			;a95d
 	ret m			;a95e
 	call L_A8F5		;a95f
-	ld ix,0e800h		;a962   ; apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
+	ld ix,0e800h		;a962   ; apunta a los disparos de los enemigos: 9 fichas de 0x10 bytes, hacia el jugador (p02:8EDC)
 	ld l,009h		;a966
 	ld bc,00202h		;a968
 	exx			;a96b
@@ -1313,7 +1313,7 @@ L_A95A:
 	call L_A981		;a970
 	ret nc			;a973
 	ld (ix+000h),000h		;a974
-	ld a,(0e436h)		;a978
+	ld a,(0e436h)		;a978   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	cp 005h		;a97b
 	ret z			;a97d
 	jp L_AA5D		;a97e
@@ -1348,18 +1348,18 @@ L_A9A0:
 	xor a			;a9a7
 	ret			;a9a8
 L_A9A9:
-	ld a,(0e436h)		;a9a9
+	ld a,(0e436h)		;a9a9   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	cp 005h		;a9ac
 	ret z			;a9ae
 	ld a,(0e400h)		;a9af   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	cp 002h		;a9b2
 	ret nz			;a9b4
-	ld a,(0e404h)		;a9b5
+	ld a,(0e404h)		;a9b5   ; lee la y del jugador
 	ld l,a			;a9b8
-	ld a,(0e406h)		;a9b9
+	ld a,(0e406h)		;a9b9   ; lee la x del jugador
 	add a,00ch		;a9bc
 	ld h,a			;a9be
-	ld ix,0e800h		;a9bf   ; apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
+	ld ix,0e800h		;a9bf   ; apunta a los disparos de los enemigos: 9 fichas de 0x10 bytes, hacia el jugador (p02:8EDC)
 	ld de,00010h		;a9c3
 	ld b,009h		;a9c6
 L_A9C8:
@@ -1385,15 +1385,15 @@ L_A9EB:
 	ld (ix+000h),000h		;a9eb
 	jp L_AA1F		;a9ef
 L_A9F2:
-	ld a,(0e436h)		;a9f2
+	ld a,(0e436h)		;a9f2   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	cp 005h		;a9f5
 	ret z			;a9f7
 	ld a,(0e400h)		;a9f8   ; lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 	cp 002h		;a9fb
 	ret nz			;a9fd
-	ld a,(0e404h)		;a9fe
+	ld a,(0e404h)		;a9fe   ; lee la y del jugador
 	ld e,a			;aa01
-	ld a,(0e406h)		;aa02
+	ld a,(0e406h)		;aa02   ; lee la x del jugador
 	add a,00ch		;aa05
 	ld d,a			;aa07
 	ld hl,00c10h		;aa08
@@ -1434,7 +1434,7 @@ L_AA38:
 	cp 003h		;aa50
 	jr c,L_AA5D		;aa52
 	call L_A706		;aa54
-	ld a,(0e436h)		;aa57
+	ld a,(0e436h)		;aa57   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	cp 005h		;aa5a
 	ret z			;aa5c
 L_AA5D:
@@ -1443,7 +1443,7 @@ L_AA5D:
 	ret z			;aa62
 	jp 0872dh		;aa63
 L_AA66:
-	ld ix,0e500h		;aa66   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+	ld ix,0e500h		;aa66   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
 	ld bc,00c10h		;aa6a
 	exx			;aa6d
 	ld de,00040h		;aa6e
@@ -1702,10 +1702,10 @@ L_AC32:
 	ld a,(0e9e5h)		;ac3c
 	and a			;ac3f
 	ret nz			;ac40
-	ld a,(0e404h)		;ac41
+	ld a,(0e404h)		;ac41   ; lee la y del jugador
 	add a,004h		;ac44
 	ld e,a			;ac46
-	ld a,(0e406h)		;ac47
+	ld a,(0e406h)		;ac47   ; lee la x del jugador
 	inc a			;ac4a
 	ld d,a			;ac4b
 	ld a,(0e9e2h)		;ac4c
@@ -1741,18 +1741,18 @@ L_AC70:
 	and a			;ac83
 	jp z,045c3h		;ac84
 L_AC87:
-	ld hl,0e436h		;ac87
+	ld hl,0e436h		;ac87   ; apunta a el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	ld c,(hl)			;ac8a
 	ld (hl),a			;ac8b
 	ld a,c			;ac8c
 	cp 005h		;ac8d
 	call z,L_ACFC		;ac8f
-	ld a,(0e436h)		;ac92
+	ld a,(0e436h)		;ac92   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	push af			;ac95
 	call z,04247h		;ac96   ; sonido_08: pide el sonido 0x08
 	pop af			;ac99
 	call nz,0423dh		;ac9a   ; sonido_06: pide el sonido 0x06
-	ld a,(0e436h)		;ac9d
+	ld a,(0e436h)		;ac9d   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	dec a			;aca0
 	call 0408fh		;aca1   ; despacha: salta a la entrada A de la tabla que va detras del call
 
@@ -1817,7 +1817,7 @@ L_ACF8:
 	ld a,030h		;acf8
 	jr L_ACC1		;acfa
 L_ACFC:
-	ld a,(0e436h)		;acfc
+	ld a,(0e436h)		;acfc   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	cp 005h		;acff
 	ret z			;ad01
 	call 04511h		;ad02
@@ -4022,7 +4022,7 @@ L_BCD7:
 	rra			;bcda
 	and 007h		;bcdb
 	ld b,a			;bcdd
-	ld a,(0e24ah)		;bcde
+	ld a,(0e24ah)		;bcde   ; lee sube cada vez que se acaba la fase 6
 	cp 003h		;bce1
 	jr c,L_BCE7		;bce3
 	ld a,003h		;bce5
@@ -4110,7 +4110,7 @@ L_BD57:
 	rst 20h			;bd74
 	ld a,002h		;bd75
 	jr z,L_BDB3		;bd77
-	ld a,(0e404h)		;bd79
+	ld a,(0e404h)		;bd79   ; lee la y del jugador
 	sub (ix+003h)		;bd7c
 	ccf			;bd7f
 	jr nc,L_BD89		;bd80
@@ -4123,7 +4123,7 @@ L_BD89:
 	ld a,001h		;bd89
 	jr L_BD20		;bd8b
 L_BD8D:
-	ld a,(0e406h)		;bd8d
+	ld a,(0e406h)		;bd8d   ; lee la x del jugador
 	cp (ix+005h)		;bd90
 	jr nc,L_BD99		;bd93
 	ld a,002h		;bd95
@@ -4133,7 +4133,7 @@ L_BD99:
 	jr L_BD20		;bd9b
 L_BD9D:
 	ld c,a			;bd9d
-	ld a,(0e404h)		;bd9e
+	ld a,(0e404h)		;bd9e   ; lee la y del jugador
 	sub (ix+003h)		;bda1
 	ld b,a			;bda4
 	ccf			;bda5
@@ -4146,7 +4146,7 @@ L_BD9D:
 	jr L_BD8D		;bdb1
 L_BDB3:
 	ld c,a			;bdb3
-	ld a,(0e406h)		;bdb4
+	ld a,(0e406h)		;bdb4   ; lee la x del jugador
 	sub (ix+005h)		;bdb7
 	ld b,a			;bdba
 	ld a,c			;bdbb
@@ -4155,7 +4155,7 @@ L_BDB3:
 	cp 030h		;bdc0
 	ld a,c			;bdc2
 	jp nc,L_BD20		;bdc3
-	ld a,(0e404h)		;bdc6
+	ld a,(0e404h)		;bdc6   ; lee la y del jugador
 	cp (ix+003h)		;bdc9
 	jr nc,L_BD86		;bdcc
 	jr L_BD89		;bdce
@@ -4438,7 +4438,7 @@ L_BFB0:
 	ld a,(ix+003h)		;bfb4
 	add a,010h		;bfb7
 	ld b,a			;bfb9
-	ld a,(0e404h)		;bfba
+	ld a,(0e404h)		;bfba   ; lee la y del jugador
 	sub b			;bfbd
 	jr nc,L_BFC6		;bfbe
 	ld hl,0f000h		;bfc0

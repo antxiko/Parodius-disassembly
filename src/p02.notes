@@ -165,6 +165,168 @@ C 0x8BC7 IX+17 = 0
 C 0x8BD0 IX+1D = la cifra baja del ultimo byte de la plantilla
 C 0x8BDA con C distinto de 0, IX+1D = 8
 C 0x8BE4 y la rutina de crear de su tipo (tabla de detras)
+C 0x8C43 IX+0E = la espera de p02:8C4A
+C 0x8C4A A = el byte 0x8C5C + dificultad, mas los 3 bits bajos de la cuenta de cuadros
+C 0x8C75 la velocidad calculada (0xE8D4/0xE8D6) en IX+07/08 e IX+09/0A
+C 0x8C82 la velocidad hacia el jugador desde la ficha (rapidez A)
+C 0x8C8F la velocidad hacia el punto HL desde la ficha (rapidez A)
+C 0x8CB3 IX+07/08 = DE
+C 0x8CBA IX+09/0A = DE
+C 0x8CC1 DE = IX+09/0A
+C 0x8CC8 DE = IX+07/08
+C 0x8CCF la velocidad en x y en y a 0
+C 0x8CD4 la velocidad en y a 0
+C 0x8CD9 la velocidad en x a 0
+C 0x8CDE IX+09/0A = DE e IX+07/08 = HL
+C 0x8CE4 la velocidad en x cambia de signo
+C 0x8CF4 la velocidad en y cambia de signo
+C 0x8D04 la aceleracion en y = DE
+C 0x8D0B la aceleracion en x = DE
+C 0x8DC2 los enemigos que van al escenario (bits 0 y 7 de IX+0B): guarda lo de debajo
+C 0x8DE3 2 x 2 caracteres del escenario en IX+30
+C 0x8E06 y los devuelve al escenario
+C 0x8E4A los 9 disparos de los enemigos: se mueven con su velocidad
+C 0x8E5F al salirse (o con la x de 0xF0 en adelante), se liberan
+C 0x8E77 sin 0xE340, los que chocan con el escenario se liberan
+C 0x8E9C acarreo si el caracter en su sitio choca
+C 0x8EAB cada IX+0E cuadros, un disparo hacia el jugador
+C 0x8EAF con 0xE380 ya puesto este cuadro, otra vez en el siguiente
+C 0x8EBB desde la ficha y la espera siguiente
+C 0x8ECA un disparo con la velocidad BC/HL ya hecha, desde (y + 8, x)
+C 0x8EDC desde (y + 8, x) hacia el jugador
+C 0x8EE0 la rapidez: 0x50 + 2 x dificultad, como mucho 0x60
+C 0x8EF4 demasiado cerca (0xE8D0) o con 0xE8C6, no dispara
+C 0x8EFE busca un hueco en 0xE800
+C 0x8F0E 0xE380 = 1; el disparo: tipo 1, y, x y la velocidad de 0xE8D4/0xE8D6
+C 0x8F30 dibujo 0x2C, color 9 (0x0F con 0xE385)
+C 0x8F3F la velocidad hacia el jugador con la direccion un poco al azar
+C 0x8F4B la velocidad hacia el jugador con rapidez A
+C 0x8F53 E = la direccion (0xE8D9, de 0 a 0x3F); con D = 1, la de antes
+C 0x8F5A un azar de 0 a 15 que se suma (o se resta con el bit 6), entre 0 y 0x3F
+C 0x8F75 las dos componentes de la tabla de 0x9129: [direccion] y [0x3F - direccion]
+C 0x8F8A x rapidez (p02:900B); con 0xE8D2, en negativo: la velocidad en y
+C 0x8F98 y la otra, con 0xE8D3: la velocidad en x
+C 0x8FAB el punto: el jugador (0xE404, 0xE406)
+C 0x8FB7 dy = |punto - y| (0xE8D2 = 1 si es negativo), solo la cifra alta
+C 0x8FC5 dx = |punto - x| (0xE8D3 = 1 si es negativo)
+C 0x8FD4 0xE8D0 = 1 si estan a menos de 0x30
+C 0x8FE2 la direccion de la tabla de 0x9029 (dx / 16 + dy) en 0xE8D9
+C 0x8FF5 y la de 0 a 0xFF en 0xE8DA (con los signos)
+C 0x900B DE = (E x 0xE8D1) / 32
+C 0x901D HL = E x H (8 bits)
+C 0x9169 lo que sale con 0xE346 (1 a 3): B = 0xE347 el paso
+C 0x9178 0xE343 = 0x3C y el paso siguiente
+C 0x9182 al acabar 0xE343, crea el de la tabla 0x9198 + 0xE346 en (0, 0x80)
+C 0x919B si ya no quedan enemigos: 0xE34F = 1 y 0xE343 = 0x78
+C 0x91AB al acabar: 0xE346 y 0xE34F a 0 y 0xE342 = 1
+C 0x91BC Z si no queda ningun enemigo en 0xE500
+C 0x91CC al crearlo: IX+10 = 8, dibujo 0x30 y el color de 0x91E9 + (0xE384 & 3)
+C 0x91ED cada 4 cuadros el dibujo + 4, hasta 0x3D
+C 0x9205 acabado: deja de contar en su grupo y se libera
+C 0x9210 en su sitio (alineado a 8), segun IX+0C:
+C 0x921D 0: nada; 3: uno del tipo 0x28
+C 0x9227 con 0xE9E0 libre: 2 el objeto de p01:6A18; en las fases 1-6, uno de cada 8 tambien
+C 0x9243 si no, uno del tipo 0x20
+C 0x9248 IX+2A - 0xE99B
+C 0x9253 cada 4 cuadros el dibujo + 4, hasta 0x3D, y p02:8ADA
+C 0x9272 IX+10 = 1, dibujo 0x13 y con el scroll
+C 0x927D sin sprite (IX+0B = 0) e IX+10 = 0x0B
+C 0x9286 dibujo 0x16
+C 0x928A dibujo 0x15
+C 0x928E dibujo 0x17 e IX+2A = 1
+C 0x9296 IX+2A = 8 y dibujo 0x18
+C 0x929A IX+2A = 1 y dibujo 0x18
+C 0x92A1 el dibujo, IX+0B = 0x81 (se ve y va al escenario), IX+10 = 9
+C 0x92AD y borra 2 x 2 del escenario donde esta
+C 0x92C2 sube (la y - 1, sin pasar de 0)
+C 0x92CC al acabar IX+02: con IX+28 = 0x22, o al acabar IX+2A, se libera
+C 0x92DE si no, pasa al tipo 0x24 en la y de IX+29 con el dibujo 0x18
+C 0x92F5 en las fases pares sale por la izquierda (x = 0) hacia la derecha; en las impares por la derecha
+C 0x930C IX+28 = 1 si sale por debajo de y = 0x60
+C 0x931E sin velocidad en y y la de x
+C 0x932A dispara (p02:93B7) en las fases 4 en adelante o con 0xE24A
+C 0x933A la animacion y su paso IX+01
+C 0x9348 paso 0: hasta x = 0x40 (fases impares) o 0xB0 (pares)
+C 0x9359 luego en vertical (hacia arriba o abajo segun IX+28)
+C 0x936C paso 1: en x = 0x78 se alinea y se va en horizontal
+C 0x938D paso 2: hasta y = 0x90 o 0x10, y otra vez en vertical
+C 0x93AA la animacion de 0x93B3: 4 dibujos, uno cada 4 cuadros
+C 0x93B7 cada IX+0E cuadros, un disparo hacia el jugador desde (y, x + 8)
+C 0x93CA IX+28 = 0 (dibujo 0x68) arriba, 1 (dibujo 0x50) abajo
+C 0x93DD IX+29 = 0x0A; IX+2B = 0x1E una de cada 4 (0xE8E2), 0 las demas
+C 0x93F2 la velocidad: 0 en y, 0x200 en x
+C 0x93FB IX+02 = 0x2D + (4 x 0xE8E2 + cuadros) & 0x1F
+C 0x940D segun su paso (tabla de detras)
+C 0x941B paso 0: si lo tocan, p02:9447
+C 0x9420 al acabar IX+02, para y espera 0x3C cuadros
+C 0x9425 si choca de frente, p02:9455; si no, sigue el suelo (p02:94AC)
+C 0x9447 IX+10 = 7, paso 2 y hacia la izquierda (-0x200)
+C 0x9455 IX+10 = 0x0B, paso 3, IX+2B = 8 y quieto
+C 0x9467 paso 1: espera IX+02 y luego p02:954A
+C 0x9474 paso 3: cada IX+2B cuadros, otra vez hacia la derecha
+C 0x9486 hacia el jugador: a la derecha si esta a la derecha (0x200), si no -0x200
+C 0x9497 IX+10 = 7 y el paso 0
+C 0x94A3 p02:958A y p02:94AC
+C 0x94A8 0xE8E1 = 1
+C 0x94AC 0xE8E1 = 0
+C 0x94B0 IX+2A = la y; con el bit 0 de IX+28 va por el techo
+C 0x94BC mira el escenario debajo de los pies (y + 0x10)
+C 0x94CA si es solido, sube hasta 10 caracteres buscando el hueco
+C 0x94E6 no lo encuentra: vuelve a su y y p02:9447
+C 0x94EF si no hay suelo, baja 8 (hasta 0xA9)
+C 0x9501 por el techo: hasta 10 caracteres
+C 0x9503 mira el escenario en su sitio
+C 0x950A choca: baja 8 y vuelve a mirar
+C 0x951A no encuentra el hueco
+C 0x951C mira la fila de encima
+C 0x9529 hay techo: se queda
+C 0x952D o se saldria por arriba
+C 0x9537 y sigue subiendo mientras 0xE8E1
+C 0x953E IX+0E = 0x26 - 2 x dificultad
+C 0x954A cada IX+0E cuadros, si el jugador queda del lado bueno:
+C 0x9551 el dibujo mirando al jugador
+C 0x9554 por el techo, el jugador por encima; por el suelo, por debajo
+C 0x956A la direccion hacia el jugador
+C 0x9576 doblada en el primer cuadrante
+C 0x9582 solo si esta entre 8 y 0x38: dispara (p02:8EAF)
+C 0x958A la animacion: segun hacia donde va (IX+0A) y por donde (bit 0 de IX+28)
+C 0x95A0 cada 3 cuadros, dos dibujos
+C 0x95AE el dibujo segun el lado del jugador: 0x70/0x7C (suelo) o 0x58/0x64 (techo)
+C 0x95C7 el dibujo 0x84 (0x80 por el techo)
+C 0x95D5 IX+2B cuenta; acarreo al llegar a 0
+C 0x95E0 cada 32 cuadros IX+29 baja; al llegar a 0, acarreo
+C 0x95EE acarreo si el scroll ya paso de 0x10 antes del final
+C 0x95FD al crearlo: en x = 0xF0, la animacion a 0 y acelera en y
+C 0x960D la velocidad (-0x800 en x, -0x200 en y) y la aceleracion 0x80
+C 0x961C paso 1: espera; paso 0: anima y dispara (con la dificultad de 4 en adelante)
+C 0x962D al llegar a y = 0x99, paso 1: 0x28 cuadros quieto y sin sprite
+C 0x9645 al acabar, vuelve a moverse y a verse
+C 0x9656 el dibujo 0xF0 o 0xF4 cada 8 cuadros
+C 0x9668 la velocidad en x: 0x400 (o -0x400 cada 4 cuadros), -0x200 en y
+C 0x9679 paso 1: p02:96AE; paso 0: rebota con el escenario
+C 0x967F subiendo: mira su sitio
+C 0x9690 choca: paso 1, 0x10 cuadros quieto y la velocidad en y cambia de signo
+C 0x969F bajando: mira 0x10 mas abajo
+C 0x96AE paso 1: anima y al acabar IX+02 vuelve a moverse
+C 0x96BE cada 4 cuadros, el dibujo 0xEC o 0xF0
+C 0x96DC IX+28 = 1 en la mitad izquierda, 0 en la derecha; con el scroll
+C 0x96F0 hacia arriba (-0x300), o hacia abajo sin IX+0F
+C 0x96FD el color alterna; paso 1: p02:9771
+C 0x9706 sin IX+0F, p02:9760; con el, espera a que el jugador quede por encima
+C 0x9713 paso siguiente: deja el scroll y va hacia el jugador
+C 0x971A la rapidez en x de 0x9758 segun la dificultad / 4
+C 0x9727 hacia la izquierda si el jugador esta a la izquierda (dibujo 0xB0 a la derecha)
+C 0x973B con IX+28, acelera en y hacia IX+29 (la y de ahora)
+C 0x9760 espera a que el jugador quede por debajo
+C 0x9768 el color xor 3
+C 0x9771 paso 1: anima y, con IX+28, va hacia IX+29
+C 0x977F cada 4 cuadros el dibujo xor 4
+C 0x978E D = la rapidez de 0x979F segun la dificultad / 4
+C 0x97A3 al crearlo: en x = 0xF0, IX+29 = su y y acelera en y
+C 0x97B9 IX+28 = 1 una de cada dos (0xE8CA)
+C 0x97C5 velocidad en y -0x100 (-0x300 con la dificultad de 8 en adelante) y -0x600 en x
+C 0x97E0 anima y dispara (dificultad de 4 en adelante)
+C 0x97EE la aceleracion en y hacia IX+29: si pasa, cambia de signo
 # --- fin de lo escrito a mano ---
 # --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
 D 0x8067 0x8077 tabla_8067  8 destinos del despachador p00:408F (call en p02:8064, el indice en A): 8077, 808B, 808B, 807D, 808C, 807D, 807D, 808B; lo leen p02:8064 (16 bytes)
@@ -233,9 +395,13 @@ C 0x81AC despacha: salta a la entrada A de la tabla que va detras del call
 C 0x81E1 sonido_27: pide el sonido 0x27
 C 0x8204 sonido_27: pide el sonido 0x27
 C 0x828E de_mas_a: DE = DE + A
+C 0x8293 lee 1 si el scroll avanzo este cuadro
 C 0x82B4 de_mas_a: DE = DE + A
 C 0x82F0 lee el primer caracter del escenario que choca (el byte 0x58DF + fase)
+C 0x8301 lee la x del jugador
+C 0x831A lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 C 0x833B sonido_2C: pide el sonido 0x2C
+C 0x8346 lee 1 si el scroll avanzo este cuadro
 C 0x834B lee la posicion del scroll (16 bits)
 C 0x83A8 lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0x83FE sonido_06: pide el sonido 0x06
@@ -246,6 +412,7 @@ C 0x84A4 apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0x84BA lee el personaje (de 0 a 4; se elige en p01:64C7)
 C 0x84BE hl_mas_a: HL = HL + A
 C 0x84FB lee los mandos (el joystick 1 y las filas 4 y 8 del teclado)
+C 0x8513 lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 C 0x853E lee la fase (de 1 a 9)
 C 0x8546 lee la posicion del scroll (16 bits)
 C 0x8575 lee la fase (de 1 a 9)
@@ -255,10 +422,12 @@ C 0x85A4 sonido_09: pide el sonido 0x09
 C 0x85BE sonido_09: pide el sonido 0x09
 C 0x85C4 guarda la x del jugador con su parte fina (16 bits)
 C 0x85CE apunta a el paso del recorrido que siguen las otras dos fichas
+C 0x85DA apunta a la y del jugador
 C 0x8603 hl_mas_a: HL = HL + A
 C 0x8613 apunta a la segunda ficha que dispara como el jugador
 C 0x8651 lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0x8659 lee la cuenta de cuadros del juego
+C 0x8679 lee la cuenta de cuadros del jugador tocado
 C 0x8681 hl_mas_a: HL = HL + A
 C 0x86A1 apunta a la segunda ficha que dispara como el jugador
 C 0x86A8 apunta a la tercera ficha que dispara como el jugador
@@ -272,6 +441,7 @@ C 0x8732 apunta a la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
 C 0x873E guarda la segunda ficha que dispara como el jugador
 C 0x8741 guarda la tercera ficha que dispara como el jugador
 C 0x8752 lee el personaje (de 0 a 4; se elige en p01:64C7)
+C 0x875C guarda la cuenta de cuadros del jugador tocado
 C 0x8762 orden_80: la orden 0x80 al motor (p04:619D)
 C 0x8765 sonido_0A: pide el sonido 0x0A
 C 0x876C despacha: salta a la entrada A de la tabla que va detras del call
@@ -289,25 +459,16 @@ C 0x889C guarda 1 cuando el scroll llega a 0xE325 (el final de la fase)
 C 0x88BB lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
 C 0x88D4 lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
 C 0x88F9 lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
-C 0x890C lee el paso del final de la fase
 C 0x8912 lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
-C 0x891B lee el paso del final de la fase
 C 0x8921 lee 1 cuando el scroll llega a 0xE325 (el final de la fase)
 C 0x8937 lee la ficha del jugador (0x10 bytes; IX+04 la y, IX+06 la x)
-C 0x894D apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0x8954 lee el tipo de la ficha (0: libre)
 C 0x8962 lee el tipo de la ficha (0: libre)
 C 0x8983 lee el tipo de la ficha (0: libre)
-C 0x898D lee el tipo de la ficha (0: libre)
 C 0x8991 despacha: salta a la entrada A de la tabla que va detras del call
-C 0x89EC lee el tipo de la ficha (0: libre)
-C 0x8A02 lee las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 C 0x8A0D lee la x
 C 0x8A12 guarda la x
-C 0x8A1E lee el tipo de la ficha (0: libre)
 C 0x8A2F lee la cuenta de cuadros del juego
-C 0x8A34 mira el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
-C 0x8A42 lee la y fina
 C 0x8A45 le suma la velocidad en y (fina)
 C 0x8A48 guarda la y fina
 C 0x8A4B lee la y
@@ -319,10 +480,8 @@ C 0x8A5A guarda la x fina
 C 0x8A5D lee la x
 C 0x8A60 le suma la velocidad en x
 C 0x8A63 guarda la x
-C 0x8A66 lee la y
 C 0x8A6C lee el tipo de la ficha (0: libre)
 C 0x8A7B lee la x
-C 0x8A80 mira el bit 0 de bit 0: acelera en y; bit 1: acelera en x
 C 0x8A87 mira el bit 1 de bit 0: acelera en y; bit 1: acelera en x
 C 0x8A8C lee la velocidad en x (fina)
 C 0x8A8F le suma la aceleracion en x (fina)
@@ -336,114 +495,94 @@ C 0x8AA5 guarda la velocidad en y (fina)
 C 0x8AA8 lee la velocidad en y
 C 0x8AAB le suma la aceleracion en y
 C 0x8AAE guarda la velocidad en y
-C 0x8AB2 lee el tipo de la ficha (0: libre)
-C 0x8AB9 apunta a cuantas fichas de 0xE500 hay en uso
+C 0x8AB9 apunta a cuantos enemigos hay (fichas de 0xE500 en uso)
 C 0x8ABE guarda el tipo de la ficha (0: libre)
 C 0x8AC1 guarda las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 C 0x8AC4 guarda las marcas (bit 7: se ve; bit 0: va al escenario)
-C 0x8AC7 mira el bit 0 de bit 0: cuenta en un grupo de 0xE390
 C 0x8ACC lee el grupo de 0xE390
-C 0x8ADA apunta a cuantas fichas de 0xE500 hay en uso
 C 0x8ADF guarda el tipo de la ficha (0: libre)
 C 0x8AE2 guarda las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 C 0x8AE5 guarda las marcas (bit 7: se ve; bit 0: va al escenario)
-C 0x8AF8 lee la cuenta de la animacion
 C 0x8AFB sube la cuenta de la animacion
 C 0x8B00 lee el paso de la animacion
-C 0x8B08 guarda el paso de la animacion
 C 0x8B0B byte_de_hl: A = el byte HL + A
 C 0x8B0E guarda el dibujo del sprite
-C 0x8B12 pone a uno el bit 3 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 C 0x8B16 pone a cero el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
-C 0x8B1B pone a uno el bit 2 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
-C 0x8B38 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
-C 0x8B60 apunta a cuantas fichas de 0xE500 hay en uso
+C 0x8B38 apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
 C 0x8B9F de_mas_a: DE = DE + A
 C 0x8BCD de_mas_a: DE = DE + A
 C 0x8BE8 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x8C4B lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x8C51 hl_mas_a: HL = HL + A
 C 0x8C54 lee la cuenta de cuadros del juego
+C 0x8C7C lee la velocidad en x calculada (16 bits)
+C 0x8C95 guarda la rapidez del disparo que se calcula
+C 0x8CA8 lee la velocidad en x calculada (16 bits)
+C 0x8CAF lee la velocidad en y calculada (16 bits)
 C 0x8CEA menos_de: DE = -DE
 C 0x8CFA menos_de: DE = -DE
-C 0x8DC2 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0x8DFF hl_mas_a: HL = HL + A
-C 0x8E06 apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0x8E0D mira el bit 0 de las marcas (bit 7: se ve; bit 0: va al escenario)
 C 0x8E13 lee el tipo de la ficha (0: libre)
 C 0x8E19 lee la x
 C 0x8E21 lee la y
 C 0x8E3B de_mas_a: DE = DE + A
-C 0x8E50 apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
-C 0x8E77 lee lo que sale al final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
-C 0x8E7C apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
+C 0x8E50 apunta a los disparos de los enemigos: 9 fichas de 0x10 bytes, hacia el jugador (p02:8EDC)
+C 0x8E7C apunta a los disparos de los enemigos: 9 fichas de 0x10 bytes, hacia el jugador (p02:8EDC)
 C 0x8EA5 lee el primer caracter del escenario que choca (el byte 0x58DF + fase)
-C 0x8EE0 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
-C 0x8EFE apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
+C 0x8ECE guarda la velocidad en x calculada (16 bits)
+C 0x8EEC guarda la rapidez del disparo que se calcula
+C 0x8F20 lee la velocidad en y calculada (16 bits)
+C 0x8F27 lee la velocidad en x calculada (16 bits)
 C 0x8F91 menos_de: DE = -DE
+C 0x8F94 guarda la velocidad en y calculada (16 bits)
 C 0x8FA3 menos_de: DE = -DE
+C 0x8FA6 guarda la velocidad en x calculada (16 bits)
+C 0x8FB1 lee la x del jugador
 C 0x8FED hl_mas_a: HL = HL + A
+C 0x9007 guarda la direccion hacia el jugador (0-0xFF)
 C 0x918B byte_de_hl: A = el byte HL + A
-C 0x91BC apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
 C 0x91E2 byte_de_hl: A = el byte HL + A
 C 0x91FA lee el dibujo del sprite
 C 0x91FF guarda el dibujo del sprite
-C 0x9205 bit 0: cuenta en un grupo de 0xE390 = 0x00
-C 0x9210 lee la y
 C 0x9216 lee la x
 C 0x9232 lee la fase (de 1 a 9)
 C 0x9260 lee el dibujo del sprite
 C 0x9265 guarda el dibujo del sprite
 C 0x926B bit 0: cuenta en un grupo de 0xE390 = 0x00
-C 0x9272 las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll) = 0x01
 C 0x9276 el dibujo del sprite = 0x13
-C 0x927D las marcas (bit 7: se ve; bit 0: va al escenario) = 0x00
 C 0x9281 las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll) = 0x0B
-C 0x92A1 guarda el dibujo del sprite
 C 0x92A4 las marcas (bit 7: se ve; bit 0: va al escenario) = 0x81
 C 0x92AA guarda las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
-C 0x92AD lee la y
 C 0x92B0 lee la x
-C 0x92C2 lee la y
 C 0x92C9 baja la y
-C 0x92DE el tipo de la ficha (0: libre) = 0x24
 C 0x92E2 las marcas (bit 7: se ve; bit 0: va al escenario) = 0x81
 C 0x92E6 pone a uno el bit 0 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 C 0x92ED guarda la y
 C 0x92F0 el dibujo del sprite = 0x18
-C 0x92F5 lee la fase (de 1 a 9)
 C 0x92FB la x = 0x00
 C 0x9306 guarda la x
 C 0x9313 lee la y
-C 0x931E la cuenta de la animacion = 0x00
-C 0x932A lee la fase (de 1 a 9)
-C 0x9348 lee la fase (de 1 a 9)
+C 0x9331 lee sube cada vez que se acaba la fase 6
 C 0x934C lee la x
 C 0x9363 menos_de: DE = -DE
-C 0x936C lee la x
 C 0x9372 lee la y
 C 0x9377 guarda la y
 C 0x9387 menos_de: DE = -DE
 C 0x9391 lee la y
 C 0x93BE lee la y
 C 0x93C1 lee la x
-C 0x93CA lee la y
 C 0x93DA guarda el dibujo del sprite
 C 0x93EE la cuenta de la animacion = 0x00
-C 0x93FB lee la cuenta de cuadros del juego
 C 0x9410 despacha: salta a la entrada A de la tabla que va detras del call
 C 0x9440 las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll) = 0x0B
-C 0x9447 las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll) = 0x07
-C 0x9455 las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll) = 0x0B
+C 0x9489 lee la x del jugador
 C 0x948C compara con la x
 C 0x949A las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll) = 0x07
-C 0x94B0 lee la y
-C 0x94BC lee la x
 C 0x94BF lee la y
 C 0x94DC lee la y
 C 0x94E1 guarda la y
 C 0x94E9 guarda la y
-C 0x94EF lee la y
 C 0x94F7 guarda la y
 C 0x9504 lee la x
 C 0x9507 lee la y
@@ -452,51 +591,43 @@ C 0x9515 guarda la y
 C 0x952A lee la y
 C 0x952F lee la y
 C 0x9534 guarda la y
-C 0x953E lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
+C 0x955A lee la y del jugador
 C 0x955D compara con la y
+C 0x9563 lee la y del jugador
 C 0x9566 compara con la y
-C 0x956A lee la y
 C 0x956D lee la x
-C 0x958A lee la velocidad en x
+C 0x9573 lee la direccion hacia el jugador (0-0xFF)
+C 0x95BA lee la x del jugador
 C 0x95BD compara con la x
 C 0x95C3 guarda el dibujo del sprite
 C 0x95D1 guarda el dibujo del sprite
-C 0x95E0 lee la cuenta de cuadros del juego
-C 0x95EE lee el final del recorrido del mapa (16 bits)
 C 0x95F7 lee la posicion del scroll (16 bits)
 C 0x9602 guarda la x
 C 0x9606 guarda la cuenta de la animacion
 C 0x9609 bit 0: acelera en y; bit 1: acelera en x = 0x01
 C 0x9625 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
-C 0x962D lee la y
 C 0x963A las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll) = 0x00
 C 0x963E pone a cero el bit 7 de las marcas (bit 7: se ve; bit 0: va al escenario)
 C 0x964C las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll) = 0x07
 C 0x9650 pone a uno el bit 7 de las marcas (bit 7: se ve; bit 0: va al escenario)
-C 0x9656 sube la cuenta de la animacion
 C 0x9659 lee la cuenta de la animacion
 C 0x9664 guarda el dibujo del sprite
-C 0x9668 lee la cuenta de cuadros del juego
 C 0x9670 menos_hl: HL = -HL
-C 0x967F mira el bit 7 de la velocidad en y
 C 0x9686 lee la x
 C 0x9689 lee la y
 C 0x9698 las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll) = 0x0B
-C 0x969F lee la x
 C 0x96A2 lee la y
 C 0x96B5 las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll) = 0x07
-C 0x96BE sube la cuenta de la animacion
 C 0x96C1 lee la cuenta de la animacion
 C 0x96C7 la cuenta de la animacion = 0x00
 C 0x96CB sube el paso de la animacion
 C 0x96CE mira el bit 0 de el paso de la animacion
 C 0x96D8 guarda el dibujo del sprite
-C 0x96DC lee la x
 C 0x96E9 pone a uno el bit 3 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 C 0x96F7 menos_de: DE = -DE
+C 0x970C lee la y del jugador
 C 0x970F compara con la y
 C 0x9716 pone a cero el bit 3 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
-C 0x971A lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x9724 palabra_de_de: DE = la palabra DE + 2 x A
 C 0x972A compara con la x
 C 0x972E menos_de: DE = -DE
@@ -504,20 +635,15 @@ C 0x9737 el dibujo del sprite = 0xB0
 C 0x9742 bit 0: acelera en y; bit 1: acelera en x = 0x01
 C 0x9746 lee la y
 C 0x9763 compara con la y
-C 0x9768 lee el color del sprite
 C 0x976D guarda el color del sprite
-C 0x977F lee la cuenta de cuadros del juego
 C 0x9785 lee el dibujo del sprite
 C 0x978A guarda el dibujo del sprite
-C 0x978E lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x9798 byte_de_hl: A = el byte HL + A
 C 0x97A8 guarda la x
 C 0x97AB lee la y
 C 0x97B2 guarda la cuenta de la animacion
 C 0x97B5 bit 0: acelera en y; bit 1: acelera en x = 0x01
-C 0x97C5 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x97E3 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
-C 0x97EE lee la aceleracion en y
 C 0x97F2 lee la y
 C 0x97FC menos_de: DE = -DE
 C 0x9807 lee la aceleracion en y (fina)
@@ -539,6 +665,7 @@ C 0x988A guarda el dibujo del sprite
 C 0x9898 lee la velocidad en y
 C 0x98A1 lee la x
 C 0x98A8 lee la y
+C 0x98BE lee la x del jugador
 C 0x98C1 compara con la x
 C 0x98C4 menos_de: DE = -DE
 C 0x98E1 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
@@ -549,15 +676,19 @@ C 0x9908 lee la x
 C 0x990F menos_de: DE = -DE
 C 0x9924 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x9948 pone a uno el bit 3 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
+C 0x994C lee la y del jugador
 C 0x994F compara con la y
 C 0x9955 menos_de: DE = -DE
+C 0x998A lee la x del jugador
 C 0x998D compara con la x
 C 0x999B pone a cero el bit 3 de las marcas de movimiento (bit 2: con su velocidad; bit 3: con el scroll)
 C 0x99AE lee la velocidad en x
 C 0x99B8 lee la x
 C 0x99BD lee la y
+C 0x99D0 lee la x del jugador
 C 0x99D4 lee la x
 C 0x99D7 lee la velocidad en x
+C 0x99E3 lee la y del jugador
 C 0x99E7 lee la y
 C 0x99EA lee la velocidad en y
 C 0x99F8 lee la velocidad en x
@@ -574,6 +705,7 @@ C 0x9A73 lee la x
 C 0x9A79 lee la y
 C 0x9A86 lee el tipo de la ficha (0: libre)
 C 0x9A9E menos_de: DE = -DE
+C 0x9AA3 lee la y del jugador
 C 0x9AA6 compara con la y
 C 0x9AAC menos_de: DE = -DE
 C 0x9AAF lee la x
@@ -629,6 +761,8 @@ C 0x9DA6 baja el paso de la animacion
 C 0x9DA9 lee la y
 C 0x9DAC lee la x
 C 0x9DC0 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
+C 0x9DCC lee la y del jugador
+C 0x9DD0 lee la x del jugador
 C 0x9DD4 lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 C 0x9DE2 guarda la aceleracion en y (fina)
 C 0x9DE5 guarda la aceleracion en y

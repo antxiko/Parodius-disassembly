@@ -267,19 +267,19 @@ L_81F7:
 	add hl,hl			;8208
 	add hl,de			;8209
 	push hl			;820a
-	ld de,0e500h		;820b   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+	ld de,0e500h		;820b   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
 	push bc			;820e
 	call 00059h		;820f   ; BIOS LDIRMV - Block transfers to memory from VRAM
 	pop bc			;8212
 	push bc			;8213
 	call L_8220		;8214
 	pop bc			;8217
-	ld hl,0e500h		;8218   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+	ld hl,0e500h		;8218   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
 	pop de			;821b
 	call 0005ch		;821c   ; BIOS LDIRVM - Block transfers to VRAM from memory
 	ret			;821f
 L_8220:
-	ld hl,0e500h		;8220   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+	ld hl,0e500h		;8220   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
 	ld a,(0e3f3h)		;8223
 	ld e,a			;8226
 	ld a,(0e3f1h)		;8227
@@ -924,7 +924,7 @@ DATA_rachas_9A06:
 
 L_9A5B:
 	xor a			;9a5b
-	ld (0e320h),a		;9a5c
+	ld (0e320h),a		;9a5c   ; guarda 1 si el scroll avanzo este cuadro
 	ld (0e322h),a		;9a5f
 	inc a			;9a62
 	ld (0e321h),a		;9a63   ; guarda el principio del recorrido del mapa (16 bits)
@@ -974,7 +974,7 @@ L_9AE5:
 	jp 04f7fh		;9aeb   ; rachas: descomprime las rachas de DE en la VRAM HL
 L_9AEE:
 	call L_9B8F		;9aee
-	ld a,(0e320h)		;9af1
+	ld a,(0e320h)		;9af1   ; lee 1 si el scroll avanzo este cuadro
 	call 0408fh		;9af4   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -996,13 +996,13 @@ L_9B01:
 	and a			;9b08
 	jr nz,L_9B11		;9b09
 	ld a,002h		;9b0b
-	ld (0e320h),a		;9b0d
+	ld (0e320h),a		;9b0d   ; guarda 1 si el scroll avanzo este cuadro
 	ret			;9b10
 L_9B11:
 	call 061e4h		;9b11
 	call L_9B42		;9b14
 L_9B17:
-	ld hl,0e320h		;9b17
+	ld hl,0e320h		;9b17   ; apunta a 1 si el scroll avanzo este cuadro
 	inc (hl)			;9b1a
 	ret			;9b1b
 L_9B1C:
@@ -1023,7 +1023,7 @@ L_9B2B:
 	cp 005h		;9b34
 	jr z,L_9B17		;9b36
 	xor a			;9b38
-	ld (0e320h),a		;9b39
+	ld (0e320h),a		;9b39   ; guarda 1 si el scroll avanzo este cuadro
 	ret			;9b3c
 L_9B3D:
 	xor a			;9b3d
@@ -1404,12 +1404,12 @@ L_9D77:
 	add a,a			;9db1
 	add a,a			;9db2
 	ld b,a			;9db3
-	ld a,(0e406h)		;9db4
+	ld a,(0e406h)		;9db4   ; lee la x del jugador
 	sub b			;9db7
 	add a,010h		;9db8
 	cp 020h		;9dba
 	ret nc			;9dbc
-	ld a,(0e404h)		;9dbd
+	ld a,(0e404h)		;9dbd   ; lee la y del jugador
 	sub c			;9dc0
 	add a,010h		;9dc1
 	cp 020h		;9dc3

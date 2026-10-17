@@ -839,7 +839,7 @@ L_452F:
 L_4537:
 	ld a,(0e404h)		;4537   ; E = 0xE404 y D = 0xE406
 	ld e,a			;453a
-	ld a,(0e406h)		;453b
+	ld a,(0e406h)		;453b   ; lee la x del jugador
 	ld d,a			;453e
 	ret			;453f
 L_4540:
@@ -932,7 +932,7 @@ L_45B4:
 L_45C3:
 	push ix		;45c3   ; recorre las 12 fichas de 0xE500 (IX, 0x40 bytes)
 	push iy		;45c5
-	ld ix,0e500h		;45c7   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+	ld ix,0e500h		;45c7   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
 	ld b,00ch		;45cb
 L_45CD:
 	push bc			;45cd
@@ -1168,7 +1168,7 @@ L_4769:
 	ld (0f014h),hl		;4789
 L_478C:
 	ld hl,(0f012h)		;478c   ; lee la fila (0x20 bytes) a 0xE500 (LDIRMV)
-	ld de,0e500h		;478f   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+	ld de,0e500h		;478f   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
 	ld bc,00020h		;4792
 	call 00059h		;4795   ; BIOS LDIRMV - Block transfers to memory from VRAM
 	call L_47BF		;4798   ; le da la vuelta en 0xE520
@@ -1406,7 +1406,7 @@ L_4965:
 	call L_497A		;4965   ; lo mismo con lo de 0xE700 (0xEC80 con 0xE221)
 	ld hl,0e700h		;4968
 	ld de,0e707h		;496b
-	ld a,(0e221h)		;496e
+	ld a,(0e221h)		;496e   ; lee 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700
 	or a			;4971
 	jr z,L_497A		;4972
 	ld hl,0ec80h		;4974
@@ -1438,7 +1438,7 @@ L_4982:
 	ret			;4997
 L_4998:
 	ld hl,0e500h		;4998   ; en horizontal: los bits de cada byte al reves (0xE500, o 0xEC00 con 0xE221)
-	ld a,(0e221h)		;499b
+	ld a,(0e221h)		;499b   ; lee 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700
 	or a			;499e
 	jr z,L_49A4		;499f
 	ld hl,0ec00h		;49a1
@@ -1478,8 +1478,8 @@ L_49D3:
 	push hl			;49de
 	ld de,02000h		;49df   ; lo de 0xE500 a 0x2000 + HL
 	add hl,de			;49e2
-	ld de,0e500h		;49e3   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
-	ld a,(0e221h)		;49e6
+	ld de,0e500h		;49e3   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
+	ld a,(0e221h)		;49e6   ; lee 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700
 	or a			;49e9
 	jr z,L_49EF		;49ea
 	ld de,0ec00h		;49ec
@@ -1490,7 +1490,7 @@ L_49EF:
 	ld de,00000h		;49f7
 	add hl,de			;49fa
 	ld de,0e700h		;49fb
-	ld a,(0e221h)		;49fe
+	ld a,(0e221h)		;49fe   ; lee 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700
 	or a			;4a01
 	jr z,L_4A07		;4a02
 	ld de,0ec80h		;4a04
@@ -1517,7 +1517,7 @@ L_4A11:
 L_4A31:
 	add hl,de			;4a31
 	ld de,0e500h		;4a32   ; a 0xE500 (0xEC00 con 0xE221)
-	ld a,(0e221h)		;4a35
+	ld a,(0e221h)		;4a35   ; lee 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700
 	or a			;4a38
 	jr z,L_4A3E		;4a39
 	ld de,0ec00h		;4a3b
@@ -1536,7 +1536,7 @@ L_4A3E:
 L_4A59:
 	add hl,de			;4a59   ; HL = 8 x caracter + el tercio, en la tabla de 0x0000
 	ld de,0e700h		;4a5a
-	ld a,(0e221h)		;4a5d
+	ld a,(0e221h)		;4a5d   ; lee 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700
 	or a			;4a60
 	jr z,L_4A66		;4a61
 	ld de,0ec80h		;4a63
@@ -1568,10 +1568,10 @@ L_4A87:
 L_4A93:
 	call bancos_11_12_13		;4a93   ; con 11-12-13 y 0xE221 = 1 (en 0xEC00): el trio de HL
 	ld a,001h		;4a96
-	ld (0e221h),a		;4a98
+	ld (0e221h),a		;4a98   ; guarda 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700
 	call trio_graficos_hl		;4a9b   ; trio_graficos_hl: los tres punteros de HL con 11-12-13: caracteres y dos de copias
 	xor a			;4a9e
-	ld (0e221h),a		;4a9f
+	ld (0e221h),a		;4a9f   ; guarda 1: las copias de p00:48B7 usan 0xEC00/0xEC80 en vez de 0xE500/0xE700
 	jp bancos_1_2_3		;4aa2   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 L_4AA5:
 	ld hl,0b947h		;4aa5   ; el trio de 0xB947 sin esperar
@@ -1921,7 +1921,7 @@ L_4CE7:
 	sub 007h		;4cea
 	call nc,L_4D01		;4cec
 	xor a			;4cef   ; 0xE436 = 0, p03:69FB, p03:655C y p00:50EA
-	ld (0e436h),a		;4cf0
+	ld (0e436h),a		;4cf0   ; guarda el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	call 069fbh		;4cf3
 	call 0655ch		;4cf6
 	call L_50EA		;4cf9
@@ -2703,7 +2703,7 @@ L_51D9:
 	jp bancos_1_2_3		;51df   ; bancos_1_2_3: pone los bancos 1-2-3 (y su copia en 0xF0F1-3)
 L_51E2:
 	xor a			;51e2   ; 0xE320 y 0xE327 a 0
-	ld (0e320h),a		;51e3
+	ld (0e320h),a		;51e3   ; guarda 1 si el scroll avanzo este cuadro
 	ld (0e327h),a		;51e6   ; guarda 1 cuando el scroll llega a 0xE325 (el final de la fase)
 	ld a,(0e436h)		;51e9   ; con 0xE436 = 3 nada
 	cp 003h		;51ec
@@ -2725,7 +2725,7 @@ L_51FF:
 	inc hl			;5208   ; el scroll uno mas y 0xE320 = 1
 	ld (0e243h),hl		;5209   ; guarda la posicion del scroll (16 bits)
 	ld a,001h		;520c
-	ld (0e320h),a		;520e
+	ld (0e320h),a		;520e   ; guarda 1 si el scroll avanzo este cuadro
 	ld hl,0ed01h		;5211   ; 0xED00: corre una columna a la izquierda las 0x16 filas (0x1F bytes cada una)
 	ld de,0ed00h		;5214   ; apunta a el escenario en la RAM: 0x16 filas de 0x20 caracteres
 	ld b,016h		;5217
@@ -3457,7 +3457,7 @@ L_5732:
 	inc hl			;5734
 	djnz L_5732		;5735
 	call L_5756		;5737   ; p00:5756; 0xE436 y el reloj 0xE220 a 0
-	ld (0e436h),a		;573a
+	ld (0e436h),a		;573a   ; guarda el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	ld (0e220h),a		;573d   ; guarda el reloj (BCD), que baja cada 0x3C cuadros
 	ld hl,0e24dh		;5740   ; 0xE24D: si no era 0, vuelve a 1
 	ld a,(hl)			;5743
@@ -3492,7 +3492,7 @@ L_5777:
 	ret			;577b
 L_577C:
 	xor a			;577c   ; 0xE300-0xE3FF a 0
-	ld hl,0e300h		;577d
+	ld hl,0e300h		;577d   ; apunta a la cuenta de cuadros del jugador tocado
 	ld de,0e301h		;5780
 	ld bc,000ffh		;5783
 	ld (hl),a			;5786
@@ -3527,13 +3527,13 @@ L_57C6:
 	ret			;57c7
 L_57C8:
 	call 0655ch		;57c8   ; p03:655C y, con 0xE436, p03:6542
-	ld a,(0e436h)		;57cb
+	ld a,(0e436h)		;57cb   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	and a			;57ce
 	ret z			;57cf
 	jp 06542h		;57d0
 L_57D3:
 	call L_467F		;57d3   ; los graficos del personaje, de 0xE340 y los trios de p00:4A72 si ya toca
-	ld a,(0e436h)		;57d6
+	ld a,(0e436h)		;57d6   ; lee el efecto en marcha (1 a 8): dura lo que el reloj 0xE220
 	cp 005h		;57d9
 	call z,L_4501		;57db
 	call L_4621		;57de
@@ -3642,7 +3642,7 @@ L_58B1:
 	sub 006h		;58b9
 	ld h,a			;58bb
 L_58BC:
-	ld a,(0e24ah)		;58bc
+	ld a,(0e24ah)		;58bc   ; lee sube cada vez que se acaba la fase 6
 	and a			;58bf
 	ld b,000h		;58c0
 	jr z,L_58C6		;58c2
@@ -3706,7 +3706,7 @@ L_5918:
 	xor a			;5924
 	ld (0e203h),a		;5925   ; guarda la cuenta de cuadros del juego
 	ld (0e20dh),a		;5928
-	ld (0e24ah),a		;592b
+	ld (0e24ah),a		;592b   ; guarda sube cada vez que se acaba la fase 6
 	ld (0e24dh),a		;592e   ; guarda la casilla encendida de la barra de 7 (0 ninguna)
 	ld hl,00020h		;5931   ; el scroll en 0x20 y la fase a punto
 	ld (0e243h),hl		;5934   ; guarda la posicion del scroll (16 bits)
@@ -4485,7 +4485,7 @@ L_5E63:
 	exx			;5e66
 	ld de,0eb58h		;5e67
 	ld b,009h		;5e6a
-	ld ix,0e800h		;5e6c   ; apunta a las 9 fichas de 0x10 bytes que van a sprites (0xEB58)
+	ld ix,0e800h		;5e6c   ; apunta a los disparos de los enemigos: 9 fichas de 0x10 bytes, hacia el jugador (p02:8EDC)
 L_5E70:
 	ld a,(ix+000h)		;5e70   ; vacia: 0xE0 (fuera); con el bit 7, se deja como esta
 	and a			;5e73
@@ -4533,7 +4533,7 @@ L_5EAE:
 	inc e			;5eb1
 	inc e			;5eb2
 	djnz L_5EAE		;5eb3
-	ld ix,0e500h		;5eb5   ; apunta a las 12 fichas de 0x40 bytes que van a sprites (0xEB28) o al escenario
+	ld ix,0e500h		;5eb5   ; apunta a los enemigos: 12 fichas de 0x40 bytes (p02:8B28 los crea)
 	ld de,0eb28h		;5eb9
 	ld b,00ch		;5ebc
 L_5EBE:
@@ -4693,15 +4693,15 @@ L_5FB2:
 	ld c,000h		;5fba
 	jr L_5FDC		;5fbc
 L_5FBE:
-	ld e,(ix+004h)		;5fbe   ; p02:8FAB con la posicion de la ficha; deja el resultado en 0xE8DA
+	ld e,(ix+004h)		;5fbe   ; la direccion hacia el jugador (p02:8FAB) en 0xE8DA
 	ld d,(ix+006h)		;5fc1
 	call 08fabh		;5fc4
-	ld a,(0e8dah)		;5fc7
+	ld a,(0e8dah)		;5fc7   ; lee la direccion hacia el jugador (0-0xFF)
 	cp 080h		;5fca
 	jr c,L_5FD0		;5fcc
 	neg		;5fce
 L_5FD0:
-	ld c,002h		;5fd0   ; C = 2 si |0xE8DA| < 0x30, 1 si < 0x50 y 0 si no
+	ld c,002h		;5fd0   ; C = 2 si |0xE8DA| < 0x30, 1 si < 0x50 y 0 si no: el dibujo segun la direccion
 	sub 030h		;5fd2
 	jr c,L_5FDC		;5fd4
 	dec c			;5fd6
@@ -4722,6 +4722,6 @@ L_5FEB:
 	and 003h		;5ff1
 	ret nz			;5ff3
 	call L_5FBE		;5ff4
-	ld a,(0e8dah)		;5ff7
+	ld a,(0e8dah)		;5ff7   ; lee la direccion hacia el jugador (0-0xFF)
 	bit 1,(ix+029h)		;5ffa
 	jr nz,$+9		;5ffe

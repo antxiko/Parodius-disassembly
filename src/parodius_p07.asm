@@ -325,7 +325,7 @@ L_61E4:
 	call 00056h		;61eb   ; BIOS FILVRM - Fills VRAM with value
 L_61EE:
 	xor a			;61ee
-	ld (0e300h),a		;61ef
+	ld (0e300h),a		;61ef   ; guarda la cuenta de cuadros del jugador tocado
 	inc a			;61f2
 	ld (0e301h),a		;61f3
 	ret			;61f6
@@ -333,7 +333,7 @@ L_61F7:
 	ld a,002h		;61f7
 	ld (0e301h),a		;61f9
 	xor a			;61fc
-	ld (0e300h),a		;61fd
+	ld (0e300h),a		;61fd   ; guarda la cuenta de cuadros del jugador tocado
 	ret			;6200
 L_6201:
 	ld c,0f0h		;6201
@@ -349,7 +349,7 @@ L_6211:
 	ld a,(0e203h)		;6217   ; lee la cuenta de cuadros del juego
 	and 003h		;621a
 	ret nz			;621c
-	ld hl,0e300h		;621d
+	ld hl,0e300h		;621d   ; apunta a la cuenta de cuadros del jugador tocado
 	ld a,(hl)			;6220
 	inc a			;6221
 	ld (hl),a			;6222
@@ -368,7 +368,7 @@ L_6239:
 	ld c,000h		;6239
 	jr L_6211		;623b
 L_623D:
-	ld a,(0e300h)		;623d
+	ld a,(0e300h)		;623d   ; lee la cuenta de cuadros del jugador tocado
 	call 04085h		;6240   ; hl_mas_a: HL = HL + A
 	ld a,(0e203h)		;6243   ; lee la cuenta de cuadros del juego
 	and 003h		;6246
@@ -449,7 +449,7 @@ L_62B3:
 	dec (hl)			;62b6
 	ret nz			;62b7
 	ld (hl),c			;62b8
-	ld a,(0e300h)		;62b9
+	ld a,(0e300h)		;62b9   ; lee la cuenta de cuadros del jugador tocado
 	call 0408fh		;62bc   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -477,7 +477,7 @@ L_62C6:
 	ldir		;62d7
 	ld hl,(0e304h)		;62d9
 	ld (0e306h),hl		;62dc
-	ld hl,0e300h		;62df
+	ld hl,0e300h		;62df   ; apunta a la cuenta de cuadros del jugador tocado
 	inc (hl)			;62e2
 	ret			;62e3
 L_62E4:
@@ -496,7 +496,7 @@ L_62E4:
 	ret			;62fe
 L_62FF:
 	xor a			;62ff
-	ld (0e300h),a		;6300
+	ld (0e300h),a		;6300   ; guarda la cuenta de cuadros del jugador tocado
 	ret			;6303
 L_6304:
 	ld hl,(0e306h)		;6304
@@ -1341,7 +1341,7 @@ L_7C72:
 L_7C9F:
 	ld l,001h		;7c9f
 	ld h,a			;7ca1
-	ld (0e300h),hl		;7ca2
+	ld (0e300h),hl		;7ca2   ; guarda la cuenta de cuadros del jugador tocado y el byte siguiente (16 bits)
 	ld a,001h		;7ca5
 	ld (0e308h),a		;7ca7
 	ret			;7caa

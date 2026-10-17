@@ -1670,7 +1670,7 @@ acaba_canal:		; el 0xFF de la partitura: apaga el canal
 	cp 008h		;6ace
 	ret nc			;6ad0
 	cp 004h		;6ad1   ; canal 3 (bit 2): quita el bit 1 de 0xE1DE y, si estaba el 3, lo cambia por el 2
-	ld hl,0e1deh		;6ad3
+	ld hl,0e1deh		;6ad3   ; apunta a las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
 	jr nz,L_6AE2		;6ad6
 	res 1,(hl)		;6ad8
 	bit 3,(hl)		;6ada
@@ -1733,16 +1733,16 @@ L_6B4E:
 	pop hl			;6b4e   ; ordenes 0xE1 y 0xE3: ademas marcan el ruido en 0xE1DE
 	ld a,(0e1dbh)		;6b4f   ; en el canal 3 del PSG (bit 4): bit 0 de 0xE1DE puesto y el 1 quitado
 	cp 004h		;6b52
-	ld a,(0e1deh)		;6b54
+	ld a,(0e1deh)		;6b54   ; lee las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
 	jr nz,L_6B62		;6b57
 	set 0,a		;6b59
 	res 1,a		;6b5b
-	ld (0e1deh),a		;6b5d
+	ld (0e1deh),a		;6b5d   ; guarda las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
 	jr L_6B39		;6b60
 L_6B62:
 	set 2,a		;6b62   ; en los otros: bit 2 puesto y el 3 quitado
 	res 3,a		;6b64
-	ld (0e1deh),a		;6b66
+	ld (0e1deh),a		;6b66   ; guarda las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
 	jr L_6B39		;6b69
 L_6B6B:
 	pop hl			;6b6b   ; orden 0xE4 [n]: el periodo del ruido (n & 0x1F)
@@ -1755,17 +1755,17 @@ L_6B6B:
 	ld a,b			;6b76
 	jr nz,L_6B87		;6b77
 	ld (0e1dch),a		;6b79
-	ld a,(0e1deh)		;6b7c
+	ld a,(0e1deh)		;6b7c   ; lee las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
 	set 0,a		;6b7f
 	res 1,a		;6b81
-	ld (0e1deh),a		;6b83
+	ld (0e1deh),a		;6b83   ; guarda las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
 	ret			;6b86
 L_6B87:
 	ld (0e1ddh),a		;6b87   ; en los otros a 0xE1DD (bit 2)
-	ld a,(0e1deh)		;6b8a
+	ld a,(0e1deh)		;6b8a   ; lee las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
 	set 2,a		;6b8d
 	res 3,a		;6b8f
-	ld (0e1deh),a		;6b91
+	ld (0e1deh),a		;6b91   ; guarda las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
 	ret			;6b94
 L_6B95:
 	pop hl			;6b95   ; orden 0xE5 [forma][fino][grueso]: la envolvente del PSG
@@ -1773,7 +1773,7 @@ L_6B95:
 	res 3,(ix+00dh)		;6b97   ; quita el bit 3 de IX+0D
 	ld a,(hl)			;6b9b   ; 0xE1DF = la forma (registro 13) y bit 5 de 0xE1DE
 	ld (0e1dfh),a		;6b9c
-	ld de,0e1deh		;6b9f
+	ld de,0e1deh		;6b9f   ; apunta a las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
 	ld a,(de)			;6ba2
 	set 5,a		;6ba3
 	ld (de),a			;6ba5
@@ -1784,7 +1784,7 @@ L_6BAA:
 	inc hl			;6baa   ; 0xE1E1 = el periodo fino de la envolvente (registro 12) y bit 6 de 0xE1DE
 	ld a,(hl)			;6bab
 	ld (0e1e1h),a		;6bac
-	ld de,0e1deh		;6baf
+	ld de,0e1deh		;6baf   ; apunta a las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
 	ld a,(de)			;6bb2
 	set 6,a		;6bb3
 	ld (de),a			;6bb5
@@ -1795,7 +1795,7 @@ L_6BBA:
 	inc hl			;6bba   ; 0xE1E0 = el periodo grueso (registro 11) y bit 7 de 0xE1DE
 	ld a,(hl)			;6bbb
 	ld (0e1e0h),a		;6bbc
-	ld de,0e1deh		;6bbf
+	ld de,0e1deh		;6bbf   ; apunta a las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
 	ld a,(de)			;6bc2
 	set 7,a		;6bc3
 	ld (de),a			;6bc5
@@ -1803,7 +1803,7 @@ L_6BBA:
 	ret			;6bca
 L_6BCB:
 	pop hl			;6bcb   ; orden 0xE8: sin envolvente (bits 5-7 de 0xE1DE y 2-3 de IX+0D a 0)
-	ld de,0e1deh		;6bcc
+	ld de,0e1deh		;6bcc   ; apunta a las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
 	ld a,(de)			;6bcf
 	and 01fh		;6bd0
 	ld (de),a			;6bd2

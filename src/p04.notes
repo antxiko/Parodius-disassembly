@@ -634,9 +634,21 @@ C 0x6AB3 guarda la cuenta de la repeticion 0xFB
 C 0x6AB6 guarda la cuenta de la repeticion 0xFC
 C 0x6AC2 guarda IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
 C 0x6AC5 guarda IX+0E (marcas de las ordenes 0xEE-0xF7)
+C 0x6AD3 apunta a las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
 C 0x6AE7 orden_d: la orden 0xD0-0xDF de la partitura: octava, 0xDE y 0xDF
 C 0x6B40 guarda IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
 C 0x6B46 guarda la duracion de la nota (orden 0xE0-0xE3)
+C 0x6B54 lee las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
+C 0x6B5D guarda las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
+C 0x6B66 guarda las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
+C 0x6B7C lee las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
+C 0x6B83 guarda las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
+C 0x6B8A lee las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
+C 0x6B91 guarda las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
+C 0x6B9F apunta a las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
+C 0x6BAF apunta a las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
+C 0x6BBF apunta a las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
+C 0x6BCC apunta a las marcas del ruido y la envolvente del PSG (ordenes 0xE1-0xE8)
 C 0x6BD3 lee IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
 C 0x6BD8 guarda IX+0D (bits 0-1 de las ordenes 0xE0-0xE3)
 C 0x6BDF guarda el operando de la orden 0xE9
