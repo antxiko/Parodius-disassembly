@@ -1576,9 +1576,12 @@ L_AB67:
 	ret			;ab68
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xab69..0xab77  (14 bytes)
-DATA_AB69:
-	defb 001h,000h,002h,000h,005h,000h,010h,000h,020h,000h,050h,000h,000h,001h	; ab69  ........ .P...
+; DATOS puntos_AB69: 7 palabras en BCD (0x0001, 0x0002, 0x0005, 0x0010,
+;   0x0020, 0x0050, 0x0100), una por 0xE336 + 1 (p03:AB53: 0xAB67 + 2 x A),
+;   que p03:AB59 pasa a p00:5053; lo leen p03:AB56 (14 bytes)
+;   0xab69..0xab77  (14 bytes)
+DATA_puntos_AB69:
+	defw 00001h,00002h,00005h,00010h,00020h,00050h,00100h	; ab69
 
 ; ======================================================================
 ; CODIGO 0xab77..0xaca4  (301 bytes)
@@ -1762,15 +1765,19 @@ DATA_tabla_ACA4:
 	defw 0acbfh,0accah,0acceh,0acd2h,0acd6h,0acf0h,0acf4h,0acf8h	; aca4
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xacb4..0xacbf  (11 bytes)
-DATA_ACB4:
-	defb 000h,007h,006h,003h,002h,005h,004h,001h,0c3h,042h,065h	; acb4  .........Be
+; DATOS por_A_ACB4: 8 bytes, uno por 0xE9E0 de 1 a 8 (p03:AC7C: 0xACB3 + A);
+;   un 0 salta a p00:45C3; lo leen p03:AC82 (8 bytes)
+;   0xacb4..0xacbc  (8 bytes)
+DATA_por_A_ACB4:
+	defb 000h,007h,006h,003h,002h,005h,004h,001h	; acb4  ........
 
 ; ======================================================================
-; CODIGO 0xacbf..0xad08  (73 bytes)
+; CODIGO 0xacbc..0xad08  (76 bytes)
 ; ======================================================================
 
 
+L_ACBC:
+	jp 06542h		;acbc
 L_ACBF:
 	ld a,060h		;acbf
 L_ACC1:
@@ -1827,7 +1834,7 @@ DATA_resto_AD08:
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; ad28  ............
 
 ; ======================================================================
-; CODIGO 0xad34..0xae7c  (328 bytes)
+; CODIGO 0xad34..0xaf13  (479 bytes)
 ; ======================================================================
 
 
@@ -1999,19 +2006,12 @@ L_AE70:
 	ret z			;ae79
 	dec (hl)			;ae7a
 	ret			;ae7b
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0xae7c..0xae80  (4 bytes)
-DATA_AE7C:
-	defb 00eh,000h,018h,002h	; ae7c
-
-; ======================================================================
-; CODIGO 0xae80..0xaf13  (147 bytes)
-; ======================================================================
-
-
+L_AE7C:
+	ld c,000h		;ae7c
+	jr L_AE82		;ae7e
 L_AE80:
 	ld c,001h		;ae80
+L_AE82:
 	and a			;ae82
 	dec (ix+002h)		;ae83
 	ret nz			;ae86
@@ -2093,9 +2093,11 @@ L_AF04:
 	ret			;af12
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xaf13..0xaf19  (6 bytes)
-DATA_AF13:
-	defb 008h,010h,030h,008h,010h,020h	; af13
+; DATOS tabla_AF13: 3 palabras, una por IX+1B de 1 a 3 (p03:AEE5: 0xAF11 + 2 x
+;   A, la cuenta que baja p03:AEDD); lo leen p03:AEE8 (6 bytes)
+;   0xaf13..0xaf19  (6 bytes)
+DATA_tabla_AF13:
+	defw 01008h,00830h,02010h	; af13
 
 ; ======================================================================
 ; CODIGO 0xaf19..0xaff7  (222 bytes)

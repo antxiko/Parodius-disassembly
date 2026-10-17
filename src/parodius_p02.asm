@@ -25,7 +25,7 @@ l847bh:	equ 0x0847b
 l8945h:	equ 0x08945
 
 ; ======================================================================
-; CODIGO 0x8000..0x8043  (67 bytes)
+; CODIGO 0x8000..0x8067  (103 bytes)
 ; ======================================================================
 
 
@@ -70,6 +70,7 @@ L_8029:
 	ret nc			;8032
 L_8033:
 	inc l			;8033
+L_8034:
 	inc l			;8034
 	inc l			;8035
 	ldi		;8036
@@ -81,17 +82,11 @@ L_8033:
 	dec c			;8040
 	exx			;8041
 	ret			;8042
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x8043..0x8049  (6 bytes)
-DATA_8043:
-	defb 02ch,0cbh,046h,028h,0ech,0c9h	; 8043
-
-; ======================================================================
-; CODIGO 0x8049..0x8067  (30 bytes)
-; ======================================================================
-
-
+L_8043:
+	inc l			;8043
+	bit 0,(hl)		;8044
+	jr z,L_8034		;8046
+	ret			;8048
 L_8049:
 	ld ix,0e470h		;8049
 	ld de,0ec00h		;804d
@@ -748,8 +743,11 @@ L_847B:
 	jr L_8468		;847d
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x847f..0x848b  (12 bytes)
-DATA_847F:
+; DATOS sin_lector_847F: 12 codigos de caracter seguidos (0x44-0x4D): no los
+;   lee ninguna instruccion (ni direccion cargada ni tabla que apunte): SIN
+;   LECTOR a la vista; lo leen nadie (12 bytes)
+;   0x847f..0x848b  (12 bytes)
+DATA_sin_lector_847F:
 	defb 044h,045h,046h,047h,044h,048h,046h,049h,04ah,04bh,04ch,04dh	; 847f  DEFGDHFIJKLM
 
 ; ======================================================================
@@ -1457,8 +1455,11 @@ L_8945:
 	ret			;8945
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x8946..0x894d  (7 bytes)
-DATA_8946:
+; DATOS por_A_8946: 7 bytes, uno por A de 1 a 7 (p02:87BC: 0x8945 + A;
+;   p02:87B6 sale con 8 o mas y con 2): el valor de 0xE330; lo leen p02:87BF
+;   (7 bytes)
+;   0x8946..0x894d  (7 bytes)
+DATA_por_A_8946:
 	defb 051h,050h,059h,050h,040h,060h,030h	; 8946
 
 ; ======================================================================
@@ -1882,8 +1883,11 @@ L_8C82:
 	jr L_8C75		;8c8b
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x8c8d..0x8c8f  (2 bytes)
-DATA_8C8D:
+; DATOS ld_a_80_8C8D: `ld a,80h` (3E 80) que cae en el codigo de detras;
+;   ninguna instruccion salta aqui: sin lector a la vista; lo leen nadie (2
+;   bytes)
+;   0x8c8d..0x8c8f  (2 bytes)
+DATA_ld_a_80_8C8D:
 	defb 03eh,080h	; 8c8d
 
 ; ======================================================================
@@ -1960,22 +1964,58 @@ L_8D0B:
 	ret			;8d11
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x8d12..0x8dc2  (176 bytes)
-DATA_8D12:
-	defb 081h,001h,000h,040h,081h,001h,004h,050h,080h,001h,050h,055h,080h,001h,0f0h,049h	; 8d12  ...@...P..PU...I
-	defb 080h,001h,0ech,00eh,080h,001h,0b8h,04ah,080h,001h,098h,04dh,080h,001h,088h,05ch	; 8d22  .......J...M...\
-	defb 081h,010h,012h,000h,080h,001h,0d0h,044h,080h,001h,0e8h,048h,080h,001h,0f0h,04dh	; 8d32  .......D...H...M
-	defb 080h,001h,0a8h,047h,080h,001h,0e8h,04dh,080h,000h,044h,00fh,080h,001h,0d8h,00bh	; 8d42  ...G...M..D.....
-	defb 080h,001h,0c8h,00ah,080h,003h,060h,045h,080h,001h,0cch,009h,080h,006h,0d0h,047h	; 8d52  ......`E.......G
-	defb 080h,000h,044h,00fh,080h,001h,0e0h,01ah,080h,001h,0c0h,059h,080h,001h,0d0h,006h	; 8d62  ..D........Y....
-	defb 080h,001h,0d8h,00bh,080h,001h,0e0h,00ah,080h,030h,0f8h,00eh,080h,001h,080h,00fh	; 8d72  .........0......
-	defb 080h,0ffh,0e8h,007h,080h,006h,0c8h,007h,080h,001h,0e0h,00eh,081h,000h,013h,000h	; 8d82  ................
-	defb 081h,000h,016h,000h,081h,000h,017h,000h,081h,000h,018h,000h,081h,000h,018h,000h	; 8d92  ................
-	defb 081h,000h,015h,000h,081h,000h,000h,000h,081h,000h,0c4h,005h,081h,000h,013h,000h	; 8da2  ................
-	defb 080h,030h,0e0h,008h,081h,060h,014h,050h,081h,050h,011h,050h,081h,040h,010h,050h	; 8db2  .0...`.P.P.P.@.P
+; DATOS fichas_8D12: fichas de 4 bytes por tipo (p03:A794: 0x8D11 + 4 x
+;   IX+00); p03:A798 lee el primero y mira los bits 4 y 5; el tamano es lo que
+;   hay hasta el codigo de detras; lo leen p03:A798 (176 bytes)
+;   0x8d12..0x8dc2  (176 bytes)
+DATA_fichas_8D12:
+	defb 081h,001h,000h,040h	; 8d12
+	defb 081h,001h,004h,050h	; 8d16
+	defb 080h,001h,050h,055h	; 8d1a
+	defb 080h,001h,0f0h,049h	; 8d1e
+	defb 080h,001h,0ech,00eh	; 8d22
+	defb 080h,001h,0b8h,04ah	; 8d26
+	defb 080h,001h,098h,04dh	; 8d2a
+	defb 080h,001h,088h,05ch	; 8d2e
+	defb 081h,010h,012h,000h	; 8d32
+	defb 080h,001h,0d0h,044h	; 8d36
+	defb 080h,001h,0e8h,048h	; 8d3a
+	defb 080h,001h,0f0h,04dh	; 8d3e
+	defb 080h,001h,0a8h,047h	; 8d42
+	defb 080h,001h,0e8h,04dh	; 8d46
+	defb 080h,000h,044h,00fh	; 8d4a
+	defb 080h,001h,0d8h,00bh	; 8d4e
+	defb 080h,001h,0c8h,00ah	; 8d52
+	defb 080h,003h,060h,045h	; 8d56
+	defb 080h,001h,0cch,009h	; 8d5a
+	defb 080h,006h,0d0h,047h	; 8d5e
+	defb 080h,000h,044h,00fh	; 8d62
+	defb 080h,001h,0e0h,01ah	; 8d66
+	defb 080h,001h,0c0h,059h	; 8d6a
+	defb 080h,001h,0d0h,006h	; 8d6e
+	defb 080h,001h,0d8h,00bh	; 8d72
+	defb 080h,001h,0e0h,00ah	; 8d76
+	defb 080h,030h,0f8h,00eh	; 8d7a
+	defb 080h,001h,080h,00fh	; 8d7e
+	defb 080h,0ffh,0e8h,007h	; 8d82
+	defb 080h,006h,0c8h,007h	; 8d86
+	defb 080h,001h,0e0h,00eh	; 8d8a
+	defb 081h,000h,013h,000h	; 8d8e
+	defb 081h,000h,016h,000h	; 8d92
+	defb 081h,000h,017h,000h	; 8d96
+	defb 081h,000h,018h,000h	; 8d9a
+	defb 081h,000h,018h,000h	; 8d9e
+	defb 081h,000h,015h,000h	; 8da2
+	defb 081h,000h,000h,000h	; 8da6
+	defb 081h,000h,0c4h,005h	; 8daa
+	defb 081h,000h,013h,000h	; 8dae
+	defb 080h,030h,0e0h,008h	; 8db2
+	defb 081h,060h,014h,050h	; 8db6
+	defb 081h,050h,011h,050h	; 8dba
+	defb 081h,040h,010h,050h	; 8dbe
 
 ; ======================================================================
-; CODIGO 0x8dc2..0x8eca  (264 bytes)
+; CODIGO 0x8dc2..0x8f49  (391 bytes)
 ; ======================================================================
 
 
@@ -2126,18 +2166,16 @@ L_8EC1:
 	ld e,(ix+004h)		;8ec1
 	ld d,(ix+006h)		;8ec4
 	jp L_8EDC		;8ec7
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x8eca..0x8edc  (18 bytes)
-DATA_8ECA:
-	defb 0edh,043h,0d4h,0e8h,022h,0d6h,0e8h,07bh,0c6h,008h,05fh,03ah,0d0h,0e8h,0a7h,0c0h	; 8eca  .C.."..{.._:....
-	defb 018h,022h	; 8eda
-
-; ======================================================================
-; CODIGO 0x8edc..0x8f49  (109 bytes)
-; ======================================================================
-
-
+L_8ECA:
+	ld (0e8d4h),bc		;8eca
+	ld (0e8d6h),hl		;8ece
+	ld a,e			;8ed1
+	add a,008h		;8ed2
+	ld e,a			;8ed4
+	ld a,(0e8d0h)		;8ed5
+	and a			;8ed8
+	ret nz			;8ed9
+	jr L_8EFE		;8eda
 L_8EDC:
 	ld a,e			;8edc
 	add a,008h		;8edd
@@ -2160,6 +2198,7 @@ L_8EEC:
 	ld a,(0e8c6h)		;8ef9
 	and a			;8efc
 	ret nz			;8efd
+L_8EFE:
 	ld hl,0e800h		;8efe
 	ld b,009h		;8f01
 L_8F03:
@@ -2214,8 +2253,11 @@ L_8F3F:
 	jr $+12		;8f47
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x8f49..0x8f4b  (2 bytes)
-DATA_8F49:
+; DATOS ld_a_80_8F49: `ld a,80h` (3E 80) que cae en el codigo de detras;
+;   ninguna instruccion salta aqui: sin lector a la vista; lo leen nadie (2
+;   bytes)
+;   0x8f49..0x8f4b  (2 bytes)
+DATA_ld_a_80_8F49:
 	defb 03eh,080h	; 8f49
 
 ; ======================================================================
@@ -3854,7 +3896,7 @@ DATA_tabla_9C30:
 	defw 09c3ch,09c67h,09cb5h,09ce8h,09d04h,09d14h	; 9c30
 
 ; ======================================================================
-; CODIGO 0x9c3c..0x9e07  (459 bytes)
+; CODIGO 0x9c3c..0x9ffc  (960 bytes)
 ; ======================================================================
 
 
@@ -4074,18 +4116,21 @@ L_9DC0:
 	ld (ix+021h),h		;9dfe
 	ld de,0fc00h		;9e01
 	jp L_8CB3		;9e04
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x9e07..0x9e1a  (19 bytes)
-DATA_9E07:
-	defb 0feh,010h,038h,006h,0feh,070h,0d8h,03eh,070h,0c9h,03eh,010h,0c9h,0feh,070h,0d8h	; 9e07  ..8..p.>p.>...p.
-	defb 03eh,070h,0c9h	; 9e17
-
-; ======================================================================
-; CODIGO 0x9e1a..0x9ffc  (482 bytes)
-; ======================================================================
-
-
+L_9E07:
+	cp 010h		;9e07
+	jr c,L_9E11		;9e09
+	cp 070h		;9e0b
+	ret c			;9e0d
+	ld a,070h		;9e0e
+	ret			;9e10
+L_9E11:
+	ld a,010h		;9e11
+	ret			;9e13
+L_9E14:
+	cp 070h		;9e14
+	ret c			;9e16
+	ld a,070h		;9e17
+	ret			;9e19
 L_9E1A:
 	call L_9D20		;9e1a
 	ld l,(ix+003h)		;9e1d

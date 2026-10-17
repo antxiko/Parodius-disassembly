@@ -392,8 +392,10 @@ DATA_rachas_B04A:
 	defb 05eh,03fh,037h,067h,07fh,07fh,038h,0c0h,0fdh,000h	; b05a  ^?7g..8...
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xb064..0xb07e  (26 bytes)
-DATA_B064:
+; DATOS sin_lector_B064: 26 bytes entre dos bloques de graficos que no apunta
+;   nadie: SIN LECTOR a la vista; lo leen nadie (26 bytes)
+;   0xb064..0xb07e  (26 bytes)
+DATA_sin_lector_B064:
 	defb 098h,04eh,07ch,01dh,042h,07fh,07fh,0ffh,0ffh,098h,09ch,0fch,0f8h,002h,026h,08eh	; b064  .N|.B.........&.
 	defb 05eh,03fh,037h,067h,07fh,07fh,038h,0c0h,0fdh,000h	; b074  ^?7g..8...
 
@@ -660,21 +662,31 @@ DATA_rachas_B4FB:
 	defb 041h,000h	; b50b
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xb50d..0xb5cf  (194 bytes)
-DATA_B50D:
+; DATOS rachas_B50D: rachas completas (el formato de p00:4F7F, recorrido:
+;   acaba justo en 0xB57C) que no apunta ninguna lista ni instruccion: SIN
+;   LECTOR a la vista; lo leen nadie (111 bytes)
+;   0xb50d..0xb57c  (111 bytes)
+DATA_rachas_B50D:
 	defb 006h,000h,083h,001h,01fh,001h,00bh,000h,087h,001h,00eh,0f0h,000h,0f0h,00eh,001h	; b50d  ................
 	defb 00ah,000h,085h,001h,00ch,0c0h,00ch,001h,00bh,000h,085h,080h,030h,003h,030h,080h	; b51d  ............0.0.
 	defb 00ch,000h,083h,003h,03fh,003h,00dh,000h,083h,0c0h,0fch,0c0h,00dh,000h,083h,007h	; b52d  ....?...........
 	defb 03fh,007h,009h,000h,08bh,003h,01ch,030h,0e0h,080h,000h,080h,0e0h,030h,01ch,003h	; b53d  ?......0.....0..
 	defb 006h,000h,089h,003h,00eh,018h,070h,0e0h,070h,018h,00eh,003h,007h,000h,089h,0c0h	; b54d  ......p.p.......
 	defb 070h,018h,00eh,007h,00eh,018h,070h,0c0h,008h,000h,087h,001h,007h,00fh,01fh,00fh	; b55d  p.....p.........
-	defb 007h,001h,009h,000h,087h,080h,0e0h,0f0h,0f8h,0f0h,0e0h,080h,005h,000h,000h,005h	; b56d  ................
-	defb 000h,085h,001h,002h,078h,002h,001h,009h,000h,002h,080h,087h,040h,020h,00fh,020h	; b57d  ....x.......@ .
-	defb 040h,080h,080h,00ah,000h,083h,001h,006h,001h,00ch,000h,085h,080h,040h,030h,040h	; b58d  @............@0@
-	defb 080h,00dh,000h,081h,001h,00eh,000h,083h,080h,0c0h,080h,00bh,000h,087h,080h,070h	; b59d  ...............p
-	defb 00fh,000h,00fh,070h,080h,00bh,000h,083h,080h,0f8h,080h,009h,000h,08bh,0c0h,038h	; b5ad  ...p...........8
-	defb 00ch,007h,001h,000h,001h,007h,00ch,038h,0c0h,009h,000h,083h,0e0h,0fch,0e0h,007h	; b5bd  .......8........
-	defb 000h,000h	; b5cd
+	defb 007h,001h,009h,000h,087h,080h,0e0h,0f0h,0f8h,0f0h,0e0h,080h,005h,000h,000h	; b56d  ...............
+
+; ----------------------------------------------------------------------
+; DATOS rachas_B57C: rachas completas (el formato de p00:4F7F, recorrido:
+;   acaba justo en 0xB5CF) que no apunta ninguna lista ni instruccion: SIN
+;   LECTOR a la vista; lo leen nadie (83 bytes)
+;   0xb57c..0xb5cf  (83 bytes)
+DATA_rachas_B57C:
+	defb 005h,000h,085h,001h,002h,078h,002h,001h,009h,000h,002h,080h,087h,040h,020h,00fh	; b57c  .....x.......@ .
+	defb 020h,040h,080h,080h,00ah,000h,083h,001h,006h,001h,00ch,000h,085h,080h,040h,030h	; b58c   @............@0
+	defb 040h,080h,00dh,000h,081h,001h,00eh,000h,083h,080h,0c0h,080h,00bh,000h,087h,080h	; b59c  @...............
+	defb 070h,00fh,000h,00fh,070h,080h,00bh,000h,083h,080h,0f8h,080h,009h,000h,08bh,0c0h	; b5ac  p...p...........
+	defb 038h,00ch,007h,001h,000h,001h,007h,00ch,038h,0c0h,009h,000h,083h,0e0h,0fch,0e0h	; b5bc  8.......8.......
+	defb 007h,000h,000h	; b5cc
 
 ; ----------------------------------------------------------------------
 ; DATOS rachas_B5CF: rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8

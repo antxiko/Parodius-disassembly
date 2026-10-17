@@ -176,6 +176,10 @@ D 0xBB6A 0xBB7B ficha_BB6A  ficha de la tabla 0xB362 (p01:610E lee los dos prime
 F 0xBB6A 16
 D 0xBB8C 0xBBC2 recorridos  6 bytes por fase (0xE241 de 1 a 9): donde empieza y donde acaba el mapa (palabras que p00:5885 copia a 0xE321 y 0xE323) y otra palabra que va a 0xE325 (p00:587F: 0xBB86 + 6 x fase); lo leen p00:5882 (54 bytes)
 F 0xBB8C 6
+D 0xBBC2 0xBC00 relleno_BBC2  62 bytes a 0xFF entre los recorridos y lo de detras: relleno; lo leen nadie (62 bytes)
+F 0xBBC2 16
+D 0xBE4D 0xBE55 tabla_BE4D  el principio de las 8 palabras que p09:BE36 lee con B de 8 a 1 (0xBE4B + 2 x B); las 4 de detras ya son codigo; lo leen p09:BE39 (8 bytes)
+F 0xBE4D w4
 D 0xBEF8 0xC000 relleno_ff  264 bytes a 0xFF hasta el final del banco: relleno; lo leen nadie (264 bytes)
 F 0xBEF8 16
 D 0xA5DE 0xA95F resto_A5DE  lo apuntan con el banco puesto p00:595B (0xA95D); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:595B (897 bytes)

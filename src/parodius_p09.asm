@@ -1851,8 +1851,10 @@ DATA_recorridos:
 	defb 020h,000h,0e0h,001h,0ffh,001h	; bbbc
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xbbc2..0xbc00  (62 bytes)
-DATA_BBC2:
+; DATOS relleno_BBC2: 62 bytes a 0xFF entre los recorridos y lo de detras:
+;   relleno; lo leen nadie (62 bytes)
+;   0xbbc2..0xbc00  (62 bytes)
+DATA_relleno_BBC2:
 	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bbc2  ................
 	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bbd2  ................
 	defb 0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh,0ffh	; bbe2  ................
@@ -2148,9 +2150,12 @@ L_BE48:
 	ret			;be4c
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xbe4d..0xbe55  (8 bytes)
-DATA_BE4D:
-	defb 0d6h,000h,058h,001h,090h,001h,098h,001h	; be4d  ..X.....
+; DATOS tabla_BE4D: el principio de las 8 palabras que p09:BE36 lee con B de 8
+;   a 1 (0xBE4B + 2 x B); las 4 de detras ya son codigo; lo leen p09:BE39 (8
+;   bytes)
+;   0xbe4d..0xbe55  (8 bytes)
+DATA_tabla_BE4D:
+	defw 000d6h,00158h,00190h,00198h	; be4d
 
 ; ======================================================================
 ; CODIGO 0xbe55..0xbef8  (163 bytes)

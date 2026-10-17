@@ -8,8 +8,14 @@ D 0xA637 0xA63F tabla_A637  4 destinos del despachador p00:408F (call en p03:A63
 F 0xA637 w4
 D 0xAAAA 0xAABC tabla_AAAA  9 destinos del despachador p00:408F (call en p03:AAA7, el indice en A): AACF, AAEC, AB25, AAFD, AAFD, AB14, AABC, AAA1, AADE; lo leen p03:AAA7 (18 bytes)
 F 0xAAAA w8
+D 0xAB69 0xAB77 puntos_AB69  7 palabras en BCD (0x0001, 0x0002, 0x0005, 0x0010, 0x0020, 0x0050, 0x0100), una por 0xE336 + 1 (p03:AB53: 0xAB67 + 2 x A), que p03:AB59 pasa a p00:5053; lo leen p03:AB56 (14 bytes)
+F 0xAB69 w7
 D 0xACA4 0xACB4 tabla_ACA4  8 destinos del despachador p00:408F (call en p03:ACA1, el indice en A): ACBF, ACCA, ACCE, ACD2, ACD6, ACF0, ACF4, ACF8; lo leen p03:ACA1 (16 bytes)
 F 0xACA4 w8
+D 0xACB4 0xACBC por_A_ACB4  8 bytes, uno por 0xE9E0 de 1 a 8 (p03:AC7C: 0xACB3 + A); un 0 salta a p00:45C3; lo leen p03:AC82 (8 bytes)
+F 0xACB4 8
+D 0xAF13 0xAF19 tabla_AF13  3 palabras, una por IX+1B de 1 a 3 (p03:AEE5: 0xAF11 + 2 x A, la cuenta que baja p03:AEDD); lo leen p03:AEE8 (6 bytes)
+F 0xAF13 w3
 D 0xB081 0xB091 tabla_B081  8 destinos del despachador p00:408F (call en p03:B07E, el indice en A): B091, B0D7, B0EC, B11E, B13D, B150, AEC7, AED9; lo leen p03:B07E (16 bytes)
 F 0xB081 w8
 D 0xB27E 0xB284 tabla_B27E  3 destinos del despachador p00:408F (call en p03:B27B, el indice en A): B284, B2A5, B2FA; lo leen p03:B27B (6 bytes)

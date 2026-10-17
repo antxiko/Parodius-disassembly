@@ -1,5 +1,25 @@
 
 # --- BLOQUES QUE LEE EL CODIGO (seccion que reescribe tools/bloques.py; no editar a mano) ---
+D 0x41B8 0x41CA tabla_41B6  9 punteros, uno por fase (p00:4188: 0x41B6 + 2 x fase): las listas que p00:4190 va comparando con el scroll 0xE243; lo leen p00:418B (18 bytes)
+F 0x41B8 w8
+D 0x41CA 0x41D9 fichas_41CA  fichas de 3 bytes [posicion lo hi][dato] de la fase 1 hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (15 bytes)
+F 0x41CA 3
+D 0x41D9 0x41E5 fichas_41D9  fichas de 3 bytes [posicion lo hi][dato] de la fase 2 hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (12 bytes)
+F 0x41D9 3
+D 0x41E5 0x41F1 fichas_41E5  fichas de 3 bytes [posicion lo hi][dato] de la fase 3 hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (12 bytes)
+F 0x41E5 3
+D 0x41F1 0x41FD fichas_41F1  fichas de 3 bytes [posicion lo hi][dato] de la fase 4 hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (12 bytes)
+F 0x41F1 3
+D 0x41FD 0x4206 fichas_41FD  fichas de 3 bytes [posicion lo hi][dato] de la fase 5 hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (9 bytes)
+F 0x41FD 3
+D 0x4206 0x4212 fichas_4206  fichas de 3 bytes [posicion lo hi][dato] de la fase 6 hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (12 bytes)
+F 0x4206 3
+D 0x4212 0x4218 fichas_4212  fichas de 3 bytes [posicion lo hi][dato] de la fase 7 hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (6 bytes)
+F 0x4212 3
+D 0x4218 0x421E fichas_4218  fichas de 3 bytes [posicion lo hi][dato] de la fase 8 hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (6 bytes)
+F 0x4218 3
+D 0x421E 0x4224 fichas_421E  fichas de 3 bytes [posicion lo hi][dato] de la fase 9 hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (6 bytes)
+F 0x421E 3
 D 0x471E 0x473F filas_471E  lista de copias de filas (p00:4755) de p00:473F; lo leen p00:473F (33 bytes)
 D 0x4AEC 0x4AFE tabla_4AEC  9 destinos del despachador p00:408F (call en p00:4AE9, el indice en A): 4AFE, 4B28, 4B35, 4B8B, 4C5E, 4CA9, 4CC9, 4D1F, 4D92; lo leen p00:4AE9 (18 bytes)
 F 0x4AEC w8

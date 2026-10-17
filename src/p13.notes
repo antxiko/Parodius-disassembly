@@ -16,6 +16,8 @@ D 0xAF9F 0xAFED rachas_AF9F  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter d
 D 0xAFED 0xB033 rachas_AFED  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 176, ficha 3 de la lista de caracteres 0x606E (p00:4925); lo leen p00:4891 (70 bytes)
 D 0xB033 0xB04A rachas_B033  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 210, ficha 4 de la lista de caracteres 0x606E (p00:4925); lo leen p00:4891 (23 bytes)
 D 0xB04A 0xB064 rachas_B04A  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 216, ficha 5 de la lista de caracteres 0x606E (p00:4925); lo leen p00:4891 (26 bytes)
+D 0xB064 0xB07E sin_lector_B064  26 bytes entre dos bloques de graficos que no apunta nadie: SIN LECTOR a la vista; lo leen nadie (26 bytes)
+F 0xB064 16
 D 0xB07E 0xB0A0 rachas_B07E  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 246, ficha 10 de la lista de caracteres 0x6099 (p00:4925); lo leen p00:4891 (34 bytes)
 D 0xB0A0 0xB0C2 rachas_B0A0  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 96, ficha 2 de la lista de caracteres 0x6132 (p00:4925); lo leen p00:4891 (34 bytes)
 D 0xB0C2 0xB124 rachas_B0C2  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter desde el 146, ficha 3 de la lista de caracteres 0x6132 (p00:4925); lo leen p00:4891 (98 bytes)
@@ -41,6 +43,10 @@ D 0xB4AF 0xB4C1 rachas_B4AF  rachas (p00:4F7F) que van a 0x2000 + 8 x caracter d
 D 0xB4C1 0xB4E1 rachas_B4C1  rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde el 160, ficha 9 de la lista de caracteres 0x6157 (p00:4925); lo leen p00:4891 (32 bytes)
 D 0xB4E1 0xB4FB rachas_B4E1  rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde el 168, ficha 8 de la lista de caracteres 0x6157 (p00:4925); lo leen p00:4891 (26 bytes)
 D 0xB4FB 0xB50D rachas_B4FB  rachas (p00:4F7F) que van a 0x0000 + 8 x caracter desde el 68, ficha 7 de la lista de caracteres 0x6157 (p00:4925); lo leen p00:4891 (18 bytes)
+D 0xB50D 0xB57C rachas_B50D  rachas completas (el formato de p00:4F7F, recorrido: acaba justo en 0xB57C) que no apunta ninguna lista ni instruccion: SIN LECTOR a la vista; lo leen nadie (111 bytes)
+F 0xB50D 16
+D 0xB57C 0xB5CF rachas_B57C  rachas completas (el formato de p00:4F7F, recorrido: acaba justo en 0xB5CF) que no apunta ninguna lista ni instruccion: SIN LECTOR a la vista; lo leen nadie (83 bytes)
+F 0xB57C 16
 D 0xB5CF 0xB5F1 rachas_B5CF  rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8 x 64, de la lista 0x894B (p00:4705); lo leen p00:46B0, p00:46EA (34 bytes)
 D 0xB5F1 0xB612 rachas_B5F1  rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8 x 68, de la lista 0x894B (p00:4705); lo leen p00:46B0, p00:46EA (33 bytes)
 D 0xB612 0xB634 rachas_B612  rachas (p00:4F7F) a la tabla de nombres desde 0x1800 + 8 x 72, de la lista 0x894B (p00:4705); lo leen p00:46B0 (34 bytes)

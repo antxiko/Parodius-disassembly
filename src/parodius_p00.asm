@@ -30,7 +30,7 @@ DATA_resto_4000:
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,080h,000h,000h,000h,0ffh,0ffh	; 4020  ..............
 
 ; ======================================================================
-; CODIGO 0x402e..0x4161  (307 bytes)
+; CODIGO 0x402e..0x41b8  (394 bytes)
 ; ======================================================================
 
 
@@ -215,22 +215,22 @@ L_414D:
 	ld (09000h),a		;4151
 	ld (0f0f2h),a		;4154
 	inc a			;4157
+L_4158:
 	ld (0b000h),a		;4158
 	ld (0f0f3h),a		;415b
 	pop af			;415e
 	ei			;415f
 	ret			;4160
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4161..0x416d  (12 bytes)
-DATA_4161:
-	defb 0f3h,0f5h,03eh,003h,018h,0f1h,0f3h,0f5h,03eh,00dh,018h,0ebh	; 4161  ..>.....>...
-
-; ======================================================================
-; CODIGO 0x416d..0x41b8  (75 bytes)
-; ======================================================================
-
-
+L_4161:
+	di			;4161
+	push af			;4162
+	ld a,003h		;4163
+	jr L_4158		;4165
+L_4167:
+	di			;4167
+	push af			;4168
+	ld a,00dh		;4169
+	jr L_4158		;416b
 L_416D:
 	ld a,(0e400h)		;416d
 	and a			;4170
@@ -282,18 +282,100 @@ L_41AF:
 	ret			;41b7
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x41b8..0x4224  (108 bytes)
-DATA_41B8:
-	defb 0cah,041h,0d9h,041h,0e5h,041h,0f1h,041h,0fdh,041h,006h,042h,012h,042h,018h,042h	; 41b8  .A.A.A.A.A.B.B.B
-	defb 01eh,042h,080h,000h,034h,000h,001h,038h,01dh,001h,035h,078h,001h,038h,0ffh,0ffh	; 41c8  .B..4..8..5x.8..
-	defb 036h,050h,000h,034h,0b0h,001h,039h,0c0h,001h,035h,0ffh,0ffh,036h,040h,000h,034h	; 41d8  6P.4..9..5..6@.4
-	defb 090h,001h,03ah,0a1h,001h,035h,0ffh,0ffh,036h,070h,000h,034h,070h,001h,03bh,080h	; 41e8  ..:..5..6p.4p...
-	defb 001h,035h,0ffh,0ffh,036h,070h,000h,034h,0b0h,001h,03ch,0ffh,0ffh,036h,060h,000h	; 41f8  .5..6p.4..<..6`.
-	defb 034h,0d0h,001h,03dh,0f0h,001h,035h,0ffh,0ffh,036h,020h,001h,037h,0ffh,0ffh,036h	; 4208  4..=..5..6 .7..6
-	defb 080h,001h,037h,0ffh,0ffh,036h,0e0h,001h,037h,0ffh,0ffh,036h	; 4218  ..7..6..7..6
+; DATOS tabla_41B6: 9 punteros, uno por fase (p00:4188: 0x41B6 + 2 x fase):
+;   las listas que p00:4190 va comparando con el scroll 0xE243; lo leen
+;   p00:418B (18 bytes)
+;   0x41b8..0x41ca  (18 bytes)
+DATA_tabla_41B6:
+	defw 041cah,041d9h,041e5h,041f1h,041fdh,04206h,04212h,04218h	; 41b8
+	defw 0421eh	; 41c8  -> DATA_fichas_421E
+
+; ----------------------------------------------------------------------
+; DATOS fichas_41CA: fichas de 3 bytes [posicion lo hi][dato] de la fase 1
+;   hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (15 bytes)
+;   0x41ca..0x41d9  (15 bytes)
+DATA_fichas_41CA:
+	defb 080h,000h,034h	; 41ca
+	defb 000h,001h,038h	; 41cd
+	defb 01dh,001h,035h	; 41d0
+	defb 078h,001h,038h	; 41d3
+	defb 0ffh,0ffh,036h	; 41d6
+
+; ----------------------------------------------------------------------
+; DATOS fichas_41D9: fichas de 3 bytes [posicion lo hi][dato] de la fase 2
+;   hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (12 bytes)
+;   0x41d9..0x41e5  (12 bytes)
+DATA_fichas_41D9:
+	defb 050h,000h,034h	; 41d9
+	defb 0b0h,001h,039h	; 41dc
+	defb 0c0h,001h,035h	; 41df
+	defb 0ffh,0ffh,036h	; 41e2
+
+; ----------------------------------------------------------------------
+; DATOS fichas_41E5: fichas de 3 bytes [posicion lo hi][dato] de la fase 3
+;   hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (12 bytes)
+;   0x41e5..0x41f1  (12 bytes)
+DATA_fichas_41E5:
+	defb 040h,000h,034h	; 41e5
+	defb 090h,001h,03ah	; 41e8
+	defb 0a1h,001h,035h	; 41eb
+	defb 0ffh,0ffh,036h	; 41ee
+
+; ----------------------------------------------------------------------
+; DATOS fichas_41F1: fichas de 3 bytes [posicion lo hi][dato] de la fase 4
+;   hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (12 bytes)
+;   0x41f1..0x41fd  (12 bytes)
+DATA_fichas_41F1:
+	defb 070h,000h,034h	; 41f1
+	defb 070h,001h,03bh	; 41f4
+	defb 080h,001h,035h	; 41f7
+	defb 0ffh,0ffh,036h	; 41fa
+
+; ----------------------------------------------------------------------
+; DATOS fichas_41FD: fichas de 3 bytes [posicion lo hi][dato] de la fase 5
+;   hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (9 bytes)
+;   0x41fd..0x4206  (9 bytes)
+DATA_fichas_41FD:
+	defb 070h,000h,034h	; 41fd
+	defb 0b0h,001h,03ch	; 4200
+	defb 0ffh,0ffh,036h	; 4203
+
+; ----------------------------------------------------------------------
+; DATOS fichas_4206: fichas de 3 bytes [posicion lo hi][dato] de la fase 6
+;   hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (12 bytes)
+;   0x4206..0x4212  (12 bytes)
+DATA_fichas_4206:
+	defb 060h,000h,034h	; 4206
+	defb 0d0h,001h,03dh	; 4209
+	defb 0f0h,001h,035h	; 420c
+	defb 0ffh,0ffh,036h	; 420f
+
+; ----------------------------------------------------------------------
+; DATOS fichas_4212: fichas de 3 bytes [posicion lo hi][dato] de la fase 7
+;   hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (6 bytes)
+;   0x4212..0x4218  (6 bytes)
+DATA_fichas_4212:
+	defb 020h,001h,037h	; 4212
+	defb 0ffh,0ffh,036h	; 4215
+
+; ----------------------------------------------------------------------
+; DATOS fichas_4218: fichas de 3 bytes [posicion lo hi][dato] de la fase 8
+;   hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (6 bytes)
+;   0x4218..0x421e  (6 bytes)
+DATA_fichas_4218:
+	defb 080h,001h,037h	; 4218
+	defb 0ffh,0ffh,036h	; 421b
+
+; ----------------------------------------------------------------------
+; DATOS fichas_421E: fichas de 3 bytes [posicion lo hi][dato] de la fase 9
+;   hasta una con la posicion 0xFFFF (p00:4190); lo leen p00:4190 (6 bytes)
+;   0x421e..0x4224  (6 bytes)
+DATA_fichas_421E:
+	defb 0e0h,001h,037h	; 421e
+	defb 0ffh,0ffh,036h	; 4221
 
 ; ======================================================================
-; CODIGO 0x4224..0x42c4  (160 bytes)
+; CODIGO 0x4224..0x4617  (1011 bytes)
 ; ======================================================================
 
 
@@ -393,17 +475,9 @@ L_42BA:
 L_42BF:
 	ld a,020h		;42bf
 	jp L_43B4		;42c1
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x42c4..0x42c9  (5 bytes)
-DATA_42C4:
-	defb 03eh,021h,0c3h,0b4h,043h	; 42c4
-
-; ======================================================================
-; CODIGO 0x42c9..0x42f6  (45 bytes)
-; ======================================================================
-
-
+L_42C4:
+	ld a,021h		;42c4
+	jp L_43B4		;42c6
 L_42C9:
 	ld a,022h		;42c9
 	jp L_43B4		;42cb
@@ -431,17 +505,9 @@ L_42EC:
 L_42F1:
 	ld a,02ah		;42f1
 	jp L_43B4		;42f3
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x42f6..0x42fb  (5 bytes)
-DATA_42F6:
-	defb 03eh,02bh,0c3h,0b4h,043h	; 42f6
-
-; ======================================================================
-; CODIGO 0x42fb..0x4323  (40 bytes)
-; ======================================================================
-
-
+L_42F6:
+	ld a,02bh		;42f6
+	jp L_43B4		;42f8
 L_42FB:
 	ld a,02ch		;42fb
 	jp L_43B4		;42fd
@@ -466,34 +532,18 @@ L_4319:
 L_431E:
 	ld a,033h		;431e
 	jp L_43B4		;4320
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4323..0x4328  (5 bytes)
-DATA_4323:
-	defb 03eh,035h,0c3h,0b4h,043h	; 4323
-
-; ======================================================================
-; CODIGO 0x4328..0x4332  (10 bytes)
-; ======================================================================
-
-
+L_4323:
+	ld a,035h		;4323
+	jp L_43B4		;4325
 L_4328:
 	ld a,080h		;4328
 	jp L_43B4		;432a
 L_432D:
 	ld a,081h		;432d
 	jp L_43B4		;432f
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4332..0x4337  (5 bytes)
-DATA_4332:
-	defb 03eh,082h,0c3h,0b4h,043h	; 4332
-
-; ======================================================================
-; CODIGO 0x4337..0x435f  (40 bytes)
-; ======================================================================
-
-
+L_4332:
+	ld a,082h		;4332
+	jp L_43B4		;4334
 L_4337:
 	ld a,087h		;4337
 	jp L_43B4		;4339
@@ -518,17 +568,9 @@ L_4355:
 L_435A:
 	ld a,043h		;435a
 	jp L_43B4		;435c
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x435f..0x4364  (5 bytes)
-DATA_435F:
-	defb 03eh,044h,0c3h,0b4h,043h	; 435f
-
-; ======================================================================
-; CODIGO 0x4364..0x4396  (50 bytes)
-; ======================================================================
-
-
+L_435F:
+	ld a,044h		;435f
+	jp L_43B4		;4361
 L_4364:
 	ld a,045h		;4364
 	jp L_43B4		;4366
@@ -559,32 +601,24 @@ L_438C:
 L_4391:
 	ld a,051h		;4391
 	jp L_43B4		;4393
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4396..0x439b  (5 bytes)
-DATA_4396:
-	defb 03eh,04ah,0c3h,0b4h,043h	; 4396
-
-; ======================================================================
-; CODIGO 0x439b..0x43a0  (5 bytes)
-; ======================================================================
-
-
+L_4396:
+	ld a,04ah		;4396
+	jp L_43B4		;4398
 L_439B:
 	ld a,052h		;439b
 	jp L_43B4		;439d
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x43a0..0x43b4  (20 bytes)
-DATA_43A0:
-	defb 03eh,053h,0c3h,0b4h,043h,03eh,054h,0c3h,0b4h,043h,03eh,055h,0c3h,0b4h,043h,03eh	; 43a0  >S..C>T..C>U..C>
-	defb 056h,0c3h,0b4h,043h	; 43b0
-
-; ======================================================================
-; CODIGO 0x43b4..0x452f  (379 bytes)
-; ======================================================================
-
-
+L_43A0:
+	ld a,053h		;43a0
+	jp L_43B4		;43a2
+L_43A5:
+	ld a,054h		;43a5
+	jp L_43B4		;43a7
+L_43AA:
+	ld a,055h		;43aa
+	jp L_43B4		;43ac
+L_43AF:
+	ld a,056h		;43af
+	jp L_43B4		;43b1
 L_43B4:
 	di			;43b4
 	push hl			;43b5
@@ -793,17 +827,15 @@ L_4511:
 	cp 002h		;4529
 	ret nz			;452b
 	jp L_46C3		;452c
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x452f..0x4537  (8 bytes)
-DATA_452F:
-	defb 078h,02fh,047h,079h,02fh,04fh,003h,0c9h	; 452f  x/Gy/O..
-
-; ======================================================================
-; CODIGO 0x4537..0x4617  (224 bytes)
-; ======================================================================
-
-
+L_452F:
+	ld a,b			;452f
+	cpl			;4530
+	ld b,a			;4531
+	ld a,c			;4532
+	cpl			;4533
+	ld c,a			;4534
+	inc bc			;4535
+	ret			;4536
 L_4537:
 	ld a,(0e404h)		;4537
 	ld e,a			;453a
@@ -2080,7 +2112,7 @@ DATA_resto_4E7F:
 	defb 002h,0e2h,00eh,07fh,007h,076h,003h,0efh	; 4e7f  .....v..
 
 ; ======================================================================
-; CODIGO 0x4e87..0x4ea4  (29 bytes)
+; CODIGO 0x4e87..0x5024  (413 bytes)
 ; ======================================================================
 
 
@@ -2103,17 +2135,11 @@ L_4E9D:
 	dec hl			;4ea1
 	ld (hl),a			;4ea2
 	ret			;4ea3
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4ea4..0x4ead  (9 bytes)
-DATA_4EA4:
-	defb 01eh,08fh,0cdh,0f7h,04eh,0e6h,03fh,018h,01fh	; 4ea4  ....N.?..
-
-; ======================================================================
-; CODIGO 0x4ead..0x4f05  (88 bytes)
-; ======================================================================
-
-
+L_4EA4:
+	ld e,08fh		;4ea4
+	call L_4EF7		;4ea6
+	and 03fh		;4ea9
+	jr L_4ECC		;4eab
 L_4EAD:
 	ld a,006h		;4ead
 	call 00141h		;4eaf   ; BIOS SNSMAT - Returns the value of the specified line from the keyboard matrix
@@ -2134,6 +2160,7 @@ L_4EC5:
 	ld e,08fh		;4ec5
 	call L_4EF7		;4ec7
 	and 03fh		;4eca
+L_4ECC:
 	push af			;4ecc
 	ld a,004h		;4ecd
 	call 00141h		;4ecf   ; BIOS SNSMAT - Returns the value of the specified line from the keyboard matrix
@@ -2175,20 +2202,14 @@ L_4EF7:
 	ei			;4f02
 	cpl			;4f03
 	ret			;4f04
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4f05..0x4f0d  (8 bytes)
-DATA_4F05:
-	defb 0cdh,046h,050h,001h,0c0h,002h,018h,006h	; 4f05  .FP.....
-
-; ======================================================================
-; CODIGO 0x4f0d..0x4f2a  (29 bytes)
-; ======================================================================
-
-
+L_4F05:
+	call L_5046		;4f05
+	ld bc,002c0h		;4f08
+	jr L_4F13		;4f0b
 L_4F0D:
 	call L_5046		;4f0d
 	ld bc,00300h		;4f10
+L_4F13:
 	ld hl,03800h		;4f13
 	xor a			;4f16
 	jp 00056h		;4f17   ; BIOS FILVRM - Fills VRAM with value
@@ -2204,18 +2225,21 @@ L_4F1A:
 L_4F26:
 	ex de,hl			;4f26
 	jp 0005ch		;4f27   ; BIOS LDIRVM - Block transfers to VRAM from memory
-
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x4f2a..0x4f3d  (19 bytes)
-DATA_4F2A:
-	defb 0d9h,006h,003h,0d9h,0c5h,0d5h,0cdh,026h,04fh,011h,000h,008h,019h,0d1h,0c1h,0d9h	; 4f2a  .......&O.......
-	defb 010h,0f1h,0c9h	; 4f3a
-
-; ======================================================================
-; CODIGO 0x4f3d..0x5024  (231 bytes)
-; ======================================================================
-
-
+L_4F2A:
+	exx			;4f2a
+	ld b,003h		;4f2b
+L_4F2D:
+	exx			;4f2d
+	push bc			;4f2e
+	push de			;4f2f
+	call L_4F26		;4f30
+	ld de,00800h		;4f33
+	add hl,de			;4f36
+	pop de			;4f37
+	pop bc			;4f38
+	exx			;4f39
+	djnz L_4F2D		;4f3a
+	ret			;4f3c
 L_4F3D:
 	ld d,003h		;4f3d
 L_4F3F:

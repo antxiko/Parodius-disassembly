@@ -8,10 +8,14 @@ D 0x63A3 0x63A7 lista_s_63A3  lista a la VRAM sin destino delante (p00:4F66; 0xF
 D 0x642B 0x6451 rachas3_642B  rachas a la VRAM en los tres tercios (p00:4F4E -> p00:4F7F); lo leen p01:6400 (38 bytes)
 D 0x6451 0x6462 rachas3_6451  rachas a la VRAM en los tres tercios (p00:4F4E -> p00:4F7F); lo leen p01:6409 (17 bytes)
 D 0x6476 0x64A8 lista_6476  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p01:6388 (50 bytes)
+D 0x68C8 0x68D6 sin_lector_68C8  14 bytes que acaban en 0xFF, con forma de texto en los codigos de caracter del juego (0x21-0x3A): no los lee ninguna instruccion (ni direccion cargada ni tabla que apunte): SIN LECTOR a la vista; lo leen nadie (14 bytes)
+F 0x68C8 16
 D 0x68D6 0x691C lista_68D6  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p00:4C31 (70 bytes)
 D 0x691C 0x692F lista_691C  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p00:50ED (19 bytes)
 D 0x6934 0x6939 lista_6934  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p00:50FC (5 bytes)
 D 0x6939 0x6976 lista_6939  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p00:54B8 (61 bytes)
+D 0x6976 0x69A8 sin_lector_6976  50 bytes en tres trozos que acaban en 0xFF, con la misma cabecera (xx 3A 0n 92 68 00): no los lee ninguna instruccion (ni direccion cargada ni tabla que apunte): SIN LECTOR a la vista; lo leen nadie (50 bytes)
+F 0x6976 16
 D 0x69A8 0x69AB lista_s_69A8  lista a la VRAM sin destino delante (p00:4F66; 0xFE otro destino; 0xFF acaba); lo leen p00:5509 (3 bytes)
 D 0x69B1 0x69B7 lista_69B1  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); lo leen p00:4E3F (6 bytes)
 D 0x69B7 0x69D9 lista_69B7  lista a la VRAM (p00:4F5E: [destino] y bytes; 0xFE otro destino; 0xFF acaba); se solapan 2 bloques: (lista_69C3 69C3-69D9); lo leen p00:4D70, p00:4D8F (34 bytes)
@@ -19,6 +23,8 @@ D 0x6B57 0x6B65 tabla_6B57  7 destinos del despachador p00:408F (call en p01:6B5
 F 0x6B57 w7
 D 0x6F9C 0x6FB8 tabla_6F9C  14 destinos del despachador p00:408F (call en p01:6F99, el indice en A): 71C8, 7244, 73B3, 74E5, 440B, 7636, 7688, 76D3, 77DB, 787C, 79B9, 7A19, 5D3A, 5DFD; lo leen p01:6F99 (28 bytes)
 F 0x6F9C w8
+D 0x70F7 0x7107 tabla_70F7  8 palabras, una por B de 8 a 1 (p01:70E1: 0x70F5 + 2 x B, el bucle de p01:70DD); lo leen p01:70E4 (16 bytes)
+F 0x70F7 w8
 D 0x7155 0x715D tabla_7155  4 destinos del despachador p00:408F (call en p01:7152, el indice en A): 715D, 716D, 717D, 7181; lo leen p01:7152 (8 bytes)
 F 0x7155 w4
 D 0x729A 0x72A2 tabla_729A  4 destinos del despachador p00:408F (call en p01:7297, el indice en A): 72A2, 72B3, 72A9, 72BA; lo leen p01:7297 (8 bytes)

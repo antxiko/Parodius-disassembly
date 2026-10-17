@@ -19,7 +19,7 @@
 0x62DA   # p03:A675 call
 0x6375   # p00:4C40 call
 0x64A8   # p00:4C02 call
-0x6542   # p00:57D0 jp
+0x6542   # p03:ACBC jp
 0x655C   # p00:57C8 call
 0x6578   # p00:50FF call
 0x6600   # p03:AADB jp
@@ -93,6 +93,8 @@
 0x7A55   # p01:7A24 entrada 1 de la tabla de 0x7A27 (call 0x408F en 0x7A24)
 0x7A6C   # p01:7A24 entrada 2 de la tabla de 0x7A27 (call 0x408F en 0x7A24)
 0x7A85   # p01:7A24 entrada 3 de la tabla de 0x7A27 (call 0x408F en 0x7A24)
+0x7B29   # codigo huerfano: 12 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x7B29
+0x7B35   # codigo huerfano: 4 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x7B35
 0x7C03   # p01:7B10 entrada 7 de la tabla de 0x7B13 (call 0x408F en 0x7B10)
 0x7CB3   # p01:7B10 entrada 5 de la tabla de 0x7B13 (call 0x408F en 0x7B10)
 0x7D07   # p01:7B10 entrada 4 de la tabla de 0x7B13 (call 0x408F en 0x7B10)

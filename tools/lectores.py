@@ -844,6 +844,74 @@ def bancos78():
               "p07:7E47", F=4)
 
 
+# ------------------------------------------------------- tablas sueltas
+#
+# Las que el codigo indexa desde 1 con la base dos bytes antes (`ld de,
+# tabla - 2` / p00:44EC), o un byte antes (p00:44FC), y lo que no lee nadie.
+
+def fichas3_ffff(v, a):
+    """p00:4190: fichas de 3 bytes [posicion lo hi][dato] hasta una con la
+    posicion 0xFFFF (que tambien lleva su dato)."""
+    while not (v(a) == 0xFF and v(a + 1) == 0xFF):
+        a += 3
+    return a + 3
+
+
+def sueltas():
+    v0 = B.Ventana((1, 2, 3))
+    for k, q in tabla(v0, 0x41B6, FASES, "f", "9 punteros, uno por fase (p00:4188: 0x41B6 + 2 x "
+                      "fase): las listas que p00:4190 va comparando con el scroll 0xE243",
+                      "p00:418B"):
+        B.declara(v0, q, fichas3_ffff(v0, q), "fichas_%04X" % q, "fichas de 3 bytes [posicion lo "
+                  "hi][dato] de la fase %d hasta una con la posicion 0xFFFF (p00:4190)" % k, "p00:4190", F=3)
+    B.declara(v0, 0x8946, 0x894D, "por_A_8946", "7 bytes, uno por A de 1 a 7 (p02:87BC: 0x8945 + A; "
+              "p02:87B6 sale con 8 o mas y con 2): el valor de 0xE330", "p02:87BF", F=7)
+    B.declara(v0, 0x8D12, 0x8DC2, "fichas_8D12", "fichas de 4 bytes por tipo (p03:A794: 0x8D11 + 4 x "
+              "IX+00); p03:A798 lee el primero y mira los bits 4 y 5; el tamano es lo que hay hasta "
+              "el codigo de detras", "p03:A798", F=4)
+    B.declara(v0, 0xAB69, 0xAB77, "puntos_AB69", "7 palabras en BCD (0x0001, 0x0002, 0x0005, "
+              "0x0010, 0x0020, 0x0050, 0x0100), una por 0xE336 + 1 (p03:AB53: 0xAB67 + 2 x A), que "
+              "p03:AB59 pasa a p00:5053", "p03:AB56", F="w7")
+    B.declara(v0, 0xACB4, 0xACBC, "por_A_ACB4", "8 bytes, uno por 0xE9E0 de 1 a 8 (p03:AC7C: 0xACB3 + "
+              "A); un 0 salta a p00:45C3", "p03:AC82", F=8)
+    B.declara(v0, 0xAF13, 0xAF19, "tabla_AF13", "3 palabras, una por IX+1B de 1 a 3 (p03:AEE5: "
+              "0xAF11 + 2 x A, la cuenta que baja p03:AEDD)", "p03:AEE8", F="w3")
+    B.declara(v0, 0x70F7, 0x7107, "tabla_70F7", "8 palabras, una por B de 8 a 1 (p01:70E1: 0x70F5 + 2 x "
+              "B, el bucle de p01:70DD)", "p01:70E4", F="w8")
+    for a, b in ((0x8C8D, 0x8C8F), (0x8F49, 0x8F4B)):
+        B.declara(v0, a, b, "ld_a_80_%04X" % a, "`ld a,80h` (3E 80) que cae en el codigo de detras; "
+                  "ninguna instruccion salta aqui: sin lector a la vista", "nadie", F=2)
+    for a, b, txt in ((0x68C8, 0x68D6, "14 bytes que acaban en 0xFF, con forma de texto en los "
+                       "codigos de caracter del juego (0x21-0x3A)"),
+                      (0x6976, 0x69A8, "50 bytes en tres trozos que acaban en 0xFF, con la misma "
+                       "cabecera (xx 3A 0n 92 68 00)"),
+                      (0x847F, 0x848B, "12 codigos de caracter seguidos (0x44-0x4D)")):
+        B.declara(v0, a, b, "sin_lector_%04X" % a, txt + ": no los lee ninguna instruccion "
+                  "(ni direccion cargada ni tabla que apunte): SIN LECTOR a la vista", "nadie", F=16)
+    v9 = B.Ventana((1, 2, 9))
+    B.declara(v9, 0xBBC2, 0xBC00, "relleno_BBC2", "62 bytes a 0xFF entre los recorridos y lo de "
+              "detras: relleno", "nadie", F=16)
+    B.declara(v9, 0xBE4D, 0xBE55, "tabla_BE4D", "el principio de las 8 palabras que p09:BE36 lee con B "
+              "de 8 a 1 (0xBE4B + 2 x B); las 4 de detras ya son codigo", "p09:BE39", F="w4")
+    v13 = B.Ventana((11, 12, 13))
+    B.declara(v13, 0xB064, 0xB07E, "sin_lector_B064", "26 bytes entre dos bloques de graficos que no "
+              "apunta nadie: SIN LECTOR a la vista", "nadie", F=16)
+    for a, b in ((0xB50D, 0xB57C), (0xB57C, 0xB5CF)):
+        assert rachas(v13, a) == b
+        B.declara(v13, a, b, "rachas_%04X" % a, "rachas completas (el formato de p00:4F7F, recorrido: "
+                  "acaba justo en 0x%04X) que no apunta ninguna lista ni instruccion: SIN LECTOR a "
+                  "la vista" % b, "nadie", F=16)
+    v15 = B.Ventana((1, 14, 15))
+    for a, b, txt in ((0xB1F6, 0xB234, "62 bytes delante de la tabla de 0xB234, con forma de "
+                       "coordenadas (pares que se repiten)"),
+                      (0xB392, 0xB3ED, "91 bytes delante de la tabla de 0xB3ED"),
+                      (0xB71F, 0xB72F, "4 veces 00 44 45 00, delante de la tabla de 0xB72F"),
+                      (0xBBF0, 0xBC00, "16 ceros delante de la tabla de 0xBC00"),
+                      (0xBD81, 0xBD91, "16 ceros")):
+        B.declara(v15, a, b, "sin_lector_%04X" % a, txt + ": no los lee ninguna instruccion: SIN "
+                  "LECTOR a la vista", "nadie", F=16)
+
+
 def todo():
     automaticos()
     sonido()
@@ -852,3 +920,4 @@ def todo():
     banco9()
     banco15()
     bancos78()
+    sueltas()

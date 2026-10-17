@@ -8,12 +8,22 @@ D 0x812E 0x813E tabla_812E  8 destinos del despachador p00:408F (call en p02:812
 F 0x812E w8
 D 0x81AF 0x81BF tabla_81AF  8 destinos del despachador p00:408F (call en p02:81AC, el indice en A): 81BF, 81BF, 81EC, 8208, 8267, 8242, 8242, 8207; lo leen p02:81AC (16 bytes)
 F 0x81AF w8
+D 0x847F 0x848B sin_lector_847F  12 codigos de caracter seguidos (0x44-0x4D): no los lee ninguna instruccion (ni direccion cargada ni tabla que apunte): SIN LECTOR a la vista; lo leen nadie (12 bytes)
+F 0x847F 16
 D 0x876F 0x8781 tabla_876F  9 destinos del despachador p00:408F (call en p02:876C, el indice en A): 8781, 87E8, 8835, 8879, 88B4, 88C7, 88F3, 890C, 891B; lo leen p02:876C (18 bytes)
 F 0x876F w8
+D 0x8946 0x894D por_A_8946  7 bytes, uno por A de 1 a 7 (p02:87BC: 0x8945 + A; p02:87B6 sale con 8 o mas y con 2): el valor de 0xE330; lo leen p02:87BF (7 bytes)
+F 0x8946 7
 D 0x8994 0x89EC tabla_8994  44 destinos del despachador p00:408F (call en p02:8991, el indice en A): 932A, 5FEB, 940D, 961C, 9679, 96FD, 97E0, 988E, 897B, 9918, 9A4F, 9A4F, 9A4F, A32C, 91ED, 9D20, 9BDC, 9C27, 9BDC, 9E1A, 9248, 9E7E, 9EEB, 9F64, A03B, A05F, A108, A4B5, A12B, 897B, A1DD, 8B12, 897B, 897B, 897B, 897B, 897B, 897B, 92C2, 8B12, 9D20, A3FD, A58A, A62A; lo leen p02:8991 (88 bytes)
 F 0x8994 w8
 D 0x8BEB 0x8C43 tabla_8BEB  44 destinos del despachador p00:408F (call en p02:8BE8, el indice en A): 92F5, 5F8E, 93CA, 95FD, 9668, 96DC, 97A3, 983C, 8B12, 98F9, 9A33, 9A33, 9A33, A2E2, 91CC, A382, 9B86, 9BEB, 9DB5, 9DC0, 91CC, 9E49, 9ED3, 9F39, A002, A042, A0BF, A4AC, A11A, A14C, A181, 9272, 9286, 928E, 929A, 9296, 928A, 927D, 92F4, 9272, A38B, A3CF, A56D, A60D; lo leen p02:8BE8 (88 bytes)
 F 0x8BEB w8
+D 0x8C8D 0x8C8F ld_a_80_8C8D  `ld a,80h` (3E 80) que cae en el codigo de detras; ninguna instruccion salta aqui: sin lector a la vista; lo leen nadie (2 bytes)
+F 0x8C8D 2
+D 0x8D12 0x8DC2 fichas_8D12  fichas de 4 bytes por tipo (p03:A794: 0x8D11 + 4 x IX+00); p03:A798 lee el primero y mira los bits 4 y 5; el tamano es lo que hay hasta el codigo de detras; lo leen p03:A798 (176 bytes)
+F 0x8D12 4
+D 0x8F49 0x8F4B ld_a_80_8F49  `ld a,80h` (3E 80) que cae en el codigo de detras; ninguna instruccion salta aqui: sin lector a la vista; lo leen nadie (2 bytes)
+F 0x8F49 2
 D 0x9413 0x941B tabla_9413  4 destinos del despachador p00:408F (call en p02:9410, el indice en A): 941B, 9467, 94A3, 9474; lo leen p02:9410 (8 bytes)
 F 0x9413 w4
 D 0x9C30 0x9C3C tabla_9C30  6 destinos del despachador p00:408F (call en p02:9C2D, el indice en A): 9C3C, 9C67, 9CB5, 9CE8, 9D04, 9D14; lo leen p02:9C2D (12 bytes)

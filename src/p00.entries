@@ -15,8 +15,11 @@
 0x4085   # p02:8FED call
 0x408A   # p02:8B9F call
 0x4099   # cabecera AB: INIT
+0x4110   # p01:65C6 jp
 0x4136   # p01:65AB call
 0x414D   # p01:640C call
+0x4161   # codigo huerfano: 6 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x4161
+0x4167   # codigo huerfano: 6 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x4167
 0x416D   # p01:672A call
 0x4229   # p01:7D94 entrada 4 de la tabla de 0x7D97 (call 0x408F en 0x7D94)
 0x422E   # p01:7DDB jp
@@ -49,18 +52,22 @@
 0x42B5   # p03:A002 call
 0x42BA   # p03:BCA3 call
 0x42BF   # p03:BED7 call
+0x42C4   # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x42C4
 0x42C9   # p03:AAD8 call
 0x42DD   # p01:69EB call cc
 0x42E2   # p02:8204 jp cc
 0x42E7   # p01:6502 jp
 0x42EC   # p03:A7A5 jp cc
 0x42F1   # p03:ABE0 call
+0x42F6   # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x42F6
 0x42FB   # p02:833B call
 0x4300   # p03:B7B8 call
 0x4305   # p03:AE0F jp cc
 0x4314   # p07:602A call
 0x4319   # p07:7C3A call
+0x4323   # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x4323
 0x4328   # p02:8762 call
+0x4332   # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x4332
 0x4337   # p01:681E call
 0x433C   # p01:682C call
 0x4341   # p01:7D94 entrada 0 de la tabla de 0x7D97 (call 0x408F en 0x7D94)
@@ -68,6 +75,7 @@
 0x434B   # p01:7D94 entrada 2 de la tabla de 0x7D97 (call 0x408F en 0x7D94)
 0x4350   # p01:7D94 entrada 3 de la tabla de 0x7D97 (call 0x408F en 0x7D94)
 0x4355   # p01:65FD call
+0x435F   # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x435F
 0x4364   # p03:B3F7 jp
 0x4369   # p03:B215 call
 0x436E   # p03:BE09 jp
@@ -77,7 +85,12 @@
 0x4387   # p03:AB11 jp
 0x438C   # p01:64DF call
 0x4391   # p08:9D39 call
+0x4396   # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x4396
 0x439B   # p03:A60A jp
+0x43A0   # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x43A0
+0x43A5   # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x43A5
+0x43AA   # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x43AA
+0x43AF   # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x43AF
 0x43E7   # p01:6763 call
 0x43F0   # p01:6793 call
 0x43F9   # p01:67C3 call
@@ -92,6 +105,7 @@
 0x44EC   # p01:65B6 call
 0x44F3   # p03:A29F call
 0x4511   # p01:6A05 call
+0x452F   # codigo huerfano: 8 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x452F
 0x4537   # p02:83CA call
 0x4540   # p03:A16D call
 0x4544   # p02:8F5A call
@@ -120,7 +134,10 @@
 0x4CC9   # p00:4AE9 entrada 6 de la tabla de 0x4AEC (call 0x408F en 0x4AE9)
 0x4D1F   # p00:4AE9 entrada 7 de la tabla de 0x4AEC (call 0x408F en 0x4AE9)
 0x4D92   # p00:4AE9 entrada 8 de la tabla de 0x4AEC (call 0x408F en 0x4AE9)
+0x4EA4   # codigo huerfano: 9 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x4EA4
+0x4F05   # codigo huerfano: 8 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x4F05
 0x4F1A   # p01:65AE call
+0x4F2A   # codigo huerfano: 19 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x4F2A
 0x4F3D   # p07:61C1 jp
 0x4F3F   # p07:7E61 call
 0x5053   # p03:A715 call
@@ -146,6 +163,7 @@
 0x56A4   # p01:6818 call
 0x56F9   # p07:7DC0 call
 0x5705   # p07:7C75 call
+0x5863   # p08:81EF call
 0x5A49   # p01:67D0 call
 0x5AE0   # p01:67C0 call
 0x5B63   # p01:6796 call

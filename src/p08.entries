@@ -13,8 +13,8 @@
 # Este fichero lo regenera `make semillas` (tools/bancos.py escribe).
 0x8042   # p07:7E8D call
 0x8051   # p07:7EAE call
-0x815E   # p07:7ED0 call
-0x816B   # p07:7ED5 call
+0x815E   # p07:600F jp
+0x816B   # p07:6012 jp
 0x9A5B   # p07:60EA call
 0x9AEE   # p07:60F0 call
 0x9B01   # p08:9AF4 entrada 0 de la tabla de 0x9AF7 (call 0x408F en 0x9AF4)

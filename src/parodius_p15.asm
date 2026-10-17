@@ -333,8 +333,11 @@ DATA_rachas_d_B094:
 	defb 000h,000h	; b1f4
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xb1f6..0xb234  (62 bytes)
-DATA_B1F6:
+; DATOS sin_lector_B1F6: 62 bytes delante de la tabla de 0xB234, con forma de
+;   coordenadas (pares que se repiten): no los lee ninguna instruccion: SIN
+;   LECTOR a la vista; lo leen nadie (62 bytes)
+;   0xb1f6..0xb234  (62 bytes)
+DATA_sin_lector_B1F6:
 	defb 07fh,090h,029h,090h,07fh,090h,029h,090h,020h,090h,020h,060h,068h,0e0h,018h,090h	; b1f6  ..)...). . `h...
 	defb 020h,060h,070h,0e0h,07fh,060h,029h,060h,07fh,060h,029h,060h,000h,07fh,090h,029h	; b206   `p..`)`.`)`...)
 	defb 090h,000h,07fh,090h,029h,090h,000h,020h,090h,020h,060h,068h,0e0h,000h,018h,090h	; b216  ....).. . `h....
@@ -403,8 +406,10 @@ DATA_ficha_B319:
 	defb 007h,014h,004h,008h,018h,038h,038h,038h,010h	; b389  .....888.
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xb392..0xb3ed  (91 bytes)
-DATA_B392:
+; DATOS sin_lector_B392: 91 bytes delante de la tabla de 0xB3ED: no los lee
+;   ninguna instruccion: SIN LECTOR a la vista; lo leen nadie (91 bytes)
+;   0xb392..0xb3ed  (91 bytes)
+DATA_sin_lector_B392:
 	defb 009h,04dh,007h,03ch,05eh,05ah,03eh,02ch,018h,000h,000h,04fh,007h,034h,04ah,0b4h	; b392  .M.<^Z>,...O.4J.
 	defb 0d6h,05ah,05ah,034h,000h,04dh,007h,000h,000h,000h,038h,068h,074h,05ch,038h,04eh	; b3a2  .ZZ4.M....8ht\8N
 	defb 007h,03ch,05eh,05ah,03eh,02ch,018h,000h,000h,04dh,007h,034h,04ah,0b4h,0d6h,05ah	; b3b2  .<^Z>,...M.4J..Z
@@ -738,8 +743,11 @@ DATA_ficha_B70F:
 	defb 0a8h,0a9h,0adh,0ach,0a8h,0a9h,0adh,0ach,0a8h,0a9h,0adh,0ach,0a8h,0a9h,0adh,0ach	; b70f  ................
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xb71f..0xb72f  (16 bytes)
-DATA_B71F:
+; DATOS sin_lector_B71F: 4 veces 00 44 45 00, delante de la tabla de 0xB72F:
+;   no los lee ninguna instruccion: SIN LECTOR a la vista; lo leen nadie (16
+;   bytes)
+;   0xb71f..0xb72f  (16 bytes)
+DATA_sin_lector_B71F:
 	defb 000h,044h,045h,000h,000h,044h,045h,000h,000h,044h,045h,000h,000h,044h,045h,000h	; b71f  .DE..DE..DE..DE.
 
 ; ----------------------------------------------------------------------
@@ -1377,7 +1385,7 @@ DATA_resto_BB86:
 ;   0xbb88..0xbb9a  (18 bytes)
 DATA_tabla_BB86:
 	defw 0bb9ah,0bba6h,0bbb6h,0bbc4h,0bbd2h,0bbe0h,0bbf0h,0bbf0h	; bb88
-	defw 0bbf0h	; bb98
+	defw 0bbf0h	; bb98  -> DATA_sin_lector_BBF0
 
 ; ----------------------------------------------------------------------
 ; DATOS ficha_BB9A: un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 /
@@ -1428,8 +1436,10 @@ DATA_ficha_BBE0:
 	defb 070h,070h,070h,000h,002h,010h,010h,001h,020h,000h,002h,001h,010h,001h,000h,000h	; bbe0  ppp..... .......
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xbbf0..0xbc00  (16 bytes)
-DATA_BBF0:
+; DATOS sin_lector_BBF0: 16 ceros delante de la tabla de 0xBC00: no los lee
+;   ninguna instruccion: SIN LECTOR a la vista; lo leen nadie (16 bytes)
+;   0xbbf0..0xbc00  (16 bytes)
+DATA_sin_lector_BBF0:
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bbf0  ................
 
 ; ----------------------------------------------------------------------
@@ -1557,7 +1567,7 @@ DATA_ficha_BD18:
 ;   0xbd1a..0xbd2c  (18 bytes)
 DATA_tabla_BD18:
 	defw 0bd2ch,0bd38h,0bd48h,0bd56h,0bd63h,0bd71h,0bd81h,0bd81h	; bd1a
-	defw 0bd81h	; bd2a
+	defw 0bd81h	; bd2a  -> DATA_sin_lector_BD81
 
 ; ----------------------------------------------------------------------
 ; DATOS ficha_BD2C: un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 /
@@ -1608,8 +1618,10 @@ DATA_ficha_BD71:
 	defb 007h,007h,007h,007h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bd71  ................
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0xbd81..0xbd91  (16 bytes)
-DATA_BD81:
+; DATOS sin_lector_BD81: 16 ceros: no los lee ninguna instruccion: SIN LECTOR
+;   a la vista; lo leen nadie (16 bytes)
+;   0xbd81..0xbd91  (16 bytes)
+DATA_sin_lector_BD81:
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; bd81  ................
 
 ; ----------------------------------------------------------------------

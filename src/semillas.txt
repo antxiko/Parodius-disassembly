@@ -35,3 +35,31 @@ p04 0x6CE7 4 5 6  # codigo 0xFB de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
 p04 0x6D01 4 5 6  # codigo 0xFC de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
 p04 0x6D16 4 5 6  # codigo 0xFD de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
 p04 0x6D19 4 5 6  # codigo 0xFE de la partitura: tabla 0x6AFA (p04:6AF9 jp (hl))
+#
+p00 0x4161 1 2 3  # codigo huerfano: 6 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x4161
+p00 0x4167 1 2 3  # codigo huerfano: 6 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x4167
+p00 0x42C4 1 2 3  # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x42C4
+p00 0x42F6 1 2 3  # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x42F6
+p00 0x4323 1 2 3  # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x4323
+p00 0x4332 1 2 3  # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x4332
+p00 0x435F 1 2 3  # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x435F
+p00 0x4396 1 2 3  # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x4396
+p00 0x43A0 1 2 3  # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x43A0
+p00 0x43A5 1 2 3  # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x43A5
+p00 0x43AA 1 2 3  # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x43AA
+p00 0x43AF 1 2 3  # codigo huerfano: 5 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x43AF
+p00 0x452F 1 2 3  # codigo huerfano: 8 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x452F
+p00 0x4EA4 1 2 3  # codigo huerfano: 9 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x4EA4
+p00 0x4F05 1 2 3  # codigo huerfano: 8 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x4F05
+p00 0x4F2A 1 2 3  # codigo huerfano: 19 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x4F2A
+p01 0x7B29 1 2 3  # codigo huerfano: 12 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x7B29
+p01 0x7B35 1 2 3  # codigo huerfano: 4 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x7B35
+p02 0x8043 1 2 3  # codigo huerfano: 6 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x8043
+p02 0x8ECA 1 2 3  # codigo huerfano: 18 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x8ECA
+p02 0x9E07 1 2 3  # codigo huerfano: 10 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x9E07
+p02 0x9E11 1 2 3  # codigo huerfano: 3 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x9E11
+p02 0x9E14 1 2 3  # codigo huerfano: 6 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x9E14
+p03 0xAE7C 1 2 3  # codigo huerfano: 4 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0xAE7C
+p07 0x600F 7 8 9  # codigo huerfano: 3 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x600F
+p07 0x6012 7 8 9  # codigo huerfano: 3 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x6012
+p03 0xACBC 1 2 3  # codigo huerfano: jp 0x6542 detras de la tabla de p03:ACB4 (8 bytes); el trazado no entra y ninguna instruccion salta, llama o carga 0xACBC

@@ -9,6 +9,8 @@ F 0xA1E4 16
 D 0xA704 0xB094 bloques_A704  los 153 bloques de la fases 7, 8, 9 (del 4 al 156 del mapa): 16 bytes cada uno, cuatro filas de cuatro caracteres; lo leen p00:5282 (2448 bytes)
 F 0xA704 16
 D 0xB094 0xB1F6 rachas_d_B094  [destino en la VRAM] y rachas (p00:4F79 -> p00:4F7F); lo leen p00:5989 (354 bytes)
+D 0xB1F6 0xB234 sin_lector_B1F6  62 bytes delante de la tabla de 0xB234, con forma de coordenadas (pares que se repiten): no los lee ninguna instruccion: SIN LECTOR a la vista; lo leen nadie (62 bytes)
+F 0xB1F6 16
 D 0xB234 0xB23C por_fase_B234  un byte por fase (p00:5A67: 0xB234 + fase, con A = 0xE241): el tope de 0xE383; las fases 8 y 9 leerian ya los dos primeros bytes de la tabla de detras; el 0 no lo lee nadie; lo leen p00:5A6A (8 bytes)
 F 0xB234 8
 D 0xB23E 0xB250 tabla_B23C  9 punteros, uno por fase (p00:5A88: 0xB23C + 2 x fase); lo leen p00:5A8B (18 bytes)
@@ -17,6 +19,8 @@ D 0xB250 0xB319 ficha_B250  ficha que p00:5A8F lee empezando por la cuenta (comp
 F 0xB250 16
 D 0xB319 0xB392 ficha_B319  ficha que p00:5A8F lee empezando por la cuenta (comparada con 0xE382 + 1) (entrada 5 de la tabla 0xB23C); el tamano es hasta lo que apunta la entrada siguiente, no sale de recorrerlo; lo leen p00:5A8F (121 bytes)
 F 0xB319 16
+D 0xB392 0xB3ED sin_lector_B392  91 bytes delante de la tabla de 0xB3ED: no los lee ninguna instruccion: SIN LECTOR a la vista; lo leen nadie (91 bytes)
+F 0xB392 16
 D 0xB3ED 0xB437 tabla_B3ED  37 punteros (p00:5BB3/5CC5: 0xB3ED + 2 x A, con A = IX+07 o el byte de la lista); lo leen p00:5BB6 (74 bytes)
 F 0xB3ED w8
 D 0xB437 0xB443 ficha_B437  ficha que p00:5BB9 lee con IX (entrada 0 de la tabla 0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de recorrerlo; lo leen p00:5BB9 (12 bytes)
@@ -91,6 +95,8 @@ D 0xB707 0xB70F ficha_B707  ficha que p00:5BB9 lee con IX (entrada 29 de la tabl
 F 0xB707 16
 D 0xB70F 0xB71F ficha_B70F  ficha que p00:5BB9 lee con IX (entrada 30 de la tabla 0xB3ED); el tamano es hasta lo que apunta la entrada siguiente, no sale de recorrerlo; lo leen p00:5BB9 (16 bytes)
 F 0xB70F 16
+D 0xB71F 0xB72F sin_lector_B71F  4 veces 00 44 45 00, delante de la tabla de 0xB72F: no los lee ninguna instruccion: SIN LECTOR a la vista; lo leen nadie (16 bytes)
+F 0xB71F 16
 D 0xB72F 0xB761 tabla_B72F  25 punteros (p00:5F03: 0xB72F + 2 x IX+1C); lo leen p00:5F09 (50 bytes)
 F 0xB72F w8
 D 0xB761 0xB765 ficha_B761  ficha que p00:5F0C lee con BC = 0x0202 (entrada 0 de la tabla 0xB72F); el tamano es hasta lo que apunta la entrada siguiente, no sale de recorrerlo; lo leen p00:5F0C (4 bytes)
@@ -185,6 +191,8 @@ D 0xBBD2 0xBBE0 ficha_BBD2  un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE24
 F 0xBBD2 16
 D 0xBBE0 0xBBF0 ficha_BBE0  un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 / 32) & 31) (entrada 6 de la tabla 0xBB86); el tamano es hasta lo que apunta la entrada siguiente, no sale de recorrerlo; lo leen p01:6B8A (16 bytes)
 F 0xBBE0 16
+D 0xBBF0 0xBC00 sin_lector_BBF0  16 ceros delante de la tabla de 0xBC00: no los lee ninguna instruccion: SIN LECTOR a la vista; lo leen nadie (16 bytes)
+F 0xBBF0 16
 D 0xBC00 0xBC12 tabla_BC00  9 punteros, uno por fase (p01:6D1A: 0xBC00 + 2 x (fase - 1)); lo leen p01:6D1E (18 bytes)
 F 0xBC00 w8
 D 0xBC12 0xBC14 ficha_BC12  fichas de 4 bytes que p01:6D28 lee con el contador 0xE8E5, hasta un 0xFF 0xFF (entradas 0, 6, 7, 8 de la tabla 0xBC00); lo leen p01:6D28 (2 bytes)
@@ -213,6 +221,8 @@ D 0xBD63 0xBD71 ficha_BD63  un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE24
 F 0xBD63 16
 D 0xBD71 0xBD81 ficha_BD71  un byte por cada 32 de scroll (p01:6B78-6B8A: (0xE243 / 32) & 31) (entrada 6 de la tabla 0xBD18); el tamano es hasta lo que apunta la entrada siguiente, no sale de recorrerlo; lo leen p01:6B8A (16 bytes)
 F 0xBD71 16
+D 0xBD81 0xBD91 sin_lector_BD81  16 ceros: no los lee ninguna instruccion: SIN LECTOR a la vista; lo leen nadie (16 bytes)
+F 0xBD81 16
 D 0xBD91 0xC000 relleno_ff  623 bytes a 0xFF hasta el final del banco: relleno; lo leen nadie (623 bytes)
 F 0xBD91 16
 D 0xB23C 0xB23E resto_B23C  lo apuntan con el banco puesto p00:5A88 (0xB23C); el tamano es lo que hay hasta lo siguiente, no sale de recorrerlo; lo leen p00:5A88 (2 bytes)

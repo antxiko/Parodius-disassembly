@@ -47,8 +47,10 @@ PONE_BANCOS = {
 
 
 # Los bancos que llevan codigo y el reparto con el que corre (para
-# tools/huerfanas.py). Sin medir todavia: se rellena al trazar.
-CODIGO = {}
+# tools/huerfanas.py), medido en el trazado: el 0 y los 1-2-3 con el trio de
+# arranque, el sonido con 4-5-6 y los bancos 7-8-9 con su trio (p00:4148).
+CODIGO = {0: (1, 2, 3), 1: (1, 2, 3), 2: (1, 2, 3), 3: (1, 2, 3), 4: (4, 5, 6),
+          7: (7, 8, 9), 8: (7, 8, 9), 9: (7, 8, 9)}
 
 
 def semillas_iniciales(rom):

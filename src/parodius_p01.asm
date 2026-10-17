@@ -1324,8 +1324,12 @@ L_68B6:
 	jp 00056h		;68c5   ; BIOS FILVRM - Fills VRAM with value
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x68c8..0x68d6  (14 bytes)
-DATA_68C8:
+; DATOS sin_lector_68C8: 14 bytes que acaban en 0xFF, con forma de texto en
+;   los codigos de caracter del juego (0x21-0x3A): no los lee ninguna
+;   instruccion (ni direccion cargada ni tabla que apunte): SIN LECTOR a la
+;   vista; lo leen nadie (14 bytes)
+;   0x68c8..0x68d6  (14 bytes)
+DATA_sin_lector_68C8:
 	defb 00ch,03ah,02ch,02fh,021h,024h,000h,026h,021h,029h,02ch,025h,024h,0ffh	; 68c8  .:,/!$.&!),%$.
 
 ; ----------------------------------------------------------------------
@@ -1373,8 +1377,12 @@ DATA_lista_6939:
 	defb 068h,000h,058h,039h,03dh,062h,034h,0cbh,074h,02ch,073h,027h,0ffh	; 6969  h.X9=b4.t,s'.
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x6976..0x69a8  (50 bytes)
-DATA_6976:
+; DATOS sin_lector_6976: 50 bytes en tres trozos que acaban en 0xFF, con la
+;   misma cabecera (xx 3A 0n 92 68 00): no los lee ninguna instruccion (ni
+;   direccion cargada ni tabla que apunte): SIN LECTOR a la vista; lo leen
+;   nadie (50 bytes)
+;   0x6976..0x69a8  (50 bytes)
+DATA_sin_lector_6976:
 	defb 04ah,03ah,002h,092h,068h,000h,066h,089h,039h,05eh,0aah,05ah,027h,0ffh,08ah,03ah	; 6976  J:..h.f.9^.Z'..:
 	defb 003h,092h,068h,000h,058h,039h,03dh,062h,034h,0cbh,074h,02ch,073h,027h,0ffh,0cah	; 6986  ..h.X9=b4.t,s'..
 	defb 03ah,003h,092h,068h,000h,0aeh,05dh,0c8h,000h,03dh,05fh,03ah,05fh,047h,046h,05ah	; 6996  :..h..]..=_:_GFZ
@@ -2543,9 +2551,11 @@ L_70EE:
 	ret			;70f6
 
 ; ----------------------------------------------------------------------
-; DATOS sin identificar  0x70f7..0x7107  (16 bytes)
-DATA_70F7:
-	defb 010h,0b8h,038h,0b8h,060h,0b8h,088h,0b8h,010h,0e0h,038h,0e0h,060h,0e0h,088h,0e0h	; 70f7  ..8.`.....8.`...
+; DATOS tabla_70F7: 8 palabras, una por B de 8 a 1 (p01:70E1: 0x70F5 + 2 x B,
+;   el bucle de p01:70DD); lo leen p01:70E4 (16 bytes)
+;   0x70f7..0x7107  (16 bytes)
+DATA_tabla_70F7:
+	defw 0b810h,0b838h,0b860h,0b888h,0e010h,0e038h,0e060h,0e088h	; 70f7
 
 ; ======================================================================
 ; CODIGO 0x7107..0x7155  (78 bytes)
@@ -3965,16 +3975,21 @@ DATA_tabla_7B13:
 	defw 07da1h,07ddeh,07f07h,07e34h,07d07h,07cb3h,07cb3h,07c03h	; 7b13
 	defw 07efdh,0870ah,08787h	; 7b23  -> L_7EFD 0x870a 0x8787
 
-; ----------------------------------------------------------------------
-; DATOS sin identificar  0x7b29..0x7b39  (16 bytes)
-DATA_7B29:
-	defb 047h,0fdh,07eh,000h,0feh,005h,028h,004h,0fdh,070h,00ch,0c9h,0fdh,070h,00dh,0c9h	; 7b29  G.~...(..p...p..
-
 ; ======================================================================
-; CODIGO 0x7b39..0x7d97  (606 bytes)
+; CODIGO 0x7b29..0x7d97  (622 bytes)
 ; ======================================================================
 
 
+L_7B29:
+	ld b,a			;7b29
+	ld a,(iy+000h)		;7b2a
+	cp 005h		;7b2d
+	jr z,L_7B35		;7b2f
+	ld (iy+00ch),b		;7b31
+	ret			;7b34
+L_7B35:
+	ld (iy+00dh),b		;7b35
+	ret			;7b38
 L_7B39:
 	xor a			;7b39
 	ld (0e434h),a		;7b3a

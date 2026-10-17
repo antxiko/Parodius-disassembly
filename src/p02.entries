@@ -13,6 +13,7 @@
 # Este fichero lo regenera `make semillas` (tools/bancos.py escribe).
 0x8000   # p00:55F0 call
 0x8002   # p01:7FFF sigue de largo (el codigo cruza la frontera de banco)
+0x8043   # codigo huerfano: 6 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x8043
 0x8049   # p01:67A5 call
 0x8077   # p02:8064 entrada 0 de la tabla de 0x8067 (call 0x408F en 0x8064)
 0x807D   # p02:8064 entrada 3 de la tabla de 0x8067 (call 0x408F en 0x8064)
@@ -75,6 +76,7 @@
 0x8E06   # p01:67BD call
 0x8E4A   # p01:674E call
 0x8E77   # p01:679C call
+0x8ECA   # codigo huerfano: 18 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x8ECA
 0x8EDC   # p03:A789 jp
 0x8EE0   # p01:782D call
 0x8F4B   # p03:A19E call
@@ -127,6 +129,9 @@
 0x9D20   # p02:8991 entrada 15 de la tabla de 0x8994 (call 0x408F en 0x8991)
 0x9DB5   # p02:8BE8 entrada 18 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
 0x9DC0   # p02:8BE8 entrada 19 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)
+0x9E07   # codigo huerfano: 10 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x9E07
+0x9E11   # codigo huerfano: 3 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x9E11
+0x9E14   # codigo huerfano: 6 bytes que acaban en ret; el trazado no entra y ninguna instruccion salta, llama o carga 0x9E14
 0x9E1A   # p02:8991 entrada 19 de la tabla de 0x8994 (call 0x408F en 0x8991)
 0x9E33   # p03:A37F jp
 0x9E49   # p02:8BE8 entrada 21 de la tabla de 0x8BEB (call 0x408F en 0x8BE8)

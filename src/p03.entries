@@ -62,6 +62,7 @@
 0xAB77   # p01:677E call
 0xAC27   # p01:6A3A jp
 0xAC32   # p01:678A call
+0xACBC   # codigo huerfano: jp 0x6542 detras de la tabla de p03:ACB4 (8 bytes); el trazado no entra y ninguna instruccion salta, llama o carga 0xACBC
 0xACBF   # p03:ACA1 entrada 0 de la tabla de 0xACA4 (call 0x408F en 0xACA1)
 0xACCA   # p03:ACA1 entrada 1 de la tabla de 0xACA4 (call 0x408F en 0xACA1)
 0xACCE   # p03:ACA1 entrada 2 de la tabla de 0xACA4 (call 0x408F en 0xACA1)
@@ -71,6 +72,7 @@
 0xACF4   # p03:ACA1 entrada 6 de la tabla de 0xACA4 (call 0x408F en 0xACA1)
 0xACF8   # p03:ACA1 entrada 7 de la tabla de 0xACA4 (call 0x408F en 0xACA1)
 0xAD34   # p01:677B call
+0xAE7C   # codigo huerfano: 4 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0xAE7C
 0xAEC7   # p03:BE1D entrada 4 de la tabla de 0xBE20 (call 0x408F en 0xBE1D)
 0xAED9   # p03:BE1D entrada 5 de la tabla de 0xBE20 (call 0x408F en 0xBE1D)
 0xB077   # p01:6092 entrada 0 de la tabla de 0x6095 (call 0x408F en 0x6092)

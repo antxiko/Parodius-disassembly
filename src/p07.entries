@@ -16,6 +16,8 @@
 0x6006   # p00:447A call
 0x6009   # p00:4DA0 call
 0x600C   # p00:4DAC call
+0x600F   # codigo huerfano: 3 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x600F
+0x6012   # codigo huerfano: 3 bytes que acaban en un salto; el trazado no entra y ninguna instruccion salta, llama o carga 0x6012
 0x6015   # p00:4432 call
 0x6018   # p00:443B call
 0x601B   # p00:4417 call
