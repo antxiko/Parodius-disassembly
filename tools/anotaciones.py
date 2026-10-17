@@ -352,11 +352,25 @@ CAMPOS_E470 = {0x00: "el tipo del disparo (0: libre)", 0x01: "el paso del dispar
                0x06: "el caracter del disparo", 0x0A: "el largo del disparo",
                0x0E: "su sitio en el escenario (bajo)", 0x0F: "su sitio en el escenario (alto)"}
 
+# El jefe (0xE980, y 0xE9A0 en el jefe 5): p01:60B1 lo pinta en tres piezas
+# (la lista de 0x61FB); p03:AD34 choca los disparos con
+# su punto y le resta golpes; sus rutinas, p03:B077-BFFF, corren con IX en
+# su ficha (solo se carga con 0xE980 o 0xE9A0; los pop ix devuelven la suya).
+CAMPOS_JEFE = {0x03: "la y del jefe (16 bits; pieza 1)", 0x05: "la x del jefe (16 bits; pieza 1)",
+               0x07: "el dibujo de la pieza 1 (p01:60B1, de p09:B362; bit 7 no se pinta)",
+               0x08: "el dibujo de la pieza 2", 0x09: "el dibujo de la pieza 3",
+               0x0A: "la y de la pieza 2", 0x0C: "la x de la pieza 2",
+               0x0E: "la y de la pieza 3", 0x10: "la x de la pieza 3",
+               0x12: "los golpes que le quedan al jefe", 0x13: "la y del punto donde se le da",
+               0x14: "la x del punto donde se le da"}
+IX_JEFE_POR_DEFECTO = {3: ((0xB077, 0xC000),)}
+
 FICHAS = ((CARGAS_CANAL, IX_CANAL_POR_DEFECTO, CAMPOS_CANAL),
           ((0xE900,), IX_E900_POR_DEFECTO, CAMPOS_E900),
           ((0xE500,), IX_E500_POR_DEFECTO, CAMPOS_E500),
           ((0xE800,), {}, CAMPOS_E800),
-          ((0xE470,), {}, CAMPOS_E470))
+          ((0xE470,), {}, CAMPOS_E470),
+          ((0xE980, 0xE9A0), IX_JEFE_POR_DEFECTO, CAMPOS_JEFE))
 
 # Los registros del SCC que escribe el motor de sonido (banco 4).
 SCC_BANCOS = (4,)

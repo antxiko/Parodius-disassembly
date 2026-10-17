@@ -1849,8 +1849,8 @@ L_AD34:
 	and a			;ad44
 	jr z,L_AD52		;ad45
 	ld c,000h		;ad47   ; C = 0: su punto (IX+13/14)
-	ld l,(ix+013h)		;ad49
-	ld h,(ix+014h)		;ad4c
+	ld l,(ix+013h)		;ad49   ; lee la y del punto donde se le da
+	ld h,(ix+014h)		;ad4c   ; lee la x del punto donde se le da
 	call L_AD6A		;ad4f
 L_AD52:
 	ld a,(0e340h)		;ad52   ; el jefe 5 tiene otra ficha (0xE9A0); el 4 en el paso 3, otro punto (IX+15/16)
@@ -1862,7 +1862,7 @@ L_AD52:
 	cp 003h		;ad5f
 	ret nz			;ad61
 	ld c,001h		;ad62
-	ld l,(ix+015h)		;ad64
+	ld l,(ix+015h)		;ad64   ; el otro punto (IX+15/16), con C = 1
 	ld h,(ix+016h)		;ad67
 L_AD6A:
 	ld iy,0e470h		;ad6a   ; contra cada disparo
@@ -1887,8 +1887,8 @@ L_AD85:
 	and a			;ad8c
 	ret z			;ad8d
 	ld c,000h		;ad8e
-	ld l,(ix+013h)		;ad90
-	ld h,(ix+014h)		;ad93
+	ld l,(ix+013h)		;ad90   ; lee la y del punto donde se le da
+	ld h,(ix+014h)		;ad93   ; lee la x del punto donde se le da
 	jr L_AD6A		;ad96
 L_AD98:
 	ld a,c			;ad98   ; el rectangulo del punto: 0x10 x 0x10 (0x80 x 0x80 con C = 1)
@@ -2109,12 +2109,12 @@ L_AF19:
 	ld a,(0e340h)		;af1c   ; lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 004h		;af1f
 	ret nz			;af21
-	ld hl,(0e993h)		;af22   ; en el jefe 4, el centro de giro (0xE995) pasa a 0xE993 y 0xE993 = 0xA020
+	ld hl,(0e993h)		;af22   ; en el jefe 4, ese punto pasa a ser el otro (IX+15/16) y el suyo, (y = 0x20, x = 0xA0)
 	ld de,0a020h		;af25
 	ld (0e995h),hl		;af28
 	ex de,hl			;af2b
 	ld (0e993h),hl		;af2c
-	ld a,(0e998h)		;af2f
+	ld a,(0e998h)		;af2f   ; con la columna (0xE998) por debajo de 6, ese punto fuera
 	cp 006h		;af32
 	jr c,L_AF4D		;af34
 	ret			;af36
@@ -2175,7 +2175,7 @@ L_AF87:
 	ld d,a			;af9c
 	jp L_A8CA		;af9d
 L_AFA0:
-	ld l,(ix+003h)		;afa0   ; los cuatro bordes de su rectangulo (de la tabla BC): IX+0A, IX+0E, IX+0C, IX+10
+	ld l,(ix+003h)		;afa0   ; las piezas 2 y 3: la posicion + los 4 bytes de la tabla BC (en el jefe 2, la y al reves)
 	ld h,(ix+004h)		;afa3
 	ld d,000h		;afa6
 	ld a,(bc)			;afa8
@@ -2242,7 +2242,7 @@ DATA_resto_AFF7:
 
 L_B077:
 	ld ix,0e980h		;b077   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
-	ld a,(0e341h)		;b07b
+	ld a,(0e341h)		;b07b   ; el jefe 1 (p01:6095 + 0xE340): su paso en 0xE341
 	call 0408fh		;b07e   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -2259,16 +2259,16 @@ DATA_tabla_B081:
 
 
 L_B091:
-	call L_AE70		;b091
+	call L_AE70		;b091   ; paso 0: espera a que no haya enemigos y 0xE343 llegue a 0
 	ret nz			;b094
-	ld a,03fh		;b095
+	ld a,03fh		;b095   ; sus graficos y su ficha de 0xB0CD (y = 0x30, x = 0xF8) con 0x3F golpes
 	ld hl,0b0cdh		;b097
 	call L_B0A7		;b09a
-	ld (ix+01bh),004h		;b09d
+	ld (ix+01bh),004h		;b09d   ; IX+1B = 4, sus piezas y el paso siguiente
 	call L_B161		;b0a1
 	jp L_AED4		;b0a4
 L_B0A7:
-	push hl			;b0a7
+	push hl			;b0a7   ; sus graficos (p00:446B) y los 10 primeros bytes de la ficha de la tabla HL
 	push af			;b0a8
 	call 0446bh		;b0a9
 	pop af			;b0ac
@@ -2278,11 +2278,11 @@ L_B0A7:
 L_B0B3:
 	ld de,0e9a0h		;b0b3   ; apunta a la otra ficha del jefe 5
 L_B0B6:
-	ld bc,0000ah		;b0b6
+	ld bc,0000ah		;b0b6   ; golpes = A y su punto fuera (0xE0); en el jefe 4 tambien el otro
 	ldir		;b0b9
-	ld (ix+012h),a		;b0bb
+	ld (ix+012h),a		;b0bb   ; guarda los golpes que le quedan al jefe
 	ld c,0e0h		;b0be
-	ld (ix+013h),c		;b0c0
+	ld (ix+013h),c		;b0c0   ; guarda la y del punto donde se le da
 	ld a,(0e340h)		;b0c3   ; lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 004h		;b0c6
 	ret nz			;b0c8
@@ -2303,15 +2303,15 @@ DATA_resto_B0CD:
 
 
 L_B0D7:
-	ld c,080h		;b0d7
+	ld c,080h		;b0d7   ; paso 1: entra hacia la izquierda, 8 cada 8 cuadros, hasta x = 0x80
 	ld e,000h		;b0d9
 	call L_AEA8		;b0db
-	ld (ix+01eh),008h		;b0de
+	ld (ix+01eh),008h		;b0de   ; IX+1E = 8 e IX+1C = 1
 	ld (ix+01ch),001h		;b0e2
 	call z,L_AED4		;b0e6
 	jp L_B161		;b0e9
 L_B0EC:
-	dec (ix+01ch)		;b0ec
+	dec (ix+01ch)		;b0ec   ; paso 2: cada 8 cuadros una ficha del tipo 0x12 en (y = 0x4C, x = 0x84), 8 veces
 	ret nz			;b0ef
 	call L_B161		;b0f0
 	ld (ix+01dh),000h		;b0f3
@@ -2322,7 +2322,7 @@ L_B0EC:
 	ld (ix+01ch),008h		;b102
 	dec (ix+01eh)		;b106
 	ret nz			;b109
-	xor a			;b10a
+	xor a			;b10a   ; acabadas: IX+19 e IX+1A a 0, IX+02 = 8, sus esperas y el paso siguiente
 	ld (ix+01ah),a		;b10b
 	ld (ix+019h),a		;b10e
 	ld (ix+002h),008h		;b111
@@ -2330,7 +2330,7 @@ L_B0EC:
 	call L_B1F9		;b118
 	jp L_AED4		;b11b
 L_B11E:
-	call L_B1D9		;b11e
+	call L_B1D9		;b11e   ; paso 3: se mueve, dispara y su punto en (y + 0x38, x)
 	call L_B1B4		;b121
 	call L_B161		;b124
 	ld de,00038h		;b127
@@ -2340,17 +2340,17 @@ L_B12F:
 	ld a,(0e345h)		;b12f   ; lee 1 cuando el jefe ha caido
 	and a			;b132
 	ret z			;b133
-	ld hl,0000fh		;b134
+	ld hl,0000fh		;b134   ; al caer, 0xE343 = 0x0F y el paso siguiente
 	ld (0e343h),hl		;b137
 	jp L_AED4		;b13a
 L_B13D:
-	ld (ix+002h),03ch		;b13d
+	ld (ix+002h),03ch		;b13d   ; paso 4: IX+02 = 0x3C y los dibujos 2 y 7 en las piezas 2 y 3
 	ld (ix+01ch),000h		;b141
-	ld (ix+008h),002h		;b145
-	ld (ix+009h),007h		;b149
+	ld (ix+008h),002h		;b145   ; el dibujo de la pieza 2 = 0x02
+	ld (ix+009h),007h		;b149   ; el dibujo de la pieza 3 = 0x07
 	jp L_AED4		;b14d
 L_B150:
-	call L_B161		;b150
+	call L_B161		;b150   ; paso 5: parpadea hasta que no queden enemigos y acabe IX+02
 	call L_B19A		;b153
 	call 04553h		;b156
 	ret nz			;b159
@@ -2358,15 +2358,15 @@ L_B150:
 	ret nz			;b15d
 	jp L_AED4		;b15e
 L_B161:
-	ld bc,0b196h		;b161
+	ld bc,0b196h		;b161   ; sus piezas (tabla 0xB196); IX+15/16 = (y + 0x2C, x + 0x24), que lee p02:9D74
 	call L_AFA0		;b164
-	ld a,(ix+005h)		;b167
+	ld a,(ix+005h)		;b167   ; lee la x del jefe (16 bits; pieza 1)
 	add a,024h		;b16a
 	ld (ix+016h),a		;b16c
-	ld a,(ix+003h)		;b16f
+	ld a,(ix+003h)		;b16f   ; lee la y del jefe (16 bits; pieza 1)
 	add a,02ch		;b172
 	ld (ix+015h),a		;b174
-	ld a,(0e341h)		;b177
+	ld a,(0e341h)		;b177   ; salvo en el paso 5, la pieza 3: el dibujo 4 con IX+1B por debajo de 5, el 5 si no
 	cp 005h		;b17a
 	ret z			;b17c
 	ld a,(ix+01bh)		;b17d
@@ -2375,11 +2375,11 @@ L_B161:
 	jr c,L_B188		;b184
 	ld a,005h		;b186
 L_B188:
-	ld (ix+009h),a		;b188
-	ld a,(ix+012h)		;b18b
+	ld (ix+009h),a		;b188   ; guarda el dibujo de la pieza 3
+	ld a,(ix+012h)		;b18b   ; lee los golpes que le quedan al jefe
 	cp 018h		;b18e
 	ret nc			;b190
-	ld (ix+009h),007h		;b191
+	ld (ix+009h),007h		;b191   ; con menos de 0x18 golpes, el 7
 	ret			;b195
 
 ; ----------------------------------------------------------------------
@@ -2396,37 +2396,37 @@ DATA_resto_B196:
 
 
 L_B19A:
-	inc (ix+01ch)		;b19a
+	inc (ix+01ch)		;b19a   ; cada 4 cuadros de IX+1C, los dibujos de las piezas 2 y 3 xor 1
 	ld a,(ix+01ch)		;b19d
 	and 003h		;b1a0
 	ret nz			;b1a2
-	ld a,(ix+008h)		;b1a3
+	ld a,(ix+008h)		;b1a3   ; lee el dibujo de la pieza 2
 	xor 001h		;b1a6
-	ld (ix+008h),a		;b1a8
-	ld a,(ix+009h)		;b1ab
+	ld (ix+008h),a		;b1a8   ; guarda el dibujo de la pieza 2
+	ld a,(ix+009h)		;b1ab   ; lee el dibujo de la pieza 3
 	xor 001h		;b1ae
-	ld (ix+009h),a		;b1b0
+	ld (ix+009h),a		;b1b0   ; guarda el dibujo de la pieza 3
 	ret			;b1b3
 L_B1B4:
-	call 06f02h		;b1b4
+	call 06f02h		;b1b4   ; con el efecto 3, quieto; si no, sube y baja (p03:B21A)
 	ret c			;b1b7
 	call L_B21A		;b1b8
-	ld a,(ix+001h)		;b1bb
+	ld a,(ix+001h)		;b1bb   ; IX+01 = 1: dispara (p03:B222)
 	dec a			;b1be
 	jp z,L_B222		;b1bf
-	ld a,(ix+012h)		;b1c2
+	ld a,(ix+012h)		;b1c2   ; lee los golpes que le quedan al jefe
 	cp 018h		;b1c5
 	jr c,L_B1CD		;b1c7
-	dec (ix+01ch)		;b1c9
+	dec (ix+01ch)		;b1c9   ; con 0x18 golpes o mas, espera IX+1C; con menos, dispara seguido
 	ret nz			;b1cc
 L_B1CD:
-	inc (ix+001h)		;b1cd
+	inc (ix+001h)		;b1cd   ; IX+01 + 1: 0x0C rafagas de 4 cuadros
 	ld (ix+01eh),00ch		;b1d0
 L_B1D4:
 	ld (ix+01ch),004h		;b1d4
 	ret			;b1d8
 L_B1D9:
-	dec (ix+01fh)		;b1d9
+	dec (ix+01fh)		;b1d9   ; cada IX+1F cuadros IX+1B sube hasta 8 o baja hasta 1 (IX+1D el sentido)
 	ret nz			;b1dc
 	ld a,(ix+01dh)		;b1dd
 	and a			;b1e0
@@ -2434,7 +2434,7 @@ L_B1D9:
 	jr z,L_B1F0		;b1e4
 	inc a			;b1e6
 	cp 005h		;b1e7
-	call z,L_B20D		;b1e9
+	call z,L_B20D		;b1e9   ; al llegar a 5 subiendo, el sonido 0x46 (con 0x18 golpes o mas)
 	cp 008h		;b1ec
 	jr L_B1F3		;b1ee
 L_B1F0:
@@ -2442,21 +2442,21 @@ L_B1F0:
 	cp 001h		;b1f1
 L_B1F3:
 	ld (ix+01bh),a		;b1f3
-	call z,L_B204		;b1f6
+	call z,L_B204		;b1f6   ; en los extremos cambia de sentido
 L_B1F9:
-	call 04540h		;b1f9
+	call 04540h		;b1f9   ; IX+1F = 0x10 + (azar & 0x1C)
 	and 01ch		;b1fc
 	add a,010h		;b1fe
 	ld (ix+01fh),a		;b200
 	ret			;b203
 L_B204:
-	ld a,(ix+01dh)		;b204
+	ld a,(ix+01dh)		;b204   ; IX+1D xor 1
 	xor 001h		;b207
 	ld (ix+01dh),a		;b209
 	ret			;b20c
 L_B20D:
 	push af			;b20d
-	ld a,(ix+012h)		;b20e
+	ld a,(ix+012h)		;b20e   ; lee los golpes que le quedan al jefe
 	cp 018h		;b211
 	jr c,L_B218		;b213
 	call 04369h		;b215   ; sonido_46: pide el sonido 0x46
@@ -2464,11 +2464,11 @@ L_B218:
 	pop af			;b218
 	ret			;b219
 L_B21A:
-	ld a,008h		;b21a
+	ld a,008h		;b21a   ; cada 8 cuadros la y 8 mas o menos, entre 0 y 0x40 (p03:B829)
 	ld hl,00040h		;b21c
 	jp L_B829		;b21f
 L_B222:
-	dec (ix+01ch)		;b222
+	dec (ix+01ch)		;b222   ; cada 4 cuadros IX+1A + 1: la pieza 2 con el dibujo 2 en los impares, el 1 y un disparo en los pares
 	ret nz			;b225
 	call L_B1D4		;b226
 	ld a,(ix+01ah)		;b229
@@ -2481,36 +2481,36 @@ L_B222:
 	jr nz,L_B23C		;b238
 	ld a,001h		;b23a
 L_B23C:
-	ld (ix+008h),a		;b23c
+	ld (ix+008h),a		;b23c   ; guarda el dibujo de la pieza 2
 	cp 001h		;b23f
 	ret nz			;b241
-	ld e,(ix+00ah)		;b242
-	ld d,(ix+00ch)		;b245
+	ld e,(ix+00ah)		;b242   ; una ficha del tipo 0x11 en la pieza 2 y el sonido 0x0E
+	ld d,(ix+00ch)		;b245   ; lee la x de la pieza 2
 	ld a,011h		;b248
 	ld bc,00000h		;b24a
 	call 08b20h		;b24d
 	jp 04265h		;b250   ; sonido_0E: pide el sonido 0x0E
 L_B253:
-	ld (ix+01ah),000h		;b253
-	ld (ix+008h),003h		;b257
+	ld (ix+01ah),000h		;b253   ; a la cuarta, el dibujo 3 y una rafaga menos (IX+1E)
+	ld (ix+008h),003h		;b257   ; el dibujo de la pieza 2 = 0x03
 	dec (ix+01eh)		;b25b
 	ret nz			;b25e
-	xor a			;b25f
+	xor a			;b25f   ; sin rafagas, IX+01 = 0
 	ld (ix+001h),a		;b260
 L_B263:
-	ld c,021h		;b263
+	ld c,021h		;b263   ; IX+1C = 0x21 - 2 x dificultad
 	call L_B26C		;b265
 	ld (ix+01ch),a		;b268
 	ret			;b26b
 L_B26C:
 	ld a,(0e268h)		;b26c   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
-	add a,a			;b26f
+	add a,a			;b26f   ; A = C - 2 x dificultad
 	neg		;b270
 	add a,c			;b272
 	ret			;b273
 L_B274:
 	ld ix,0e980h		;b274   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
-	ld a,(0e341h)		;b278
+	ld a,(0e341h)		;b278   ; el jefe 2: su paso en 0xE341
 	call 0408fh		;b27b   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -2526,10 +2526,10 @@ DATA_tabla_B27E:
 
 
 L_B284:
-	ld a,01fh		;b284
+	ld a,01fh		;b284   ; paso 0: sus graficos y su ficha de 0xB29B (y = 0x58, x = 0x70) con 0x1F golpes
 	ld hl,0b29bh		;b286
 	call L_B0A7		;b289
-	call L_B322		;b28c
+	call L_B322		;b28c   ; sus piezas, IX+02 = 0x10, sus disparos y la pieza 2 con el dibujo 0x0A; el paso siguiente
 	call L_B3C0		;b28f
 	call L_B351		;b292
 	call L_B341		;b295
@@ -2549,66 +2549,66 @@ DATA_resto_B29B:
 
 
 L_B2A5:
-	call L_B301		;b2a5
+	call L_B301		;b2a5   ; paso 1: se mueve, dispara y su punto en (y, x + 8)
 	call L_B322		;b2a8
 	ld de,00000h		;b2ab
 	ld c,008h		;b2ae
 	call L_AF19		;b2b0
-	ld a,(ix+01bh)		;b2b3
+	ld a,(ix+01bh)		;b2b3   ; con IX+1B que no sea multiplo de 4, o la pieza 1 con el dibujo 8, no se le puede dar
 	and 003h		;b2b6
 	jr nz,L_B2C1		;b2b8
 	ld a,(0e987h)		;b2ba
 	cp 008h		;b2bd
 	jr nz,L_B2C5		;b2bf
 L_B2C1:
-	ld (ix+013h),0e0h		;b2c1
+	ld (ix+013h),0e0h		;b2c1   ; la y del punto donde se le da = 0xE0
 L_B2C5:
 	ld a,(0e345h)		;b2c5   ; lee 1 cuando el jefe ha caido
 	and a			;b2c8
 	jr nz,L_B2E3		;b2c9
-	ld hl,(0e333h)		;b2cb
+	ld hl,(0e333h)		;b2cb   ; sin caer, 0xE333 (0x258 de p02:8796) baja; al llegar a 0 se va
 	dec hl			;b2ce
 	ld (0e333h),hl		;b2cf
 	ld a,h			;b2d2
 	or l			;b2d3
 	ret nz			;b2d4
-	ld (ix+007h),008h		;b2d5
+	ld (ix+007h),008h		;b2d5   ; la pieza 1 con el dibujo 8, IX+02 = 1, IX+1B = 1 y el paso siguiente
 	inc a			;b2d9
 	ld (ix+002h),a		;b2da
 	ld (ix+01bh),a		;b2dd
 	jp L_AED4		;b2e0
 L_B2E3:
-	ld a,(ix+01bh)		;b2e3
+	ld a,(ix+01bh)		;b2e3   ; al caer: los dibujos 9 y 0x0A, 4 fichas del tipo 0x1A y el paso siguiente
 	and a			;b2e6
 	ret nz			;b2e7
 	ld (ix+01bh),001h		;b2e8
-	ld (ix+007h),009h		;b2ec
-	ld (ix+008h),00ah		;b2f0
+	ld (ix+007h),009h		;b2ec   ; el dibujo de la pieza 1 (p01:60B1, de p09:B362; bit 7 no se pinta) = 0x09
+	ld (ix+008h),00ah		;b2f0   ; el dibujo de la pieza 2 = 0x0A
 	call L_B3D4		;b2f4
 	jp L_AED4		;b2f7
 L_B2FA:
-	dec (ix+002h)		;b2fa
+	dec (ix+002h)		;b2fa   ; paso 2: al acabar IX+02, se acaba (p03:AF04)
 	ret nz			;b2fd
 	jp L_AF04		;b2fe
 L_B301:
-	call 06f02h		;b301
+	call 06f02h		;b301   ; con el efecto 3, quieto; si no, sus disparos
 	ret c			;b304
 	call L_B34D		;b305
-	ld a,(ix+001h)		;b308
+	ld a,(ix+001h)		;b308   ; IX+01 = 1: p03:B3AB
 	dec a			;b30b
 	jp z,L_B3AB		;b30c
-	dec (ix+002h)		;b30f
+	dec (ix+002h)		;b30f   ; al acabar IX+02, IX+01 + 1, el dibujo de la pieza 1 + 1 e IX+19 = 8
 	ret nz			;b312
 	inc (ix+001h)		;b313
-	inc (ix+007h)		;b316
+	inc (ix+007h)		;b316   ; sube el dibujo de la pieza 1 (p01:60B1, de p09:B362; bit 7 no se pinta)
 	ld (ix+019h),008h		;b319
 L_B31D:
-	ld (ix+002h),008h		;b31d
+	ld (ix+002h),008h		;b31d   ; IX+02 = 8
 	ret			;b321
 L_B322:
-	ld bc,0b349h		;b322
+	ld bc,0b349h		;b322   ; sus piezas (tabla 0xB349)
 	call L_AFA0		;b325
-	ld a,(ix+01ah)		;b328
+	ld a,(ix+01ah)		;b328   ; con IX+1A, IX+1B baja: el dibujo de la pieza 2 xor 1 cada 4; al acabar, IX+1A = 0
 	and a			;b32b
 	ret z			;b32c
 	dec (ix+01bh)		;b32d
@@ -2616,13 +2616,13 @@ L_B322:
 	ld a,(ix+01bh)		;b332
 	and 003h		;b335
 	ret nz			;b337
-	ld a,(ix+008h)		;b338
+	ld a,(ix+008h)		;b338   ; lee el dibujo de la pieza 2
 	xor 001h		;b33b
 L_B33D:
-	ld (ix+008h),a		;b33d
+	ld (ix+008h),a		;b33d   ; guarda el dibujo de la pieza 2
 	ret			;b340
 L_B341:
-	ld (ix+01ah),000h		;b341
+	ld (ix+01ah),000h		;b341   ; IX+1A = 0 y la pieza 2 con el dibujo 0x0A
 	ld a,00ah		;b345
 	jr L_B33D		;b347
 
@@ -2640,16 +2640,16 @@ DATA_resto_B349:
 
 
 L_B34D:
-	call L_B372		;b34d
+	call L_B372		;b34d   ; al acabar la rafaga (p03:B372), otra
 	ret nz			;b350
 L_B351:
-	ld (ix+009h),030h		;b351
+	ld (ix+009h),030h		;b351   ; la pieza 3 con el dibujo 0x30; IX+1E = 4 + (dificultad / 2 & 7) disparos
 	ld a,(0e268h)		;b355   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	rra			;b358
 	and 007h		;b359
 	add a,004h		;b35b
 	ld (ix+01eh),a		;b35d
-	call 04540h		;b360
+	call 04540h		;b360   ; IX+1F = 8 + (azar & 0x38) - dificultad
 	and 038h		;b363
 	add a,008h		;b365
 	ld b,a			;b367
@@ -2659,15 +2659,15 @@ L_B351:
 	ld (ix+01fh),a		;b36e
 	ret			;b371
 L_B372:
-	dec (ix+01fh)		;b372
+	dec (ix+01fh)		;b372   ; cada IX+1F cuadros (luego cada 4) el dibujo de la pieza 3 xor 1
 	ret nz			;b375
 	ld (ix+01fh),004h		;b376
-	ld a,(ix+009h)		;b37a
+	ld a,(ix+009h)		;b37a   ; lee el dibujo de la pieza 3
 	xor 001h		;b37d
-	ld (ix+009h),a		;b37f
-	cp 031h		;b382
+	ld (ix+009h),a		;b37f   ; guarda el dibujo de la pieza 3
+	cp 031h		;b382   ; con el dibujo 0x31, una ficha del tipo 0x1E en (y - 4, x + 0x10 o 0x18 al azar)
 	ret nz			;b384
-	ld a,(ix+003h)		;b385
+	ld a,(ix+003h)		;b385   ; lee la y del jefe (16 bits; pieza 1)
 	sub 004h		;b388
 	ld e,a			;b38a
 	call 04540h		;b38b
@@ -2678,37 +2678,37 @@ L_B372:
 	jr c,L_B397		;b393
 	ld b,018h		;b395
 L_B397:
-	ld a,(ix+005h)		;b397
+	ld a,(ix+005h)		;b397   ; lee la x del jefe (16 bits; pieza 1)
 	add a,b			;b39a
 	ld d,a			;b39b
 	ld a,01eh		;b39c
 	ld bc,00000h		;b39e
 	call 08b20h		;b3a1
 	call 04260h		;b3a4   ; sonido_0D: pide el sonido 0x0D
-	dec (ix+01eh)		;b3a7
+	dec (ix+01eh)		;b3a7   ; y un disparo menos de la rafaga
 	ret			;b3aa
 L_B3AB:
-	dec (ix+002h)		;b3ab
+	dec (ix+002h)		;b3ab   ; cada 8 cuadros una ficha del tipo 0x13 en su sitio, IX+19 veces
 	ret nz			;b3ae
 	call L_B31D		;b3af
 	call L_B3C6		;b3b2
 	dec (ix+019h)		;b3b5
 	ret nz			;b3b8
-	xor a			;b3b9
+	xor a			;b3b9   ; acabadas: IX+01 = 0 y el dibujo de la pieza 1 - 1
 	ld (ix+001h),a		;b3ba
-	dec (ix+007h)		;b3bd
+	dec (ix+007h)		;b3bd   ; baja el dibujo de la pieza 1 (p01:60B1, de p09:B362; bit 7 no se pinta)
 L_B3C0:
-	ld a,010h		;b3c0
+	ld a,010h		;b3c0   ; IX+02 = 0x10
 	ld (ix+002h),a		;b3c2
 	ret			;b3c5
 L_B3C6:
-	ld e,(ix+003h)		;b3c6
-	ld d,(ix+005h)		;b3c9
+	ld e,(ix+003h)		;b3c6   ; una ficha del tipo 0x13 en su sitio
+	ld d,(ix+005h)		;b3c9   ; lee la x del jefe (16 bits; pieza 1)
 	ld a,013h		;b3cc
 	ld bc,00000h		;b3ce
 	jp 08b20h		;b3d1
 L_B3D4:
-	ld a,087h		;b3d4
+	ld a,087h		;b3d4   ; IX+02 = 0x87 y 4 fichas del tipo 0x1A: x de la tabla 0xB3FA, y = 0x40 o 0x38
 	ld (ix+002h),a		;b3d6
 	ld b,004h		;b3d9
 L_B3DB:
@@ -2723,7 +2723,7 @@ L_B3DB:
 	jr z,L_B3ED		;b3e9
 	ld e,038h		;b3eb
 L_B3ED:
-	ld a,01ah		;b3ed
+	ld a,01ah		;b3ed   ; y el sonido 0x45
 	ld c,000h		;b3ef
 	call 08b20h		;b3f1
 	pop bc			;b3f4
@@ -2745,7 +2745,7 @@ DATA_resto_B3FA:
 
 L_B3FE:
 	ld ix,0e980h		;b3fe   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
-	ld a,(0e341h)		;b402
+	ld a,(0e341h)		;b402   ; el jefe 3: su paso en 0xE341
 	call 0408fh		;b405   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -2763,14 +2763,14 @@ DATA_tabla_B408:
 
 
 L_B420:
-	ld (ix+018h),000h		;b420
+	ld (ix+018h),000h		;b420   ; paso 0: sin letrero (IX+18 = 0xE998, p01:6176); espera a que no haya enemigos y 0xE343 llegue a 0
 	call L_AE70		;b424
 	ret nz			;b427
-	ld (ix+017h),000h		;b428
+	ld (ix+017h),000h		;b428   ; IX+17 = 0, sus graficos y su ficha de 0xB43D (y = 0x50, x = 0xF8) con 0x1F golpes
 	ld a,01fh		;b42c
 	ld hl,0b43dh		;b42e
 	call L_B0A7		;b431
-	call L_B465		;b434
+	call L_B465		;b434   ; sus piezas, el paso siguiente y 0xE880 = 0x81 (como p02:83F9)
 	ld a,081h		;b437
 	ld (0e880h),a		;b439
 	ret			;b43c
@@ -2789,20 +2789,20 @@ DATA_resto_B43D:
 
 
 L_B447:
-	ld c,080h		;b447
+	ld c,080h		;b447   ; paso 1: entra hacia la izquierda, 8 cada 8 cuadros, hasta pasar de x = 0x80
 	ld e,000h		;b449
 	call L_AEA8		;b44b
 	jp nc,L_B5A9		;b44e
-	call 04540h		;b451
+	call 04540h		;b451   ; IX+15 = su forma (0, 1 o 2): el byte 0xB46B + (azar / 4 & 0x0F)
 	rra			;b454
 	rra			;b455
 	and 00fh		;b456
 	ld hl,0b46bh		;b458
 	call 044fch		;b45b   ; byte_de_hl: A = el byte HL + A
 	ld (ix+015h),a		;b45e
-	ld (ix+018h),001h		;b461
+	ld (ix+018h),001h		;b461   ; y el letrero 1
 L_B465:
-	call L_B5A9		;b465
+	call L_B5A9		;b465   ; sus piezas y el paso siguiente
 	jp L_AED4		;b468
 
 ; ----------------------------------------------------------------------
@@ -2819,7 +2819,7 @@ DATA_resto_B46B:
 
 
 L_B47B:
-	dec (ix+002h)		;b47b
+	dec (ix+002h)		;b47b   ; paso 2: cada 8 cuadros IX+01 + 1 y el movimiento de la tabla de detras
 	ret nz			;b47e
 	ld (ix+002h),008h		;b47f
 	inc (ix+001h)		;b483
@@ -2842,27 +2842,27 @@ DATA_tabla_B48F:
 
 
 L_B49B:
-	ld b,0f8h		;b49b
+	ld b,0f8h		;b49b   ; la y 8 menos
 	jr L_B4A1		;b49d
 L_B49F:
-	ld b,008h		;b49f
+	ld b,008h		;b49f   ; la y 8 mas
 L_B4A1:
-	ld a,(ix+003h)		;b4a1
+	ld a,(ix+003h)		;b4a1   ; y sus piezas
 	add a,b			;b4a4
-	ld (ix+003h),a		;b4a5
+	ld (ix+003h),a		;b4a5   ; guarda la y del jefe (16 bits; pieza 1)
 	jp L_B5A9		;b4a8
 L_B4AB:
-	call L_B49F		;b4ab
+	call L_B49F		;b4ab   ; la sexta: 8 mas, el sonido 0x13 y la pieza 1 con el dibujo 0x0C + forma
 	call 0427eh		;b4ae   ; sonido_13: pide el sonido 0x13
 	ld a,(ix+015h)		;b4b1
 	add a,00ch		;b4b4
-	ld (ix+007h),a		;b4b6
-	cp 00eh		;b4b9
+	ld (ix+007h),a		;b4b6   ; guarda el dibujo de la pieza 1 (p01:60B1, de p09:B362; bit 7 no se pinta)
+	cp 00eh		;b4b9   ; con el dibujo 0x0E, y = 0x40
 	call z,L_B50B		;b4bb
 	call L_B5A9		;b4be
 	jr L_B4E8		;b4c1
 L_B4C3:
-	ld hl,0e343h		;b4c3
+	ld hl,0e343h		;b4c3   ; paso 3: al acabar 0xE343, el letrero 6 + forma
 	dec (hl)			;b4c6
 	ret nz			;b4c7
 	ld a,(ix+015h)		;b4c8
@@ -2870,27 +2870,27 @@ L_B4C3:
 	ld (ix+018h),a		;b4cd
 	jr L_B4E8		;b4d0
 L_B4D2:
-	ld hl,0e343h		;b4d2
+	ld hl,0e343h		;b4d2   ; paso 4: al acabar 0xE343, el resultado de p03:B58A
 	dec (hl)			;b4d5
 	ret nz			;b4d6
 	call L_B58A		;b4d7
-	dec a			;b4da
+	dec a			;b4da   ; 1: p03:B4EE; 2: p03:B4FB; 0: el letrero 4 y a pelear (paso 5)
 	jr z,L_B4EE		;b4db
 	dec a			;b4dd
 	jr z,L_B4FB		;b4de
 	ld (ix+001h),000h		;b4e0
 	ld (ix+018h),004h		;b4e4
 L_B4E8:
-	call L_BA0A		;b4e8
+	call L_BA0A		;b4e8   ; 0xE343 = 0x1E y el paso siguiente
 	jp L_AED4		;b4eb
 L_B4EE:
-	ld (ix+018h),003h		;b4ee
+	ld (ix+018h),003h		;b4ee   ; el letrero 3, 0xE343 = 0x30 y el paso 0x0A
 	ld a,030h		;b4f2
 	ld (0e343h),a		;b4f4
 	ld a,00ah		;b4f7
 	jr L_B507		;b4f9
 L_B4FB:
-	ld (ix+018h),002h		;b4fb
+	ld (ix+018h),002h		;b4fb   ; el letrero 2, 0xE343 = 0x1E y el paso 8
 	ld hl,0001eh		;b4ff
 	ld (0e343h),hl		;b502
 	ld a,008h		;b505
@@ -2898,10 +2898,10 @@ L_B507:
 	ld (0e341h),a		;b507
 	ret			;b50a
 L_B50B:
-	ld (ix+003h),040h		;b50b
+	ld (ix+003h),040h		;b50b   ; y = 0x40
 	ret			;b50f
 L_B510:
-	xor a			;b510
+	xor a			;b510   ; las 3 piezas de 0xE3A0 a 0 y la que lleva el jugador (0xEB78) fuera
 	ld hl,0e3a0h		;b511
 	ld de,00008h		;b514
 	ld b,003h		;b517
@@ -2913,25 +2913,25 @@ L_B519:
 	ld (0eb78h),a		;b51f
 	ret			;b522
 L_B523:
-	xor a			;b523
+	xor a			;b523   ; paso 5: al acabar 0xE343, sin letrero, un movimiento, sin piezas y el paso siguiente
 	call L_B531		;b524
 	ret nz			;b527
 	call L_B664		;b528
 	call L_B510		;b52b
 	jp L_AED4		;b52e
 L_B531:
-	ld hl,0e343h		;b531
+	ld hl,0e343h		;b531   ; 0xE343 baja; al llegar a 0, el letrero A
 	dec (hl)			;b534
 	ret nz			;b535
 	ld (ix+018h),a		;b536
 	ret			;b539
 L_B53A:
-	call 04456h		;b53a
+	call 04456h		;b53a   ; paso 6: sus otros graficos (p00:4456), sus disparos e IX+19 = 0
 	call L_B607		;b53d
 	ld (ix+019h),000h		;b540
 	jp L_AED4		;b544
 L_B547:
-	call L_B5E3		;b547
+	call L_B5E3		;b547   ; paso 7: se mueve, dispara y su punto en (y + 0x18 con la forma 2, + 8 con las otras; x)
 	call L_B5A9		;b54a
 	ld de,00018h		;b54d
 	ld a,(ix+015h)		;b550
@@ -2941,14 +2941,14 @@ L_B547:
 L_B55A:
 	ld c,000h		;b55a
 	call L_AF19		;b55c
-	jp L_B12F		;b55f
+	jp L_B12F		;b55f   ; al caer, el paso siguiente
 L_B562:
-	ld a,005h		;b562
+	ld a,005h		;b562   ; paso 0x0A: al acabar 0xE343, el letrero 5 y el paso siguiente
 	call L_B531		;b564
 	ret nz			;b567
 	jp L_B4E8		;b568
 L_B56B:
-	xor a			;b56b
+	xor a			;b56b   ; paso 0x0B: al acabar 0xE343, sin letrero, sin piezas y 0xE3B9 = 1 (la fase otra vez, p01:689E)
 	call L_B531		;b56c
 	ret nz			;b56f
 	call L_B510		;b570
@@ -2956,7 +2956,7 @@ L_B56B:
 	ld (0e3b9h),a		;b575
 	ret			;b578
 L_B579:
-	ld hl,0e343h		;b579
+	ld hl,0e343h		;b579   ; paso 8: al acabar 0xE343 cae (p03:AE21), sus 4 objetos, sin piezas y el paso siguiente
 	dec (hl)			;b57c
 	ret nz			;b57d
 	call L_AE21		;b57e
@@ -2964,7 +2964,7 @@ L_B579:
 	call L_B510		;b584
 	jp L_AED4		;b587
 L_B58A:
-	ld hl,0b5a4h		;b58a
+	ld hl,0b5a4h		;b58a   ; el resultado: sin pieza (0xE3B8 = 0), 1; con ella, el byte 0xB5A4 + 3 - pieza + forma
 	ld a,(0e3b8h)		;b58d
 	and a			;b590
 	jr z,L_B5A2		;b591
@@ -2993,7 +2993,7 @@ DATA_resto_B5A4:
 
 
 L_B5A9:
-	ld a,(ix+007h)		;b5a9
+	ld a,(ix+007h)		;b5a9   ; las piezas 2 y 3 de la tabla 0xB5D3 + 4 x (el dibujo de la pieza 1 - 0x0C)
 	sub 00ch		;b5ac
 	ld hl,0b5d3h		;b5ae
 	add a,a			;b5b1
@@ -3002,7 +3002,7 @@ L_B5A9:
 	ld b,h			;b5b6
 	ld c,l			;b5b7
 	call L_AFA0		;b5b8
-	ld a,(0e203h)		;b5bb   ; lee la cuenta de cuadros del juego
+	ld a,(0e203h)		;b5bb   ; cada 4 cuadros, la pieza 3 con el dibujo siguiente de 0xB5DF (0x10, 0x11, 0x12, 0x11)
 	and 003h		;b5be
 	ret nz			;b5c0
 	inc (ix+017h)		;b5c1
@@ -3010,7 +3010,7 @@ L_B5A9:
 	and 003h		;b5c7
 	ld hl,0b5dfh		;b5c9
 	call 044fch		;b5cc   ; byte_de_hl: A = el byte HL + A
-	ld (ix+009h),a		;b5cf
+	ld (ix+009h),a		;b5cf   ; guarda el dibujo de la pieza 3
 	ret			;b5d2
 
 ; ----------------------------------------------------------------------
@@ -3027,18 +3027,18 @@ DATA_resto_B5D3:
 
 
 L_B5E3:
-	call L_B660		;b5e3
+	call L_B660		;b5e3   ; se mueve; IX+01 = 1: p03:B5F8
 	ld a,(ix+001h)		;b5e6
 	dec a			;b5e9
 	jr z,L_B5F8		;b5ea
-	dec (ix+01ch)		;b5ec
+	dec (ix+01ch)		;b5ec   ; IX+01 = 0: IX+1C baja; si no llega a 0, IX+01 = 1
 	ret z			;b5ef
 	inc (ix+001h)		;b5f0
 L_B5F3:
-	ld (ix+01ch),014h		;b5f3
+	ld (ix+01ch),014h		;b5f3   ; IX+1C = 0x14
 	ret			;b5f7
 L_B5F8:
-	call 06f02h		;b5f8
+	call 06f02h		;b5f8   ; con el efecto 3, quieto; si no, cada 0x14 cuadros un disparo (p03:B618)
 	ret c			;b5fb
 	dec (ix+01ch)		;b5fc
 	ret nz			;b5ff
@@ -3046,7 +3046,7 @@ L_B5F8:
 	call L_B618		;b603
 	ret nz			;b606
 L_B607:
-	ld (ix+01bh),008h		;b607
+	ld (ix+01bh),008h		;b607   ; IX+1B = 8 disparos, IX+1C = la espera de p03:BCD7 (de 0x35) e IX+01 = 0
 	ld c,035h		;b60b
 	call L_BCD7		;b60d
 	ld (ix+01ch),a		;b610
@@ -3054,10 +3054,10 @@ L_B607:
 	ld (ix+001h),a		;b614
 	ret			;b617
 L_B618:
-	ld a,(ix+015h)		;b618
+	ld a,(ix+015h)		;b618   ; DE = la palabra 0xB65A + 2 x forma: E la y del primero, D cuantos
 	ld hl,0b65ah		;b61b
 	call 044f3h		;b61e   ; palabra_de_hl: DE = la palabra HL + 2 x A
-	ld a,(ix+019h)		;b621
+	ld a,(ix+019h)		;b621   ; IX+19 = el siguiente (de 0 a D - 1); la y + E + 0x10 x IX+19
 	inc a			;b624
 	cp d			;b625
 	jr c,L_B629		;b626
@@ -3069,17 +3069,17 @@ L_B629:
 	add a,a			;b62e
 	add a,a			;b62f
 	add a,e			;b630
-	ld l,(ix+003h)		;b631
+	ld l,(ix+003h)		;b631   ; lee la y del jefe (16 bits; pieza 1)
 	ld h,(ix+004h)		;b634
 	call 04085h		;b637   ; hl_mas_a: HL = HL + A
-	ld a,h			;b63a
+	ld a,h			;b63a   ; dentro de la pantalla (por encima de 0xB0):
 	and a			;b63b
 	jr nz,L_B656		;b63c
 	ld a,l			;b63e
 	cp 0b0h		;b63f
 	jr nc,L_B656		;b641
-	ld e,a			;b643
-	ld a,(ix+005h)		;b644
+	ld e,a			;b643   ; una ficha del tipo 7 de 0xE900 (p01:62E2) en (esa y, x - 8) y el sonido 0x0F
+	ld a,(ix+005h)		;b644   ; lee la x del jefe (16 bits; pieza 1)
 	sub 008h		;b647
 	ld d,a			;b649
 	ld a,007h		;b64a
@@ -3088,7 +3088,7 @@ L_B629:
 	call 0426ah		;b651   ; sonido_0F: pide el sonido 0x0F
 	pop ix		;b654
 L_B656:
-	dec (ix+01bh)		;b656
+	dec (ix+01bh)		;b656   ; un disparo menos
 	ret			;b659
 
 ; ----------------------------------------------------------------------
@@ -3105,35 +3105,35 @@ DATA_resto_B65A:
 
 
 L_B660:
-	call L_B6E4		;b660
+	call L_B6E4		;b660   ; al acabar el movimiento (p03:B6E4), otro
 	ret nc			;b663
 L_B664:
-	ld a,(ix+01fh)		;b664
+	ld a,(ix+01fh)		;b664   ; tras ir hacia la izquierda (IX+1F = 3), hacia la derecha
 	cp 003h		;b667
 	jr nz,L_B673		;b669
 	call L_B6D9		;b66b
 	ld a,(ix+01ah)		;b66e
 	jr L_B6CC		;b671
 L_B673:
-	ld a,(ix+005h)		;b673
+	ld a,(ix+005h)		;b673   ; C = el borde en el que esta: 3 por la izquierda (x < 0x38), 4 por la derecha (x >= 0x90)
 	cp 038h		;b676
 	ld c,003h		;b678
 	jr c,L_B698		;b67a
-	ld a,(ix+005h)		;b67c
+	ld a,(ix+005h)		;b67c   ; lee la x del jefe (16 bits; pieza 1)
 	cp 090h		;b67f
 	ld c,004h		;b681
 	jr nc,L_B698		;b683
-	ld a,(ix+003h)		;b685
+	ld a,(ix+003h)		;b685   ; 1 arriba (y = 0), 2 abajo (y >= 0x78), 0 en medio
 	and a			;b688
 	ld c,001h		;b689
 	jr z,L_B698		;b68b
-	ld a,(ix+003h)		;b68d
+	ld a,(ix+003h)		;b68d   ; lee la y del jefe (16 bits; pieza 1)
 	cp 078h		;b690
 	ld c,002h		;b692
 	jr nc,L_B698		;b694
 	ld c,000h		;b696
 L_B698:
-	ld a,(ix+001h)		;b698
+	ld a,(ix+001h)		;b698   ; B = el sentido al azar: 1 a 2 con IX+01 = 1, 1 a 4 si no
 	ld b,001h		;b69b
 	dec a			;b69d
 	jr z,L_B6A2		;b69e
@@ -3143,7 +3143,7 @@ L_B6A2:
 	and b			;b6a5
 	inc a			;b6a6
 	ld b,a			;b6a7
-	ld a,c			;b6a8
+	ld a,c			;b6a8   ; si es hacia el borde en el que esta, el contrario
 	and a			;b6a9
 	jr z,L_B6B4		;b6aa
 	cp b			;b6ac
@@ -3153,9 +3153,9 @@ L_B6A2:
 	inc a			;b6b2
 	ld b,a			;b6b3
 L_B6B4:
-	ld (ix+01fh),b		;b6b4
+	ld (ix+01fh),b		;b6b4   ; IX+1F = el sentido (1 sube, 2 baja, 3 izquierda, 4 derecha) e IX+02 = 0xFF
 	ld (ix+002h),0ffh		;b6b7
-	cp 003h		;b6bb
+	cp 003h		;b6bb   ; IX+1D = cuantos pasos de 8: 8 a 0x0B; 0x0A a 0x0D si esta en un lado (C = 3 o 4)
 	ld c,008h		;b6bd
 	jr c,L_B6C3		;b6bf
 	ld c,00ah		;b6c1
@@ -3168,25 +3168,25 @@ L_B6C3:
 L_B6CC:
 	ld (ix+01ah),b		;b6cc
 L_B6CF:
-	ld a,(0e268h)		;b6cf   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
+	ld a,(0e268h)		;b6cf   ; IX+1E = 0x40 + 2 x dificultad (su rapidez)
 	add a,a			;b6d2
 	add a,040h		;b6d3
 	ld (ix+01eh),a		;b6d5
 	ret			;b6d8
 L_B6D9:
-	ld b,004h		;b6d9
+	ld b,004h		;b6d9   ; IX+1F = 4 (a la derecha), IX+02 = 0xFF y su rapidez
 	ld (ix+01fh),b		;b6db
 	ld (ix+002h),0ffh		;b6de
 	jr L_B6CF		;b6e2
 L_B6E4:
-	ld a,(ix+01eh)		;b6e4
+	ld a,(ix+01eh)		;b6e4   ; IX+02 + rapidez; al pasar de 0xFF, un paso de 8; acarreo al acabar los pasos
 	add a,(ix+002h)		;b6e7
 	ld (ix+002h),a		;b6ea
 	ret nc			;b6ed
 	dec (ix+01dh)		;b6ee
 	jr z,L_B74A		;b6f1
 	ld (ix+002h),a		;b6f3
-	ld a,(ix+01fh)		;b6f6
+	ld a,(ix+01fh)		;b6f6   ; segun el sentido:
 	and a			;b6f9
 	ret z			;b6fa
 	dec a			;b6fb
@@ -3195,23 +3195,23 @@ L_B6E4:
 	jr z,L_B71E		;b6ff
 	dec a			;b701
 	jr z,L_B712		;b702
-	ld a,(ix+005h)		;b704
+	ld a,(ix+005h)		;b704   ; 4: la x + 8; al llegar a 0x90, acarreo
 	add a,008h		;b707
 	cp 090h		;b709
 	jr nc,L_B74A		;b70b
 L_B70D:
-	ld (ix+005h),a		;b70d
+	ld (ix+005h),a		;b70d   ; guarda la x del jefe (16 bits; pieza 1)
 	and a			;b710
 	ret			;b711
 L_B712:
-	ld b,038h		;b712
-	ld a,(ix+005h)		;b714
+	ld b,038h		;b712   ; 3: la x - 8; por debajo de 0x38, acarreo
+	ld a,(ix+005h)		;b714   ; lee la x del jefe (16 bits; pieza 1)
 	sub 008h		;b717
 	cp b			;b719
 	jr c,L_B74A		;b71a
 	jr L_B70D		;b71c
 L_B71E:
-	ld hl,(0e983h)		;b71e
+	ld hl,(0e983h)		;b71e   ; 2: la y + 8 (16 bits); al llegar a 0x78, el sentido al reves
 	ld de,00008h		;b721
 	add hl,de			;b724
 	ld a,h			;b725
@@ -3225,7 +3225,7 @@ L_B72F:
 	and a			;b732
 	ret			;b733
 L_B734:
-	ld hl,(0e983h)		;b734
+	ld hl,(0e983h)		;b734   ; 1: la y - 8; al llegar a 0, el sentido al reves
 	ld de,0fff8h		;b737
 	add hl,de			;b73a
 	ld (0e983h),hl		;b73b
@@ -3233,16 +3233,16 @@ L_B734:
 	and a			;b73f
 	ret nz			;b740
 L_B741:
-	ld a,(ix+01fh)		;b741
+	ld a,(ix+01fh)		;b741   ; IX+1F xor 3: de 1 a 2 y de 2 a 1
 	xor 003h		;b744
 	ld (ix+01fh),a		;b746
 	ret			;b749
 L_B74A:
-	scf			;b74a
+	scf			;b74a   ; acarreo
 	ret			;b74b
 L_B74C:
 	ld ix,0e980h		;b74c   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
-	ld a,(0e341h)		;b750
+	ld a,(0e341h)		;b750   ; el jefe 4: su paso en 0xE341
 	call 0408fh		;b753   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -3259,9 +3259,9 @@ DATA_tabla_B756:
 
 
 L_B762:
-	call L_AE70		;b762
+	call L_AE70		;b762   ; paso 0: espera a que no haya enemigos y 0xE343 llegue a 0
 	ret nz			;b765
-	ld a,023h		;b766
+	ld a,023h		;b766   ; sus graficos y su ficha de 0xB774 (y = -0x80, x = 0x78) con 0x23 golpes; sus piezas
 	ld hl,0b774h		;b768
 	call L_B0A7		;b76b
 	call L_B8FA		;b76e
@@ -3281,34 +3281,34 @@ DATA_resto_B774:
 
 
 L_B77E:
-	ld de,00000h		;b77e
+	ld de,00000h		;b77e   ; paso 1: baja 8 cada 8 cuadros hasta y = 0
 	call L_AE80		;b781
 	call z,L_AED4		;b784
 	jp L_B8FA		;b787
 L_B78A:
-	ld (ix+002h),002h		;b78a
+	ld (ix+002h),002h		;b78a   ; paso 2: IX+02 = 2, IX+1C = 0x18 e IX+19 = 0 (hacia abajo)
 	ld (ix+01ch),018h		;b78e
 	ld (ix+019h),000h		;b792
 	call L_B8FA		;b796
 	jp L_AED4		;b799
 L_B79C:
-	call L_B7F6		;b79c
+	call L_B7F6		;b79c   ; paso 3: se mueve y dispara; su punto en su sitio (p03:AF19 lo pasa al otro)
 	call L_B8FA		;b79f
 	ld de,00000h		;b7a2
 	ld c,000h		;b7a5
 	call L_AF19		;b7a7
 	jp L_B12F		;b7aa
 L_B7AD:
-	xor a			;b7ad
+	xor a			;b7ad   ; paso 4: IX+01 = 0, la pieza 2 con el dibujo 0x15, su espera y el sonido 0x2D
 	ld (ix+001h),a		;b7ae
-	ld (ix+008h),015h		;b7b1
+	ld (ix+008h),015h		;b7b1   ; el dibujo de la pieza 2 = 0x15
 	call L_B7E5		;b7b5
 	call 04300h		;b7b8   ; sonido_2D: pide el sonido 0x2D
 	jp L_AED4		;b7bb
 L_B7BE:
-	call L_B7D6		;b7be
+	call L_B7D6		;b7be   ; paso 5: cae cada vez mas deprisa; en y = 0xB0 sin columna, en y = 0xB8 se acaba
 	call L_B8FA		;b7c1
-	ld a,(ix+003h)		;b7c4
+	ld a,(ix+003h)		;b7c4   ; lee la y del jefe (16 bits; pieza 1)
 	cp 0b0h		;b7c7
 	jr z,L_B7D1		;b7c9
 	cp 0b8h		;b7cb
@@ -3318,14 +3318,14 @@ L_B7D1:
 	ld (ix+018h),000h		;b7d1
 	ret			;b7d5
 L_B7D6:
-	dec (ix+002h)		;b7d6
+	dec (ix+002h)		;b7d6   ; al acabar IX+02, la y + 8 e IX+01 + 1
 	ret nz			;b7d9
-	ld a,(ix+003h)		;b7da
+	ld a,(ix+003h)		;b7da   ; lee la y del jefe (16 bits; pieza 1)
 	add a,008h		;b7dd
-	ld (ix+003h),a		;b7df
+	ld (ix+003h),a		;b7df   ; guarda la y del jefe (16 bits; pieza 1)
 	inc (ix+001h)		;b7e2
 L_B7E5:
-	ld a,(ix+001h)		;b7e5
+	ld a,(ix+001h)		;b7e5   ; IX+02 = 0x0D - IX+01 (como poco 1)
 	cp 00ch		;b7e8
 	jr c,L_B7EE		;b7ea
 	ld a,00ch		;b7ec
@@ -3335,44 +3335,44 @@ L_B7EE:
 	ld (ix+002h),a		;b7f2
 	ret			;b7f5
 L_B7F6:
-	call L_B824		;b7f6
+	call L_B824		;b7f6   ; sube y baja (p03:B824); si le dan en el otro punto (IX+17), la pieza 2 con el dibujo 0x16
 	call L_B8B0		;b7f9
 	ld a,(ix+001h)		;b7fc
 	dec a			;b7ff
 	jr z,L_B819		;b800
 L_B802:
-	call 06f02h		;b802
+	call 06f02h		;b802   ; con el efecto 3, quieto; si no, cada 0x20 cuadros dispara
 	ret c			;b805
 	dec (ix+01ch)		;b806
 	ret nz			;b809
-	call L_B8C6		;b80a
-	ld (ix+008h),015h		;b80d
+	call L_B8C6		;b80a   ; sus disparos, la pieza 2 con el dibujo 0x15 y 8 cuadros asi
+	ld (ix+008h),015h		;b80d   ; el dibujo de la pieza 2 = 0x15
 	call L_B8BD		;b811
 	ld (ix+01ch),020h		;b814
 	ret			;b818
 L_B819:
-	dec (ix+01ah)		;b819
+	dec (ix+01ah)		;b819   ; IX+01 = 1: a los 8 cuadros, la pieza 2 con el dibujo 0x14
 	jr nz,L_B802		;b81c
-	ld (ix+008h),014h		;b81e
+	ld (ix+008h),014h		;b81e   ; el dibujo de la pieza 2 = 0x14
 	jr L_B802		;b822
 L_B824:
-	ld a,002h		;b824
+	ld a,002h		;b824   ; cada 2 cuadros 8 en el sentido de IX+19, entre 0 y 0x40 en y
 L_B826:
 	ld hl,00040h		;b826
 L_B829:
-	ld (0f001h),hl		;b829
+	ld (0f001h),hl		;b829   ; F001 = el tope en y, F003 el de la x; cada A cuadros (IX+02), un paso
 	ld (0f003h),de		;b82c
 	dec (ix+002h)		;b830
 	ret nz			;b833
 	ld (ix+002h),a		;b834
-	ld a,(0e340h)		;b837   ; lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
+	ld a,(0e340h)		;b837   ; en el jefe 7, IX+1E = IX+19 + 1
 	cp 007h		;b83a
 	jr nz,L_B845		;b83c
 	ld a,(ix+019h)		;b83e
 	inc a			;b841
 	ld (ix+01eh),a		;b842
 L_B845:
-	ld a,001h		;b845
+	ld a,001h		;b845   ; 0xF005 = 1 y el paso segun IX+19 (tabla de detras)
 	ld (0f005h),a		;b847
 	ld a,(ix+019h)		;b84a
 	call 0408fh		;b84d   ; despacha: salta a la entrada A de la tabla que va detras del call
@@ -3390,17 +3390,17 @@ DATA_tabla_B850:
 
 
 L_B858:
-	ld de,00008h		;b858
+	ld de,00008h		;b858   ; 0: la y + 8 hasta el tope (0xF001)
 	ld bc,(0f001h)		;b85b
 	jr L_B867		;b85f
 L_B861:
-	ld de,0fff8h		;b861
+	ld de,0fff8h		;b861   ; 1: la y - 8 hasta 0
 	ld bc,00000h		;b864
 L_B867:
-	ld l,(ix+003h)		;b867
+	ld l,(ix+003h)		;b867   ; al llegar, el sentido al reves (IX+19 xor 1)
 	ld h,(ix+004h)		;b86a
 	add hl,de			;b86d
-	ld (ix+003h),l		;b86e
+	ld (ix+003h),l		;b86e   ; guarda la y del jefe (16 bits; pieza 1)
 	ld (ix+004h),h		;b871
 	ld e,c			;b874
 	ld d,b			;b875
@@ -3411,24 +3411,24 @@ L_B879:
 	xor 001h		;b87c
 	ld (ix+019h),a		;b87e
 L_B881:
-	xor a			;b881
+	xor a			;b881   ; A = 0
 	ret			;b882
 L_B883:
-	ld de,00008h		;b883
+	ld de,00008h		;b883   ; 3: la x + 8 hasta el tope (0xF003)
 	ld bc,(0f003h)		;b886
 	jr L_B89C		;b88a
 L_B88C:
-	ld de,0fff8h		;b88c
+	ld de,0fff8h		;b88c   ; 2: la x - 8 hasta 0 (0x40 en el jefe 7)
 	ld a,(0e340h)		;b88f   ; lee el jefe del final de la fase (1 a 7; sus graficos en p11:62C4 + 6 x n)
 	cp 007h		;b892
 	ld bc,00040h		;b894
 	jr z,L_B89C		;b897
 	ld bc,00000h		;b899
 L_B89C:
-	ld l,(ix+005h)		;b89c
+	ld l,(ix+005h)		;b89c   ; la x (16 bits) y, al llegar, el sentido al reves
 	ld h,(ix+006h)		;b89f
 	add hl,de			;b8a2
-	ld (ix+005h),l		;b8a3
+	ld (ix+005h),l		;b8a3   ; guarda la x del jefe (16 bits; pieza 1)
 	ld (ix+006h),h		;b8a6
 	ld e,c			;b8a9
 	ld d,b			;b8aa
@@ -3436,24 +3436,24 @@ L_B89C:
 	jr nz,L_B881		;b8ac
 	jr L_B879		;b8ae
 L_B8B0:
-	ld a,(ix+017h)		;b8b0
+	ld a,(ix+017h)		;b8b0   ; con IX+17 (le han dado en el otro punto, p03:ADEF), la pieza 2 con el dibujo 0x16
 	and a			;b8b3
 	ret z			;b8b4
 	ld (ix+017h),000h		;b8b5
-	ld (ix+008h),016h		;b8b9
+	ld (ix+008h),016h		;b8b9   ; el dibujo de la pieza 2 = 0x16
 L_B8BD:
-	ld (ix+001h),001h		;b8bd
+	ld (ix+001h),001h		;b8bd   ; IX+01 = 1 e IX+1A = 8 cuadros
 	ld (ix+01ah),008h		;b8c1
 	ret			;b8c5
 L_B8C6:
-	ld a,(0e268h)		;b8c6   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
+	ld a,(0e268h)		;b8c6   ; B = 1 + (dificultad / 4 & 3) disparos
 	rra			;b8c9
 	rra			;b8ca
 	and 003h		;b8cb
 	ld b,a			;b8cd
 	inc b			;b8ce
 L_B8CF:
-	push bc			;b8cf
+	push bc			;b8cf   ; cada uno, una ficha del tipo 0x14 en (y + 0x18 x B + 8 x (azar & 3), x + 8)
 	ld a,b			;b8d0
 	add a,a			;b8d1
 	add a,a			;b8d2
@@ -3462,7 +3462,7 @@ L_B8CF:
 	add a,a			;b8d5
 	add a,c			;b8d6
 	ld c,a			;b8d7
-	ld l,(ix+003h)		;b8d8
+	ld l,(ix+003h)		;b8d8   ; lee la y del jefe (16 bits; pieza 1)
 	call 04540h		;b8db
 	and 003h		;b8de
 	add a,a			;b8e0
@@ -3471,7 +3471,7 @@ L_B8CF:
 	add a,c			;b8e3
 	add a,l			;b8e4
 	ld e,a			;b8e5
-	ld a,(ix+005h)		;b8e6
+	ld a,(ix+005h)		;b8e6   ; lee la x del jefe (16 bits; pieza 1)
 	add a,008h		;b8e9
 	ld d,a			;b8eb
 	ld bc,00000h		;b8ec
@@ -3479,11 +3479,11 @@ L_B8CF:
 	call 08b20h		;b8f1
 	pop bc			;b8f4
 	djnz L_B8CF		;b8f5
-	jp 04274h		;b8f7   ; sonido_11: pide el sonido 0x11
+	jp 04274h		;b8f7   ; y el sonido 0x11
 L_B8FA:
-	ld bc,0b92eh		;b8fa
+	ld bc,0b92eh		;b8fa   ; sus piezas (tabla 0xB92E)
 	call L_AFA0		;b8fd
-	ld a,(ix+012h)		;b900
+	ld a,(ix+012h)		;b900   ; la pieza 3 con el dibujo 0x2D + golpes / 12 (0x2D, 0x2E o 0x2F)
 	ld c,02ch		;b903
 L_B905:
 	inc c			;b905
@@ -3491,17 +3491,17 @@ L_B905:
 	jp m,L_B90D		;b908
 	jr nc,L_B905		;b90b
 L_B90D:
-	ld (ix+009h),c		;b90d
-	ld a,c			;b910
+	ld (ix+009h),c		;b90d   ; guarda el dibujo de la pieza 3
+	ld a,c			;b910   ; IX+1F = 0 a 2: el caracter de la columna (0x6201 + IX+1F, p01:61A6)
 	sub 02dh		;b911
 	ld (ix+01fh),a		;b913
-	ld a,(0e345h)		;b916   ; lee 1 cuando el jefe ha caido
+	ld a,(0e345h)		;b916   ; sin caer, la columna (IX+18 = 0xE998) de y / 8 caracteres; 0 por encima de la pantalla
 	and a			;b919
 	ret nz			;b91a
 	ld a,(ix+004h)		;b91b
 	inc a			;b91e
 	jr z,L_B92A		;b91f
-	ld a,(ix+003h)		;b921
+	ld a,(ix+003h)		;b921   ; lee la y del jefe (16 bits; pieza 1)
 	srl a		;b924
 	srl a		;b926
 	srl a		;b928
@@ -3523,7 +3523,7 @@ DATA_resto_B92E:
 
 
 L_B932:
-	ld a,(0e341h)		;b932
+	ld a,(0e341h)		;b932   ; el jefe 5, dos fichas (0xE980 a la izquierda y 0xE9A0 a la derecha): su paso en 0xE341
 	call 0408fh		;b935   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -3539,20 +3539,20 @@ DATA_tabla_B938:
 
 
 L_B940:
-	call L_AE70		;b940
+	call L_AE70		;b940   ; paso 0: espera a que no haya enemigos y 0xE343 llegue a 0
 	ret nz			;b943
-	call L_AED4		;b944
+	call L_AED4		;b944   ; la ficha 1 de 0xB969 (y = -0x80, x = 8) con 0x20 golpes
 	ld ix,0e980h		;b947   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
 	ld hl,0b969h		;b94b
 	ld a,020h		;b94e
 	call L_B0A7		;b950
 	call L_B962		;b953
-	ld ix,0e9a0h		;b956   ; apunta a la otra ficha del jefe 5
+	ld ix,0e9a0h		;b956   ; la ficha 2 de 0xB973 (y = -0x80, x = 0xB8; bits 7 y 6 de IX+00) con 0x20 golpes
 	ld hl,0b973h		;b95a
 	ld a,020h		;b95d
 	call L_B0B3		;b95f
 L_B962:
-	ld (ix+01eh),000h		;b962
+	ld (ix+01eh),000h		;b962   ; IX+1E = 0 y sus piezas
 	jp L_BB5A		;b966
 
 ; ----------------------------------------------------------------------
@@ -3570,7 +3570,7 @@ DATA_resto_B969:
 
 
 L_B97D:
-	ld ix,0e980h		;b97d   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
+	ld ix,0e980h		;b97d   ; paso 1: bajan las dos; al llegar la 2 a y = 0x20, el paso siguiente
 	call L_AE80		;b981
 	call L_BB5A		;b984
 	ld ix,0e9a0h		;b987   ; apunta a la otra ficha del jefe 5
@@ -3579,48 +3579,48 @@ L_B97D:
 	jp z,L_AED4		;b991
 	jp L_BB5A		;b994
 L_B997:
-	call L_AED4		;b997
+	call L_AED4		;b997   ; paso 2: sus disparos, sus pasos en y (en sentidos contrarios) y su espera
 	ld ix,0e980h		;b99a   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
 	ld a,001h		;b99e
 	call L_B9A8		;b9a0
 	ld ix,0e9a0h		;b9a3   ; apunta a la otra ficha del jefe 5
 	xor a			;b9a7
 L_B9A8:
-	ld (ix+019h),a		;b9a8
+	ld (ix+019h),a		;b9a8   ; IX+19 = A, sus disparos, sus pasos en y y su espera
 	call L_BB9E		;b9ab
 	call L_BB38		;b9ae
 	jp L_BA47		;b9b1
 L_B9B4:
-	ld ix,0e980h		;b9b4   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
+	ld ix,0e980h		;b9b4   ; paso 3: cada ficha
 	call L_B9BF		;b9b8
 	ld ix,0e9a0h		;b9bb   ; apunta a la otra ficha del jefe 5
 L_B9BF:
-	ld a,(ix+000h)		;b9bf
+	ld a,(ix+000h)		;b9bf   ; acabada (IX+00 = 0), al caer p03:AED9; si no, su movimiento (IX+01)
 	and a			;b9c2
 	jr z,L_BA10		;b9c3
 	call L_BA19		;b9c5
-	ld de,00038h		;b9c8
+	ld de,00038h		;b9c8   ; su punto en (y + 0x38, x + 0x30 en la 1, x en la 2)
 	bit 7,(ix+000h)		;b9cb
 	ld c,000h		;b9cf
 	jr nz,L_B9D5		;b9d1
 	ld c,030h		;b9d3
 L_B9D5:
 	call L_AF19		;b9d5
-	call L_BB5A		;b9d8
-	ld a,(ix+007h)		;b9db
+	call L_BB5A		;b9d8   ; sus piezas; con la pieza 1 en el dibujo 0x19 o 0x1A, no se le puede dar
+	ld a,(ix+007h)		;b9db   ; lee el dibujo de la pieza 1 (p01:60B1, de p09:B362; bit 7 no se pinta)
 	sub 019h		;b9de
 	cp 002h		;b9e0
 	jr nc,L_B9E8		;b9e2
-	ld (ix+013h),0e0h		;b9e4
+	ld (ix+013h),0e0h		;b9e4   ; la y del punto donde se le da = 0xE0
 L_B9E8:
-	ld a,(ix+01eh)		;b9e8
+	ld a,(ix+01eh)		;b9e8   ; sin golpes (IX+1E, p03:AE15) cae (p03:BB40)
 	and a			;b9eb
 	ret z			;b9ec
 	ld a,(ix+000h)		;b9ed
 	push af			;b9f0
 	call L_BB40		;b9f1
 	pop af			;b9f4
-	bit 7,a		;b9f5
+	bit 7,a		;b9f5   ; si cae la de la derecha y queda la otra, esa pasa al movimiento 5 (0xE981) y 0xE343 = 0x1E
 	ret z			;b9f7
 	ld hl,0e980h		;b9f8   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
 	ld a,(0e9a0h)		;b9fb   ; lee la otra ficha del jefe 5
@@ -3635,12 +3635,12 @@ L_BA0A:
 	ld (0e343h),a		;ba0c
 	ret			;ba0f
 L_BA10:
-	ld a,(ix+001h)		;ba10
+	ld a,(ix+001h)		;ba10   ; IX+01 = 7: sus objetos (p03:AED9)
 	cp 007h		;ba13
 	ret nz			;ba15
 	jp L_AED9		;ba16
 L_BA19:
-	call L_BB8E		;ba19
+	call L_BB8E		;ba19   ; dispara y su movimiento (tabla de detras)
 	ld a,(ix+001h)		;ba1c
 	call 0408fh		;ba1f   ; despacha: salta a la entrada A de la tabla que va detras del call
 
@@ -3658,7 +3658,7 @@ DATA_tabla_BA22:
 
 
 L_BA30:
-	call L_BB2E		;ba30
+	call L_BB2E		;ba30   ; 0: sube y baja; al acabar IX+16, los dibujos 0x1A y 0x1E (0x19 y 0x1C en la 2) y el 1
 	dec (ix+016h)		;ba33
 	ret nz			;ba36
 	call L_BA47		;ba37
@@ -3667,7 +3667,7 @@ L_BA30:
 	ld hl,01c19h		;ba41
 	jp L_BB03		;ba44
 L_BA47:
-	call L_BB7F		;ba47
+	call L_BB7F		;ba47   ; IX+16 = 0x45 - 2 x dificultad (sola, 0x28 + (azar & 0x1C) - 2 x dificultad)
 	ld c,045h		;ba4a
 	jr nz,L_BA56		;ba4c
 	call 04544h		;ba4e
@@ -3679,13 +3679,13 @@ L_BA56:
 	ld (ix+016h),a		;ba59
 	ret			;ba5c
 L_BA5D:
-	bit 5,(ix+000h)		;ba5d
+	bit 5,(ix+000h)		;ba5d   ; 1: sube y baja hasta que la 2 este a la altura de la 1 (bit 5 de 0xE9A0)
 	jr nz,L_BA94		;ba61
 	ld a,008h		;ba63
 	call L_B826		;ba65
 	call L_BB7F		;ba68
 	jr z,L_BA99		;ba6b
-	ld hl,0e983h		;ba6d
+	ld hl,0e983h		;ba6d   ; la 2 se acerca 8 a la y de la 1; con mas de 8 de diferencia, espera
 	ld a,(0e9a3h)		;ba70
 	sub (hl)			;ba73
 	jr z,L_BA94		;ba74
@@ -3699,7 +3699,7 @@ L_BA7E:
 	ld a,(0e9a3h)		;ba81
 	add a,b			;ba84
 	ld (0e9a3h),a		;ba85
-	and a			;ba88
+	and a			;ba88   ; y su sentido: hacia abajo en y = 0, hacia arriba de 0x40 en adelante
 	jr z,L_BA91		;ba89
 	cp 040h		;ba8b
 	jr c,L_BA94		;ba8d
@@ -3710,16 +3710,16 @@ L_BA94:
 	ld hl,0e9a0h		;ba94   ; apunta a la otra ficha del jefe 5
 	set 5,(hl)		;ba97
 L_BA99:
-	ld (ix+002h),01eh		;ba99
+	ld (ix+002h),01eh		;ba99   ; IX+02 = 0x1E y el 2
 	jp L_BB0C		;ba9d
 L_BAA0:
-	dec (ix+002h)		;baa0
+	dec (ix+002h)		;baa0   ; 2: al acabar IX+02, sin el bit 5 y el 3
 	ret nz			;baa3
 	res 5,(ix+000h)		;baa4
 	ld (ix+002h),001h		;baa8
 	jp L_BB0C		;baac
 L_BAAF:
-	call L_BB64		;baaf
+	call L_BB64		;baaf   ; 3: se lanzan, 8 cada cuadro: la 1 hasta x = 0x40, la 2 hasta 0x80 (sola, hasta 8)
 	ld c,040h		;bab2
 	ld e,001h		;bab4
 	bit 7,(ix+000h)		;bab6
@@ -3731,12 +3731,12 @@ L_BAAF:
 L_BAC5:
 	dec e			;bac5
 L_BAC6:
-	call L_AEAC		;bac6
+	call L_AEAC		;bac6   ; al llegar, el sonido 0x16 y el 4
 	ret nz			;bac9
 	call 0428dh		;baca   ; sonido_16: pide el sonido 0x16
 	jr L_BB0C		;bacd
 L_BACF:
-	call L_BB64		;bacf
+	call L_BB64		;bacf   ; 4: vuelven: la 1 hasta x = 8, la 2 hasta 0xB8
 	ld c,008h		;bad2
 	ld e,000h		;bad4
 	bit 7,(ix+000h)		;bad6
@@ -3746,64 +3746,64 @@ L_BACF:
 L_BADF:
 	call L_AEAC		;badf
 	ret nz			;bae2
-	ld (ix+002h),008h		;bae3
+	ld (ix+002h),008h		;bae3   ; al llegar, IX+02 = 8, los dibujos de 0x18 y 0x20 (0x17 y 0x1B en la 2) y el 0
 	ld hl,02018h		;bae7
 	bit 7,(ix+000h)		;baea
 	jr z,L_BAF3		;baee
 	ld hl,01b17h		;baf0
 L_BAF3:
-	ld (ix+007h),l		;baf3
-	ld (ix+008h),h		;baf6
+	ld (ix+007h),l		;baf3   ; guarda el dibujo de la pieza 1 (p01:60B1, de p09:B362; bit 7 no se pinta)
+	ld (ix+008h),h		;baf6   ; guarda el dibujo de la pieza 2
 	jr L_BB29		;baf9
 L_BAFB:
-	ld hl,0e343h		;bafb
+	ld hl,0e343h		;bafb   ; 5: al acabar 0xE343, los dibujos 0x1A y 0x1E y el 6
 	dec (hl)			;bafe
 	ret nz			;baff
 L_BB00:
 	ld hl,01e1ah		;bb00
 L_BB03:
-	ld (ix+007h),l		;bb03
-	ld (ix+008h),h		;bb06
-	call L_BB70		;bb09
+	ld (ix+007h),l		;bb03   ; guarda el dibujo de la pieza 1 (p01:60B1, de p09:B362; bit 7 no se pinta)
+	ld (ix+008h),h		;bb06   ; guarda el dibujo de la pieza 2
+	call L_BB70		;bb09   ; IX+17 y el movimiento siguiente
 L_BB0C:
 	inc (ix+001h)		;bb0c
 	ret			;bb0f
 L_BB10:
-	call L_BB64		;bb10
+	call L_BB64		;bb10   ; 6: hasta x = 0xB8, 8 cada 4 cuadros; al llegar, los dibujos 0x17 y 0x1B
 	ld c,0b8h		;bb13
 	ld e,001h		;bb15
 	ld a,004h		;bb17
 	call L_AEAE		;bb19
 	ret nz			;bb1c
-	ld (ix+007h),017h		;bb1d
-	ld (ix+008h),01bh		;bb21
-	set 7,(ix+000h)		;bb25
+	ld (ix+007h),017h		;bb1d   ; el dibujo de la pieza 1 (p01:60B1, de p09:B362; bit 7 no se pinta) = 0x17
+	ld (ix+008h),01bh		;bb21   ; el dibujo de la pieza 2 = 0x1B
+	set 7,(ix+000h)		;bb25   ; se queda como la de la derecha (bit 7) y el 0
 L_BB29:
 	ld (ix+001h),000h		;bb29
 	ret			;bb2d
 L_BB2E:
-	ld a,008h		;bb2e
+	ld a,008h		;bb2e   ; cada 8 cuadros un paso de 8 en y; al acabar IX+1F, otros
 	call L_B826		;bb30
 	ret nz			;bb33
 	dec (ix+01fh)		;bb34
 	ret nz			;bb37
 L_BB38:
-	ld de,00040h		;bb38
+	ld de,00040h		;bb38   ; IX+1F = 5 a 0x0C pasos; IX+19 hacia abajo en y = 0, hacia arriba en 0x40, si no al reves
 	ld c,005h		;bb3b
 	jp L_BF2E		;bb3d
 L_BB40:
-	call L_BB7F		;bb40
+	call L_BB7F		;bb40   ; cae: si la otra ya no esta, el jefe cae (0xE345 = 1, 0xE34F = 1)
 	jr nz,L_BB4D		;bb43
 	ld a,001h		;bb45
 	ld (0e345h),a		;bb47   ; guarda 1 cuando el jefe ha caido
 	ld (0e34fh),a		;bb4a
 L_BB4D:
-	ld de,00030h		;bb4d
+	ld de,00030h		;bb4d   ; 0x30 puntos, IX+01 = 7 y sus objetos (p03:AF52)
 	call 05053h		;bb50
 	ld (ix+001h),007h		;bb53
 	jp L_AF52		;bb57
 L_BB5A:
-	ld bc,0bb60h		;bb5a
+	ld bc,0bb60h		;bb5a   ; sus piezas (tabla 0xBB60)
 	jp L_AFA0		;bb5d
 
 ; ----------------------------------------------------------------------
@@ -3820,13 +3820,13 @@ DATA_resto_BB60:
 
 
 L_BB64:
-	dec (ix+017h)		;bb64
+	dec (ix+017h)		;bb64   ; cada IX+17 cuadros, el dibujo de la pieza 2 xor 1
 	ret nz			;bb67
-	ld a,(ix+008h)		;bb68
+	ld a,(ix+008h)		;bb68   ; lee el dibujo de la pieza 2
 	xor 001h		;bb6b
-	ld (ix+008h),a		;bb6d
+	ld (ix+008h),a		;bb6d   ; guarda el dibujo de la pieza 2
 L_BB70:
-	ld a,(ix+001h)		;bb70
+	ld a,(ix+001h)		;bb70   ; IX+17 = 2 (4 en el movimiento 6)
 	cp 006h		;bb73
 	ld a,002h		;bb75
 	jr nz,L_BB7B		;bb77
@@ -3835,7 +3835,7 @@ L_BB7B:
 	ld (ix+017h),a		;bb7b
 	ret			;bb7e
 L_BB7F:
-	ld hl,0e980h		;bb7f   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
+	ld hl,0e980h		;bb7f   ; A = la otra ficha (0xE980 con el bit 6, 0xE9A0 sin el): Z si no esta
 	bit 6,(ix+000h)		;bb82
 	jr nz,L_BB8B		;bb86
 	ld hl,0e9a0h		;bb88   ; apunta a la otra ficha del jefe 5
@@ -3844,7 +3844,7 @@ L_BB8B:
 	and a			;bb8c
 	ret			;bb8d
 L_BB8E:
-	call 06f02h		;bb8e
+	call 06f02h		;bb8e   ; con el efecto 3, quieta; si no, cada 8 cuadros un disparo
 	ret c			;bb91
 	dec (ix+01ch)		;bb92
 	ret nz			;bb95
@@ -3852,7 +3852,7 @@ L_BB8E:
 	call L_BBB6		;bb9a
 	ret nz			;bb9d
 L_BB9E:
-	call L_BB7F		;bb9e
+	call L_BB7F		;bb9e   ; acabados, IX+1B = 3 disparos (6 sola) e IX+1C = 0x40 - 2 x dificultad
 	ld a,003h		;bba1
 	jr nz,L_BBA7		;bba3
 	ld a,006h		;bba5
@@ -3865,7 +3865,7 @@ L_BBA7:
 	ld (ix+01ch),a		;bbb2
 	ret			;bbb5
 L_BBB6:
-	ld d,020h		;bbb6
+	ld d,020h		;bbb6   ; una ficha del tipo 0x10 en (y + 0x10 + 0x10 x (azar & 3), x + 0x20) y el sonido 0x12
 	call 04540h		;bbb8
 	and 003h		;bbbb
 	add a,a			;bbbd
@@ -3874,15 +3874,15 @@ L_BBB6:
 	add a,a			;bbc0
 	add a,010h		;bbc1
 	ld e,a			;bbc3
-	ld l,(ix+003h)		;bbc4
+	ld l,(ix+003h)		;bbc4   ; lee la y del jefe (16 bits; pieza 1)
 	ld h,(ix+004h)		;bbc7
 	ld a,e			;bbca
 	call 04085h		;bbcb   ; hl_mas_a: HL = HL + A
-	ld a,h			;bbce
+	ld a,h			;bbce   ; dentro de la pantalla
 	and a			;bbcf
 	jr nz,L_BBE3		;bbd0
 	ld e,l			;bbd2
-	ld a,(ix+005h)		;bbd3
+	ld a,(ix+005h)		;bbd3   ; lee la x del jefe (16 bits; pieza 1)
 	add a,d			;bbd6
 	ld d,a			;bbd7
 	ld bc,00000h		;bbd8
@@ -3890,11 +3890,11 @@ L_BBB6:
 	call 08b20h		;bbdd
 	call 04279h		;bbe0   ; sonido_12: pide el sonido 0x12
 L_BBE3:
-	dec (ix+01bh)		;bbe3
+	dec (ix+01bh)		;bbe3   ; un disparo menos
 	ret			;bbe6
 L_BBE7:
 	ld ix,0e980h		;bbe7   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
-	ld a,(0e341h)		;bbeb
+	ld a,(0e341h)		;bbeb   ; el jefe 6: su paso en 0xE341
 	call 0408fh		;bbee   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -3911,9 +3911,9 @@ DATA_tabla_BBF1:
 
 
 L_BBFD:
-	call L_AE70		;bbfd
+	call L_AE70		;bbfd   ; paso 0: espera a que no haya enemigos y 0xE343 llegue a 0
 	ret nz			;bc00
-	ld a,030h		;bc01
+	ld a,030h		;bc01   ; sus graficos y su ficha de 0xBC0F (y = -0x80, x = 0xA0) con 0x30 golpes; sus piezas
 	ld hl,0bc0fh		;bc03
 	call L_B0A7		;bc06
 	call L_BE0C		;bc09
@@ -3933,31 +3933,31 @@ DATA_resto_BC0F:
 
 
 L_BC19:
-	ld de,00000h		;bc19
+	ld de,00000h		;bc19   ; paso 1: baja 8 cada 8 cuadros hasta y = 0
 	call L_AE80		;bc1c
 	call z,L_AED4		;bc1f
 	jp L_BE0C		;bc22
 L_BC25:
-	ld (ix+002h),00ah		;bc25
+	ld (ix+002h),00ah		;bc25   ; paso 2: IX+02 = 0x0A, IX+15 = 0 (su cuenta), IX+18 = 0x0C golpes y su espera
 	ld (ix+015h),000h		;bc29
 	ld (ix+018h),00ch		;bc2d
 	call L_BCCE		;bc31
 	call L_BE0C		;bc34
 	jp L_AED4		;bc37
 L_BC3A:
-	call L_BC56		;bc3a
+	call L_BC56		;bc3a   ; paso 3: se mueve y dispara; su punto en (y + 0x18, x)
 	call L_BE0C		;bc3d
 	ld de,00018h		;bc40
 	ld c,000h		;bc43
 	call L_AF19		;bc45
-	ld a,(ix+009h)		;bc48
+	ld a,(ix+009h)		;bc48   ; solo con la pieza 3 en el dibujo 0x25 se le puede dar
 	cp 025h		;bc4b
 	jr z,L_BC53		;bc4d
-	ld (ix+013h),0e0h		;bc4f
+	ld (ix+013h),0e0h		;bc4f   ; la y del punto donde se le da = 0xE0
 L_BC53:
 	jp L_B12F		;bc53
 L_BC56:
-	call L_BDD0		;bc56
+	call L_BDD0		;bc56   ; cada 0x0C golpes, p03:BDD0; y segun IX+01:
 	ld a,(ix+001h)		;bc59
 	dec a			;bc5c
 	jr z,L_BC78		;bc5d
@@ -3965,29 +3965,29 @@ L_BC56:
 	jr z,L_BCB6		;bc60
 	dec a			;bc62
 	jr z,L_BCB9		;bc63
-	call L_BCEF		;bc65
+	call L_BCEF		;bc65   ; 0: se mueve y espera IX+1C
 L_BC68:
 	dec (ix+01ch)		;bc68
 	ret nz			;bc6b
-	ld (ix+01bh),004h		;bc6c
+	ld (ix+01bh),004h		;bc6c   ; al acabar, 4 disparos (IX+1B) y el 1
 	call L_BB0C		;bc70
 L_BC73:
-	ld (ix+01ch),006h		;bc73
+	ld (ix+01ch),006h		;bc73   ; IX+1C = 6
 	ret			;bc77
 L_BC78:
-	call L_BCEF		;bc78
+	call L_BCEF		;bc78   ; 1: se mueve; con el efecto 3, quieto; cada 6 cuadros la pieza 3 entre los dibujos 0x24 y 0x25
 	call 06f02h		;bc7b
 	ret c			;bc7e
 	dec (ix+01ch)		;bc7f
 	ret nz			;bc82
 	call L_BC73		;bc83
-	ld a,(ix+009h)		;bc86
+	ld a,(ix+009h)		;bc86   ; lee el dibujo de la pieza 3
 	xor 001h		;bc89
-	ld (ix+009h),a		;bc8b
-	cp 025h		;bc8e
+	ld (ix+009h),a		;bc8b   ; guarda el dibujo de la pieza 3
+	cp 025h		;bc8e   ; con el 0x25, una ficha del tipo 6 de 0xE900 (p01:62E2) en la pieza 3 (x - 8) y el sonido 0x1F
 	ret nz			;bc90
-	ld e,(ix+00eh)		;bc91
-	ld a,(ix+010h)		;bc94
+	ld e,(ix+00eh)		;bc91   ; lee la y de la pieza 3
+	ld a,(ix+010h)		;bc94   ; lee la x de la pieza 3
 	sub 008h		;bc97
 	jr c,L_BCA8		;bc99
 	ld d,a			;bc9b
@@ -3997,28 +3997,28 @@ L_BC78:
 	call 042bah		;bca3   ; sonido_1F: pide el sonido 0x1F
 	pop ix		;bca6
 L_BCA8:
-	dec (ix+01bh)		;bca8
+	dec (ix+01bh)		;bca8   ; un disparo menos; acabados, su espera, IX+1A = 0x1E y el 2
 	ret nz			;bcab
 	call L_BCCE		;bcac
 	ld (ix+01ah),01eh		;bcaf
 	jp L_BB0C		;bcb3
 L_BCB6:
-	call L_BCEF		;bcb6
+	call L_BCEF		;bcb6   ; 2: se mueve
 L_BCB9:
-	dec (ix+01ah)		;bcb9
+	dec (ix+01ah)		;bcb9   ; 3 (quieto) y 2: al acabar IX+1A, IX+02 = 0x0A, los dibujos 0x22 y 0x25 y el 0
 	ret nz			;bcbc
 	ld (ix+002h),00ah		;bcbd
-	ld (ix+008h),022h		;bcc1
-	ld (ix+009h),025h		;bcc5
+	ld (ix+008h),022h		;bcc1   ; el dibujo de la pieza 2 = 0x22
+	ld (ix+009h),025h		;bcc5   ; el dibujo de la pieza 3 = 0x25
 	call L_BB29		;bcc9
 	jr L_BC68		;bccc
 L_BCCE:
-	ld c,036h		;bcce
+	ld c,036h		;bcce   ; IX+1C = la espera de p03:BCD7 (de 0x36)
 	call L_BCD7		;bcd0
 	ld (ix+01ch),a		;bcd3
 	ret			;bcd6
 L_BCD7:
-	ld a,(0e268h)		;bcd7   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
+	ld a,(0e268h)		;bcd7   ; A = C - 5 x (dificultad / 2 & 7) - 4 x 0xE24A (como mucho 3)
 	rra			;bcda
 	and 007h		;bcdb
 	ld b,a			;bcdd
@@ -4035,7 +4035,7 @@ L_BCE7:
 	add a,c			;bced
 	ret			;bcee
 L_BCEF:
-	call L_BD06		;bcef
+	call L_BD06		;bcef   ; un paso de 8 cada 0x0A - (dificultad / 4 & 3) cuadros, entre 0 y 0x80 en y y 0 y 0xB8 en x
 	ld a,(0e268h)		;bcf2   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	rra			;bcf5
 	rra			;bcf6
@@ -4046,11 +4046,11 @@ L_BCEF:
 	ld de,000b8h		;bd00
 	jp L_B829		;bd03
 L_BD06:
-	inc (ix+015h)		;bd06
+	inc (ix+015h)		;bd06   ; IX+15 + 1: de cada 0x40 cuadros, de 0x10 a 0x3F a por el jugador; en el 0x0F, un sentido al azar
 	ld a,(ix+015h)		;bd09
 	and 030h		;bd0c
 	jr nz,L_BD57		;bd0e
-	ld a,(ix+015h)		;bd10
+	ld a,(ix+015h)		;bd10   ; el sentido al azar (azar / 16 & 3)
 	inc a			;bd13
 	and 00fh		;bd14
 	ret nz			;bd16
@@ -4061,9 +4061,9 @@ L_BD06:
 	rra			;bd1d
 	and 003h		;bd1e
 L_BD20:
-	ld (ix+019h),a		;bd20
+	ld (ix+019h),a		;bd20   ; IX+19 = A; si va hacia el borde en el que esta, al reves
 	call L_BD3B		;bd23
-	ld hl,(0e985h)		;bd26
+	ld hl,(0e985h)		;bd26   ; en x = 0 no va a la izquierda (2), en x = 0xB8 no va a la derecha (3)
 	ld de,00000h		;bd29
 	rst 20h			;bd2c
 	ld c,002h		;bd2d
@@ -4075,7 +4075,7 @@ L_BD20:
 	jr z,L_BD4B		;bd38
 	ret			;bd3a
 L_BD3B:
-	ld hl,(0e983h)		;bd3b
+	ld hl,(0e983h)		;bd3b   ; en y = 0 no sube (1), en y = 0x80 no baja (0)
 	ld a,l			;bd3e
 	or h			;bd3f
 	ld c,001h		;bd40
@@ -4085,7 +4085,7 @@ L_BD3B:
 	sbc hl,de		;bd48
 	ret nz			;bd4a
 L_BD4B:
-	ld a,(ix+019h)		;bd4b
+	ld a,(ix+019h)		;bd4b   ; IX+19 = C, xor 1 si es el del borde
 	cp c			;bd4e
 	jr nz,L_BD53		;bd4f
 	xor 001h		;bd51
@@ -4093,7 +4093,7 @@ L_BD53:
 	ld (ix+019h),a		;bd53
 	ret			;bd56
 L_BD57:
-	ld hl,(0e983h)		;bd57
+	ld hl,(0e983h)		;bd57   ; a por el jugador: en los bordes, p03:BD9D y p03:BDB3
 	ld a,l			;bd5a
 	or h			;bd5b
 	jr z,L_BD9D		;bd5c
@@ -4110,8 +4110,8 @@ L_BD57:
 	rst 20h			;bd74
 	ld a,002h		;bd75
 	jr z,L_BDB3		;bd77
-	ld a,(0e404h)		;bd79   ; lee la y del jugador
-	sub (ix+003h)		;bd7c
+	ld a,(0e404h)		;bd79   ; en medio: sube si el jugador esta mas arriba; baja si esta 0x30 o mas por debajo
+	sub (ix+003h)		;bd7c   ; le resta la y del jefe (16 bits; pieza 1)
 	ccf			;bd7f
 	jr nc,L_BD89		;bd80
 	cp 030h		;bd82
@@ -4123,8 +4123,8 @@ L_BD89:
 	ld a,001h		;bd89
 	jr L_BD20		;bd8b
 L_BD8D:
-	ld a,(0e406h)		;bd8d   ; lee la x del jugador
-	cp (ix+005h)		;bd90
+	ld a,(0e406h)		;bd8d   ; si no, hacia su x: a la derecha si esta a la derecha, a la izquierda si no
+	cp (ix+005h)		;bd90   ; compara con la x del jefe (16 bits; pieza 1)
 	jr nc,L_BD99		;bd93
 	ld a,002h		;bd95
 	jr L_BD20		;bd97
@@ -4132,9 +4132,9 @@ L_BD99:
 	ld a,003h		;bd99
 	jr L_BD20		;bd9b
 L_BD9D:
-	ld c,a			;bd9d
+	ld c,a			;bd9d   ; arriba o abajo: se aparta del borde, salvo con el jugador a menos de 0x30 por debajo: entonces hacia su x
 	ld a,(0e404h)		;bd9e   ; lee la y del jugador
-	sub (ix+003h)		;bda1
+	sub (ix+003h)		;bda1   ; le resta la y del jefe (16 bits; pieza 1)
 	ld b,a			;bda4
 	ccf			;bda5
 	ld a,c			;bda6
@@ -4145,9 +4145,9 @@ L_BD9D:
 	jp nc,L_BD20		;bdae
 	jr L_BD8D		;bdb1
 L_BDB3:
-	ld c,a			;bdb3
+	ld c,a			;bdb3   ; a un lado: se aparta, salvo con el jugador a menos de 0x30 a su derecha: entonces hacia su y
 	ld a,(0e406h)		;bdb4   ; lee la x del jugador
-	sub (ix+005h)		;bdb7
+	sub (ix+005h)		;bdb7   ; le resta la x del jefe (16 bits; pieza 1)
 	ld b,a			;bdba
 	ld a,c			;bdbb
 	jp c,L_BD20		;bdbc
@@ -4156,28 +4156,28 @@ L_BDB3:
 	ld a,c			;bdc2
 	jp nc,L_BD20		;bdc3
 	ld a,(0e404h)		;bdc6   ; lee la y del jugador
-	cp (ix+003h)		;bdc9
+	cp (ix+003h)		;bdc9   ; compara con la y del jefe (16 bits; pieza 1)
 	jr nc,L_BD86		;bdcc
 	jr L_BD89		;bdce
 L_BDD0:
-	ld a,(ix+017h)		;bdd0
+	ld a,(ix+017h)		;bdd0   ; cada golpe (IX+17, p03:AE2F) cuenta; a los 0x0C:
 	and a			;bdd3
 	ret z			;bdd4
 	ld (ix+017h),000h		;bdd5
 	dec (ix+018h)		;bdd9
 	ret nz			;bddc
-	ld (ix+018h),00ch		;bddd
-	ld (ix+008h),023h		;bde1
-	ld (ix+009h),024h		;bde5
+	ld (ix+018h),00ch		;bddd   ; los dibujos 0x23 y 0x24, su disparo, IX+01 = 3 e IX+1A = 0x24 cuadros quieto
+	ld (ix+008h),023h		;bde1   ; el dibujo de la pieza 2 = 0x23
+	ld (ix+009h),024h		;bde5   ; el dibujo de la pieza 3 = 0x24
 	call L_BDF5		;bde9
 	ld (ix+001h),003h		;bdec
 	ld (ix+01ah),024h		;bdf0
 	ret			;bdf4
 L_BDF5:
-	ld a,(ix+003h)		;bdf5
+	ld a,(ix+003h)		;bdf5   ; una ficha del tipo 0x1D en (y + 0x28, x + 0x10) y el sonido 0x47
 	add a,028h		;bdf8
 	ld e,a			;bdfa
-	ld a,(ix+005h)		;bdfb
+	ld a,(ix+005h)		;bdfb   ; lee la x del jefe (16 bits; pieza 1)
 	add a,010h		;bdfe
 	ld d,a			;be00
 	ld a,01dh		;be01
@@ -4185,7 +4185,7 @@ L_BDF5:
 	call 08b20h		;be06
 	jp 0436eh		;be09   ; sonido_47: pide el sonido 0x47
 L_BE0C:
-	ld bc,0be12h		;be0c
+	ld bc,0be12h		;be0c   ; sus piezas (tabla 0xBE12)
 	jp L_AFA0		;be0f
 
 ; ----------------------------------------------------------------------
@@ -4203,7 +4203,7 @@ DATA_resto_BE12:
 
 L_BE16:
 	ld ix,0e980h		;be16   ; apunta a el jefe (ficha de 0x20; IX+12 sus golpes, IX+13/14 donde se le da)
-	ld a,(0e341h)		;be1a
+	ld a,(0e341h)		;be1a   ; el jefe 7: su paso en 0xE341
 	call 0408fh		;be1d   ; despacha: salta a la entrada A de la tabla que va detras del call
 
 ; ----------------------------------------------------------------------
@@ -4220,9 +4220,9 @@ DATA_tabla_BE20:
 
 
 L_BE2C:
-	call L_AE70		;be2c
+	call L_AE70		;be2c   ; paso 0: espera a que no haya enemigos y 0xE343 llegue a 0
 	ret nz			;be2f
-	ld a,040h		;be30
+	ld a,040h		;be30   ; sus graficos y su ficha de 0xBE41 (y = 0x20, x = 0xF8) con 0x40 golpes; sus piezas
 	ld hl,0be41h		;be32
 	call L_B0A7		;be35
 	call L_BFED		;be38
@@ -4243,13 +4243,13 @@ DATA_resto_BE41:
 
 
 L_BE4B:
-	ld c,078h		;be4b
+	ld c,078h		;be4b   ; paso 1: entra hacia la izquierda, 8 cada 8 cuadros, hasta x = 0x78
 	ld e,000h		;be4d
 	call L_AEA8		;be4f
 	call z,L_AED4		;be52
 	jp L_BFDB		;be55
 L_BE58:
-	xor a			;be58
+	xor a			;be58   ; paso 2: hacia abajo (IX+19 = 0), IX+02 = 2, IX+1C = 0x20 y su rafaga
 	ld (ix+019h),a		;be59
 	ld (ix+01eh),a		;be5c
 	ld (ix+002h),002h		;be5f
@@ -4258,9 +4258,9 @@ L_BE58:
 	call L_BFDB		;be6a
 	jp L_AED4		;be6d
 L_BE70:
-	call L_BE8F		;be70
+	call L_BE8F		;be70   ; paso 3: se mueve y dispara; su punto en (y + 8, 0x18 o 0x28 segun hacia donde mira, x)
 	call L_BFDB		;be73
-	ld a,(ix+007h)		;be76
+	ld a,(ix+007h)		;be76   ; lee el dibujo de la pieza 1 (p01:60B1, de p09:B362; bit 7 no se pinta)
 	sub 026h		;be79
 	ld hl,0be89h		;be7b
 	call 044f3h		;be7e   ; palabra_de_hl: DE = la palabra HL + 2 x A
@@ -4282,7 +4282,7 @@ DATA_resto_BE89:
 
 
 L_BE8F:
-	call L_BF66		;be8f
+	call L_BF66		;be8f   ; su rafaga; si le dan, p03:BF50; y segun IX+01:
 	call L_BF50		;be92
 	ld a,(ix+001h)		;be95
 	dec a			;be98
@@ -4291,9 +4291,9 @@ L_BE8F:
 	jr z,L_BEE7		;be9c
 	dec a			;be9e
 	jr z,L_BEFC		;be9f
-	call L_BF19		;bea1
+	call L_BF19		;bea1   ; 0: sube y baja
 L_BEA4:
-	call 06f02h		;bea4
+	call 06f02h		;bea4   ; con el efecto 3, quieto; al acabar IX+1C, mira al jugador, IX+1C = 7 y el 1
 	ret c			;bea7
 	dec (ix+01ch)		;bea8
 	ret nz			;beab
@@ -4302,16 +4302,16 @@ L_BEA4:
 	ld (ix+01ch),007h		;beb3
 	ret			;beb7
 L_BEB8:
-	dec (ix+01ch)		;beb8
+	dec (ix+01ch)		;beb8   ; 1: a los 7 cuadros, una ficha del tipo 8 de 0xE900 (p01:62E2) segun hacia donde mira
 	ret nz			;bebb
 	ld hl,0bf13h		;bebc
 	ld a,(ix+015h)		;bebf
 	ld b,a			;bec2
 	call 044f3h		;bec3   ; palabra_de_hl: DE = la palabra HL + 2 x A
-	ld a,(ix+003h)		;bec6
+	ld a,(ix+003h)		;bec6   ; en (y + E, x - D) de la tabla 0xBF13 y el sonido 0x20
 	add a,e			;bec9
 	ld e,a			;beca
-	ld a,(ix+005h)		;becb
+	ld a,(ix+005h)		;becb   ; lee la x del jefe (16 bits; pieza 1)
 	sub d			;bece
 	ld d,a			;becf
 	ld a,008h		;bed0
@@ -4319,20 +4319,20 @@ L_BEB8:
 	call 062e2h		;bed4
 	call 042bfh		;bed7   ; sonido_20: pide el sonido 0x20
 	pop ix		;beda
-	ld (ix+01ch),020h		;bedc
+	ld (ix+01ch),020h		;bedc   ; IX+1C = 0x20, IX+1A = 0x0F y el 2
 	ld (ix+01ah),00fh		;bee0
 	jp L_BB0C		;bee4
 L_BEE7:
-	dec (ix+01ah)		;bee7
+	dec (ix+01ah)		;bee7   ; 2: al acabar IX+1A, IX+02 = 2 y la pieza 1 con el dibujo 0x27
 	ret nz			;beea
 	ld (ix+002h),002h		;beeb
-	ld (ix+007h),027h		;beef
+	ld (ix+007h),027h		;beef   ; el dibujo de la pieza 1 (p01:60B1, de p09:B362; bit 7 no se pinta) = 0x27
 L_BEF3:
-	ld (ix+008h),029h		;bef3
+	ld (ix+008h),029h		;bef3   ; la pieza 2 con el dibujo 0x29 y el 0
 	call L_BB29		;bef7
 	jr L_BEA4		;befa
 L_BEFC:
-	call L_BF19		;befc
+	call L_BF19		;befc   ; 3: sube y baja y espera IX+1A con la pieza 2 en el dibujo 0x2A
 	call L_BEA4		;beff
 	ld a,(ix+001h)		;bf02
 	dec a			;bf05
@@ -4341,7 +4341,7 @@ L_BEFC:
 	ret nz			;bf0b
 	jr L_BEF3		;bf0c
 L_BF0E:
-	ld (ix+008h),029h		;bf0e
+	ld (ix+008h),029h		;bf0e   ; si toca mirar al jugador, la pieza 2 con el dibujo 0x29
 	ret			;bf12
 
 ; ----------------------------------------------------------------------
@@ -4358,7 +4358,7 @@ DATA_resto_BF13:
 
 
 L_BF19:
-	ld (ix+01eh),000h		;bf19
+	ld (ix+01eh),000h		;bf19   ; sin rafaga (IX+1B = 0x0B): cada 2 cuadros 8 en y, entre 0 y 0x88
 	ld a,(ix+01bh)		;bf1d
 	cp 00bh		;bf20
 	ret nz			;bf22
@@ -4367,11 +4367,11 @@ L_BF19:
 	ld de,00088h		;bf28
 	jp L_B829		;bf2b
 L_BF2E:
-	call 04540h		;bf2e
+	call 04540h		;bf2e   ; IX+1F = C + (azar & 7) pasos
 	and 007h		;bf31
 	add a,c			;bf33
 	ld (ix+01fh),a		;bf34
-	ld l,(ix+003h)		;bf37
+	ld l,(ix+003h)		;bf37   ; IX+19: hacia abajo en y = 0, hacia arriba en y = DE, si no al reves
 	ld h,(ix+004h)		;bf3a
 	ld a,l			;bf3d
 	or h			;bf3e
@@ -4385,33 +4385,33 @@ L_BF4C:
 	ld (ix+019h),a		;bf4c
 	ret			;bf4f
 L_BF50:
-	ld a,(ix+017h)		;bf50
+	ld a,(ix+017h)		;bf50   ; cada golpe (IX+17, p03:AE2F): la pieza 2 con el dibujo 0x2A, IX+01 = 3 e IX+1A = 8
 	and a			;bf53
 	ret z			;bf54
 	ld (ix+017h),000h		;bf55
-	ld (ix+008h),02ah		;bf59
+	ld (ix+008h),02ah		;bf59   ; el dibujo de la pieza 2 = 0x2A
 	ld (ix+001h),003h		;bf5d
 	ld (ix+01ah),008h		;bf61
 	ret			;bf65
 L_BF66:
-	call 06f02h		;bf66
+	call 06f02h		;bf66   ; con el efecto 3, quieto; si no, la rafaga
 	ret c			;bf69
 	call L_BF7D		;bf6a
 	ret nz			;bf6d
 L_BF6E:
-	ld (ix+01bh),00bh		;bf6e
+	ld (ix+01bh),00bh		;bf6e   ; IX+1B = 0x0B disparos e IX+16 = 0x38 - dificultad cuadros de espera
 	ld a,(0e268h)		;bf72   ; lee la dificultad (de 0 a 0x0F): cuanto mas alta, menos esperas
 	neg		;bf75
 	add a,038h		;bf77
 	ld (ix+016h),a		;bf79
 	ret			;bf7c
 L_BF7D:
-	dec (ix+016h)		;bf7d
+	dec (ix+016h)		;bf7d   ; al acabar IX+16, cada 7 cuadros una ficha del tipo 0x29 en (y + 0x18, x + 0x20)
 	ret nz			;bf80
 	ld (ix+016h),007h		;bf81
 	ld d,020h		;bf85
 	ld e,018h		;bf87
-	ld l,(ix+003h)		;bf89
+	ld l,(ix+003h)		;bf89   ; lee la y del jefe (16 bits; pieza 1)
 	ld h,(ix+004h)		;bf8c
 	ld a,e			;bf8f
 	call 04085h		;bf90   ; hl_mas_a: HL = HL + A
@@ -4419,23 +4419,23 @@ L_BF7D:
 	and a			;bf94
 	jr nz,L_BFAC		;bf95
 	ld e,l			;bf97
-	ld a,(ix+005h)		;bf98
+	ld a,(ix+005h)		;bf98   ; lee la x del jefe (16 bits; pieza 1)
 	add a,d			;bf9b
 	ld d,a			;bf9c
 	ld c,000h		;bf9d
-	ld a,(ix+01bh)		;bf9f
+	ld a,(ix+01bh)		;bf9f   ; con B = 0x0B - IX+1B (de 0 a 0x0A)
 	sub 00bh		;bfa2
 	neg		;bfa4
 	ld b,a			;bfa6
 	ld a,029h		;bfa7
 	call 08b20h		;bfa9
 L_BFAC:
-	dec (ix+01bh)		;bfac
+	dec (ix+01bh)		;bfac   ; un disparo menos
 	ret			;bfaf
 L_BFB0:
-	xor a			;bfb0
+	xor a			;bfb0   ; hacia donde mira (IX+15): 0 si el jugador esta 0x10 o mas por encima de y + 0x10
 	ld (0f000h),a		;bfb1
-	ld a,(ix+003h)		;bfb4
+	ld a,(ix+003h)		;bfb4   ; lee la y del jefe (16 bits; pieza 1)
 	add a,010h		;bfb7
 	ld b,a			;bfb9
 	ld a,(0e404h)		;bfba   ; lee la y del jugador
@@ -4445,7 +4445,7 @@ L_BFB0:
 	inc (hl)			;bfc3
 	neg		;bfc4
 L_BFC6:
-	cp 010h		;bfc6
+	cp 010h		;bfc6   ; 1 a menos de 0x10, 2 por debajo; la pieza 1 con el dibujo 0x26 + IX+15
 	ld a,001h		;bfc8
 	jr c,L_BFD2		;bfca
 	dec a			;bfcc
@@ -4455,16 +4455,16 @@ L_BFC6:
 L_BFD2:
 	ld (ix+015h),a		;bfd2
 	add a,026h		;bfd5
-	ld (ix+007h),a		;bfd7
+	ld (ix+007h),a		;bfd7   ; guarda el dibujo de la pieza 1 (p01:60B1, de p09:B362; bit 7 no se pinta)
 	ret			;bfda
 L_BFDB:
-	ld bc,0bff2h		;bfdb
+	ld bc,0bff2h		;bfdb   ; sus piezas (tabla 0xBFF2); cada 4 cuadros, la pieza 3 entre los dibujos 0x2B y 0x2C
 	call L_AFA0		;bfde
 	dec (ix+018h)		;bfe1
 	ret nz			;bfe4
-	ld a,(ix+009h)		;bfe5
+	ld a,(ix+009h)		;bfe5   ; lee el dibujo de la pieza 3
 	xor 007h		;bfe8
-	ld (ix+009h),a		;bfea
+	ld (ix+009h),a		;bfea   ; guarda el dibujo de la pieza 3
 L_BFED:
 	ld (ix+018h),004h		;bfed
 	ret			;bff1
