@@ -78,3 +78,30 @@ The *Game Master 2*: see [Curiosities](CURIOSITIES.html).
 ### The names
 
 The names of the routines and the RAM are in `tools/anotaciones.py`, and `tools/anota.py` carries them to every call and every access in the listing.
+
+## Code shared with other Konami cartridges
+
+This disassembly has been compared, instruction by instruction, with
+every other Konami one in the series. A block counts when the same
+instructions, at least six of them from a label to its `ret` or its
+unconditional jump, are in both cartridges; the addresses are left
+aside, because they change from one cartridge to the next. Of the
+other 57, **50** have at least one block in common with this one;
+these are the ones that share the most:
+
+| Cartridge | Blocks | Instructions | For example (here = there) |
+|---|---:|---:|---|
+| [Nemesis 2](https://antxiko.github.io/Nemesis2-disassembly/) | 169 | 2,385 | `pide_sonido` (p00:43B4) = `sonido` |
+| [Nemesis 3 - The Eve of Destruction](https://antxiko.github.io/Nemesis3-disassembly/) | 151 | 2,090 | `rachas_con_destino` (p00:4F79) = `rle_con_direccion` |
+| [Salamander - Operation X](https://antxiko.github.io/Salamander-disassembly/) | 142 | 2,227 | `pide_sonido` (p00:43B4) |
+| [King's Valley II](https://antxiko.github.io/KingsValley2-disassembly/) | 80 | 1,279 | `rachas_8120` (p08:8120) |
+| [The Pro Yakyuu Gekitotsu Pennant Race](https://antxiko.github.io/PennantRace-disassembly/) | 71 | 1,189 | `pide_sonido` (p00:43B4) = `sonido` |
+| [Nemesis / Gradius](https://antxiko.github.io/Nemesis-disassembly/) | 54 | 690 | `rachas_con_destino` (p00:4F79) = `descomprime_con_destino` |
+| [Contra](https://antxiko.github.io/Contra-disassembly/) | 53 | 1,010 | `orden` (p04:6AE5) |
+| [Gekitotsu Pennant Race 2](https://antxiko.github.io/PennantRace2-disassembly/) | 52 | 743 | `lista_a_vram` (p00:4F5E) = `texto` |
+| [F-1 Spirit — The Way to Formula 1](https://antxiko.github.io/F1Spirit-disassembly/) | 51 | 881 | `rachas_con_destino` (p00:4F79) = `RLE_SIGUE_PUNTERO` |
+| [Shalom: Knightmare III](https://antxiko.github.io/Shalom-disassembly/) | 45 | 567 | `carga_canal` (p04:6149) = `arranca_canal` |
+
+The whole matrix, the 58 cartridges against each other, is on
+[The routines](https://antxiko.github.io/MSX-disassembly-database/THE-ROUTINES.html) in the series database, along
+with the method and the program that measures it.
