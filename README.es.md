@@ -16,6 +16,10 @@ La web: <https://antxiko.github.io/Parodius-disassembly/es/>
 
 La imagen del cartucho no se distribuye. Pon la tuya en la raíz como `parodius.rom` (sha256 `52fe4700...`) y ejecuta `make`. El detalle, en [POR DENTRO](docs/es/POR-DENTRO.md).
 
+## Port a MSX2 con scroll suave
+
+`make msx2-game` genera una ROM parcheada en la que el escenario avanza 1 píxel por fotograma en MSX2 (V9938, R#18) y MSX2+ (V9958, R#26/R#27), en vez de 8 de golpe. En MSX2+ los enemigos dibujados con caracteres pasan además a ser sprites suaves. La ROM no se distribuye: se genera a partir de tu propio cartucho. Cómo funciona y cómo se comprobó (en inglés): [MSX2-SMOOTH-SCROLL-PORT](docs/MSX2-SMOOTH-SCROLL-PORT.md).
+
 ## Legal
 
 El juego es de Konami y de sus titulares. La licencia de `LICENSE` cubre solo las herramientas, los comentarios, el análisis y la documentación de aquí. Mira [AVISO-LEGAL.md](AVISO-LEGAL.md).

@@ -31,3 +31,5 @@ __pycache__/
 *.pyc
 .forja/
 *.omr
+Python/
+python_install_*.log

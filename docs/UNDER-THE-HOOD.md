@@ -26,6 +26,7 @@ This repository does not include the game. It includes the tools that, starting 
 - `src/parodius_pNN.asm`: the listing of each bank (p00 to p15).
 - `src/pNN.notes`: the names, comments and data blocks of each bank. The listing is generated from here.
 - `tools/mapa.py`, `tools/personajes.py`, `tools/enemigos.py`, `tools/jefes.py`, `tools/repite.py`, `tools/vdp.py` and `tools/imagenes.py`: the images.
+- `tools/msx2_tiles.py` and [the MSX2 smooth-scroll port note](MSX2-SMOOTH-SCROLL-PORT.md): convert reconstructed stage maps into SCREEN 5 tile assets and describe the renderer integration.
 - `tools/musica.py`: the music; `tools/textos.py`: the texts.
 - `tools/omsx_vram.tcl` and `tools/omsx_psg.tcl`: the openMSX probes everything is checked with.
 
