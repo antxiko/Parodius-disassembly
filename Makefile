@@ -174,6 +174,117 @@ web: $(ROM)
 	$(JEKYLL) build -s docs -d $(WORK)/_site
 	python3 tools/check_enlaces.py $(WORK)/_site
 
+# Per-stage SCREEN 5 terrain assets. The all-stage atlases are separate because
+# their combined tile set does not fit in one V9938 bitmap page.
+PASMO ?= pasmo
+MSX2_WORK = $(WORK)/msx2
+MSX2_PHASES = 1 2 3 4 5 6 7 8 9
+MSX2_STAGE_ASSETS = $(foreach n,$(MSX2_PHASES),$(MSX2_WORK)/stages/fase$(n)/assets.stamp)
+MSX2_STAGE_PACKS = $(foreach n,$(MSX2_PHASES),$(MSX2_WORK)/stages/fase$(n)/tiles.rle)
+MSX2_EXTENSION_STAMP = $(MSX2_WORK)/extension-assets.stamp
+MSX2_STAGE_LOADER = $(MSX2_WORK)/stage_loader.bin
+MSX2_HELPER_BANK = $(MSX2_WORK)/hscroll_bank.bin
+MSX2_EXTENSION_ROM = $(MSX2_WORK)/extension.rom
+MSX2_LOADER_DEMO = $(MSX2_WORK)/stage_loader_test.rom
+MSX2_GAME_ROM = $(MSX2_WORK)/parodius_msx2_smooth.rom
+MSX2_SCREEN5_ROM = $(MSX2_WORK)/parodius_msx2_screen5.rom
+# The cartridge: parodius.rom in the root, as for the listing, else the
+# dump in the folder above.
+MSX2_ORIGINAL_ROM ?= $(if $(wildcard $(ROM)),$(ROM),../Parodius - Tako Saves Earth (1988)(Konami)(jp)[RC-759].rom)
+MSX2_TRANS_ROM = $(MSX2_WORK)/parodius_msx2_smooth_trad.rom
+MSX2_IPS ?= ../parodius.ips
+
+$(MSX2_WORK)/stages/fase%/assets.stamp: docs/imagenes/mapa_fase%.png tools/msx2_tiles.py
+	@mkdir -p $(dir $@)
+	python3 tools/msx2_tiles.py $< $(dir $@)
+	@touch $@
+
+$(MSX2_WORK)/stages/fase%/tiles.rle: $(MSX2_WORK)/stages/fase%/tiles.bin tools/msx2_pack_demo.py
+	python3 tools/msx2_pack_demo.py $< $@
+
+$(MSX2_EXTENSION_STAMP): $(MSX2_STAGE_ASSETS) $(MSX2_STAGE_PACKS) tools/msx2_pack_stages.py
+	python3 tools/msx2_pack_stages.py $(MSX2_WORK)/stages \
+		$(MSX2_WORK)/extension.banks.bin $(MSX2_WORK)/stage_catalog.inc \
+		$(MSX2_WORK)/stage_layout.json
+	@touch $@
+
+msx2-assets: $(MSX2_EXTENSION_STAMP)
+
+$(MSX2_STAGE_LOADER): msx2-port/stage_loader.asm $(MSX2_EXTENSION_STAMP)
+	$(PASMO) --bin $< $@
+
+$(MSX2_HELPER_BANK): msx2-port/hscroll_bank.asm $(MSX2_WORK)/hscroll.bin
+	$(PASMO) --bin $< $@
+
+$(MSX2_EXTENSION_ROM): $(MSX2_WORK)/extension.banks.bin $(MSX2_STAGE_LOADER) $(MSX2_HELPER_BANK) tools/msx2_merge_extension.py
+	python3 tools/msx2_merge_extension.py $(MSX2_WORK)/extension.banks.bin \
+		$(MSX2_STAGE_LOADER) $(MSX2_HELPER_BANK) $@
+
+msx2-extension: $(MSX2_EXTENSION_ROM)
+
+$(MSX2_WORK)/stage_loader_test.bank0.bin: msx2-port/stage_loader_test_rom.asm $(MSX2_WORK)/hscroll.bin
+	$(PASMO) --bin $< $@
+
+$(MSX2_LOADER_DEMO): $(MSX2_WORK)/stage_loader_test.bank0.bin $(MSX2_EXTENSION_ROM) tools/msx2_build_loader_demo.py
+	python3 tools/msx2_build_loader_demo.py $(MSX2_WORK)/stage_loader_test.bank0.bin \
+		$(MSX2_EXTENSION_ROM) $@
+
+msx2-loader-demo: $(MSX2_LOADER_DEMO)
+
+# Smooth scroll in the game's own tile mode (msx2-port/tilescroll.asm).
+# The engine and its RAM are copied to D000h and must end below E000h, where
+# the game's own RAM starts.
+$(MSX2_WORK)/tilescroll.bin: msx2-port/tilescroll.asm
+	@mkdir -p $(MSX2_WORK)
+	$(PASMO) --bin $< $@
+	@python3 -c "import os,sys; n=os.path.getsize('$@'); sys.exit('$@: %d bytes, more than the 4096 below E000h' % n) if n > 4096 else print('$@: %d of 4096 bytes' % n)" || (rm -f $@; exit 1)
+
+$(MSX2_WORK)/tilescroll_bank.bin: msx2-port/tilescroll_bank.asm $(MSX2_WORK)/tilescroll.bin
+	$(PASMO) --bin $< $@
+
+$(MSX2_GAME_ROM): $(MSX2_WORK)/tilescroll_bank.bin tools/msx2_patch_tiles.py
+	python3 tools/msx2_patch_tiles.py "$(MSX2_ORIGINAL_ROM)" \
+		$(MSX2_WORK)/tilescroll_bank.bin $@
+
+msx2-game: $(MSX2_GAME_ROM)
+
+# The same, on top of the translation patch in the folder above.
+$(MSX2_TRANS_ROM): $(MSX2_WORK)/tilescroll_bank.bin tools/msx2_patch_tiles.py $(MSX2_IPS)
+	python3 tools/msx2_patch_tiles.py "$(MSX2_ORIGINAL_ROM)" \
+		$(MSX2_WORK)/tilescroll_bank.bin $@ --ips $(MSX2_IPS)
+
+msx2-game-trad: $(MSX2_TRANS_ROM)
+
+# Previous SCREEN 5 bitmap renderer (hscroll.asm + stage_loader.asm).
+$(MSX2_SCREEN5_ROM): $(MSX2_EXTENSION_ROM) tools/msx2_patch_game.py
+	python3 tools/msx2_patch_game.py "$(MSX2_ORIGINAL_ROM)" \
+		$(MSX2_EXTENSION_ROM) $@
+
+msx2-game-screen5: $(MSX2_SCREEN5_ROM)
+
+$(MSX2_WORK)/fase1/assets.stamp: docs/imagenes/mapa_fase1.png tools/msx2_tiles.py
+	@mkdir -p $(MSX2_WORK)/fase1
+	python3 tools/msx2_tiles.py $< $(MSX2_WORK)/fase1
+	@touch $@
+
+$(MSX2_WORK)/fase1/tiles.bin $(MSX2_WORK)/fase1/map.bin \
+$(MSX2_WORK)/fase1/palette.bin: $(MSX2_WORK)/fase1/assets.stamp
+	@test -f $@
+
+$(MSX2_WORK)/fase1/tiles.rle: $(MSX2_WORK)/fase1/tiles.bin tools/msx2_pack_demo.py
+	python3 tools/msx2_pack_demo.py $< $@
+
+$(MSX2_WORK)/hscroll.bin: msx2-port/hscroll.asm
+	@mkdir -p $(MSX2_WORK)
+	$(PASMO) --bin $< $@
+
+$(MSX2_WORK)/hscroll_test.rom: msx2-port/hscroll_test_rom.asm \
+		$(MSX2_WORK)/hscroll.bin $(MSX2_WORK)/fase1/map.bin \
+		$(MSX2_WORK)/fase1/palette.bin $(MSX2_WORK)/fase1/tiles.rle
+	$(PASMO) --bin $< $@
+
+msx2-demo: $(MSX2_WORK)/hscroll_test.rom
+
 clean:
 	rm -f $(WORK)/p*.trace.json $(WORK)/p*.blocks $(WORK)/p*.out.bin \
 	      $(WORK)/parodius_reensamblada.rom $(WORK)/pasmo.err
@@ -185,4 +296,4 @@ musica: $(ROM)
 	$(PYMUS) tools/musica.py todas docs/audio
 
 .PHONY: musica all comprueba reconoce paginas semillas trace listado verify \
-        sanity densidad test web clean
+        sanity densidad test web msx2-assets msx2-extension msx2-loader-demo msx2-game msx2-game-trad msx2-game-screen5 msx2-demo clean
